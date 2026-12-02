@@ -53,8 +53,9 @@ Repo und Seite sind öffentlich. `erzeugen.py` schreibt nichts, wenn der sichtba
 ## Prototyp-Rahmen
 
 - **Übersicht** (`index.html`): Einstieg für den Kunden, in Kundensprache per du. Die Website-Texte selbst siezen.
-- **Prototyp-Leiste** unten links auf jeder Seite: zurück zur Übersicht, Titel und Status, Mobilansicht, Feedback. Lässt sich einklappen.
+- **Prototyp-Leiste** unten links auf jeder Seite: zurück zur Übersicht, Titel und Status, Mobilansicht, Feedback, SEO/GEO. Lässt sich einklappen. Unter 700 px fallen Titel und Mobilansicht weg, unter 420 px auch der Status.
 - **Mobilansicht** (`mobil/#<pfad>`): zeigt einen Eintrag in einem 390 px breiten Rahmen. Lädt nur Ziele aus `inhalt.json`.
+- **SEO/GEO-Ebene:** Schalter „SEO/GEO“ in der Leiste, nur auf Seiten mit strukturierten Daten (schema.org-Microdata). Er öffnet links unten ein Panel mit allen Angaben der gerade sichtbaren Abschnitte, jeweils als „sichtbar“ oder „unsichtbar“ markiert, dazu dieselben Daten als JSON-LD. Abschnitte mit Daten bekommen einen gestrichelten Rahmen; fährt man über eine Zeile im Panel, wird die Stelle markiert. Beim Blättern im Karussell zieht das Panel mit. Der Zustand bleibt für die Sitzung erhalten. Neue Felder bekommen ihre deutsche Bezeichnung in `NAMEN` und `TYPEN` in `prototyp.js`.
 
 ## Design und Verhalten
 

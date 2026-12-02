@@ -124,6 +124,7 @@ def leiste(art, eintrag, basis):
         f"  {status_chip(eintrag['status'])}\n"
         f'  <a class="pt-nur-breit" href="{basis}mobil/#{pfad}">Mobil</a>\n'
         f"{fb_link}"
+        '  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>\n'
         '  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden">'
         '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" '
         'stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>\n'

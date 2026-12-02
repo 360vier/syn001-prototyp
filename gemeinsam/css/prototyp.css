@@ -7,6 +7,7 @@
   --pt-linie: #cfe0e4;
   --pt-grund: #f3f8f9;
   --pt-dunkel: #10232a;
+  --pt-markierung: #ff5fd6; /* SEO/GEO-Ebene: bewusst keine Markenfarbe, damit sie als Werkzeug lesbar bleibt */
 }
 
 .pt-breite { width: min(1200px, 100% - 32px); margin-inline: auto; }
@@ -106,6 +107,7 @@
 }
 
 .pt-leiste a,
+.pt-leiste__daten,
 .pt-leiste__klappe {
   display: inline-flex;
   align-items: center;
@@ -116,8 +118,10 @@
 }
 
 .pt-leiste a:hover,
+.pt-leiste__daten:hover,
 .pt-leiste__klappe:hover { background: rgb(255 255 255 / 0.12); }
 .pt-leiste a:focus-visible,
+.pt-leiste__daten:focus-visible,
 .pt-leiste__klappe:focus-visible { outline: 2px solid var(--brand-secondary-2); outline-offset: 0; box-shadow: none; }
 
 .pt-leiste__titel { overflow: hidden; padding: 0 8px; text-overflow: ellipsis; white-space: nowrap; color: #cfe7ee; }
@@ -129,7 +133,77 @@
 .pt-leiste[data-zu] .pt-leiste__klappe svg { transform: rotate(180deg); }
 
 @media (max-width: 700px) {
-  .pt-leiste__titel, .pt-nur-breit { display: none; }
+  .pt-leiste__titel, .pt-nur-breit, .pt-leiste .pt-nur-breit { display: none; }
+  .pt-leiste a, .pt-leiste__daten { padding: 0 10px; }
+  .pt-leiste .pt-status { margin-left: 0; }
+}
+
+/* Schmale Telefone: Status nur in der Übersicht, damit Übersicht, SEO/GEO und Klappe Platz haben */
+@media (max-width: 420px) {
+  .pt-leiste .pt-status { display: none; }
+}
+
+.pt-leiste__daten[hidden] { display: none; }
+.pt-leiste__daten[aria-pressed="true"],
+.pt-leiste__daten[aria-pressed="true"]:hover { background: var(--pt-markierung); color: var(--pt-dunkel); }
+
+/* ---------- SEO/GEO-Ebene: strukturierte Daten sichtbar machen ---------- */
+
+.pt-daten-an [itemscope]:not([itemprop]) { outline: 2px dashed var(--pt-markierung); outline-offset: -2px; }
+.pt-daten-an .pt-daten-ziel { outline: 2px solid var(--pt-markierung); outline-offset: 2px; background-color: rgb(255 95 214 / 0.18); }
+.pt-daten-an [itemscope]:not([itemprop]).pt-daten-ziel { outline-offset: -2px; }
+
+.pt-daten {
+  position: fixed;
+  left: 12px;
+  bottom: 64px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100vw - 24px);
+  max-height: calc(100vh - 88px);
+  border: 1px solid var(--pt-markierung);
+  border-radius: 16px;
+  background: var(--pt-dunkel);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+  color: var(--brand-white);
+  font: 400 14px/20px var(--font);
+}
+
+.pt-daten[hidden] { display: none; }
+
+.pt-daten__kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 0 16px; }
+.pt-daten__kopf h2 { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--pt-markierung); }
+.pt-daten__zu { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 22px; line-height: 1; }
+.pt-daten__zu:hover { background: rgb(255 255 255 / 0.12); }
+.pt-daten__zu:focus-visible { outline: 2px solid var(--brand-secondary-2); outline-offset: 0; box-shadow: none; }
+
+.pt-daten__hinweis { padding: 6px 16px 10px; color: #cfe7ee; font-size: 13px; line-height: 19px; }
+.pt-daten__liste { overflow-y: auto; padding: 0 8px 12px; overscroll-behavior: contain; }
+
+.pt-daten__eintrag { padding: 10px 8px 12px; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.pt-daten__eintrag h3 { font-size: 14px; line-height: 20px; font-weight: 500; }
+.pt-daten code { font: 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: #a9c9d2; }
+.pt-daten__eintrag dl { margin-top: 6px; }
+
+.pt-daten__feld {
+  padding: 5px 8px 5px calc(8px + var(--tiefe, 0) * 14px);
+  border-radius: 8px;
+}
+
+.pt-daten__feld:hover { background: rgb(255 95 214 / 0.14); }
+.pt-daten__feld dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-weight: 500; }
+.pt-daten__feld dd { margin-top: 1px; color: #e3f1f5; overflow-wrap: anywhere; }
+
+.pt-daten__marke { padding: 0 6px; border-radius: 999px; background: rgb(255 255 255 / 0.12); font-size: 11px; line-height: 16px; font-weight: 500; }
+.pt-daten__marke--unsichtbar { background: var(--pt-markierung); color: var(--pt-dunkel); }
+
+.pt-daten__json { margin-top: 8px; padding: 0 8px; }
+.pt-daten__json summary { cursor: pointer; color: #cfe7ee; font-size: 13px; }
+.pt-daten__json pre { overflow-x: auto; margin-top: 6px; padding: 8px; border-radius: 8px; background: rgb(0 0 0 / 0.3); font: 11px/16px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+@media (max-width: 700px) {
+  .pt-daten { right: 12px; width: auto; max-height: 55vh; }
 }
 
 /* In der Mobilansicht steckt die Seite in einem Rahmen: dort keine eigene Leiste */
