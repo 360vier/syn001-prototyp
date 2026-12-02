@@ -53,7 +53,7 @@
       "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
       "instanzen": [
         { "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Startseite" },
-        { "id": "komplettanbieter", "titel": "Ein Anbieter für alles, was Ihre Radiologie trägt", "seite": "Startseite, Version 2" }
+        { "id": "komplettanbieter", "titel": "RIS, PACS und Teleradiologie vom selben Hersteller", "seite": "Startseite, Version 2" }
       ]
     },
     {
@@ -66,7 +66,7 @@
       "beschreibung": "Überschrift, Einleitung und Bild, darunter verlinkte Karten in einer Reihe.",
       "instanzen": [
         { "id": "arbeitsumfeld", "titel": "Das RIS in Ihrem Arbeitsumfeld", "seite": "Startseite" },
-        { "id": "einrichtungen", "titel": "Jede Einrichtung organisiert Radiologie anders", "seite": "Startseite, Version 2" }
+        { "id": "einrichtungen", "titel": "medavis richtet sich nach Ihrer Organisation", "seite": "Startseite, Version 2" }
       ]
     },
     {
@@ -79,7 +79,7 @@
       "beschreibung": "Bild in Form neben Überschrift, Text und Button.",
       "instanzen": [
         { "id": "was-ist-ein-ris", "titel": "Was ist ein RIS?", "seite": "Startseite" },
-        { "id": "portfolio", "titel": "Die meiste Zeit geht zwischen den Systemen verloren", "seite": "Startseite, Version 2" }
+        { "id": "portfolio", "titel": "Jede Übergabe zwischen zwei Systemen kostet Zeit", "seite": "Startseite, Version 2" }
       ]
     },
     {
@@ -92,7 +92,7 @@
       "beschreibung": "Nummerierte Punkte mit Titel und Text, dazu ein Button.",
       "instanzen": [
         { "id": "wechselgruende", "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln", "seite": "Startseite" },
-        { "id": "wechselanlaesse", "titel": "Ein Wechsel beginnt selten aus Neugier", "seite": "Startseite, Version 2" }
+        { "id": "wechselanlaesse", "titel": "Ein Systemwechsel beginnt selten aus Neugier", "seite": "Startseite, Version 2" }
       ]
     },
     {
@@ -118,7 +118,7 @@
       "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
       "instanzen": [
         { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" },
-        { "id": "betrieb", "titel": "Was sich im laufenden Betrieb zeigt", "seite": "Startseite, Version 2" }
+        { "id": "betrieb", "titel": "Was Radiologien nach dem Umstieg berichten", "seite": "Startseite, Version 2" }
       ]
     }
   ],

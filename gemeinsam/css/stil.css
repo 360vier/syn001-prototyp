@@ -1044,9 +1044,17 @@ mark { background: none; color: inherit; }
 
 .stimmen__lead { max-width: 760px; margin-top: 16px; }
 
+/* H1 mit längeren Zeilen: Einrückung nach Pillenbreite (wie oben), unter 360 px etwas kleinere Schrift, damit die längste Pille passt */
+@media (max-width: 1279.98px) {
+  .hero__titel--breit { font-size: min(var(--type-h1-size), 8.6vw); }
+  .hero__titel--breit .hero__zeile:nth-child(1) { padding-left: clamp(0px, 100% - 239px, 32px); }
+  .hero__titel--breit .hero__zeile:nth-child(2) { padding-left: clamp(0px, 100% - 306px, 44px); }
+  .hero__titel--breit .hero__zeile:nth-child(3) { padding-left: clamp(0px, 100% - 282px, 12px); }
+}
+
 @media (min-width: 1280px) {
-  /* H1 mit längerer dritter Zeile: Silhouette mit um 48 px verlängerter unterer Zeile */
-  .hero__titel--lang { background-image: url("../assets/hero-silhouette-lang.svg"); }
+  /* H1 mit längeren Zeilen: Silhouette oben 58 px und unten 96 px breiter */
+  .hero__titel--breit { background-image: url("../assets/hero-silhouette-breit.svg"); }
 
   .portfolio { max-width: 560px; margin-top: 28px; }
   .portfolio li { grid-template-columns: 148px 1fr; gap: var(--grid-gutter); align-items: baseline; padding: 14px 0; }
