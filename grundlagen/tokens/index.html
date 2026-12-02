@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Design-Tokens · Grundlage · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=bab4ea87">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ba4638c2">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js?v=7ffbb872" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=4037f47c" defer></script>
+</head>
+<body>
+<main class="pt-muster">
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Grundlage</p>
+  <h1>Design-Tokens</h1>
+  <p>Alles auf diesen Seiten baut auf diesen Werten auf. Sie kommen direkt aus dem Stylesheet und stehen später als Vorgaben in der theme.json. Die Beispiele zeigen die Größe für die Fensterbreite, in der du gerade schaust.</p>
+  <p class="pt-technik"><code>theme.json</code> · Farben, Schrift, Abstände, Radien</p>
+</div></header>
+<!-- Die Werte setzt erzeugen.py aus den :root-Variablen in gemeinsam/css/stil.css ein (mobil und ab 1280 px).
+     So gibt es nur eine Quelle: Änderungen an den Tokens stehen nach dem nächsten Lauf automatisch hier. -->
+<div class="pt-flaeche pt-flaeche--hell"><div class="pt-breite">
+<div class="pt-zeile"><h2>Farben</h2><p>Die Markenfarben.</p><div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Token</th><th>Mobil</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>--brand-primary-1</code></td><td>#044454</td><td><span class="pt-farbe" style="background: var(--brand-primary-1)"></span></td></tr><tr><td><code>--brand-primary-2</code></td><td>#95c23d</td><td><span class="pt-farbe" style="background: var(--brand-primary-2)"></span></td></tr><tr><td><code>--brand-secondary-1</code></td><td>#0d7893</td><td><span class="pt-farbe" style="background: var(--brand-secondary-1)"></span></td></tr><tr><td><code>--brand-secondary-2</code></td><td>#42bfe0</td><td><span class="pt-farbe" style="background: var(--brand-secondary-2)"></span></td></tr><tr><td><code>--brand-secondary-3</code></td><td>#c3db9a</td><td><span class="pt-farbe" style="background: var(--brand-secondary-3)"></span></td></tr><tr><td><code>--brand-white</code></td><td>#fff</td><td><span class="pt-farbe" style="background: var(--brand-white)"></span></td></tr></tbody></table></div></div><div class="pt-zeile"><h2>Farbrollen</h2><p>Wofür welche Farbe steht. Die Pfeile zeigen, auf welche Farbe die Rolle verweist.</p><div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Token</th><th>Mobil</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>--surface-body</code></td><td>→ brand-primary-1</td><td><span class="pt-farbe" style="background: var(--surface-body)"></span></td></tr><tr><td><code>--surface-heading</code></td><td>→ brand-primary-1</td><td><span class="pt-farbe" style="background: var(--surface-heading)"></span></td></tr><tr><td><code>--surface-action-text</code></td><td>→ brand-white</td><td><span class="pt-farbe" style="background: var(--surface-action-text)"></span></td></tr><tr><td><code>--scan-strahl</code></td><td>≈ #aae2f1</td><td><span class="pt-farbe" style="background: var(--scan-strahl)"></span></td></tr><tr><td><code>--fokus-innen</code></td><td>→ scan-strahl</td><td><span class="pt-farbe" style="background: var(--fokus-innen)"></span></td></tr><tr><td><code>--fokus-aussen</code></td><td>→ brand-primary-1</td><td><span class="pt-farbe" style="background: var(--fokus-aussen)"></span></td></tr></tbody></table></div></div><div class="pt-zeile"><h2>Schrift</h2><p>Schriftart Rubik. Größe und Zeilenhöhe je Stufe, mobil und ab 1280 px.</p><div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Stufe</th><th>Mobil</th><th>Ab 1280 px</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>h1</code></td><td>31px / 36px</td><td>31px / 36px</td><td><span style="font-size: var(--type-h1-size); line-height: var(--type-h1-lh)">Befund</span></td></tr><tr><td><code>h2</code></td><td>25px / 32px</td><td>39px / 48px</td><td><span style="font-size: var(--type-h2-size); line-height: var(--type-h2-lh)">Befund</span></td></tr><tr><td><code>h4</code></td><td>20px / 28px</td><td>25px / 32px</td><td><span style="font-size: var(--type-h4-size); line-height: var(--type-h4-lh)">Befund</span></td></tr><tr><td><code>body</code></td><td>16px / 24px</td><td>16px / 24px</td><td><span style="font-size: var(--type-body-size); line-height: var(--type-body-lh)">Befund</span></td></tr><tr><td><code>body-l</code></td><td>16px / 24px</td><td>20px / 32px</td><td><span style="font-size: var(--type-body-l-size); line-height: var(--type-body-l-lh)">Befund</span></td></tr><tr><td><code>small</code></td><td>13px / 20px</td><td>13px / 20px</td><td><span style="font-size: var(--type-small-size); line-height: var(--type-small-lh)">Befund</span></td></tr></tbody></table></div></div><div class="pt-zeile"><h2>Abstände</h2><p>Innen- und Zwischenabstände.</p><div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Token</th><th>Mobil</th><th>Ab 1280 px</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>--space-module-xs</code></td><td>8px</td><td>8px</td><td><span class="pt-abstand" style="width: var(--space-module-xs)"></span></td></tr><tr><td><code>--space-module-sm</code></td><td>16px</td><td>16px</td><td><span class="pt-abstand" style="width: var(--space-module-sm)"></span></td></tr><tr><td><code>--grid-gutter</code></td><td>24px</td><td>24px</td><td><span class="pt-abstand" style="width: var(--grid-gutter)"></span></td></tr><tr><td><code>--space-section-s</code></td><td>48px</td><td>48px</td><td><span class="pt-abstand" style="width: var(--space-section-s)"></span></td></tr></tbody></table></div></div><div class="pt-zeile"><h2>Radien</h2><p>Ecken von Bildern und runden Flächen.</p><div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Token</th><th>Mobil</th><th>Ab 1280 px</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>--radius-image</code></td><td>8px</td><td>16px</td><td><span class="pt-radius" style="border-radius: var(--radius-image)"></span></td></tr><tr><td><code>--radius-full</code></td><td>9999px</td><td>9999px</td><td><span class="pt-radius" style="border-radius: var(--radius-full)"></span></td></tr></tbody></table></div></div><div class="pt-zeile"><h2>Inhaltsbreite</h2><p>Wie breit der Inhalt höchstens wird.</p><div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Token</th><th>Mobil</th><th>Ab 1280 px</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>--inhalt</code></td><td>bis 720px</td><td>bis 1280px</td><td></td></tr></tbody></table></div></div>
+</div></div>
+
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Grundlage: Design-Tokens</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#grundlagen/tokens/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

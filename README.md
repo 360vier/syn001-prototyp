@@ -1,6 +1,6 @@
 # SYN001 · Prototyp der medavis-Website
 
-Klickbare Entwürfe für die Abstimmung mit dem Kunden: eine Übersicht vorn, dahinter ganze Seiten, einzelne Module und Komponenten. Jeder Eintrag hat Status, Stand, eine Mobilansicht und einen Feedback-Link.
+Klickbare Entwürfe für die Abstimmung mit dem Kunden: eine Übersicht vorn, dahinter ganze Seiten und ihre Bausteine, geordnet wie später im WordPress-Editor. Jeder Eintrag hat Status, Stand, eine Mobilansicht und einen Feedback-Link.
 
 - **Link für den Kunden:** https://360vier.github.io/syn001-prototyp/ (GitHub Pages aus `main`, Wurzel)
 - Die Seite ist öffentlich erreichbar, aber nicht verlinkt und für Suchmaschinen gesperrt (`noindex`). Eine Zugangssperre gibt es bei GitHub Pages nicht.
@@ -24,27 +24,49 @@ Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen la
 
 | Ort | Inhalt | Bearbeiten |
 |---|---|---|
-| `inhalt.json` | Einträge der Übersicht: Titel, Beschreibung, Status, Stand, Module je Seite, Feedback-Formular | ja |
-| `teile/module/*.html` | ein Baustein je Modul (Abschnitt einer Seite) | ja |
-| `teile/komponenten/*.html` | Musterseiten der Komponenten | ja |
+| `inhalt.json` | Einträge der Übersicht je Ebene: Titel, Block-Name, Status, Stand, Instanzen, Blöcke je Seite, Weiterleitungen, Feedback-Formular | ja |
+| `teile/bloecke/<block>/<instanz>.html` | eine Instanz eines Blocks, also der Abschnitt mit dem Inhalt einer bestimmten Seite | ja |
+| `teile/template-teile/*.html` | Bereiche, die auf jeder Seite gleich sind (Header) | ja |
+| `teile/komponenten/*.html`, `teile/elemente/*.html` | Musterseiten mit den Varianten und Zuständen | ja |
+| `teile/grundlagen/tokens.html` | Rahmen der Token-Seite; die Tabellen erzeugt `erzeugen.py` aus `stil.css` | selten |
 | `gemeinsam/css/stil.css`, `gemeinsam/js/seite.js` | Design und Verhalten der Website | ja |
 | `gemeinsam/css/prototyp.css`, `gemeinsam/js/prototyp.js` | Übersicht, Prototyp-Leiste, Mobilansicht (nicht Teil des Designs, Klassen mit `pt-`) | ja |
 | `gemeinsam/assets/` | Bilder, Formen, Videos | ja |
 | `erzeugen.py` | baut alles zusammen, mit Schutzprüfung | selten |
-| `index.html`, `seiten/`, `module/`, `komponenten/`, `mobil/` | **erzeugt**, bei jedem Lauf neu | nie von Hand |
+| `index.html`, `seiten/`, `bloecke/`, `template-teile/`, `komponenten/`, `elemente/`, `grundlagen/`, `mobil/`, `module/` | **erzeugt**, bei jedem Lauf neu (`module/` enthält nur noch Weiterleitungen) | nie von Hand |
 | `werkzeuge/video-ausschnitt.swift` | schneidet die Hero-Videos aus der Quelle | bei neuem Material |
+
+### Ebenen und Namen
+
+Die Übersicht ist so geordnet wie das spätere Theme. Jede Ebene ist ein Ordner in `teile/`, ein Abschnitt in `inhalt.json` und ein erzeugter Ordner.
+
+| Ebene | Was | in WordPress |
+|---|---|---|
+| Seiten | ganze Seiten aus Template-Teilen und Blöcken | Seite |
+| Blöcke | Abschnitte, die im Editor einzeln eingefügt werden | eigener Block (`medavis/…`) |
+| Template-Teile | Bereiche, die auf jeder Seite gleich sind | Template-Teil (`header`) |
+| Komponenten | Bausteine innerhalb eines Blocks, nicht einzeln einfügbar | Teil eines Blocks |
+| Elemente | die kleinsten Bausteine | Standardblock mit Block-Stil (`core/button`, `core/heading`) |
+| Grundlagen | Farben, Schrift, Abstände, Radien | `theme.json` |
+
+- **Titel** (`titel`) ist der deutsche Begriff, wie er im WordPress-Backend stehen soll: „Kartenraster mit Bild“, „Zitat-Karussell“, „Button“.
+- **Name** (`id`, Ordner, Adresse) ist der englische Slug wie in der `block.json`: `card-grid`, `testimonial-carousel`. `block` nennt den vollen Block-Namen oder die Herkunft (`medavis/card-grid`, `core/button`, `theme.json`), `basis` kurz, worauf er aufbaut.
+- **Inhalt** ist nie Teil des Namens. Was der Block auf einer Seite zeigt („Was ist ein RIS?“), ist eine **Instanz**. Die Übersicht zeigt sie als „Verwendung: Startseite · Was ist ein RIS?“.
 
 ### Neuen Eintrag anlegen
 
-- **Modul:** Baustein `teile/module/<id>.html` anlegen, in `inhalt.json` unter `module` eintragen und bei den Seiten, die es enthalten, unter `module` ergänzen.
-- **Seite:** unter `seiten` eintragen; `module` legt die Reihenfolge der Bausteine fest. Der Kopfbereich (`kopf`) steht immer vor `<main>`.
-- **Komponente:** `teile/komponenten/<id>.html` anlegen und unter `komponenten` eintragen. Zwischen `<!-- zustaende -->` und `<!-- /zustaende -->` setzt `erzeugen.py` aus einem Button drei Fassungen nebeneinander: Ruhe (bedienbar), Zeiger und gedrückt, Tastaturfokus.
+- **Block:** Instanz `teile/bloecke/<block>/<instanz>.html` anlegen und in `inhalt.json` unter `bloecke` eintragen, mit `instanzen` (`id`, `titel`, `seite`). Die Blockseite zeigt alle Instanzen untereinander, ab zwei mit Beschriftung.
+- **Weitere Instanz** eines vorhandenen Blocks: Datei daneben legen und unter `instanzen` ergänzen.
+- **Seite:** unter `seiten` eintragen. `template-teile` stehen vor `<main>`, `bloecke` legt als `<block>/<instanz>` die Reihenfolge fest. `erzeugen.py` bricht ab, wenn eine Instanz fehlt.
+- **Template-Teil, Komponente, Element:** `teile/<ebene>/<id>.html` anlegen und unter der Ebene eintragen; `verwendung` sagt, wo sie vorkommen. Zwischen `<!-- zustaende -->` und `<!-- /zustaende -->` setzt `erzeugen.py` aus einem Button drei Fassungen nebeneinander: Ruhe (bedienbar), Zeiger und gedrückt, Tastaturfokus.
+- **Grundlagen:** Die Token-Seite liest `:root` und `@media (min-width: 1280px) { :root }` aus `stil.css`. Ein neuer Token erscheint, sobald er dort steht und in `tokens_html()` einer Tabelle zugeordnet ist.
+- **Umbenennen:** alte Adresse unter `weiterleitungen` eintragen (`"alt/pfad": "neu/pfad"`). `erzeugen.py` legt dort eine Weiterleitung an, auch für die Mobilansicht, damit verschickte Links weiter funktionieren.
 - Bildpfade in Bausteinen beginnen mit `{{assets}}`, zum Beispiel `src="{{assets}}ris-foto.jpg"`. `erzeugen.py` setzt den passenden relativen Pfad ein.
 - **Status:** `entwurf` (In Arbeit), `abstimmung` (Zur Abstimmung), `freigegeben`. `stand` ist das Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT).
 
 ### Feedback
 
-In `inhalt.json` unter `feedback`: `formular` ist die Adresse eines Formulars (zum Beispiel ein ClickUp-Formular), `feld` optional der Name eines Formularfelds, das mit „Modul: Hero (Stand 02.12.2026)“ vorbelegt wird. Ist `formular` leer, erscheinen keine Feedback-Links.
+In `inhalt.json` unter `feedback`: `formular` ist die Adresse eines Formulars (zum Beispiel ein ClickUp-Formular), `feld` optional der Name eines Formularfelds, das mit „Block: Hero (Stand 02.12.2026)“ vorbelegt wird. Ist `formular` leer, erscheinen keine Feedback-Links.
 
 ### Schutzprüfung
 
@@ -54,7 +76,7 @@ Repo und Seite sind öffentlich. `erzeugen.py` schreibt nichts, wenn der sichtba
 
 - **Übersicht** (`index.html`): Einstieg für den Kunden, in Kundensprache per du. Die Website-Texte selbst siezen.
 - **Prototyp-Leiste** unten links auf jeder Seite: zurück zur Übersicht, Titel und Status, Mobilansicht, Feedback, SEO/GEO. Lässt sich einklappen. Unter 700 px fallen Titel und Mobilansicht weg, unter 420 px auch der Status.
-- **Mobilansicht** (`mobil/#<pfad>`): zeigt einen Eintrag in einem 390 px breiten Rahmen. Lädt nur Ziele aus `inhalt.json`.
+- **Mobilansicht** (`mobil/#<pfad>`): zeigt einen Eintrag in einem 390 px breiten Rahmen. Lädt nur Ziele aus `inhalt.json`; alte Pfade aus `weiterleitungen` leitet sie auf die neuen um.
 - **SEO/GEO-Ebene:** Schalter „SEO/GEO“ in der Leiste. Er macht sichtbar, was Suchmaschinen und KI-Assistenten lesen, auf der Seite aber nicht zu sehen ist. Prototyp-Rahmen zählt nicht mit; gibt es nichts zu zeigen (z. B. Buttons), fehlt der Schalter.
   - **Auf der Seite:** Marken an den Stellen: `schema.org/…` an Abschnitten mit strukturierten Daten, `H1`–`H6` über Überschriften, der Alternativtext auf jedem Bild (dekorative Bilder nur gestrichelt umrandet, fehlende Angaben gelb). Die Marken liegen auf einer eigenen Ebene und verschieben nichts am Layout.
   - **Im Panel** (links unten, Teile aufklappbar): strukturierte Daten der sichtbaren Abschnitte mit „sichtbar“/„unsichtbar“ und als JSON-LD; die Gliederung der Überschriften mit Hinweis bei übersprungenen Ebenen oder mehr als einer H1; alle Bilder mit Alternativtext oder „dekorativ“. Überfahren markiert die Stelle, ein Klick springt hin. Verborgenes (andere Folie, anderer Reiter) ist als „gerade verborgen“ gekennzeichnet.
@@ -86,7 +108,7 @@ swift werkzeuge/video-ausschnitt.swift QUELLE.mp4 gemeinsam/assets/hero-video-qu
 
 ### Kundenstimmen
 
-Fünf Stimmen in `teile/module/kundenstimmen.html`, je eine `<figure class="zitat">`; alle außer der ersten tragen `hidden`. Die Pfeile blättern, die Zählung „1 von 5“ setzt `seite.js`. Alle Stimmen liegen übereinander, verborgene nur unsichtbar: Der Rahmen ist so hoch wie die längste Stimme und springt beim Blättern nicht.
+Fünf Stimmen in `teile/bloecke/testimonial-carousel/kundenstimmen.html`, je eine `<figure class="zitat">`; alle außer der ersten tragen `hidden`. Die Pfeile blättern, die Zählung „1 von 5“ setzt `seite.js`. Alle Stimmen liegen übereinander, verborgene nur unsichtbar: Der Rahmen ist so hoch wie die längste Stimme und springt beim Blättern nicht.
 
 - **Schrift:** Zitat mobil 20/30 px, Desktop 26/36 px statt der H2-Größe aus Figma, weil echte Stimmen drei- bis viermal so lang sind wie der Platzhalter.
 - **Abstände:** rundum ein Token als Innenabstand (`--zitat-rand`): mobil `--grid-gutter` (24), Desktop `--space-section-s` (48). Auf Desktop beginnt das Zitat diesen Wert unter der Oberkante der Rahmenfläche (`--form-oben`, 48 px laut Figma-Form), Pfeile und rechte Textkante halten ihn zum Rand.
@@ -104,12 +126,13 @@ Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die 
 - **Fokus:** zweifarbiger Ring, innen hellblau, außen dunkel; auf jedem Grund erreicht mindestens eine Linie 3:1 (WCAG 1.4.11, 2.4.13). Beim Fokussieren zieht er sich kurz zusammen.
 - **Parallax:** Bilder, Formen und Karten verschieben sich beim Scrollen unterschiedlich schnell. Faktoren gesammelt in `seite.js` (`ebene(...)`).
 
-`seite.js` läuft auf ganzen Seiten wie auf Modul- und Komponentenseiten: Jeder Teil prüft, ob seine Elemente vorhanden sind.
+`seite.js` läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente vorhanden sind.
 
 ## Offen
 
 - Hero-Video und weiteres Stock-Material sind Vorschauen mit Wasserzeichen. Vor dem Livegang der echten Website lizenzieren und mit denselben Werten neu schneiden.
 - Texte für die Schritte 2–7 im Abschnitt „Ein Datensatz“ fehlen in Figma; Platzhalter in eckigen Klammern.
 - Platzhalter aus dem Entwurf: „[Frist-Zusage mit medavis klären]“, „[Support-Zeiten]“.
+- Block-Namen sind ein Vorschlag nach Gutenberg-Logik und noch nicht mit der Block-Liste des Themes abgeglichen.
 - Kundenstimmen: Die Porträts der fünf Personen fehlen; alle zeigen bis dahin dasselbe Platzhalterfoto (ohne Alternativtext).
 - Das Menü-Panel ist nicht gestaltet; es gibt eine schlichte Liste der Navigationspunkte.

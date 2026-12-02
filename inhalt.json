@@ -1,7 +1,7 @@
 {
   "projekt": "SYN001 · medavis-Website",
   "titel": "Entwürfe zur Abstimmung",
-  "einleitung": "Hier liegen alle Entwürfe als klickbare Prototypen. Öffne eine Seite, ein Modul oder eine Komponente, schau sie dir am Desktop und in der Mobilansicht an und gib uns über „Feedback“ direkt Rückmeldung.",
+  "einleitung": "Hier liegen alle Entwürfe als klickbare Prototypen, geordnet wie später im WordPress-Editor: Seiten bestehen aus Blöcken, Blöcke aus Komponenten und Elementen, alles baut auf denselben Grundlagen auf. Schau dir jeden Eintrag am Desktop und in der Mobilansicht an und gib uns über „Feedback“ direkt Rückmeldung.",
   "hinweis": "Texte in eckigen Klammern sowie Bilder und Videos mit Wasserzeichen sind Platzhalter.",
   "feedback": {
     "formular": "",
@@ -13,86 +13,161 @@
       "titel": "Startseite",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Der Einstieg mit Hero, Arbeitsumfeld, RIS-Erklärung, Wechselgründen, Datensatz und Kundenstimmen.",
-      "module": ["kopf", "hero", "arbeitsumfeld", "was-ist-ein-ris", "wechselgruende", "datensatz", "kundenstimmen"]
+      "beschreibung": "Der Einstieg mit Hero, Einrichtungen, RIS-Erklärung, Wechselgründen, Arbeitsablauf und Kundenstimmen.",
+      "template-teile": ["header"],
+      "bloecke": [
+        "hero/startseite",
+        "card-grid/arbeitsumfeld",
+        "media-text/was-ist-ein-ris",
+        "feature-list/wechselgruende",
+        "tabs/datensatz",
+        "testimonial-carousel/kundenstimmen"
+      ]
     }
   ],
-  "module": [
-    {
-      "id": "kopf",
-      "titel": "Kopfbereich",
-      "status": "abstimmung",
-      "stand": "2026-12-02",
-      "beschreibung": "Logo, Hauptnavigation, Suche, Demo-Button und Menü. Liegt über dem Hero.",
-      "buehne": "dunkel"
-    },
+  "bloecke": [
     {
       "id": "hero",
       "titel": "Hero",
+      "block": "medavis/hero",
+      "basis": "eigener Block; Cover reicht wegen Video im Rahmen, Pause-Taste und Scan nicht",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), Headline mit Scan und eine Pause-Taste für alle Bewegung."
+      "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
+      "instanzen": [{ "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Startseite" }]
     },
     {
-      "id": "arbeitsumfeld",
-      "titel": "Arbeitsumfeld",
+      "id": "card-grid",
+      "titel": "Kartenraster mit Bild",
+      "block": "medavis/card-grid",
+      "basis": "Gruppe mit Spalten, je Spalte eine Karte",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Einstieg nach Einrichtung: Kliniken, Praxen, Verbünde und MVZ."
+      "beschreibung": "Überschrift, Einleitung und Bild, darunter verlinkte Karten in einer Reihe.",
+      "instanzen": [{ "id": "arbeitsumfeld", "titel": "Das RIS in Ihrem Arbeitsumfeld", "seite": "Startseite" }]
     },
     {
-      "id": "was-ist-ein-ris",
-      "titel": "Was ist ein RIS?",
+      "id": "media-text",
+      "titel": "Medien und Text",
+      "block": "medavis/media-text",
+      "basis": "core/media-text mit Block-Stil für die Bildform",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Kurze Erklärung mit Bild und Demo-Button."
+      "beschreibung": "Bild in Form neben Überschrift, Text und Button.",
+      "instanzen": [{ "id": "was-ist-ein-ris", "titel": "Was ist ein RIS?", "seite": "Startseite" }]
     },
     {
-      "id": "wechselgruende",
-      "titel": "Wechselgründe",
+      "id": "feature-list",
+      "titel": "Feature-Liste, nummeriert",
+      "block": "medavis/feature-list",
+      "basis": "eigener Block oder core/list mit Block-Stil",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Sechs Gründe für den Wechsel des RIS, mit Demo-Aufruf."
+      "beschreibung": "Nummerierte Punkte mit Titel und Text, dazu ein Button.",
+      "instanzen": [{ "id": "wechselgruende", "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln", "seite": "Startseite" }]
     },
     {
-      "id": "datensatz",
-      "titel": "Ein Datensatz",
+      "id": "tabs",
+      "titel": "Tabs",
+      "block": "medavis/tabs",
+      "basis": "eigener Block, je Reiter ein Panel mit Bild, Text und Button",
       "status": "entwurf",
       "stand": "2026-12-02",
-      "beschreibung": "Die Schritte vom Termin bis zur Abrechnung als Reiter. Die Texte ab Schritt 2 folgen noch."
+      "beschreibung": "Prozessschritte als Reiter. In der Startseite die Schritte vom Termin bis zur Abrechnung; die Texte ab Schritt 2 folgen noch.",
+      "instanzen": [{ "id": "datensatz", "titel": "Ein Datensatz vom Termin bis zur Abrechnung", "seite": "Startseite" }]
     },
     {
-      "id": "kundenstimmen",
-      "titel": "Kundenstimmen",
+      "id": "testimonial-carousel",
+      "titel": "Zitat-Karussell",
+      "block": "medavis/testimonial-carousel",
+      "basis": "eigener Block, Einträge als Zitat mit schema.org-Review",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Fünf Stimmen aus Klinik, Verbund und Praxis mit Hervorhebung, Foto und Pfeilen zum Blättern."
+      "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
+      "instanzen": [{ "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" }]
+    }
+  ],
+  "template-teile": [
+    {
+      "id": "header",
+      "titel": "Header",
+      "block": "Template-Teil header",
+      "basis": "Logo, Navigation, Suche, Demo-Button und Menü-Button",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Liegt auf jeder Seite über dem ersten Block.",
+      "verwendung": "alle Seiten",
+      "buehne": "dunkel"
     }
   ],
   "komponenten": [
     {
-      "id": "buttons",
-      "titel": "Buttons",
+      "id": "card",
+      "titel": "Karte",
+      "block": "Teil von medavis/card-grid",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Alle Varianten mit ihren Zuständen. Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ.",
+      "beschreibung": "Verlinkte Teaser-Karte mit Reiterform.",
+      "verwendung": "Kartenraster mit Bild",
+      "einleitung": "Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit."
+    },
+    {
+      "id": "icon-button",
+      "titel": "Icon-Button",
+      "block": "Teil von Header, Hero und Zitat-Karussell",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Suche, Pfeile und Pause, dazu der Menü-Button mit Beschriftung, jeweils mit ihren Zuständen.",
+      "verwendung": "Header, Hero, Zitat-Karussell",
+      "einleitung": "Icon-Buttons reagieren wie die Buttons: Ein Strahl fährt darüber und zeigt sie als Röntgennegativ. Links steht jeweils der echte Button, daneben die Zustände im Stillstand."
+    }
+  ],
+  "elemente": [
+    {
+      "id": "button",
+      "titel": "Button",
+      "block": "core/button",
+      "basis": "Block-Stile Primär, Sekundär und Broschüre",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Die Block-Stile mit ihren Zuständen. Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ.",
+      "verwendung": "Hero, Medien und Text, Feature-Liste, Tabs",
       "einleitung": "So reagieren die Buttons: Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ. Links steht jeweils der echte Button: Fahr mit der Maus darüber oder geh mit der Tab-Taste durch die Seite. Daneben siehst du die Zustände im Stillstand."
     },
     {
-      "id": "headlines",
-      "titel": "Headlines",
+      "id": "heading",
+      "titel": "Überschrift",
+      "block": "core/heading",
+      "basis": "Block-Stil Scan; H1 mit zusammenhängender Hinterlegung",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "H1 mit zusammenhängender Hinterlegung und H2, beide mit dem Scan beim Einblenden.",
-      "einleitung": "Überschriften erscheinen wie ein Röntgenbild, das belichtet wird. Der Scan läuft jedes Mal, wenn eine Headline ins Bild kommt."
-    },
-    {
-      "id": "karten",
-      "titel": "Karten",
-      "status": "abstimmung",
-      "stand": "2026-12-02",
-      "beschreibung": "Teaser-Karten mit Reiterform aus dem Arbeitsumfeld.",
-      "einleitung": "Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit."
+      "beschreibung": "H1 und H2, beide mit dem Scan beim Einblenden.",
+      "verwendung": "alle Blöcke",
+      "einleitung": "Überschriften erscheinen wie ein Röntgenbild, das belichtet wird. Der Scan läuft jedes Mal, wenn eine Überschrift ins Bild kommt."
     }
-  ]
+  ],
+  "grundlagen": [
+    {
+      "id": "tokens",
+      "titel": "Design-Tokens",
+      "block": "theme.json",
+      "basis": "Farben, Schrift, Abstände, Radien",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Farben, Schriftgrößen, Abstände und Radien, mobil und ab 1280 px. Später die Vorgaben in der theme.json.",
+      "einleitung": "Alles auf diesen Seiten baut auf diesen Werten auf. Sie kommen direkt aus dem Stylesheet und stehen später als Vorgaben in der theme.json. Die Beispiele zeigen die Größe für die Fensterbreite, in der du gerade schaust."
+    }
+  ],
+  "weiterleitungen": {
+    "module/kopf": "template-teile/header",
+    "module/hero": "bloecke/hero",
+    "module/arbeitsumfeld": "bloecke/card-grid",
+    "module/was-ist-ein-ris": "bloecke/media-text",
+    "module/wechselgruende": "bloecke/feature-list",
+    "module/datensatz": "bloecke/tabs",
+    "module/kundenstimmen": "bloecke/testimonial-carousel",
+    "komponenten/buttons": "elemente/button",
+    "komponenten/headlines": "elemente/heading",
+    "komponenten/karten": "komponenten/card"
+  }
 }

@@ -196,7 +196,7 @@ if (datenKnopf && (datenItems.length || ueberschriften.length || bilder.length))
   const teilUeberschriften = () => {
     const inhalt = [];
     const h1 = ueberschriften.filter((u) => u.tagName === "H1").length;
-    if (h1 === 0) inhalt.push(hinweisZeile("Keine H1 in diesem Ausschnitt; auf Modul- und Komponentenseiten normal, die H1 steht auf der Seite."));
+    if (h1 === 0) inhalt.push(hinweisZeile("Keine H1 in diesem Ausschnitt; auf Block- und Komponentenseiten normal, die H1 steht auf der Seite."));
     if (h1 > 1) inhalt.push(hinweisZeile(`${h1} H1 auf der Seite; es sollte genau eine geben.`, true));
     const liste = h("ol", "pt-daten__gliederung");
     let vorher = 0;

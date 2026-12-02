@@ -1,5 +1,5 @@
 // medavis Prototyp: Menü, Schritt-Reiter, Kundenstimmen-Karussell, Hero-Video, Scan-Headlines, Parallax.
-// Läuft auf ganzen Seiten wie auf Modul- und Komponentenseiten: Jeder Teil prüft, ob seine Elemente da sind.
+// Läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente da sind.
 
 const desktop = window.matchMedia("(min-width: 1280px)");
 const bewegung = document.documentElement.classList.contains("bewegung");

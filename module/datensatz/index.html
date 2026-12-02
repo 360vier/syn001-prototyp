@@ -2,97 +2,12 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Ein Datensatz · Modul · Prototyp SYN001</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=bab4ea87">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b8b82dc6">
-  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
-  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=6bcfe665" defer></script>
-  <script src="../../gemeinsam/js/prototyp.js?v=c8c4bce5" defer></script>
+  <title>Weitergeleitet · Block: Tabs</title>
+  <meta http-equiv="refresh" content="0; url=../../bloecke/tabs/">
+  <script>location.replace("../../bloecke/tabs/" + location.hash);</script>
 </head>
 <body>
-<main>
-<section class="datensatz" aria-labelledby="datensatz-titel">
-  <div class="container datensatz__raster">
-    <h2 class="h2 datensatz__titel" id="datensatz-titel">Ein Datensatz vom Termin bis zur Abrechnung</h2>
-    <p class="lead datensatz__lead">Was die Anmeldung erfasst, sieht auch die Abrechnung. Niemand tippt doppelt.</p>
-
-    <div class="schritte" role="tablist" aria-label="Schritte vom Termin bis zur Abrechnung">
-      <button class="schritte__tab" type="button" role="tab" id="tab-1" aria-controls="schritt-1" aria-selected="true"><span class="schritte__nr">1</span><span class="schritte__name">Termin</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="tab-2" aria-controls="schritt-2" aria-selected="false" tabindex="-1"><span class="schritte__nr">2</span><span class="schritte__name">Aufklärung</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="tab-3" aria-controls="schritt-3" aria-selected="false" tabindex="-1"><span class="schritte__nr">3</span><span class="schritte__name">Anmeldung</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="tab-4" aria-controls="schritt-4" aria-selected="false" tabindex="-1"><span class="schritte__nr">4</span><span class="schritte__name">Untersuchung</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="tab-5" aria-controls="schritt-5" aria-selected="false" tabindex="-1"><span class="schritte__nr">5</span><span class="schritte__name">Befundung</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="tab-6" aria-controls="schritt-6" aria-selected="false" tabindex="-1"><span class="schritte__nr">6</span><span class="schritte__name">Befundversand</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="tab-7" aria-controls="schritt-7" aria-selected="false" tabindex="-1"><span class="schritte__nr">7</span><span class="schritte__name">Abrechnung</span></button>
-    </div>
-
-    <!-- Figma zeigt nur Schritt 1. Texte für 2–7 stehen als Platzhalter in eckigen Klammern. -->
-    <div class="schritt" role="tabpanel" id="schritt-1" aria-labelledby="tab-1">
-      <span class="schritt__zahl" aria-hidden="true">1</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="Patientin und Ärztin im Gespräch im Untersuchungsraum" width="2670" height="1780"></span>
-      <h3 class="schritt__titel">Termin</h3>
-      <p class="schritt__text">Online oder vom Zuweiser, mit Erinnerung und Warteliste</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-    <div class="schritt" role="tabpanel" id="schritt-2" aria-labelledby="tab-2" hidden>
-      <span class="schritt__zahl" aria-hidden="true">2</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Aufklärung</h3>
-      <p class="schritt__text">[Kurztext zur Aufklärung folgt]</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-    <div class="schritt" role="tabpanel" id="schritt-3" aria-labelledby="tab-3" hidden>
-      <span class="schritt__zahl" aria-hidden="true">3</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Anmeldung</h3>
-      <p class="schritt__text">[Kurztext zur Anmeldung folgt]</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-    <div class="schritt" role="tabpanel" id="schritt-4" aria-labelledby="tab-4" hidden>
-      <span class="schritt__zahl" aria-hidden="true">4</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Untersuchung</h3>
-      <p class="schritt__text">[Kurztext zur Untersuchung folgt]</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-    <div class="schritt" role="tabpanel" id="schritt-5" aria-labelledby="tab-5" hidden>
-      <span class="schritt__zahl" aria-hidden="true">5</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Befundung</h3>
-      <p class="schritt__text">[Kurztext zur Befundung folgt]</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-    <div class="schritt" role="tabpanel" id="schritt-6" aria-labelledby="tab-6" hidden>
-      <span class="schritt__zahl" aria-hidden="true">6</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Befundversand</h3>
-      <p class="schritt__text">[Kurztext zum Befundversand folgt]</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-    <div class="schritt" role="tabpanel" id="schritt-7" aria-labelledby="tab-7" hidden>
-      <span class="schritt__zahl" aria-hidden="true">7</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Abrechnung</h3>
-      <p class="schritt__text">[Kurztext zur Abrechnung folgt]</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
-    </div>
-  </div>
-</section>
-</main>
-<nav class="pt-leiste" aria-label="Prototyp">
-  <a href="../../">← Übersicht</a>
-  <span class="pt-leiste__titel">Modul: Ein Datensatz</span>
-  <span class="pt-status pt-status--entwurf">In Arbeit</span>
-  <a class="pt-nur-breit" href="../../mobil/#module/datensatz/">Mobil</a>
-  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
-  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
-</nav>
+<p>Dieser Entwurf liegt jetzt unter <a href="../../bloecke/tabs/">Block: Tabs</a>.</p>
 </body>
 </html>

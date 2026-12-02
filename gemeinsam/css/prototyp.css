@@ -46,6 +46,9 @@
 .pt-karte h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pt-karte p { font-size: 15px; line-height: 23px; }
 .pt-karte__stand { color: var(--pt-text-leise); font-size: 13px !important; }
+.pt-karte__technik { color: var(--pt-text-leise); font-size: 13px !important; line-height: 20px !important; }
+.pt-karte__verwendung { font-size: 14px !important; line-height: 21px !important; }
+.pt-karte code, .pt-technik code, .pt-tokens code { font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand-secondary-1); }
 
 .pt-teile { display: flex; flex-wrap: wrap; gap: 6px; }
 .pt-teile a { padding: 2px 10px; border-radius: 999px; background: var(--pt-grund); font-size: 13px; line-height: 22px; }
@@ -87,7 +90,7 @@
 
 .pt-fuss { padding: 48px 0 56px; color: var(--pt-text-leise); font-size: 14px; }
 
-/* ---------- Prototyp-Leiste auf Seiten, Modulen und Komponenten ---------- */
+/* ---------- Prototyp-Leiste auf allen Einträgen ---------- */
 
 .pt-leiste {
   position: fixed;
@@ -278,7 +281,7 @@
 /* In der Mobilansicht steckt die Seite in einem Rahmen: dort keine eigene Leiste */
 .im-rahmen .pt-leiste { display: none; }
 
-/* Kopfbereich als Modul: braucht eine dunkle Bühne, sonst ist er weiß auf weiß */
+/* Header als Template-Teil allein: braucht eine dunkle Bühne, sonst ist er weiß auf weiß */
 .pt-buehne--dunkel { min-height: 100vh; background: var(--brand-primary-1); }
 
 /* ---------- Mobilansicht ---------- */
@@ -330,6 +333,28 @@
 .pt-muster__kopf .pt-kennung { color: var(--brand-secondary-1); }
 .pt-muster__kopf h1 { margin-top: 6px; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 500; }
 .pt-muster__kopf p:not(.pt-kennung) { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 27px; }
+.pt-muster__kopf p.pt-technik { margin-top: 16px; color: var(--pt-text-leise); font-size: 14px; line-height: 21px; }
+
+/* Block mit mehreren Instanzen: Beschriftung zwischen den Instanzen */
+.pt-instanz { padding: 8px 16px; background: var(--pt-dunkel); color: var(--brand-white); font: 500 14px/20px var(--font); }
+
+/* Grundlagen: Token-Tabellen */
+.pt-tabelle { overflow-x: auto; margin-top: 16px; }
+.pt-tokens { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.pt-tokens th { padding: 8px 12px; border-bottom: 2px solid var(--pt-linie); text-align: left; font-size: 13px; font-weight: 500; color: var(--pt-text-leise); }
+.pt-tokens td { padding: 10px 12px; border-bottom: 1px solid var(--pt-linie); vertical-align: middle; }
+.pt-farbe { display: block; width: 72px; height: 40px; border: 1px solid var(--pt-linie); border-radius: 8px; }
+.pt-abstand { display: block; height: 16px; background: var(--brand-secondary-2); border-radius: 2px; }
+.pt-radius { display: block; width: 72px; height: 48px; background: var(--brand-secondary-1); }
+@media (max-width: 700px) {
+  /* Am Handy passt die Tabelle in die Breite: engere Zellen, Token-Namen brechen am Bindestrich */
+  .pt-tokens { min-width: 0; font-size: 13px; line-height: 20px; }
+  .pt-tokens th, .pt-tokens td { padding: 8px 6px; }
+  .pt-tokens th:first-child, .pt-tokens td:first-child { padding-left: 0; }
+  .pt-tokens code { font-size: 12px; overflow-wrap: anywhere; }
+  .pt-tokens td:not(:first-child):not(:last-child) { white-space: nowrap; }
+  .pt-farbe, .pt-radius { width: 40px; height: 32px; }
+}
 
 .pt-flaeche { padding: 40px 0; }
 .pt-flaeche--hell { background: var(--brand-white); }

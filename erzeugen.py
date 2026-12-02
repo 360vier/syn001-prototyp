@@ -3,9 +3,13 @@
 
     python3 erzeugen.py
 
-Schreibt index.html (Übersicht), mobil/ (Mobilansicht), seiten/, module/ und komponenten/.
+Schreibt index.html (Übersicht), mobil/ (Mobilansicht) und je Ebene einen Ordner: seiten/, bloecke/,
+template-teile/, komponenten/, elemente/, grundlagen/, dazu Weiterleitungen von alten Adressen.
 Diese Ordner entstehen bei jedem Lauf neu: nie von Hand bearbeiten, sondern teile/ oder inhalt.json ändern.
-Seiten und Modulseiten setzen sich aus denselben Bausteinen zusammen, damit sie nicht auseinanderlaufen.
+Seiten und Blockseiten setzen sich aus denselben Bausteinen zusammen, damit sie nicht auseinanderlaufen.
+
+Ebenen wie im Block-Editor: Seiten bestehen aus Template-Teilen und Blöcken, Blöcke aus Komponenten und
+Elementen, alles baut auf den Grundlagen (Design-Tokens) auf. Ordner = Ebene, Kennung = Block-Slug wie in block.json.
 """
 
 import datetime
@@ -22,12 +26,17 @@ I = json.loads((WURZEL / "inhalt.json").read_text(encoding="utf-8"))
 R = json.loads((WURZEL / "regeln.json").read_text(encoding="utf-8"))
 
 STATUS = {"entwurf": "In Arbeit", "abstimmung": "Zur Abstimmung", "freigegeben": "Freigegeben"}
+# Reihenfolge der Übersicht: vom Ganzen zum Kleinsten
 ARTEN = {
     "seiten": ("Seiten", "Ganze Seiten, so wie sie später im Browser stehen.", "Seite"),
-    "module": ("Module", "Die Abschnitte der Seiten einzeln, zum gezielten Ansehen und Kommentieren.", "Modul"),
-    "komponenten": ("Komponenten", "Wiederkehrende Bausteine mit ihren Zuständen.", "Komponente"),
+    "bloecke": ("Blöcke", "Die Abschnitte, die im Editor einzeln eingefügt werden. Darunter steht, wo der Block gerade verwendet wird.", "Block"),
+    "template-teile": ("Template-Teile", "Bereiche, die auf jeder Seite gleich sind.", "Template-Teil"),
+    "komponenten": ("Komponenten", "Bausteine innerhalb der Blöcke. Sie werden nicht einzeln eingefügt.", "Komponente"),
+    "elemente": ("Elemente", "Die kleinsten Bausteine: WordPress-Standardblöcke in unserem Stil, mit ihren Zuständen.", "Element"),
+    "grundlagen": ("Grundlagen", "Farben, Schrift, Abstände und Radien, auf denen alles aufbaut.", "Grundlage"),
 }
-GENERIERT = ["seiten", "module", "komponenten", "mobil"]
+WEITER = I.get("weiterleitungen", {})
+GENERIERT = list(ARTEN) + ["mobil"] + sorted({alt.split("/")[0] for alt in WEITER} - set(ARTEN))
 
 e = html.escape
 
@@ -136,43 +145,157 @@ def seitentitel(art, eintrag):
     return f"{eintrag['titel']} · {ARTEN[art][2]} · Prototyp {I['projekt'].split(' ')[0]}"
 
 
+def eintrag_von(art, eid):
+    for x in I.get(art, []):
+        if x["id"] == eid:
+            return x
+    raise SystemExit(f"Unbekannter Eintrag „{art}/{eid}“")
+
+
 def seite(eintrag):
     basis = "../../"
-    module = {m["id"]: m for m in I["module"]}
-    vorne, haupt = "", ""
-    for mid in eintrag["module"]:
-        if mid not in module:
-            raise SystemExit(f"Seite „{eintrag['id']}“ nennt unbekanntes Modul „{mid}“")
-        if mid == "kopf":
-            vorne += teil("module/kopf", basis)
-        else:
-            haupt += f"\n<!-- Modul: {module[mid]['titel']} -->\n" + teil(f"module/{mid}", basis)
+    vorne = ""
+    for tid in eintrag.get("template-teile", []):
+        eintrag_von("template-teile", tid)
+        vorne += teil(f"template-teile/{tid}", basis)
+    haupt = ""
+    for ref in eintrag["bloecke"]:
+        bid, _, iid = ref.partition("/")
+        block = eintrag_von("bloecke", bid)
+        if iid not in {x["id"] for x in block.get("instanzen", [])}:
+            raise SystemExit(f"Seite „{eintrag['id']}“ nennt unbekannte Instanz „{ref}“")
+        haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + teil(f"bloecke/{ref}", basis)
     return (kopf(seitentitel("seiten", eintrag), basis) + vorne + f"<main>{haupt}</main>\n"
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
-def modul(eintrag):
+def blockseite(art, eintrag):
+    """Blöcke und Template-Teile: der Baustein allein, ohne Prototyp-Kopf. Ein Block zeigt alle seine Instanzen."""
     basis = "../../"
-    inhalt = teil(f"module/{eintrag['id']}", basis)
-    if eintrag["id"] == "kopf":
-        rumpf = inhalt + "<main></main>\n"
+    if art == "template-teile":
+        rumpf = teil(f"template-teile/{eintrag['id']}", basis) + "<main></main>\n"
     else:
+        instanzen = eintrag.get("instanzen") or []
+        if not instanzen:
+            raise SystemExit(f"Block „{eintrag['id']}“ hat keine Instanz")
+        inhalt = ""
+        for x in instanzen:
+            if len(instanzen) > 1:
+                inhalt += f'<p class="pt-instanz">{e(x["seite"])}: {e(x["titel"])}</p>\n'
+            inhalt += teil(f"bloecke/{eintrag['id']}/{x['id']}", basis)
         rumpf = f"<main>\n{inhalt}</main>\n"
     klasse = "pt-buehne--dunkel" if eintrag.get("buehne") == "dunkel" else ""
-    return kopf(seitentitel("module", eintrag), basis, klasse) + rumpf + leiste("module", eintrag, basis) + "</body>\n</html>\n"
+    return kopf(seitentitel(art, eintrag), basis, klasse) + rumpf + leiste(art, eintrag, basis) + "</body>\n</html>\n"
 
 
-def komponente(eintrag):
+def technik(eintrag, klasse):
+    if not eintrag.get("block"):
+        return ""
+    zusatz = f' · {e(eintrag["basis"])}' if eintrag.get("basis") else ""
+    return f'<p class="{klasse}"><code>{e(eintrag["block"])}</code>{zusatz}</p>'
+
+
+def verwendung(art, eintrag):
+    if art == "bloecke":
+        orte = "; ".join(f'{x["seite"]} · {x["titel"]}' for x in eintrag.get("instanzen", []))
+    else:
+        orte = eintrag.get("verwendung", "")
+    return f'<p class="pt-karte__verwendung">Verwendung: {e(orte)}</p>' if orte else ""
+
+
+def muster(art, eintrag):
+    """Komponenten, Elemente und Grundlagen: Musterseite mit Kopf (Ebene, Titel, Einleitung, Technik)."""
     basis = "../../"
     einleitung = eintrag.get("einleitung", eintrag["beschreibung"])
+    inhalt = teil(f"{art}/{eintrag['id']}", basis)
+    if "<!-- tokens -->" in inhalt:
+        inhalt = inhalt.replace("<!-- tokens -->", tokens_html())
     return (
-        kopf(seitentitel("komponenten", eintrag), basis)
+        kopf(seitentitel(art, eintrag), basis)
         + '<main class="pt-muster">\n'
         '<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">\n'
-        f'  <p class="pt-kennung">Komponente</p>\n  <h1>{e(eintrag["titel"])}</h1>\n  <p>{e(einleitung)}</p>\n'
+        f'  <p class="pt-kennung">{e(ARTEN[art][2])}</p>\n  <h1>{e(eintrag["titel"])}</h1>\n  <p>{e(einleitung)}</p>\n'
+        f'  {technik(eintrag, "pt-technik")}\n'
         "</div></header>\n"
-        + teil(f"komponenten/{eintrag['id']}", basis)
-        + "</main>\n" + leiste("komponenten", eintrag, basis) + "</body>\n</html>\n"
+        + inhalt
+        + "</main>\n" + leiste(art, eintrag, basis) + "</body>\n</html>\n"
+    )
+
+
+# ---------- Grundlagen: Tokens aus dem Stylesheet ----------
+def css_tokens():
+    css = (WURZEL / "gemeinsam/css/stil.css").read_text(encoding="utf-8")
+    muster_ = r"--([\w-]+):\s*([^;]+);[ \t]*(?:/\*\s*(.*?)\s*\*/)?"
+    mobil, desktop = {}, {}
+    for block in re.findall(r"^:root\s*\{([^}]*)\}", css, flags=re.M):
+        mobil.update({m[0]: (m[1].strip(), m[2]) for m in re.findall(muster_, block)})
+    for block in re.findall(r"@media \(min-width: 1280px\)\s*\{\s*:root\s*\{([^}]*)\}", css):
+        desktop.update({m[0]: (m[1].strip(), m[2]) for m in re.findall(muster_, block)})
+    return mobil, desktop
+
+
+def tokens_html():
+    mobil, desktop = css_tokens()
+
+    def wert(name, quelle):
+        if name not in quelle:
+            return "–"
+        w, notiz = quelle[name]
+        alias = re.fullmatch(r"var\(--([\w-]+)\)", w)
+        if alias:
+            return f"→ {alias.group(1)}"
+        if w.startswith("color-mix"):
+            return notiz or "Farbmischung"
+        breite = re.match(r"min\((\d+px)", w)
+        if breite:
+            return f"bis {breite.group(1)}"
+        return w
+
+    def tabelle(titel, text, namen, beispiel, mit_desktop=True):
+        kopfzeile = "<th>Token</th><th>Mobil</th>" + ("<th>Ab 1280 px</th>" if mit_desktop else "") + "<th>Beispiel</th>"
+        zeilen = ""
+        for n in namen:
+            d = f"<td>{e(wert(n, desktop) if n in desktop else wert(n, mobil))}</td>" if mit_desktop else ""
+            zeilen += f"<tr><td><code>--{e(n)}</code></td><td>{e(wert(n, mobil))}</td>{d}<td>{beispiel(n)}</td></tr>"
+        return (
+            '<div class="pt-zeile">'
+            f"<h2>{e(titel)}</h2><p>{e(text)}</p>"
+            f'<div class="pt-tabelle"><table class="pt-tokens"><thead><tr>{kopfzeile}</tr></thead><tbody>{zeilen}</tbody></table></div>'
+            "</div>"
+        )
+
+    def gruppe(praefixe):
+        return [n for n in mobil if n.startswith(praefixe)]
+
+    farbe = lambda n: f'<span class="pt-farbe" style="background: var(--{n})"></span>'
+    stufen = sorted({re.sub(r"-(size|lh)$", "", n)[5:] for n in mobil if n.startswith("type-")},
+                    key=lambda s: -int(re.sub(r"\D", "", wert(f"type-{s}-size", mobil)) or 0))
+    schrift_zeilen = "".join(
+        f'<tr><td><code>{e(s)}</code></td>'
+        f'<td>{e(wert(f"type-{s}-size", mobil))} / {e(wert(f"type-{s}-lh", mobil))}</td>'
+        f'<td>{e(wert(f"type-{s}-size", desktop if f"type-{s}-size" in desktop else mobil))} / '
+        f'{e(wert(f"type-{s}-lh", desktop if f"type-{s}-lh" in desktop else mobil))}</td>'
+        f'<td><span style="font-size: var(--type-{s}-size); line-height: var(--type-{s}-lh)">Befund</span></td></tr>'
+        for s in stufen
+    )
+    schrift = (
+        '<div class="pt-zeile"><h2>Schrift</h2>'
+        f'<p>Schriftart {e(wert("font", mobil).split(",")[0].strip(chr(34)))}. Größe und Zeilenhöhe je Stufe, mobil und ab 1280 px.</p>'
+        '<div class="pt-tabelle"><table class="pt-tokens"><thead><tr><th>Stufe</th><th>Mobil</th><th>Ab 1280 px</th><th>Beispiel</th></tr></thead>'
+        f"<tbody>{schrift_zeilen}</tbody></table></div></div>"
+    )
+    return (
+        '<div class="pt-flaeche pt-flaeche--hell"><div class="pt-breite">\n'
+        + tabelle("Farben", "Die Markenfarben.", gruppe(("brand-",)), farbe, mit_desktop=False)
+        + tabelle("Farbrollen", "Wofür welche Farbe steht. Die Pfeile zeigen, auf welche Farbe die Rolle verweist.",
+                  gruppe(("surface-", "scan-strahl", "fokus-")), farbe, mit_desktop=False)
+        + schrift
+        + tabelle("Abstände", "Innen- und Zwischenabstände.", gruppe(("space-", "grid-")),
+                  lambda n: f'<span class="pt-abstand" style="width: var(--{n})"></span>')
+        + tabelle("Radien", "Ecken von Bildern und runden Flächen.", gruppe(("radius-",)),
+                  lambda n: f'<span class="pt-radius" style="border-radius: var(--{n})"></span>')
+        + tabelle("Inhaltsbreite", "Wie breit der Inhalt höchstens wird.", gruppe(("inhalt",)), lambda n: "")
+        + "\n</div></div>\n"
     )
 
 
@@ -180,15 +303,16 @@ def karte(art, eintrag):
     pfad = f"{art}/{eintrag['id']}/"
     teile = ""
     if art == "seiten":
-        namen = {m["id"]: m["titel"] for m in I["module"]}
-        teile = '<div class="pt-teile">' + "".join(
-            f'<a href="module/{m}/">{e(namen[m])}</a>' for m in eintrag["module"] if m != "kopf") + "</div>"
+        links = [(f"template-teile/{t}/", eintrag_von("template-teile", t)["titel"]) for t in eintrag.get("template-teile", [])]
+        links += [(f"bloecke/{r.split('/')[0]}/", eintrag_von("bloecke", r.split("/")[0])["titel"]) for r in eintrag["bloecke"]]
+        teile = '<div class="pt-teile">' + "".join(f'<a href="{h}">{e(t)}</a>' for h, t in links) + "</div>"
     fb = feedback_url(art, eintrag)
     fb_link = f'<a class="pt-aktion" href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>' if fb else ""
     return (
         '<li class="pt-karte">'
         f'<div class="pt-karte__kopf"><h3><a href="{pfad}">{e(eintrag["titel"])}</a></h3>{status_chip(eintrag["status"])}</div>'
-        f'<p>{e(eintrag["beschreibung"])}</p>{teile}'
+        f'{technik(eintrag, "pt-karte__technik")}'
+        f'<p>{e(eintrag["beschreibung"])}</p>{teile}{verwendung(art, eintrag)}'
         f'<p class="pt-karte__stand">Stand {datum(eintrag["stand"])}</p>'
         '<div class="pt-karte__aktionen">'
         f'<a class="pt-aktion pt-aktion--haupt" href="{pfad}">Ansehen<span class="pt-unsichtbar">: {e(eintrag["titel"])}</span></a>'
@@ -197,12 +321,30 @@ def karte(art, eintrag):
     )
 
 
+def weiterleitung(alt, neu):
+    """Alte Adressen (vor der Ordnung nach Block-Ebenen) führen auf den neuen Eintrag."""
+    art, _, eid = neu.partition("/")
+    x = eintrag_von(art, eid)
+    if alt.count("/") != 1:
+        raise SystemExit(f"Weiterleitung „{alt}“: erwartet Ordner/Kennung")
+    ziel = f"../../{neu}/"
+    name = f"{ARTEN[art][2]}: {x['titel']}"
+    return (
+        "<!doctype html>\n<html lang=\"de\">\n<head>\n  <meta charset=\"utf-8\">\n"
+        '  <meta name="robots" content="noindex, nofollow">\n'
+        f"  <title>Weitergeleitet · {e(name)}</title>\n"
+        f'  <meta http-equiv="refresh" content="0; url={ziel}">\n'
+        f'  <script>location.replace("{ziel}" + location.hash);</script>\n'
+        f'</head>\n<body>\n<p>Dieser Entwurf liegt jetzt unter <a href="{ziel}">{e(name)}</a>.</p>\n</body>\n</html>\n'
+    )
+
+
 def uebersicht():
-    stand = max(x["stand"] for art in ARTEN for x in I[art])
+    stand = max(x["stand"] for art in ARTEN for x in I.get(art, []))
     legende = "".join(f"<li>{status_chip(s)}</li>" for s in STATUS)
     bereiche = ""
     for art, (titel, text, _) in ARTEN.items():
-        if not I[art]:
+        if not I.get(art):
             continue
         bereiche += (
             f'<section class="pt-bereich" aria-labelledby="pt-{art}">'
@@ -224,7 +366,8 @@ def uebersicht():
 
 
 def mobilansicht():
-    ziele = {f"{art}/{x['id']}/": f"{ARTEN[art][2]}: {x['titel']}" for art in ARTEN for x in I[art]}
+    ziele = {f"{art}/{x['id']}/": f"{ARTEN[art][2]}: {x['titel']}" for art in ARTEN for x in I.get(art, [])}
+    alias = {f"{alt}/": f"{neu}/" for alt, neu in WEITER.items()}
     return (
         kopf(f"Mobilansicht · Prototyp {I['projekt'].split(' ')[0]}", "../", "pt-mobil", mit_skript=False)
         + '<header class="pt-mobil__kopf"><a href="../">← Übersicht</a>'
@@ -236,8 +379,10 @@ def mobilansicht():
         "<script>\n"
         "// Nur Ziele aus der Übersicht laden (Liste aus inhalt.json), keine beliebigen Adressen\n"
         f"const ziele = {json.dumps(ziele, ensure_ascii=False)};\n"
+        f"const alias = {json.dumps(alias, ensure_ascii=False)};\n"
         "function laden() {\n"
         '  const pfad = decodeURIComponent(location.hash.slice(1));\n'
+        '  if (Object.hasOwn(alias, pfad)) { location.replace("#" + alias[pfad]); return; }\n'
         '  const ok = Object.hasOwn(ziele, pfad);\n'
         '  document.getElementById("pt-geraet").hidden = !ok;\n'
         '  document.getElementById("pt-fehler").hidden = ok;\n'
@@ -254,12 +399,14 @@ def mobilansicht():
 
 # ---------- Zusammenbauen ----------
 ausgaben = {"index.html": uebersicht(), "mobil/index.html": mobilansicht()}
-for x in I["seiten"]:
-    ausgaben[f"seiten/{x['id']}/index.html"] = seite(x)
-for x in I["module"]:
-    ausgaben[f"module/{x['id']}/index.html"] = modul(x)
-for x in I["komponenten"]:
-    ausgaben[f"komponenten/{x['id']}/index.html"] = komponente(x)
+for art in ARTEN:
+    for x in I.get(art, []):
+        bauen = seite if art == "seiten" else (lambda y, a=art: blockseite(a, y)) if art in ("bloecke", "template-teile") else (lambda y, a=art: muster(a, y))
+        ausgaben[f"{art}/{x['id']}/index.html"] = bauen(x)
+for alt, neu in WEITER.items():
+    if f"{alt}/index.html" in ausgaben:
+        raise SystemExit(f"Weiterleitung „{alt}“ überdeckt einen Eintrag")
+    ausgaben[f"{alt}/index.html"] = weiterleitung(alt, neu)
 
 # ---------- Schutzprüfung ----------
 # Das Repo und die Seite sind öffentlich: keine Vornamen, Stunden, Preise, Prozent, Personentage.
