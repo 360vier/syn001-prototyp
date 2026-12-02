@@ -825,11 +825,16 @@ mark { background: none; color: inherit; }
 
 .stimmen { padding: 48px 0 44px; }
 
+/* Innenabstand des Zitat-Rahmens: rundum derselbe Token (mobil Gutter, Desktop section-s).
+   Name und Funktion stehen immer unten, auf Desktop mittig auf der Linie der Pfeile. */
 .stimmen__slider {
+  --zitat-rand: var(--grid-gutter);
+  --pfeil: 46px;
   position: relative;
   isolation: isolate;
   margin-top: 24px;
-  padding: 177px 20px 100px;
+  /* oben: Foto (156) + Rand; unten: Rand + Pfeile + Rand */
+  padding: calc(156px + var(--zitat-rand)) var(--zitat-rand) calc(var(--pfeil) + 2 * var(--zitat-rand));
   color: var(--brand-white);
 }
 
@@ -845,15 +850,15 @@ mark { background: none; color: inherit; }
 }
 
 /* Alle Stimmen liegen übereinander, die verborgenen nur unsichtbar: Der Rahmen ist so hoch
-   wie die längste Stimme und springt beim Blättern nicht. */
+   wie die längste Stimme und springt beim Blättern nicht. Die Quelle rutscht jeweils nach unten. */
 .stimmen__folien { display: grid; }
-.zitat { grid-area: 1 / 1; }
-.zitat[hidden] { display: block; visibility: hidden; }
+.zitat { grid-area: 1 / 1; display: flex; flex-direction: column; }
+.zitat[hidden] { display: flex; visibility: hidden; }
 
 .zitat__foto {
   position: absolute;
   top: 0;
-  left: 20px;
+  left: var(--zitat-rand);
   width: 124px;
   height: 156px;
 }
@@ -863,7 +868,7 @@ mark { background: none; color: inherit; }
 .zitat__marke {
   position: absolute;
   top: 109px;
-  right: 31px;
+  right: var(--zitat-rand);
   color: var(--brand-secondary-2);
   font-weight: 600;
   font-size: 96px;
@@ -872,6 +877,7 @@ mark { background: none; color: inherit; }
 
 /* Echte Stimmen sind drei- bis viermal so lang wie der Figma-Platzhalter: Zitat in H4-Größe statt H2 */
 .zitat__text {
+  margin-bottom: var(--zitat-rand);
   font-weight: 500;
   font-size: var(--type-h4-size);
   line-height: 30px;
@@ -890,24 +896,24 @@ mark { background: none; color: inherit; }
   box-decoration-break: clone;
 }
 
-.zitat__quelle { margin-top: 20px; }
+.zitat__quelle { margin-top: auto; }
 .zitat__name { display: block; font-weight: 500; }
 .zitat__funktion { display: block; }
 
 /* Mobil unter der Quelle, damit Name und Funktion die volle Breite haben */
 .stimmen__steuerung {
   position: absolute;
-  right: 20px;
-  bottom: 30px;
+  right: var(--zitat-rand);
+  bottom: var(--zitat-rand);
   display: flex;
-  gap: 8px;
+  gap: var(--space-module-xs);
 }
 
 .pfeil-knopf {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: var(--pfeil);
+  height: var(--pfeil);
   border-radius: 50%;
   --flaeche: var(--brand-secondary-1);
   background: var(--flaeche);
@@ -920,6 +926,8 @@ mark { background: none; color: inherit; }
   .stimmen { padding: 102px 0 190px; }
 
   .stimmen__slider {
+    --zitat-rand: var(--space-section-s);
+    --form-oben: 48px; /* Oberkante der Rahmenfläche rechts vom Foto (Form aus Figma) */
     width: 1191.5px;
     height: 418px;
     margin-top: 42px;
@@ -936,25 +944,33 @@ mark { background: none; color: inherit; }
   }
 
   /* Jede Stimme deckt den ganzen Rahmen ab; Foto und Anführungszeichen stehen wie in Figma,
-     Zitat und Quelle laufen rechts davon untereinander. */
+     das Zitat beginnt einen Rand unter der Rahmenkante und läuft bis einen Rand vor die rechte Kante. */
   .zitat {
     position: absolute;
     inset: 0;
-    padding: 60px 72px 0 384px;
+    padding: calc(var(--form-oben) + var(--zitat-rand)) var(--zitat-rand) 0 384px;
   }
 
   .zitat__foto { top: 64px; left: 32px; width: 216px; height: 272px; border-width: 10px; }
 
-  .zitat__marke { top: 34px; right: auto; left: 293px; font-size: 130px; line-height: 168px; }
+  .zitat__marke { top: calc(var(--form-oben) + var(--zitat-rand) - 26px); right: auto; left: 293px; font-size: 130px; line-height: 168px; }
 
-  .zitat__text { max-width: 720px; font-size: 26px; line-height: 36px; }
+  .zitat__text { margin-bottom: 0; font-size: 26px; line-height: 36px; }
 
   /* Auf Desktop bleibt die Hervorhebung am Stück, mobil darf sie umbrechen */
   .zitat__pille { margin: 0 -4px; padding: 2px 12px; white-space: nowrap; }
 
-  .zitat__quelle { max-width: 640px; margin-top: 24px; }
+  /* Quelle mittig auf der Linie der Pfeile, links bündig mit dem Zitat, rechts Platz für die Pfeile */
+  .zitat__quelle {
+    position: absolute;
+    left: 384px;
+    right: calc(var(--zitat-rand) + 2 * var(--pfeil) + var(--space-module-xs) + var(--grid-gutter));
+    bottom: calc(var(--zitat-rand) + var(--pfeil) / 2);
+    margin: 0;
+    transform: translateY(50%);
+  }
 
-  .stimmen__steuerung { top: 309px; right: 48px; bottom: auto; gap: 9px; }
+  .stimmen__steuerung { right: var(--zitat-rand); bottom: var(--zitat-rand); }
 }
 
 /* ---------- Knopf-Zustände: Scan mit Tonwertumkehr ----------

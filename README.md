@@ -84,7 +84,9 @@ swift werkzeuge/video-ausschnitt.swift QUELLE.mp4 gemeinsam/assets/hero-video-qu
 
 Fünf Stimmen in `teile/module/kundenstimmen.html`, je eine `<figure class="zitat">`; alle außer der ersten tragen `hidden`. Die Pfeile blättern, die Zählung „1 von 5“ setzt `seite.js`. Alle Stimmen liegen übereinander, verborgene nur unsichtbar: Der Rahmen ist so hoch wie die längste Stimme und springt beim Blättern nicht.
 
-- **Schrift:** Zitat mobil 20/30 px, Desktop 26/36 px statt der H2-Größe aus Figma, weil echte Stimmen drei- bis viermal so lang sind wie der Platzhalter. Auf Desktop bis fünf Zeilen Zitat und drei Zeilen Quelle im Rahmen; mobil stehen die Pfeile unter der Quelle.
+- **Schrift:** Zitat mobil 20/30 px, Desktop 26/36 px statt der H2-Größe aus Figma, weil echte Stimmen drei- bis viermal so lang sind wie der Platzhalter.
+- **Abstände:** rundum ein Token als Innenabstand (`--zitat-rand`): mobil `--grid-gutter` (24), Desktop `--space-section-s` (48). Auf Desktop beginnt das Zitat diesen Wert unter der Oberkante der Rahmenfläche (`--form-oben`, 48 px laut Figma-Form), Pfeile und rechte Textkante halten ihn zum Rand.
+- **Quelle:** steht immer unten. Auf Desktop mittig auf der Linie der Pfeile; mobil direkt über den Pfeilen, damit Name und Funktion die volle Breite haben.
 - **Hervorhebung:** `<mark class="zitat__pille">` um die Kernaussage, eine je Stimme. Auf Desktop am Stück, mobil darf sie umbrechen.
 - **Für Suchmaschinen und KI-Antworten (GEO):** Jede Stimme ist ein schema.org-`Review` in Microdata, nicht sichtbar, aber im HTML maschinenlesbar. Faktenzeile → `description`, Suchbegriff → `keywords`, Produkt → `itemReviewed` (`SoftwareApplication`), Zitat → `reviewBody`, Person mit Funktion und Einrichtung → `author` (`Person`, `jobTitle`, `worksFor` als `Hospital`, `MedicalOrganization` oder `MedicalClinic`). Die Kategorie aus der Vorlage (Einrichtung · Rolle · Produkt) steht in `data-kategorie`.
 - **Neue Stimme:** eine `figure` kopieren, `hidden` setzen, alle Felder ersetzen. Prüfen lässt sich das Markup mit dem Schema Markup Validator (validator.schema.org).
