@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Buttons · Komponente · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js" defer></script>
+</head>
+<body>
+<main class="pt-muster">
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Komponente</p>
+  <h1>Buttons</h1>
+  <p>So reagieren die Buttons: Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ. Links steht jeweils der echte Button: Fahr mit der Maus darüber oder geh mit der Tab-Taste durch die Seite. Daneben siehst du die Zustände im Stillstand.</p>
+</div></header>
+<!-- Je Zeile erzeugt erzeugen.py aus dem Button zwischen den zustaende-Markern drei Fassungen:
+     Ruhe (bedienbar), Zeiger/gedrückt (Negativ) und Tastaturfokus. -->
+<div class="pt-flaeche pt-flaeche--hell">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Haupt-Button, grün</h2>
+      <p>„Demo anfragen“ im Hero und bei den Wechselgründen. Im Negativ wird er dunkel mit heller Kontur.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><a class="scan-knopf knopf knopf--gruen" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><a style="--belichtung: 1" class="scan-knopf knopf knopf--gruen" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><a style="--belichtung: 1" class="pt-fokus scan-knopf knopf knopf--gruen" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+    <div class="pt-zeile">
+      <h2>Button, dunkel</h2>
+      <p>Bei „Was ist ein RIS?“. Im Negativ wird er zum Leuchtkasten: hellblau mit dunkler Kontur.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><a class="scan-knopf knopf knopf--dunkel" href="#"><span class="chip chip--hell" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><a style="--belichtung: 1" class="scan-knopf knopf knopf--dunkel" href="#"><span class="chip chip--hell" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><a style="--belichtung: 1" class="pt-fokus scan-knopf knopf knopf--dunkel" href="#"><span class="chip chip--hell" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pt-flaeche pt-flaeche--petrol">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Broschüre</h2>
+      <p>Auf der Schritt-Karte im Abschnitt „Ein Datensatz“.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><a style="--belichtung: 1" class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><a style="--belichtung: 1" class="pt-fokus scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pt-flaeche pt-flaeche--dunkel">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Menü</h2>
+      <p>Oben rechts im Kopfbereich. Geöffnet bleibt das Negativ stehen, und das Icon wird zum Kreuz; ausprobieren kannst du das im Modul „Kopfbereich“.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><button class="scan-knopf menue-knopf" type="button"><span>Menü</span><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg></span></button></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="scan-knopf menue-knopf" type="button"><span>Menü</span><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg></span></button></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="pt-fokus scan-knopf menue-knopf" type="button"><span>Menü</span><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg></span></button></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+    <div class="pt-zeile">
+      <h2>Suche</h2>
+      <p>Icon-Button im Kopfbereich, 40 × 40 px Klickfläche.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><button class="scan-knopf kopf__suche" type="button" aria-label="Suche"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="scan-knopf kopf__suche" type="button" aria-label="Suche"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="pt-fokus scan-knopf kopf__suche" type="button" aria-label="Suche"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+    <div class="pt-zeile">
+      <h2>Pfeile</h2>
+      <p>Zum Blättern bei den Kundenstimmen. Der Scan läuft in Pfeilrichtung.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="pt-fokus scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+    <div class="pt-zeile">
+      <h2>Pause</h2>
+      <p>Im Video-Rahmen des Hero. Hält Video und bewegten Hintergrund an; danach zeigt der Button „Abspielen“.</p>
+      <div class="pt-zustaende">
+        <figure><div class="pt-zelle"><button class="scan-knopf video-knopf" type="button" aria-label="Bewegung anhalten"><svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div><figcaption>Ruhe</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="scan-knopf video-knopf" type="button" aria-label="Bewegung anhalten"><svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div><figcaption>Zeiger und gedrückt</figcaption></figure>
+        <figure><div class="pt-zelle" inert><button style="--belichtung: 1" class="pt-fokus scan-knopf video-knopf" type="button" aria-label="Bewegung anhalten"><svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div><figcaption>Tastaturfokus</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Komponente: Buttons</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#komponenten/buttons/">Mobil</a>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+/* medavis Startseite · Umsetzung des Figma-Seitenablaufs
+   Mobil zuerst (Figma 390), ab 1280 px Desktop (Figma 1440).
+   Token-Namen wie in den Figma-Variablen. */
+
+:root {
+  --brand-primary-1: #044454;
+  --brand-primary-2: #95c23d;
+  --brand-secondary-1: #0d7893;
+  --brand-secondary-2: #42bfe0;
+  --brand-secondary-3: #c3db9a;
+  --brand-white: #fff;
+
+  --surface-body: var(--brand-primary-1);
+  --surface-heading: var(--brand-primary-1);
+  --surface-action-text: var(--brand-white);
+
+  --font: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Typo mobil */
+  --type-h1-size: 31px;   --type-h1-lh: 36px;
+  --type-h2-size: 25px;   --type-h2-lh: 32px;
+  --type-h4-size: 20px;   --type-h4-lh: 28px;
+  --type-body-l-size: 16px; --type-body-l-lh: 24px;
+  --type-body-size: 16px; --type-body-lh: 24px;
+  --type-small-size: 13px; --type-small-lh: 20px;
+
+  --space-module-xs: 8px;
+  --space-module-sm: 16px;
+  --grid-gutter: 24px;
+  --space-section-s: 48px;
+
+  --radius-image: 8px;
+  --radius-full: 9999px;
+
+  /* Inhaltsbreite und Abstand bis zum Fensterrand (für Flächen, die bis an den Rand laufen) */
+  --inhalt: min(720px, 100% - 32px);
+  --bleed: max(16px, (100vw - 720px) / 2);
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --type-h2-size: 39px;   --type-h2-lh: 48px;
+    --type-h4-size: 25px;   --type-h4-lh: 32px;
+    --type-body-l-size: 20px; --type-body-l-lh: 32px;
+    --radius-image: 16px;
+    --inhalt: min(1280px, 100% - 80px);
+    --bleed: max(40px, (100vw - 1280px) / 2);
+  }
+}
+
+/* ---------- Grundlagen ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--brand-white);
+  color: var(--surface-body);
+  font-family: var(--font);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+mark { background: none; color: inherit; }
+
+:root {
+  --scan-strahl: color-mix(in srgb, var(--brand-secondary-2) 45%, white); /* ≈ #aae2f1 */
+  --fokus-innen: var(--scan-strahl);      /* trägt auf dunklem Grund (7,6:1) */
+  --fokus-aussen: var(--brand-primary-1); /* trägt auf hellem Grund (10,7:1) */
+}
+
+/* Fokus: hellblaues Band direkt am Element, dunkler Ring außen. Auf jedem Hintergrund
+   hat mindestens eine der beiden Linien 3:1 oder mehr (WCAG 1.4.11, 2.4.13). */
+@property --fokus-abstand { syntax: "<length>"; inherits: false; initial-value: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--fokus-aussen);
+  outline-offset: var(--fokus-abstand);
+  box-shadow: 0 0 0 var(--fokus-abstand) var(--fokus-innen);
+}
+
+.container { width: var(--inhalt); margin-inline: auto; }
+
+.h2 {
+  --scan-farbe: var(--surface-heading);
+  position: relative;
+  width: fit-content;
+  color: var(--surface-heading);
+  font-weight: 600;
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-lh);
+  letter-spacing: 0.01em;
+}
+
+.lead { font-size: var(--type-body-l-size); line-height: var(--type-body-l-lh); }
+
+.nur-desktop { display: none; }
+
+@media (min-width: 1280px) {
+  .nur-desktop { display: inline; }
+  .nur-mobil { display: none; }
+}
+
+/* Bild mit weißem Rahmen: wie in Figma Rahmen außen, Bild innen mit gleichem Radius */
+.rahmenbild {
+  display: block;
+  border: 4px solid var(--brand-white);
+  border-radius: var(--radius-image);
+}
+
+.rahmenbild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+}
+
+/* ---------- Knöpfe ---------- */
+
+.chip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  color: var(--brand-white);
+}
+
+.chip .icon { width: 18px; height: 18px; }
+.chip--dunkel { background: var(--brand-primary-1); }
+.chip--hell { background: var(--brand-secondary-1); }
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-module-sm);
+  height: 48px;
+  padding: 6px 19px 6px 6px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.knopf--gruen { --flaeche: var(--brand-primary-2); background: var(--flaeche); color: var(--surface-body); }
+.knopf--dunkel { --flaeche: var(--brand-primary-1); background: var(--flaeche); color: var(--surface-action-text); }
+
+.knopf--broschuere {
+  gap: 12px;
+  padding-right: 24px;
+  border-radius: 24px;
+  font-weight: 500;
+}
+
+/* ---------- Kopf ---------- */
+
+.kopf {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  color: var(--brand-white);
+}
+
+.kopf__innen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+
+.kopf__logo img { width: 150px; height: auto; }
+
+.kopf__nav { display: flex; align-items: center; gap: 16px; }
+.kopf__haupt { display: flex; align-items: center; gap: var(--space-section-s); }
+.kopf__links { display: none; gap: var(--grid-gutter); font-weight: 600; white-space: nowrap; }
+.kopf__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.kopf__aktionen { display: flex; align-items: center; gap: var(--space-module-sm); }
+.kopf__suche { display: grid; place-items: center; width: 40px; height: 40px; margin: -8px; border-radius: 50%; }
+.kopf__suche .icon { width: 24px; height: 24px; }
+.kopf__demo { display: none; }
+
+.menue-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--radius-full);
+  --flaeche: var(--brand-secondary-3);
+  background: var(--flaeche);
+  color: var(--surface-body);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.menue {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 260px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--brand-white);
+  box-shadow: 0 12px 32px rgb(4 68 84 / 0.25);
+  color: var(--surface-body);
+}
+
+.menue a { display: block; padding: 10px 12px; border-radius: 8px; font-weight: 500; }
+.menue a:hover { background: rgb(13 120 147 / 0.08); }
+
+@media (min-width: 1280px) {
+  .kopf__innen { align-items: flex-start; padding-top: 51px; }
+  .kopf__logo { margin-top: 3px; }
+  .kopf__logo img { width: 225px; }
+  .kopf__nav { gap: var(--space-module-xs); }
+  .kopf__links { display: flex; }
+  .kopf__demo {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 30px;
+    --flaeche: var(--brand-primary-1);
+    background: var(--flaeche);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 01 · Hero ---------- */
+
+/* Hero füllt immer den Viewport; die Bühne steht mittig im Platz unter dem Kopf */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 104px 0 56px;
+  color: var(--brand-white);
+}
+
+/* über 1920 px Breite feste Höhe statt Viewporthöhe (Hintergrund 1920 × 1080) */
+@media (min-width: 1921px) {
+  .hero { min-height: 1080px; }
+}
+
+/* Animierter Flow-Hintergrund (SVG, 1920 × 1080, 6-s-Schleife), füllt die Fläche */
+.hero__hintergrund {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__buehne { position: relative; }
+
+/* Video-Rahmen: mobil quer (3:2), ab 1280 px hochkant (siehe unten) */
+.hero__bild { position: relative; width: min(100%, 480px); aspect-ratio: 3 / 2; }
+
+.hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+}
+
+.hero__video--hoch { display: none; }
+
+/* Pause-Taste für Video und animierten Hintergrund (WCAG 2.2.2) */
+.video-knopf {
+  --flaeche: var(--brand-primary-1);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--brand-white);
+}
+
+/* Lage oben links im Rahmen. Doppelte Klasse, weil .scan-knopf weiter unten position: relative setzt */
+.hero__bild .video-knopf {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+}
+
+.video-knopf[hidden] { display: none; }
+.video-knopf .icon { width: 20px; height: 20px; }
+.video-knopf .icon--abspielen,
+.video-knopf[data-angehalten] .icon--anhalten { display: none; }
+.video-knopf[data-angehalten] .icon--abspielen { display: block; }
+
+.hero__text { position: relative; margin-top: -40px; }
+
+.hero__titel {
+  font-weight: 500;
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-lh);
+}
+
+/* Einrückung wie Figma (56/77/24 px), auf Geräten unter 390 px so weit kleiner, dass die Pillen passen */
+.hero__zeile { display: flex; }
+.hero__zeile:nth-child(1) { padding-left: clamp(0px, 100% - 280px, 56px); }
+.hero__zeile:nth-child(2) { padding-left: clamp(0px, 100% - 281px, 77px); }
+.hero__zeile:nth-child(3) { padding-left: clamp(0px, 100% - 241px, 24px); }
+
+.hero__pille {
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: var(--brand-secondary-1);
+  white-space: nowrap;
+}
+
+.hero__lead {
+  max-width: 302px;
+  margin: 24px 0 0 40px;
+  font-size: var(--type-body-l-size);
+  line-height: var(--type-body-l-lh);
+}
+
+.hero__text .knopf { margin: 32px 0 0 40px; }
+
+@media (min-width: 1280px) {
+  .hero { padding: 194px 0 133px; }
+
+  .hero__bild {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 378px;
+    height: 473px;
+    border-width: 8px;
+  }
+
+  .hero__bild { aspect-ratio: auto; }
+  .hero__video--quer { display: none; }
+  .hero__video--hoch { display: block; }
+  .hero__bild .video-knopf { top: 12px; left: 12px; }
+
+  .hero__text { margin: 0 0 0 279px; padding-top: 35px; }
+
+  .hero__titel {
+    width: 808px;
+    height: 264px;
+    padding-top: 2px;
+    background: url("../assets/hero-silhouette.svg") no-repeat 0 0 / 808px 264px;
+    font-size: 64px;
+    line-height: 84px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__zeile { display: block; }
+  .hero__zeile + .hero__zeile { margin-top: 4px; }
+  .hero__zeile:nth-child(1) { padding-left: 32px; }
+  .hero__zeile:nth-child(2) { padding-left: 112px; }
+  .hero__zeile:nth-child(3) { padding-left: 32px; }
+  .hero__pille { padding: 0; border-radius: 0; background: none; }
+
+  .hero__lead { max-width: 610px; margin: 31px 0 0 156px; }
+  .hero__text .knopf { margin: 31px 0 0 156px; }
+}
+
+/* ---------- 02 · Arbeitsumfeld ---------- */
+
+.umfeld { padding: 48px 0; }
+
+.umfeld__raster { display: grid; }
+
+.umfeld__text .lead { margin-top: 16px; }
+
+/* läuft rechts bis an den Fensterrand */
+.umfeld__bild {
+  justify-self: start;
+  width: calc(100% + var(--bleed));
+  max-width: none;
+  height: 224px;
+  margin-top: 32px;
+  border-radius: var(--radius-image) 0 0 var(--radius-image);
+  object-fit: cover;
+}
+
+.umfeld__karten {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin-top: -64px;
+}
+
+.karte {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 150px;
+  padding: 54px 20px 22px;
+  color: var(--surface-action-text);
+}
+
+/* Teaserform aus Figma als 9-Slice: Reiter oben rechts bleibt fest, der Rest wächst mit */
+.karte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-width: 55px 86px 16px 16px;
+  border-image: url("../assets/card-form-mobil.svg") 55 86 16 16 fill;
+}
+
+.karte__titel {
+  font-weight: 500;
+  font-size: var(--type-body-l-size);
+  line-height: var(--type-h4-lh);
+}
+
+.karte__text { font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+
+.karte__chip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--brand-primary-1);
+}
+
+.karte__chip img { width: 18px; height: 18px; transform: rotate(-45deg); transition: transform 0.2s ease; }
+.karte:hover .karte__chip img { transform: rotate(-45deg) translateX(2px); }
+
+@media (min-width: 1280px) {
+  .umfeld { padding: 141px 0; }
+
+  .umfeld__raster {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+
+  .umfeld__text { grid-column: 1 / 6; grid-row: 1; padding-top: 36px; }
+  .umfeld__text .lead { margin-top: 14px; }
+
+  .umfeld__bild { grid-column: 6 / -1; grid-row: 1; height: 462px; margin-top: 0; }
+
+  .umfeld__karten {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    margin-top: -115px;
+  }
+
+  .karte { gap: 5px; min-height: 171px; padding: 53px 28px 16px 24px; }
+  .karte::before { border-image-source: url("../assets/card-form.svg"); }
+}
+
+/* ---------- 03 · Was ist ein RIS ---------- */
+
+.ris { padding: 48px 0; }
+
+.ris__medien { position: relative; }
+
+.ris__form img { width: 100%; height: auto; }
+
+.ris__bild {
+  position: absolute;
+  top: 12.62%;
+  left: 12.85%;
+  width: 80.45%;
+  height: 69.23%;
+}
+
+.ris__text { margin-top: 40px; }
+.ris__text p { margin-top: 16px; }
+.ris__text .knopf { margin-top: 32px; }
+
+@media (min-width: 1280px) {
+  .ris { padding: 43px 0 88px; }
+
+  .ris__raster {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: start;
+  }
+
+  .ris__medien { grid-column: 1 / 7; margin-left: -8px; }
+
+  .ris__bild {
+    top: 12.55%;
+    left: 12.81%;
+    width: 80.32%;
+    height: 69.12%;
+    border-width: 10px;
+  }
+
+  .ris__text { grid-column: 7 / -1; margin-top: 0; padding-top: 91px; }
+  .ris__text p { max-width: 482px; margin-top: 18px; }
+  .ris__text .knopf { margin-top: 46px; }
+}
+
+/* ---------- 04 · Wechselgründe ---------- */
+
+.gruende {
+  position: relative;
+  isolation: isolate;
+  padding: 48px 0;
+}
+
+.gruende__lead { margin-top: 16px; }
+
+.gruende__unten { position: relative; margin-top: 32px; }
+
+/* dunkle Fläche ab der Mitte der Gründe bis zum Abschnittsende, volle Fensterbreite */
+.gruende__unten::before {
+  content: "";
+  position: absolute;
+  top: 452px;
+  right: calc(-1 * var(--bleed));
+  bottom: -48px;
+  left: calc(-1 * var(--bleed));
+  z-index: -1;
+  background: var(--brand-primary-1);
+}
+
+.gruende__liste {
+  padding: 8px 0;
+  border-radius: 24px;
+  background: var(--brand-secondary-1);
+  color: var(--surface-action-text);
+}
+
+.grund {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+}
+
+.grund + .grund { margin-top: 1px; }
+
+.grund + .grund::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 24px;
+  left: 24px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.grund__nr {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--brand-primary-2);
+  color: var(--brand-primary-1);
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-lh);
+}
+
+.grund__titel {
+  font-weight: 500;
+  font-size: var(--type-body-l-size);
+  line-height: var(--type-h4-lh);
+}
+
+.grund__text { font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+
+.gruende__cta .knopf { margin-top: 32px; }
+.gruende__hinweis { margin-top: 16px; color: var(--brand-white); }
+
+@media (min-width: 1280px) {
+  .gruende { padding: 64px 0 56px; }
+  .gruende__lead { max-width: 760px; margin-top: 8px; }
+  .gruende__unten::before { top: 62px; bottom: -56px; }
+
+  /* Zwei Reihen, die untere um eine Spalte + Rinne (108,67 px) versetzt */
+  .gruende__liste {
+    --versatz: 108.67px;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: var(--versatz) 1fr var(--versatz) 1fr var(--versatz) 1fr var(--versatz);
+    grid-template-rows: 224px 224px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* Silhouette aus Figma als 9-Slice: Enden fest, Mitte wächst mit der Breite */
+  .gruende__liste::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-style: solid;
+    border-width: 224px 165px;
+    border-image: url("../assets/gruende-silhouette.svg") 224 165 fill;
+  }
+
+  .grund { padding: 28px 28px 24px 36px; }
+  .grund + .grund { margin-top: 0; }
+  .grund + .grund::before { content: none; }
+  .grund:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
+  .grund:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
+  .grund:nth-child(3) { grid-area: 1 / 5 / 2 / 7; }
+  .grund:nth-child(4) { grid-area: 2 / 2 / 3 / 4; }
+  .grund:nth-child(5) { grid-area: 2 / 4 / 3 / 6; }
+  .grund:nth-child(6) { grid-area: 2 / 6 / 3 / 8; }
+
+  .gruende__cta {
+    display: flex;
+    align-items: center;
+    gap: 41px;
+    margin-top: 32px;
+    padding-left: 110px;
+  }
+
+  .gruende__cta .knopf { margin-top: 0; }
+  .gruende__hinweis { margin-top: 2px; white-space: nowrap; }
+}
+
+/* ---------- 05 · Ein Datensatz ---------- */
+
+.datensatz {
+  padding: 48px 0;
+  background: var(--brand-primary-1);
+  color: var(--brand-white);
+}
+
+.datensatz .h2 { --scan-farbe: var(--brand-white); color: var(--brand-white); }
+.datensatz__lead { margin-top: 16px; }
+
+/* Mobil: waagerechte, scrollbare Reiter mit durchgehender Grundlinie */
+.schritte {
+  display: flex;
+  align-items: flex-start;
+  margin: 32px calc(-1 * var(--bleed)) 0;
+  padding: 0 calc(var(--bleed) - 12px);
+  overflow-x: auto;
+  background: linear-gradient(var(--brand-secondary-1), var(--brand-secondary-1)) 0 49px / 100% 1px no-repeat;
+  scrollbar-width: none;
+}
+
+.schritte::-webkit-scrollbar { display: none; }
+
+.schritte__tab {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.schritte__nr { font-weight: 500; }
+
+/* Mobil scrollt die Reiterleiste; ein Ring außen würde abgeschnitten, deshalb liegt er innen */
+@media (max-width: 1279.98px) {
+  .schritte__tab:focus-visible { border-radius: 8px; outline: 2px solid var(--fokus-innen); outline-offset: -4px; box-shadow: none; }
+}
+
+.schritte__tab[aria-selected="true"] {
+  border-bottom: 4px solid var(--brand-secondary-2);
+  font-weight: 500;
+  opacity: 1;
+}
+
+.schritte__tab[aria-selected="true"] .schritte__nr { color: var(--brand-secondary-2); }
+
+.schritt {
+  position: relative;
+  isolation: isolate;
+  min-height: 340px;
+  margin-top: 30px;
+  padding: 164px 20px 24px;
+}
+
+.schritt[hidden] { display: none; }
+
+/* Schritt-Karte aus Figma als 9-Slice */
+.schritt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-width: 63px 26px 24px 158px;
+  border-image: url("../assets/datensatz-form-mobil.svg") 63 26 24 158 fill;
+}
+
+.schritt__zahl {
+  position: absolute;
+  top: 42.64px;
+  left: 20px;
+  color: var(--brand-secondary-2);
+  font-weight: 600;
+  font-size: 80px;
+  line-height: 88px;
+}
+
+.schritt__bild {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 202px;
+  height: 132px;
+}
+
+.schritt__titel {
+  font-weight: 500;
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-lh);
+}
+
+.schritt__text { font-size: var(--type-body-size); line-height: var(--type-body-lh); }
+
+.schritt .knopf { margin-top: 24px; }
+
+@media (min-width: 1280px) {
+  .datensatz { padding: 97px 0 123px; }
+
+  .datensatz__raster {
+    display: grid;
+    grid-template-columns: 301px 25px 220px 1fr;
+    align-items: start;
+  }
+
+  .datensatz__titel { grid-area: 1 / 1 / 2 / 4; max-width: 520px; }
+  .datensatz__lead { grid-area: 1 / 4 / 2 / 5; max-width: 600px; margin-top: 14px; }
+
+  /* Desktop: senkrechte Schrittliste */
+  .schritte {
+    grid-area: 2 / 1 / 3 / 2;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 111px 0 0;
+    padding: 0;
+    overflow: visible;
+    border-top: 1px solid var(--brand-secondary-1);
+    background: none;
+  }
+
+  .schritte__tab {
+    align-items: center;
+    gap: 16px;
+    height: 56px;
+    padding: 0;
+    border-bottom: 1px solid var(--brand-secondary-1);
+    font-size: var(--type-body-l-size);
+    line-height: 32px;
+    text-align: left;
+    opacity: 1;
+  }
+
+  .schritte__nr { width: 24px; color: rgb(255 255 255 / 0.5); }
+  .schritte__name { color: rgb(255 255 255 / 0.75); }
+  .schritte__tab:hover .schritte__name { color: var(--brand-white); }
+
+  .schritte__tab[aria-selected="true"] { border-bottom: 4px solid var(--brand-secondary-2); }
+  .schritte__tab[aria-selected="true"] .schritte__name { color: var(--brand-white); }
+
+  .schritt {
+    grid-area: 2 / 3 / 3 / 5;
+    width: 842px;
+    height: 416px;
+    min-height: 0;
+    margin-top: 103px;
+    padding: 0;
+    background: url("../assets/datensatz-form.svg") no-repeat 0 0 / 842px 416px;
+  }
+
+  .schritt::before { content: none; }
+
+  .schritt__zahl { top: 15px; left: 57px; font-size: 150px; line-height: 200px; }
+
+  .schritt__bild { top: -51px; right: auto; left: 330px; width: 456px; height: 240px; border-width: 8px; }
+
+  .schritt__titel { position: absolute; top: 233px; left: 93px; width: 400px; }
+
+  .schritt__text {
+    position: absolute;
+    top: 266px;
+    left: 93px;
+    width: 473px;
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .schritt .knopf { position: absolute; top: 317px; left: 543px; margin-top: 0; }
+}
+
+/* ---------- 06 · Kundenstimmen ---------- */
+
+.stimmen { padding: 48px 0 44px; }
+
+.stimmen__slider {
+  position: relative;
+  isolation: isolate;
+  margin-top: 24px;
+  padding: 177px 20px 49px;
+  color: var(--brand-white);
+}
+
+/* Zitat-Rahmen aus Figma als 9-Slice, beginnt 40 px unter dem Foto */
+.stimmen__slider::before {
+  content: "";
+  position: absolute;
+  inset: 40px 0 0;
+  z-index: -1;
+  border-style: solid;
+  border-width: 66px 24px 26px 144px;
+  border-image: url("../assets/zitat-form-mobil.svg") 66 24 26 144 fill;
+}
+
+.zitat[hidden] { display: none; }
+
+.zitat__foto {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 124px;
+  height: 156px;
+}
+
+.zitat__foto img { object-position: top; }
+
+.zitat__marke {
+  position: absolute;
+  top: 109px;
+  right: 31px;
+  color: var(--brand-secondary-2);
+  font-weight: 600;
+  font-size: 96px;
+  line-height: 96px;
+}
+
+.zitat__text {
+  font-weight: 500;
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-lh);
+  letter-spacing: 0.01em;
+}
+
+.zitat__pille {
+  display: block;
+  width: fit-content;
+  margin: 8px 0 0 -12px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  background: var(--brand-secondary-1);
+}
+
+.zitat__quelle { max-width: calc(100% - 104px); margin-top: 26px; }
+
+.stimmen__steuerung {
+  position: absolute;
+  right: 20px;
+  bottom: 51px;
+  display: flex;
+  gap: 8px;
+}
+
+.pfeil-knopf {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  --flaeche: var(--brand-secondary-1);
+  background: var(--flaeche);
+  color: var(--brand-white);
+}
+
+.pfeil-knopf .icon { width: 24px; height: 24px; }
+
+@media (min-width: 1280px) {
+  .stimmen { padding: 102px 0 190px; }
+
+  .stimmen__slider {
+    width: 1191.5px;
+    height: 418px;
+    margin-top: 42px;
+    padding: 0;
+  }
+
+  /* Desktop-Form ist in Figma senkrecht gespiegelt */
+  .stimmen__slider::before {
+    inset: 0;
+    border: 0;
+    border-image: none;
+    background: url("../assets/zitat-form.svg") no-repeat 0 0 / 100% 100%;
+    transform: scaleY(-1);
+  }
+
+  .zitat__foto { top: 64px; left: 32px; width: 216px; height: 272px; border-width: 10px; }
+
+  .zitat__marke { top: 84px; right: auto; left: 293px; font-size: 130px; line-height: 168px; }
+
+  /* Zeilenabstand 48 + 8 px wie die drei Zeilen in Figma */
+  .zitat__text { position: absolute; top: 116px; left: 384px; max-width: 700px; line-height: 56px; }
+
+  .zitat__pille {
+    display: inline-block;
+    margin: 0 0 0 4px;
+    padding: 0 20px;
+    border-radius: 24px;
+    line-height: 48px;
+  }
+
+  .zitat__quelle { position: absolute; top: 320px; left: 384px; max-width: 520px; margin: 0; }
+
+  .stimmen__steuerung { top: 309px; right: 48px; bottom: auto; gap: 9px; }
+}
+
+/* ---------- Knopf-Zustände: Scan mit Tonwertumkehr ----------
+   Prinzip wie bei den Headlines: Ein Strahl fährt über den Knopf, dahinter liegt sein Negativ.
+   Helle Knöpfe werden zum Film (dunkel, helle Konturlinie), dunkle zum Leuchtkasten
+   (hell, dunkle Konturlinie). Die Fläche wechselt jeweils um mindestens 5:1, Text bleibt in
+   jedem Zustand bei 4,5:1 oder mehr.
+   Auslöser: Zeiger (hover), Tastatur (focus-visible, zusätzlich mit Fokusring), Drücken
+   (active) und das offene Menü (aria-expanded). Ohne Bewegung springt der Zustand sofort um.
+   js/seite.js legt in jeden .scan-knopf eine deckungsgleiche Kopie (.negativ, aria-hidden). */
+
+@property --belichtung { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.scan-knopf {
+  /* Negativ, je Variante überschrieben */
+  --n-flaeche: var(--brand-primary-1);
+  --n-text: var(--brand-white);
+  --n-chip: var(--brand-primary-2);
+  --n-icon: var(--brand-primary-1);
+  --n-kontur: var(--scan-strahl);
+  --n-strahl: var(--scan-strahl);
+  --dauer: 0.3s;
+  --kurve: cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Grundfläche weicht synchron mit dem Strahl; sonst schimmert sie an der Rundung als Saum um das Negativ */
+  background: linear-gradient(90deg, transparent calc(var(--belichtung) * 100%), var(--flaeche, transparent) 0);
+  transition: --belichtung var(--dauer) var(--kurve), transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* Dunkle Knöpfe: Leuchtkasten */
+.knopf--dunkel,
+.kopf__demo,
+.video-knopf {
+  --n-flaeche: var(--scan-strahl);
+  --n-text: var(--brand-primary-1);
+  --n-chip: var(--brand-primary-1);
+  --n-icon: var(--brand-white);
+  --n-kontur: var(--brand-primary-1);
+  --n-strahl: var(--brand-secondary-2);
+}
+
+.menue-knopf { --n-chip: var(--brand-secondary-3); }
+
+/* Das Negativ: liegt deckungsgleich über dem Knopf, freigegeben bis zur Strahlposition */
+.negativ {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  justify-items: inherit;
+  gap: inherit;
+  padding: inherit;
+  border-radius: inherit;
+  background: var(--n-flaeche);
+  /* Konturlinie 2 px innen, damit der Knopf auch auf gleichfarbigem Grund seine Form behält */
+  box-shadow: inset 0 0 0 2px var(--n-flaeche), inset 0 0 0 4px var(--n-kontur);
+  color: var(--n-text);
+  clip-path: inset(0 calc((1 - var(--belichtung)) * 100%) 0 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+.negativ .chip { background: var(--n-chip); color: var(--n-icon); }
+
+/* Der Strahl: helle Kante mit Nachleuchten, sichtbar nur unterwegs */
+.scan-knopf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--belichtung) * 100%);
+  z-index: 2;
+  width: 32px;
+  margin-left: -32px;
+  border-right: 2px solid var(--n-strahl);
+  background: linear-gradient(90deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.35));
+  box-shadow: 6px 0 12px -4px rgb(66 191 224 / 0.9);
+  opacity: clamp(0, min(var(--belichtung), 1 - var(--belichtung)) * 10, 1);
+  pointer-events: none;
+}
+
+/* „Vorherige“: Scan läuft in Pfeilrichtung von rechts nach links */
+.scan-knopf[data-richtung="-1"] { background: linear-gradient(270deg, transparent calc(var(--belichtung) * 100%), var(--flaeche, transparent) 0); }
+.scan-knopf[data-richtung="-1"] .negativ { clip-path: inset(0 0 0 calc((1 - var(--belichtung)) * 100%)); }
+
+.scan-knopf[data-richtung="-1"]::after {
+  left: calc((1 - var(--belichtung)) * 100%);
+  margin-left: 0;
+  border-right: 0;
+  border-left: 2px solid var(--n-strahl);
+  background: linear-gradient(270deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.35));
+  box-shadow: -6px 0 12px -4px rgb(66 191 224 / 0.9);
+}
+
+/* Zustand an */
+@media (hover: hover) {
+  .scan-knopf:hover { --belichtung: 1; --dauer: 0.5s; --kurve: cubic-bezier(0.35, 0, 0.15, 1); }
+}
+
+.scan-knopf:focus-visible,
+.scan-knopf:active,
+.scan-knopf[aria-expanded="true"] { --belichtung: 1; --dauer: 0.5s; --kurve: cubic-bezier(0.35, 0, 0.15, 1); }
+
+/* Menü offen: Striche werden zum Kreuz */
+.icon__strich { transform-origin: 9px 9px; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease; }
+.menue-knopf[aria-expanded="true"] .icon__strich--1 { transform: rotate(45deg) translateY(4.5px); }
+.menue-knopf[aria-expanded="true"] .icon__strich--2 { opacity: 0; }
+.menue-knopf[aria-expanded="true"] .icon__strich--3 { transform: rotate(-45deg) translateY(-4.5px); }
+
+/* Nur mit Bewegung: Pfeil schießt durch, Druck federt, Fokusring zieht sich zusammen */
+@keyframes durchschuss {
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  42% { transform: translateX(28px); }
+  42.1% { transform: translateX(-28px); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  100% { transform: translateX(0); }
+}
+
+@media (hover: hover) {
+  .bewegung .knopf:hover .chip .icon { animation: durchschuss 0.55s both; }
+}
+
+.bewegung .knopf:focus-visible .chip .icon { animation: durchschuss 0.55s both; }
+
+.bewegung .scan-knopf:active {
+  transform: scale(0.96);
+  transition: --belichtung var(--dauer) var(--kurve), transform 0.08s ease-out;
+}
+
+/* Kollimator: Das Lichtfeld zieht sich auf den fokussierten Knopf zusammen */
+@keyframes kollimieren { from { --fokus-abstand: 10px; } }
+.bewegung :focus-visible { animation: kollimieren 0.3s cubic-bezier(0.2, 0, 0, 1); }
+
+@media (forced-colors: active) {
+  .negativ,
+  .scan-knopf::after { display: none; }
+}
+
+/* ---------- Bewegung ----------
+   Nur aktiv, wenn <html> die Klasse .bewegung trägt (System wünscht keine reduzierte Bewegung).
+
+   Headlines, Prinzip „Scan“: Ein Detektorstrahl wie beim Röntgen oder CT fährt einmal über die
+   Headline. Vor dem Strahl liegt nur ein schwaches latentes Bild, hinter ihm ist sie belichtet.
+   H2: Strahl von links nach rechts, sobald die Headline ins Bild kommt.
+   H1: Strahl von oben nach unten durch die zusammenhängende Hinterlegung, danach ein kurzer
+   Belichtungsblitz. */
+
+@property --scan-x { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+@property --scan-y { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+
+
+@keyframes scan-x { from { --scan-x: 0%; } to { --scan-x: 100%; } }
+@keyframes scan-y { from { --scan-y: 0%; } to { --scan-y: 100%; } }
+@keyframes strahl { 0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes belichten { 0%, 100% { filter: brightness(1); } 35% { filter: brightness(1.3); } }
+
+/* H2 */
+.bewegung .h2:not(.gescannt) {
+  --scan-x: 0%;
+  background-image: linear-gradient(90deg,
+    var(--scan-farbe) var(--scan-x),
+    color-mix(in srgb, var(--scan-farbe) 14%, transparent) var(--scan-x));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bewegung .h2:not(.gescannt)::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: var(--scan-x);
+  width: 56px;
+  margin-left: -56px;
+  border-right: 2px solid var(--scan-strahl);
+  background: linear-gradient(90deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.22));
+  box-shadow: 8px 0 14px -6px rgb(66 191 224 / 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bewegung .h2.scannt { animation: scan-x 1.1s cubic-bezier(0.55, 0.05, 0.3, 1) forwards; }
+.bewegung .h2.scannt::after { animation: strahl 1.1s ease forwards; }
+
+/* H1 */
+.hero__titelrahmen { position: relative; }
+
+.bewegung .hero__titelrahmen:not(.gescannt) { --scan-y: 0%; }
+
+.bewegung .hero__titelrahmen:not(.gescannt) .hero__titel {
+  clip-path: inset(0 -16px calc(100% - var(--scan-y)) -16px);
+}
+
+.bewegung .hero__titelrahmen:not(.gescannt)::after {
+  content: "";
+  position: absolute;
+  top: var(--scan-y);
+  right: -12px;
+  left: -12px;
+  height: 72px;
+  margin-top: -72px;
+  border-bottom: 2px solid var(--scan-strahl);
+  background: linear-gradient(180deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.3));
+  box-shadow: 0 8px 18px -6px rgb(66 191 224 / 0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bewegung .hero__titelrahmen.scannt { animation: scan-y 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) 0.2s forwards; }
+.bewegung .hero__titelrahmen.scannt::after { animation: strahl 1.6s ease 0.2s forwards; }
+.bewegung .hero__titelrahmen.scannt .hero__titel { animation: belichten 0.8s ease-out 1.7s both; }
+
+@media (min-width: 1280px) {
+  .hero__titelrahmen { width: fit-content; }
+}
+
+/* Parallax: Versatz setzt js/seite.js über die Eigenschaft translate */
+.bewegung .parallax { will-change: translate; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

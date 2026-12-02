@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kopfbereich · Modul · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js" defer></script>
+</head>
+<body class="pt-buehne--dunkel">
+<header class="kopf">
+  <div class="container kopf__innen">
+    <a class="kopf__logo" href="#">
+      <picture>
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/logo-medavis.svg">
+        <img src="../../gemeinsam/assets/logo-medavis-mobil.svg" alt="medavis – a synava company" width="150" height="31">
+      </picture>
+    </a>
+
+    <nav class="kopf__nav" aria-label="Hauptnavigation">
+      <div class="kopf__haupt">
+        <ul class="kopf__links">
+          <li><a href="#">Kliniken</a></li>
+          <li><a href="#">Praxen</a></li>
+          <li><a href="#">Praxisverbünde</a></li>
+          <li><a href="#">MVZ</a></li>
+          <li><a href="#">Lösungen</a></li>
+          <li><a href="#">Wissen</a></li>
+        </ul>
+        <div class="kopf__aktionen">
+          <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
+        </div>
+      </div>
+
+      <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
+        <span>Menü</span>
+        <span class="chip chip--dunkel" aria-hidden="true">
+          <svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg>
+        </span>
+      </button>
+    </nav>
+
+    <div class="menue" id="menue" hidden>
+      <ul>
+        <li><a href="#">Kliniken</a></li>
+        <li><a href="#">Praxen</a></li>
+        <li><a href="#">Praxisverbünde</a></li>
+        <li><a href="#">MVZ</a></li>
+        <li><a href="#">Lösungen</a></li>
+        <li><a href="#">Wissen</a></li>
+        <li><a href="#demo">Demo anfragen</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main></main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Modul: Kopfbereich</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#module/kopf/">Mobil</a>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

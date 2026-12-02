@@ -1,0 +1,16 @@
+{
+  "_hinweis": "Vornamen von Personen stehen nur als SHA-256-Prüfsumme (klein geschrieben), weil das Repo öffentlich ist. Gleiche Liste wie in syn001-dashboard.",
+  "schutz_hashes": [
+    "0a5d17d3b19f82f8340d3977609aa9e86b4ad8b9bd71bd9eced9271f1d5b2e4a",
+    "1f7d8737f70b022f518d7181ec439a24f09ca41df0b9a0cfc8b2622da537a10e",
+    "3c6efb268bde2923e4f7cbc086995f6158a606e66df45e307829e6b28f7aaf0e",
+    "3df948067000799fbd0eac5687df571f86f18d38d8c9e146ba3af128f8e3ec04",
+    "449e7c4ff29002ee7d7481d9fb9fddfb2ae374501f96d8675b8d18feee414f19",
+    "6428a8fbbb0e120528bb604a66787102280e1b5e26db76633ce37c8a4526e445",
+    "a6761ccff1191f3ee53acada4f7965241538511ef6eb52d37974507ab5a9023e",
+    "b4ad95e3decba61fb2f13bdd7f360fff7ce009e833eece72ba4587c59812cee6",
+    "d38681074467c0bc147b17a9a12b9efa8cc10bcf545f5b0bccccf5a93c4a2b79",
+    "e4ee06d13f52021bfbfc793ebce404608a0efd7786e1accad9d113d099fbab48",
+    "e5866344242e3d9726a5e688395d7787701f9b33b8d5408ad5d66de378e29917"
+  ]
+}

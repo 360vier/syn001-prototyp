@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Headlines · Komponente · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js" defer></script>
+</head>
+<body>
+<main class="pt-muster">
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Komponente</p>
+  <h1>Headlines</h1>
+  <p>Überschriften erscheinen wie ein Röntgenbild, das belichtet wird. Der Scan läuft jedes Mal, wenn eine Headline ins Bild kommt.</p>
+</div></header>
+<div class="pt-flaeche pt-flaeche--hell">
+  <div class="container">
+    <div class="pt-zeile">
+      <h2>H2</h2>
+      <p>Abschnittsüberschrift. Beim Einblenden fährt ein Strahl von links nach rechts darüber und belichtet sie.</p>
+    </div>
+    <p class="h2" style="margin-top: 24px">Das RIS in Ihrem Arbeitsumfeld</p>
+  </div>
+</div>
+
+<div class="pt-flaeche pt-flaeche--dunkel">
+  <div class="container">
+    <div class="pt-zeile">
+      <h2>H1 mit Hinterlegung</h2>
+      <p>Die Headline im Hero. Der Strahl läuft von oben nach unten durch die zusammenhängende Hinterlegung, danach kommt ein kurzer Belichtungsblitz.</p>
+    </div>
+    <div class="hero__titelrahmen" style="margin-top: 32px">
+      <p class="hero__titel">
+        <span class="hero__zeile"><span class="hero__pille">Software für<span class="nur-mobil"> den</span></span></span>
+        <span class="hero__zeile"><span class="hero__pille"><span class="nur-desktop">den </span>ganzen Workflow</span></span>
+        <span class="hero__zeile"><span class="hero__pille">der Radiologie</span></span>
+      </p>
+    </div>
+    <button class="pt-knopf" type="button" data-pt-scan>Scan erneut abspielen</button>
+  </div>
+</div>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Komponente: Headlines</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#komponenten/headlines/">Mobil</a>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mobilansicht · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../gemeinsam/css/stil.css">
+  <link rel="stylesheet" href="../gemeinsam/css/prototyp.css">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+</head>
+<body class="pt-mobil">
+<header class="pt-mobil__kopf"><a href="../">← Übersicht</a><span class="pt-mobil__titel" id="pt-titel">Mobilansicht</span><a id="pt-desktop" href="../">Desktopansicht</a></header>
+<main class="pt-mobil__buehne"><div class="pt-geraet" id="pt-geraet"><iframe id="pt-rahmen" title="Mobilansicht"></iframe></div><p class="pt-mobil__fehler" id="pt-fehler" hidden>Diesen Entwurf gibt es nicht. Zurück zur <a href="../">Übersicht</a>.</p></main>
+<script>
+// Nur Ziele aus der Übersicht laden (Liste aus inhalt.json), keine beliebigen Adressen
+const ziele = {"seiten/startseite/": "Seite: Startseite", "module/kopf/": "Modul: Kopfbereich", "module/hero/": "Modul: Hero", "module/arbeitsumfeld/": "Modul: Arbeitsumfeld", "module/was-ist-ein-ris/": "Modul: Was ist ein RIS?", "module/wechselgruende/": "Modul: Wechselgründe", "module/datensatz/": "Modul: Ein Datensatz", "module/kundenstimmen/": "Modul: Kundenstimmen", "komponenten/buttons/": "Komponente: Buttons", "komponenten/headlines/": "Komponente: Headlines", "komponenten/karten/": "Komponente: Karten"};
+function laden() {
+  const pfad = decodeURIComponent(location.hash.slice(1));
+  const ok = Object.hasOwn(ziele, pfad);
+  document.getElementById("pt-geraet").hidden = !ok;
+  document.getElementById("pt-fehler").hidden = ok;
+  if (!ok) return;
+  document.getElementById("pt-rahmen").src = "../" + pfad;
+  document.getElementById("pt-titel").textContent = ziele[pfad];
+  document.getElementById("pt-desktop").href = "../" + pfad;
+  document.title = ziele[pfad] + " · Mobilansicht";
+}
+addEventListener("hashchange", laden);
+laden();
+</script>
+</body>
+</html>

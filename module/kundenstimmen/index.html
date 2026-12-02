@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kundenstimmen · Modul · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js" defer></script>
+</head>
+<body>
+<main>
+<section class="stimmen" aria-labelledby="stimmen-titel">
+  <div class="container">
+    <h2 class="h2" id="stimmen-titel">Kundenstimmen</h2>
+
+    <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen">
+      <figure class="zitat" aria-roledescription="Folie" aria-label="1 von 1">
+        <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-foto.jpg" alt="Porträt von Dr. Max Mustermann" width="900" height="1350" loading="lazy"></span>
+        <span class="zitat__marke" aria-hidden="true">“</span>
+        <blockquote class="zitat__text">
+          <p>Seit dem Umstieg sehen Anmeldung und Abrechnung dieselben Daten. Wir tippen <mark class="zitat__pille">nichts mehr doppelt.</mark></p>
+        </blockquote>
+        <figcaption class="zitat__quelle">Dr. Max Mustermann, Radiologie Klinikum Name</figcaption>
+      </figure>
+
+      <div class="stimmen__steuerung">
+        <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Vorherige Kundenstimme">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+        </button>
+        <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Modul: Kundenstimmen</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#module/kundenstimmen/">Mobil</a>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

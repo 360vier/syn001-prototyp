@@ -1,0 +1,99 @@
+# SYN001 · Prototyp der medavis-Website
+
+Klickbare Entwürfe für die Abstimmung mit dem Kunden: eine Übersicht vorn, dahinter ganze Seiten, einzelne Module und Komponenten. Jeder Eintrag hat Status, Stand, eine Mobilansicht und einen Feedback-Link.
+
+- **Link für den Kunden:** https://360vier.github.io/syn001-prototyp/ (GitHub Pages aus `main`, Wurzel)
+- Die Seite ist öffentlich erreichbar, aber nicht verlinkt und für Suchmaschinen gesperrt (`noindex`). Eine Zugangssperre gibt es bei GitHub Pages nicht.
+- Internes Wissen zum Projekt steht im privaten Repo `syn000-brain`, Aufgaben und Feedback in ClickUp. Hierher gehört nur, was der Kunde sehen darf.
+
+## Arbeiten
+
+```bash
+git pull
+```
+
+```bash
+python3 erzeugen.py
+```
+
+```bash
+python3 -m http.server 8767
+```
+
+Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen lassen und die erzeugten Dateien mit committen. Ein Push auf `main` ist nach etwa einer Minute online.
+
+| Ort | Inhalt | Bearbeiten |
+|---|---|---|
+| `inhalt.json` | Einträge der Übersicht: Titel, Beschreibung, Status, Stand, Module je Seite, Feedback-Formular | ja |
+| `teile/module/*.html` | ein Baustein je Modul (Abschnitt einer Seite) | ja |
+| `teile/komponenten/*.html` | Musterseiten der Komponenten | ja |
+| `gemeinsam/css/stil.css`, `gemeinsam/js/seite.js` | Design und Verhalten der Website | ja |
+| `gemeinsam/css/prototyp.css`, `gemeinsam/js/prototyp.js` | Übersicht, Prototyp-Leiste, Mobilansicht (nicht Teil des Designs, Klassen mit `pt-`) | ja |
+| `gemeinsam/assets/` | Bilder, Formen, Videos | ja |
+| `erzeugen.py` | baut alles zusammen, mit Schutzprüfung | selten |
+| `index.html`, `seiten/`, `module/`, `komponenten/`, `mobil/` | **erzeugt**, bei jedem Lauf neu | nie von Hand |
+| `werkzeuge/video-ausschnitt.swift` | schneidet die Hero-Videos aus der Quelle | bei neuem Material |
+
+### Neuen Eintrag anlegen
+
+- **Modul:** Baustein `teile/module/<id>.html` anlegen, in `inhalt.json` unter `module` eintragen und bei den Seiten, die es enthalten, unter `module` ergänzen.
+- **Seite:** unter `seiten` eintragen; `module` legt die Reihenfolge der Bausteine fest. Der Kopfbereich (`kopf`) steht immer vor `<main>`.
+- **Komponente:** `teile/komponenten/<id>.html` anlegen und unter `komponenten` eintragen. Zwischen `<!-- zustaende -->` und `<!-- /zustaende -->` setzt `erzeugen.py` aus einem Button drei Fassungen nebeneinander: Ruhe (bedienbar), Zeiger und gedrückt, Tastaturfokus.
+- Bildpfade in Bausteinen beginnen mit `{{assets}}`, zum Beispiel `src="{{assets}}ris-foto.jpg"`. `erzeugen.py` setzt den passenden relativen Pfad ein.
+- **Status:** `entwurf` (In Arbeit), `abstimmung` (Zur Abstimmung), `freigegeben`. `stand` ist das Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT).
+
+### Feedback
+
+In `inhalt.json` unter `feedback`: `formular` ist die Adresse eines Formulars (zum Beispiel ein ClickUp-Formular), `feld` optional der Name eines Formularfelds, das mit „Modul: Hero (Stand 02.12.2026)“ vorbelegt wird. Ist `formular` leer, erscheinen keine Feedback-Links.
+
+### Schutzprüfung
+
+Repo und Seite sind öffentlich. `erzeugen.py` schreibt nichts, wenn der sichtbare Text Vornamen von Personen (als Prüfsumme in `regeln.json`), Stunden, Preise, Prozent oder Personentage enthält. Schlägt sie an, den Inhalt ändern, nicht die Prüfung.
+
+## Prototyp-Rahmen
+
+- **Übersicht** (`index.html`): Einstieg für den Kunden, in Kundensprache per du. Die Website-Texte selbst siezen.
+- **Prototyp-Leiste** unten links auf jeder Seite: zurück zur Übersicht, Titel und Status, Mobilansicht, Feedback. Lässt sich einklappen.
+- **Mobilansicht** (`mobil/#<pfad>`): zeigt einen Eintrag in einem 390 px breiten Rahmen. Lädt nur Ziele aus `inhalt.json`.
+
+## Design und Verhalten
+
+Umsetzung des Figma-Rahmens „Seitenablauf“ aus *Medavis • Web Relaunch | Workfile* (Desktop 1440, Mobil 390). Mobil zuerst, Desktop ab 1280 px. Tokens wie in den Figma-Variablen. Formen mit Reiter oder Versatz laufen als 9-Slice über `border-image`.
+
+Der Hero füllt immer den Viewport (`100svh`, mindestens so hoch wie sein Inhalt). Über 1920 px Breite ist er fest 1080 px hoch.
+
+### Hero-Video
+
+Im Rahmen läuft eine Video-Schleife (14 s, sieben Einstellungen à 2 s mit Überblendung, ohne Ton). Ab 1280 px ist sie hochkant (576 × 720, 4:5), darunter quer (960 × 640, 3:2, höchstens 480 px breit). Quelle: `medavis_hero_loop_B_nah_dran.mp4` (1280 × 720) aus der geteilten Ablage.
+
+- **Ausschnitt je Einstellung:** Jede Einstellung hat ihre eigene Bildposition. In den Überblendungen schwenkt der Ausschnitt weich mit, am Ende zurück auf die erste Position, damit die Schleife nahtlos bleibt. Hochkant liegen Gesichter links der Headline, die auf Desktop das rechte Fünftel überdeckt.
+- **Laden:** `preload="none"`. Das Skript startet nur das gerade sichtbare Format, also lädt jedes Gerät nur eine Datei (rund 1,7 bzw. 1,9 MB), und hält es an, wenn der Hero aus dem Bild ist.
+- **Pause-Taste** oben links im Rahmen (WCAG 2.2.2): hält Video und animierten Hintergrund gemeinsam an; der Hintergrund wechselt dabei auf die ruhende Fassung. Bei „Bewegung reduzieren“ oder Datensparmodus startet nichts von selbst.
+- Das Video ist Stimmung ohne eigene Information und für Screenreader verborgen (`aria-hidden`).
+- **Neu schneiden** mit `werkzeuge/video-ausschnitt.swift` (macOS, AVFoundation, kein ffmpeg nötig). Das Skript schreibt das MP4 und daneben das Standbild aus dem ersten Bild. Die Werte sind: Ausschnittbreite und -höhe, Ausgabebreite und -höhe, Bitrate, dann je Einstellung die linke Kante in Pixeln der Quelle.
+
+```bash
+swift werkzeuge/video-ausschnitt.swift QUELLE.mp4 gemeinsam/assets/hero-video-hoch.mp4 576 720 576 720 950000 560,352,608,580,416,557,416
+```
+
+```bash
+swift werkzeuge/video-ausschnitt.swift QUELLE.mp4 gemeinsam/assets/hero-video-quer.mp4 1080 720 960 640 1100000 160,100,74,125,164,200,200
+```
+
+### Bewegung
+
+Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die Zustandswechsel der Buttons bleiben auch dann erhalten, sie springen nur sofort um. Ein kleines Skript im `<head>` setzt dafür die Klasse `bewegung` auf `<html>`.
+
+- **Scan auf Headlines:** Ein Detektorstrahl wie beim Röntgen oder CT fährt über die Headline und belichtet sie; davor ist nur ein schwaches latentes Bild zu sehen. Bei H2 von links nach rechts, bei der H1 von oben nach unten durch die zusammenhängende Hinterlegung, danach ein kurzer Belichtungsblitz. Der Scan spielt bei jedem Eintritt in den sichtbaren Bereich.
+- **Scan auf Buttons:** Dazu kehrt der Strahl die Tonwerte um wie bei einem Röntgennegativ. Helle Buttons werden zum Film (dunkle Fläche, helle Kontur), dunkle zum Leuchtkasten (hellblaue Fläche, dunkle Kontur). Der Wechsel kommt bei Zeiger, Tastaturfokus, Drücken und offenem Menü. Alles hängt an der Klasse `scan-knopf`: `seite.js` legt eine deckungsgleiche, für Screenreader verborgene Kopie in Negativfarben hinein, CSS gibt sie bis zur Strahlposition frei (`--belichtung` 0 → 1). Farben je Variante als `--n-…` in `stil.css`.
+- **Fokus:** zweifarbiger Ring, innen hellblau, außen dunkel; auf jedem Grund erreicht mindestens eine Linie 3:1 (WCAG 1.4.11, 2.4.13). Beim Fokussieren zieht er sich kurz zusammen.
+- **Parallax:** Bilder, Formen und Karten verschieben sich beim Scrollen unterschiedlich schnell. Faktoren gesammelt in `seite.js` (`ebene(...)`).
+
+`seite.js` läuft auf ganzen Seiten wie auf Modul- und Komponentenseiten: Jeder Teil prüft, ob seine Elemente vorhanden sind.
+
+## Offen
+
+- Hero-Video und weiteres Stock-Material sind Vorschauen mit Wasserzeichen. Vor dem Livegang der echten Website lizenzieren und mit denselben Werten neu schneiden.
+- Texte für die Schritte 2–7 im Abschnitt „Ein Datensatz“ fehlen in Figma; Platzhalter in eckigen Klammern.
+- Platzhalter aus dem Entwurf: „[Frist-Zusage mit medavis klären]“, „[Support-Zeiten]“, „Dr. Max Mustermann, Radiologie Klinikum Name“.
+- Das Menü-Panel ist nicht gestaltet; es gibt eine schlichte Liste der Navigationspunkte.

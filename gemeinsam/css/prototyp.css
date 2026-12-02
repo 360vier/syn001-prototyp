@@ -1,0 +1,226 @@
+/* Prototyp-Rahmen: Übersicht, Prototyp-Leiste, Mobilansicht und Musterseiten.
+   Gehört nicht zum Design der Website; alle Klassen beginnen mit pt-. */
+
+:root {
+  --pt-text: var(--brand-primary-1);
+  --pt-text-leise: #3d6570;
+  --pt-linie: #cfe0e4;
+  --pt-grund: #f3f8f9;
+  --pt-dunkel: #10232a;
+}
+
+.pt-breite { width: min(1200px, 100% - 32px); margin-inline: auto; }
+
+/* ---------- Übersicht ---------- */
+
+.pt-uebersicht { background: var(--pt-grund); }
+
+.pt-kopf { padding: 56px 0 40px; background: var(--brand-primary-1); color: var(--brand-white); }
+.pt-kennung { font-size: 14px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-secondary-3); }
+.pt-kopf h1 { margin-top: 8px; font-size: clamp(30px, 5vw, 48px); line-height: 1.15; font-weight: 500; }
+.pt-einleitung { max-width: 680px; margin-top: 16px; font-size: 18px; line-height: 28px; }
+.pt-hinweis { max-width: 680px; margin-top: 12px; font-size: 14px; line-height: 22px; color: #cfe7ee; }
+
+.pt-legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
+.pt-legende li { display: flex; align-items: center; gap: 8px; }
+
+.pt-bereich { padding-top: 48px; }
+.pt-bereich h2 { font-size: 26px; line-height: 32px; font-weight: 500; }
+.pt-bereich > p { max-width: 680px; margin-top: 6px; color: var(--pt-text-leise); }
+
+.pt-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 20px; }
+
+.pt-karte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--pt-linie);
+  border-radius: 16px;
+  background: var(--brand-white);
+}
+
+.pt-karte__kopf { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
+.pt-karte h3 { font-size: 20px; line-height: 28px; font-weight: 500; }
+.pt-karte h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pt-karte p { font-size: 15px; line-height: 23px; }
+.pt-karte__stand { color: var(--pt-text-leise); font-size: 13px !important; }
+
+.pt-teile { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-teile a { padding: 2px 10px; border-radius: 999px; background: var(--pt-grund); font-size: 13px; line-height: 22px; }
+.pt-teile a:hover { background: #e2eef1; }
+
+.pt-karte__aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+.pt-aktion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--pt-linie);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pt-aktion:hover { border-color: var(--brand-secondary-1); }
+.pt-aktion--haupt { border-color: var(--brand-primary-1); background: var(--brand-primary-1); color: var(--brand-white); }
+.pt-aktion--haupt:hover { background: var(--brand-secondary-1); border-color: var(--brand-secondary-1); }
+
+.pt-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pt-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pt-status--entwurf { background: #eceff0; color: #4a5a5f; }
+.pt-status--abstimmung { background: #dcf1f7; color: #0a5d72; }
+.pt-status--freigegeben { background: #e6f2d3; color: #3d5f12; }
+
+.pt-fuss { padding: 48px 0 56px; color: var(--pt-text-leise); font-size: 14px; }
+
+/* ---------- Prototyp-Leiste auf Seiten, Modulen und Komponenten ---------- */
+
+.pt-leiste {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 24px);
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--pt-dunkel);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+  color: var(--brand-white);
+  font: 500 14px/20px var(--font);
+}
+
+.pt-leiste a,
+.pt-leiste__klappe {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pt-leiste a:hover,
+.pt-leiste__klappe:hover { background: rgb(255 255 255 / 0.12); }
+.pt-leiste a:focus-visible,
+.pt-leiste__klappe:focus-visible { outline: 2px solid var(--brand-secondary-2); outline-offset: 0; box-shadow: none; }
+
+.pt-leiste__titel { overflow: hidden; padding: 0 8px; text-overflow: ellipsis; white-space: nowrap; color: #cfe7ee; }
+.pt-leiste .pt-status { margin-left: 4px; }
+.pt-leiste__klappe { width: 36px; justify-content: center; padding: 0; }
+.pt-leiste__klappe svg { transition: transform 0.2s ease; }
+
+.pt-leiste[data-zu] > :not(.pt-leiste__klappe) { display: none; }
+.pt-leiste[data-zu] .pt-leiste__klappe svg { transform: rotate(180deg); }
+
+@media (max-width: 700px) {
+  .pt-leiste__titel, .pt-nur-breit { display: none; }
+}
+
+/* In der Mobilansicht steckt die Seite in einem Rahmen: dort keine eigene Leiste */
+.im-rahmen .pt-leiste { display: none; }
+
+/* Kopfbereich als Modul: braucht eine dunkle Bühne, sonst ist er weiß auf weiß */
+.pt-buehne--dunkel { min-height: 100vh; background: var(--brand-primary-1); }
+
+/* ---------- Mobilansicht ---------- */
+
+.pt-mobil { min-height: 100vh; background: #dde8eb; }
+
+.pt-mobil__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--pt-dunkel);
+  color: var(--brand-white);
+  font-size: 15px;
+}
+
+.pt-mobil__kopf a { padding: 6px 12px; border-radius: 999px; }
+.pt-mobil__kopf a:hover { background: rgb(255 255 255 / 0.12); }
+.pt-mobil__titel { font-weight: 500; }
+
+.pt-mobil__buehne { display: grid; place-items: center; padding: 24px 16px 40px; }
+
+.pt-geraet {
+  width: 414px;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 48px;
+  background: #0b1a1f;
+  box-shadow: 0 20px 60px rgb(4 68 84 / 0.35);
+}
+
+.pt-geraet iframe {
+  display: block;
+  width: 390px;
+  max-width: 100%;
+  height: min(844px, 100vh - 140px);
+  border: 0;
+  border-radius: 36px;
+  background: var(--brand-white);
+}
+
+.pt-mobil__fehler { padding: 48px 16px; text-align: center; }
+
+/* ---------- Musterseiten (Komponenten) ---------- */
+
+.pt-muster__kopf { padding: 48px 0 32px; }
+.pt-muster__kopf .pt-kennung { color: var(--brand-secondary-1); }
+.pt-muster__kopf h1 { margin-top: 6px; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 500; }
+.pt-muster__kopf p:not(.pt-kennung) { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 27px; }
+
+.pt-flaeche { padding: 40px 0; }
+.pt-flaeche--hell { background: var(--brand-white); }
+.pt-flaeche--grund { background: var(--pt-grund); }
+.pt-flaeche--dunkel { background: var(--brand-primary-1); color: var(--brand-white); }
+.pt-flaeche--petrol { background: var(--brand-secondary-1); color: var(--brand-white); }
+
+.pt-zeile + .pt-zeile { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--pt-linie); }
+.pt-flaeche--dunkel .pt-zeile + .pt-zeile,
+.pt-flaeche--petrol .pt-zeile + .pt-zeile { border-color: rgb(255 255 255 / 0.2); }
+.pt-zeile h2 { font-size: 20px; line-height: 28px; font-weight: 500; }
+.pt-zeile > p { max-width: 720px; margin-top: 4px; font-size: 15px; line-height: 23px; opacity: 0.85; }
+
+.pt-zustaende { display: flex; flex-wrap: wrap; gap: 24px 40px; margin-top: 20px; }
+.pt-zustaende figure { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pt-zustaende figcaption { font-size: 13px; line-height: 20px; opacity: 0.75; }
+.pt-zelle { display: flex; align-items: center; min-height: 56px; padding: 4px 12px; }
+
+/* Fokus-Zustand zum Ansehen, ohne dass etwas fokussiert ist (gleich wie :focus-visible in stil.css) */
+.pt-fokus { outline: 3px solid var(--fokus-aussen); outline-offset: var(--fokus-abstand); box-shadow: 0 0 0 var(--fokus-abstand) var(--fokus-innen); }
+
+.pt-knopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 24px;
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.umfeld__karten.pt-ohne-versatz { margin-top: 0; }
+
+/* Nur für Screenreader (z. B. „Ansehen: Startseite“) */
+.pt-unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

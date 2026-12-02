@@ -1,0 +1,98 @@
+{
+  "projekt": "SYN001 · medavis-Website",
+  "titel": "Entwürfe zur Abstimmung",
+  "einleitung": "Hier liegen alle Entwürfe als klickbare Prototypen. Öffne eine Seite, ein Modul oder eine Komponente, schau sie dir am Desktop und in der Mobilansicht an und gib uns über „Feedback“ direkt Rückmeldung.",
+  "hinweis": "Texte in eckigen Klammern sowie Bilder und Videos mit Wasserzeichen sind Platzhalter.",
+  "feedback": {
+    "formular": "",
+    "feld": ""
+  },
+  "seiten": [
+    {
+      "id": "startseite",
+      "titel": "Startseite",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Der Einstieg mit Hero, Arbeitsumfeld, RIS-Erklärung, Wechselgründen, Datensatz und Kundenstimmen.",
+      "module": ["kopf", "hero", "arbeitsumfeld", "was-ist-ein-ris", "wechselgruende", "datensatz", "kundenstimmen"]
+    }
+  ],
+  "module": [
+    {
+      "id": "kopf",
+      "titel": "Kopfbereich",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Logo, Hauptnavigation, Suche, Demo-Button und Menü. Liegt über dem Hero.",
+      "buehne": "dunkel"
+    },
+    {
+      "id": "hero",
+      "titel": "Hero",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), Headline mit Scan und eine Pause-Taste für alle Bewegung."
+    },
+    {
+      "id": "arbeitsumfeld",
+      "titel": "Arbeitsumfeld",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Einstieg nach Einrichtung: Kliniken, Praxen, Verbünde und MVZ."
+    },
+    {
+      "id": "was-ist-ein-ris",
+      "titel": "Was ist ein RIS?",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Kurze Erklärung mit Bild und Demo-Button."
+    },
+    {
+      "id": "wechselgruende",
+      "titel": "Wechselgründe",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Sechs Gründe für den Wechsel des RIS, mit Demo-Aufruf."
+    },
+    {
+      "id": "datensatz",
+      "titel": "Ein Datensatz",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Die Schritte vom Termin bis zur Abrechnung als Reiter. Die Texte ab Schritt 2 folgen noch."
+    },
+    {
+      "id": "kundenstimmen",
+      "titel": "Kundenstimmen",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Zitat mit Foto und Pfeilen zum Blättern."
+    }
+  ],
+  "komponenten": [
+    {
+      "id": "buttons",
+      "titel": "Buttons",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Alle Varianten mit ihren Zuständen. Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ.",
+      "einleitung": "So reagieren die Buttons: Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ. Links steht jeweils der echte Button: Fahr mit der Maus darüber oder geh mit der Tab-Taste durch die Seite. Daneben siehst du die Zustände im Stillstand."
+    },
+    {
+      "id": "headlines",
+      "titel": "Headlines",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "H1 mit zusammenhängender Hinterlegung und H2, beide mit dem Scan beim Einblenden.",
+      "einleitung": "Überschriften erscheinen wie ein Röntgenbild, das belichtet wird. Der Scan läuft jedes Mal, wenn eine Headline ins Bild kommt."
+    },
+    {
+      "id": "karten",
+      "titel": "Karten",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Teaser-Karten mit Reiterform aus dem Arbeitsumfeld.",
+      "einleitung": "Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Was ist ein RIS? · Modul · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js" defer></script>
+</head>
+<body>
+<main>
+<section class="ris" aria-labelledby="ris-titel">
+  <div class="container ris__raster">
+    <div class="ris__medien">
+      <picture class="ris__form">
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/ris-form.svg" width="636" height="493">
+        <img src="../../gemeinsam/assets/ris-form-mobil.svg" alt="" width="358" height="277">
+      </picture>
+      <span class="rahmenbild ris__bild">
+        <img src="../../gemeinsam/assets/ris-foto.jpg" alt="Ärztin erklärt einer Patientin die Untersuchung am Gerät" width="2670" height="1780">
+      </span>
+    </div>
+
+    <div class="ris__text">
+      <h2 class="h2" id="ris-titel">Was ist ein RIS?</h2>
+      <p>Ein Radiologie-Informationssystem (RIS) organisiert alles rund um die Untersuchung: Termine, Patientendaten, Aufklärung, Befundung, Befundversand und Abrechnung. Es steuert den Ablauf, während das PACS die Bilder speichert und anzeigt. Das RIS von medavis arbeitet mit dem PACS zusammen und bindet KIS, Telematikinfrastruktur und KI-Anwendungen über standardisierte Schnittstellen an.</p>
+      <a class="scan-knopf knopf knopf--dunkel" href="#demo">
+        <span class="chip chip--hell" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Demo anfragen
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Modul: Was ist ein RIS?</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#module/was-ist-ein-ris/">Mobil</a>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

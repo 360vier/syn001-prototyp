@@ -1,0 +1,65 @@
+<!-- Je Zeile erzeugt erzeugen.py aus dem Button zwischen den zustaende-Markern drei Fassungen:
+     Ruhe (bedienbar), Zeiger/gedrückt (Negativ) und Tastaturfokus. -->
+<div class="pt-flaeche pt-flaeche--hell">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Haupt-Button, grün</h2>
+      <p>„Demo anfragen“ im Hero und bei den Wechselgründen. Im Negativ wird er dunkel mit heller Kontur.</p>
+      <!-- zustaende -->
+      <a class="scan-knopf knopf knopf--gruen" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a>
+      <!-- /zustaende -->
+    </div>
+    <div class="pt-zeile">
+      <h2>Button, dunkel</h2>
+      <p>Bei „Was ist ein RIS?“. Im Negativ wird er zum Leuchtkasten: hellblau mit dunkler Kontur.</p>
+      <!-- zustaende -->
+      <a class="scan-knopf knopf knopf--dunkel" href="#"><span class="chip chip--hell" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Demo anfragen</a>
+      <!-- /zustaende -->
+    </div>
+  </div>
+</div>
+
+<div class="pt-flaeche pt-flaeche--petrol">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Broschüre</h2>
+      <p>Auf der Schritt-Karte im Abschnitt „Ein Datensatz“.</p>
+      <!-- zustaende -->
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+      <!-- /zustaende -->
+    </div>
+  </div>
+</div>
+
+<div class="pt-flaeche pt-flaeche--dunkel">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Menü</h2>
+      <p>Oben rechts im Kopfbereich. Geöffnet bleibt das Negativ stehen, und das Icon wird zum Kreuz; ausprobieren kannst du das im Modul „Kopfbereich“.</p>
+      <!-- zustaende -->
+      <button class="scan-knopf menue-knopf" type="button"><span>Menü</span><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg></span></button>
+      <!-- /zustaende -->
+    </div>
+    <div class="pt-zeile">
+      <h2>Suche</h2>
+      <p>Icon-Button im Kopfbereich, 40 × 40 px Klickfläche.</p>
+      <!-- zustaende -->
+      <button class="scan-knopf kopf__suche" type="button" aria-label="Suche"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <!-- /zustaende -->
+    </div>
+    <div class="pt-zeile">
+      <h2>Pfeile</h2>
+      <p>Zum Blättern bei den Kundenstimmen. Der Scan läuft in Pfeilrichtung.</p>
+      <!-- zustaende -->
+      <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <!-- /zustaende -->
+    </div>
+    <div class="pt-zeile">
+      <h2>Pause</h2>
+      <p>Im Video-Rahmen des Hero. Hält Video und bewegten Hintergrund an; danach zeigt der Button „Abspielen“.</p>
+      <!-- zustaende -->
+      <button class="scan-knopf video-knopf" type="button" aria-label="Bewegung anhalten"><svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+      <!-- /zustaende -->
+    </div>
+  </div>
+</div>
