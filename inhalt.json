@@ -29,16 +29,21 @@
       "titel": "Startseite, Version 2",
       "status": "abstimmung",
       "stand": "2026-12-02",
-      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis. Beim Scrollen gehen die Hintergründe fließend ineinander über.",
+      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: Lösungs-Kacheln, Zahlen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
-      "template-teile": ["header"],
+      "template-teile": ["header", "footer"],
       "bloecke": [
         "hero/komplettanbieter",
         "card-grid/einrichtungen",
         "media-text/portfolio",
+        "tile-grid/loesungen",
         "feature-list/wechselanlaesse",
         "tabs/vorgang",
-        "testimonial-carousel/betrieb"
+        "stats/referenzen",
+        "testimonial-carousel/betrieb",
+        "featured-posts/aktuell",
+        "faq/wechsel",
+        "cta/demo"
       ]
     }
   ],
@@ -120,6 +125,66 @@
         { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" },
         { "id": "betrieb", "titel": "Was Radiologien nach dem Umstieg berichten", "seite": "Startseite, Version 2" }
       ]
+    },
+    {
+      "id": "tile-grid",
+      "titel": "Kachelraster",
+      "block": "medavis/tile-grid",
+      "basis": "Gruppe mit Raster, je Kachel die Komponente Karte",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Verlinkte Kacheln in der Reiterform der Karte, mit Überschrift und Einleitung. Drei Spalten auf Desktop.",
+      "instanzen": [
+        { "id": "loesungen", "titel": "Jedes Modul lässt sich auch einzeln einsetzen", "seite": "Startseite, Version 2" }
+      ]
+    },
+    {
+      "id": "stats",
+      "titel": "Zahlenreihe",
+      "block": "medavis/stats",
+      "basis": "eigener Block, je Zahl Wert und Bezeichnung, darunter Quelle und Stand",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe.",
+      "instanzen": [
+        { "id": "referenzen", "titel": "Wo medavis heute im Einsatz ist", "seite": "Startseite, Version 2" }
+      ]
+    },
+    {
+      "id": "featured-posts",
+      "titel": "Ausgewählte Beiträge",
+      "block": "medavis/featured-posts",
+      "basis": "eigener Block, Beiträge und Events von Hand gewählt, je Eintrag eine Karte",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Drei von Hand gewählte Anlässe als Karten, je mit Art, Datum und einer Handlung, dazu ein Button zur Übersicht.",
+      "instanzen": [
+        { "id": "aktuell", "titel": "Was in der Radiologie-IT gerade ansteht", "seite": "Startseite, Version 2" }
+      ]
+    },
+    {
+      "id": "faq",
+      "titel": "Häufige Fragen",
+      "block": "medavis/faq",
+      "basis": "core/details je Frage, ausgezeichnet als schema.org-FAQPage",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind. Daneben Überschrift und eine Unterlage zum Anfordern.",
+      "instanzen": [
+        { "id": "wechsel", "titel": "Was Kliniken und Praxen vor dem Wechsel zu medavis fragen", "seite": "Startseite, Version 2" }
+      ]
+    },
+    {
+      "id": "cta",
+      "titel": "Abschluss mit Demo-Anfrage",
+      "block": "medavis/cta",
+      "basis": "eigener Block: Ablauf, Vorauswahl als Formular, Weiterleitung zur Demo-Seite",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken.",
+      "instanzen": [
+        { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Startseite, Version 2" }
+      ]
     }
   ],
   "template-teile": [
@@ -133,6 +198,17 @@
       "beschreibung": "Liegt auf jeder Seite über dem ersten Block.",
       "verwendung": "alle Seiten",
       "buehne": "dunkel"
+    },
+    {
+      "id": "footer",
+      "titel": "Footer",
+      "block": "Template-Teil footer",
+      "basis": "Kurzbeschreibung mit Organization-Schema, Newsletter, Seitenübersicht, Rechtliches, Länderwahl",
+      "status": "entwurf",
+      "stand": "2026-12-02",
+      "beschreibung": "Steht auf jeder Seite unter dem letzten Block.",
+      "verwendung": "alle Seiten, im Prototyp bisher auf der Startseite, Version 2",
+      "ort": "unten"
     }
   ],
   "komponenten": [
@@ -143,7 +219,7 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Verlinkte Teaser-Karte mit Reiterform.",
-      "verwendung": "Kartenraster mit Bild",
+      "verwendung": "Kartenraster mit Bild, Kachelraster, Ausgewählte Beiträge, Häufige Fragen; die Form auch im Abschluss mit Demo-Anfrage",
       "einleitung": "Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit."
     },
     {

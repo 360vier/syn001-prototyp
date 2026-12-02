@@ -1029,18 +1029,23 @@ mark { background: none; color: inherit; }
 /* Wechselanlässe: Die dunkle Fläche ab der Mitte entfällt, der Grund ist schon dunkel */
 .tief .gruende__unten::before { content: none; }
 
-/* Portfolio in Medien und Text: Produkte als ruhige Liste, Namen als Akzent */
+/* Portfolio in Medien und Text: Produkte als ruhige Liste, Namen als Akzent. Jeder Eintrag führt zur Lösungsseite. */
 .portfolio { margin-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.18); }
+.portfolio li { border-bottom: 1px solid rgb(255 255 255 / 0.18); }
 
-.portfolio li {
+.portfolio a {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px var(--space-module-sm);
   padding: 12px 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.18);
 }
 
 .portfolio__name { color: var(--brand-secondary-3); font-weight: 600; }
-.portfolio__text { color: var(--text-leise, inherit); }
+.portfolio__text { grid-column: 1; color: var(--text-leise, inherit); }
+.portfolio__pfeil { grid-column: 2; grid-row: 1 / span 2; color: var(--brand-secondary-3); transition: translate 0.2s ease; }
+.portfolio a:hover .portfolio__name { text-decoration: underline; text-underline-offset: 4px; }
+.portfolio a:hover .portfolio__pfeil { translate: 3px 0; }
 
 .stimmen__lead { max-width: 760px; margin-top: 16px; }
 
@@ -1057,8 +1062,341 @@ mark { background: none; color: inherit; }
   .hero__titel--breit { background-image: url("../assets/hero-silhouette-breit.svg"); }
 
   .portfolio { max-width: 560px; margin-top: 28px; }
-  .portfolio li { grid-template-columns: 148px 1fr; gap: var(--grid-gutter); align-items: baseline; padding: 14px 0; }
+  .portfolio a { grid-template-columns: 148px 1fr auto; gap: var(--grid-gutter); align-items: baseline; padding: 14px 0; }
+  .portfolio__text { grid-column: 2; }
+  .portfolio__pfeil { grid-column: 3; grid-row: 1; align-self: center; }
   .stimmen__lead { margin-top: 8px; }
+}
+
+/* ---------- Startseite, Version 2: Abschnitte bis zum Abschluss ----------
+   Lösungs-Kacheln, Zahlen, Aktuelles, Häufige Fragen, Demo-Abschluss und Footer. Sie bauen auf
+   vorhandenen Teilen auf: Karte mit Reiterform, Nummern-Pille der Wechselanlässe, Trennlinien der
+   Portfolio-Liste, Knöpfe mit Scan. Neue Flächen bleiben Türkis, Grün bleibt Akzent. */
+
+/* Nur für Screenreader */
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Karte: Art und Datum über dem Titel, die Handlung unten */
+.karte__art { font-weight: 500; font-size: var(--type-small-size); line-height: var(--type-small-lh); letter-spacing: 0.02em; }
+.karte__aktion { margin-top: auto; padding-top: 12px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.karte:hover .karte__aktion { text-decoration-thickness: 2px; }
+
+/* Karten im Raster sind je Reihe gleich hoch */
+.loesungen__karten > li,
+.aktuell__karten > li { display: grid; }
+
+/* Lösungs-Kacheln: schließen im selben Ton an das Portfolio an */
+.loesungen { padding: 0 0 48px; }
+.loesungen__lead { margin-top: 16px; }
+.loesungen__karten { display: grid; gap: 8px; margin-top: 32px; }
+
+/* Zahlen: eine je Einrichtungstyp, mit Quelle und Stand */
+.zahlen { padding: 48px 0 0; }
+.zahlen__lead { max-width: 760px; margin-top: 16px; }
+
+.zahlen__reihe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px var(--grid-gutter);
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.zahl { display: flex; flex-direction: column; gap: 4px; }
+.zahl__wert { color: var(--brand-secondary-2); font-weight: 600; font-size: 40px; line-height: 48px; letter-spacing: 0.01em; }
+.zahl__name { color: var(--text-leise); }
+.zahlen__quelle { margin-top: 24px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+
+/* Kundenstimmen: Link zu allen Geschichten unter dem Karussell */
+.stimmen__mehr { margin-top: 32px; }
+
+/* Aktuelles: drei von Hand gewählte Anlässe */
+.aktuell { padding: 48px 0; }
+.aktuell__lead { max-width: 760px; margin-top: 16px; }
+.aktuell__karten { display: grid; gap: 8px; margin-top: 32px; }
+.aktuell__mehr { margin-top: 32px; }
+
+/* Häufige Fragen: aufklappbar, Linien wie in der Portfolio-Liste */
+.fragen { padding: 48px 0; }
+.fragen__lead { margin-top: 16px; }
+.fragen__unterlage { margin-top: 32px; }
+.fragen__liste { margin-top: 32px; border-top: 1px solid rgb(255 255 255 / 0.18); }
+.frage { border-bottom: 1px solid rgb(255 255 255 / 0.18); }
+
+.frage__kopf {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px var(--space-module-sm);
+  padding: 20px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.frage__kopf::-webkit-details-marker { display: none; }
+.frage__rolle { grid-column: 1; color: var(--brand-secondary-3); font-weight: 500; font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.frage__titel { grid-column: 1; font-weight: 500; font-size: var(--type-body-l-size); line-height: var(--type-h4-lh); }
+.frage__kopf:hover .frage__titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.frage__zeichen {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--brand-secondary-1);
+  color: var(--brand-white);
+  transition: rotate 0.2s ease;
+}
+
+.frage__zeichen .icon { width: 18px; height: 18px; }
+.frage[open] .frage__zeichen { rotate: 45deg; }
+.frage__antwort { padding: 0 52px 24px 0; color: var(--text-leise); }
+
+/* Demo-Abschluss: links Ablauf und Einwand, rechts die Vorauswahl in der Reiterform der Karte */
+.demo { padding: 48px 0 64px; }
+.demo__lead { margin-top: 16px; }
+.demo__schritte { display: grid; gap: 20px; margin-top: 32px; }
+
+.demo__schritt {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px var(--space-module-sm);
+}
+
+/* wie die Nummern der Wechselanlässe */
+.demo__nr {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 40px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 12px;
+  background: var(--brand-primary-2);
+  color: var(--brand-primary-1);
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-lh);
+}
+
+.demo__schritt-titel { font-weight: 500; font-size: var(--type-body-l-size); line-height: var(--type-h4-lh); }
+.demo__schritt-text { grid-column: 2; color: var(--text-leise); }
+.demo__einwand { margin-top: 32px; font-weight: 500; }
+.demo__weitere { display: grid; gap: 4px; margin-top: 12px; color: var(--text-leise); }
+.demo__weitere a { color: var(--brand-white); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+.demo__wahl {
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px;
+  padding: 54px 20px 24px;
+  color: var(--brand-white);
+}
+
+.demo__wahl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-width: 55px 86px 16px 16px;
+  border-image: url("../assets/card-form-mobil.svg") 55 86 16 16 fill;
+}
+
+/* Im Reiter: Stufe der Anfrage, wo bei der Karte der Pfeil sitzt */
+.demo__stufe {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--brand-primary-1);
+  font-weight: 600;
+  font-size: var(--type-small-size);
+}
+
+.wahl { min-width: 0; margin: 0; padding: 0; border: 0; }
+.wahl + .wahl { margin-top: 24px; }
+.wahl__frage { padding: 0; font-weight: 500; font-size: var(--type-body-l-size); line-height: var(--type-h4-lh); }
+.wahl__optionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.wahl__option { position: relative; display: block; }
+
+/* Das Optionsfeld liegt unsichtbar über der Pille: Klick, Tastatur und Screenreader bleiben nativ */
+.wahl__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.wahl__option span {
+  display: block;
+  padding: 7px 15px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  line-height: 24px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wahl__option input:hover + span { background: rgb(255 255 255 / 0.12); }
+.wahl__option input:checked + span { border-color: var(--brand-primary-2); background: var(--brand-primary-2); color: var(--brand-primary-1); }
+.wahl__option input:focus-visible + span { outline: 3px solid var(--fokus-aussen); outline-offset: 2px; box-shadow: 0 0 0 2px var(--fokus-innen); }
+
+.demo__absenden { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 32px; }
+.demo__absenden .knopf { flex: none; }
+.demo__hinweis { font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.demo__rueckmeldung { margin-top: 16px; font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.demo__rueckmeldung:empty { display: none; }
+
+@media (forced-colors: active) {
+  .wahl__option input:checked + span { outline: 3px solid Highlight; }
+}
+
+/* Footer: tiefster Ton. Im Farbfluss läuft der Seitengrund oben weich hinein. */
+.fuss {
+  --text-leise: color-mix(in srgb, var(--brand-white) 80%, var(--surface-tief-4));
+  padding: 64px 0 32px;
+  background: var(--surface-tief-4);
+  color: var(--brand-white);
+}
+
+.farbfluss.fluss-an .fuss { background: linear-gradient(to bottom, transparent, var(--surface-tief-4) 160px); }
+.fuss a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.fuss__oben { display: grid; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgb(255 255 255 / 0.18); }
+.fuss__logo { display: inline-block; }
+.fuss__logo img { width: 150px; height: auto; }
+.fuss__satz { max-width: 480px; margin-top: 16px; color: var(--text-leise); }
+
+.fuss__titel,
+.fuss__newsletter-titel { color: var(--brand-secondary-3); font-weight: 600; font-size: 16px; line-height: 24px; }
+
+.fuss__newsletter-text { margin-top: 4px; color: var(--text-leise); }
+.fuss__label { display: block; margin-top: 16px; font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.fuss__eingabe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+.fuss__eingabe input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--brand-white);
+  color: var(--brand-primary-1);
+  font: inherit;
+}
+
+.fuss__klein { margin-top: 8px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.fuss__klein a { text-decoration: underline; text-underline-offset: 3px; }
+.fuss__klein:empty { display: none; }
+
+.fuss__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--grid-gutter);
+  padding: 40px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.fuss__spalte ul { display: grid; gap: 8px; margin-top: 12px; }
+.fuss__spalte a { color: var(--text-leise); }
+.fuss__spalte a:hover { color: var(--brand-white); }
+
+.fuss__unten { display: flex; flex-wrap: wrap; gap: 16px 32px; padding-top: 24px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.fuss__links,
+.fuss__laender { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.fuss__links button { font-size: inherit; line-height: inherit; }
+.fuss__links button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fuss__laender [aria-current] { color: var(--brand-white); font-weight: 500; }
+
+@media (min-width: 1280px) {
+  .loesungen { padding: 16px 0 120px; }
+
+  .loesungen__kopf {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    column-gap: var(--grid-gutter);
+  }
+
+  .loesungen__kopf .h2 { grid-column: 1 / 7; }
+  .loesungen__lead { grid-column: 8 / -1; margin-top: 0; }
+  .loesungen__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gutter); margin-top: 48px; }
+
+  .zahlen { padding-top: 102px; }
+  .zahlen__lead { margin-top: 8px; }
+  .zahlen__reihe { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; padding-top: 32px; }
+  .zahl + .zahl { padding-left: var(--grid-gutter); border-left: 1px solid rgb(255 255 255 / 0.18); }
+  .zahl__wert { font-size: 64px; line-height: 72px; }
+
+  .tief.stimmen { padding-bottom: 120px; }
+  .stimmen__mehr { margin-top: 48px; }
+
+  .aktuell { padding: 120px 0; }
+  .aktuell__lead { margin-top: 8px; }
+  .aktuell__karten { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gutter); margin-top: 48px; }
+  .aktuell__karten .karte { min-height: 240px; }
+  .aktuell__mehr { margin-top: 48px; }
+
+  .fragen { padding: 120px 0; }
+
+  .fragen__raster {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--grid-gutter);
+  }
+
+  .fragen__kopf { grid-column: 1 / 6; }
+  .fragen__lead { margin-top: 8px; }
+  .fragen__unterlage { margin-top: 48px; }
+  .fragen__liste { grid-column: 7 / -1; margin-top: 0; }
+  .frage__kopf { padding: 24px 0; }
+  .frage__antwort { padding-bottom: 28px; }
+
+  .demo { padding: 120px 0 140px; }
+
+  .demo__raster {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--grid-gutter);
+  }
+
+  .demo__text { grid-column: 1 / 6; }
+  .demo__lead { margin-top: 8px; }
+  .demo__wahl { grid-column: 7 / -1; margin-top: 0; padding: 72px 48px 48px; }
+  .demo__wahl::before { border-image-source: url("../assets/card-form.svg"); }
+  .demo__absenden { flex-direction: row; align-items: center; gap: var(--grid-gutter); }
+
+  .fuss { padding: 120px 0 40px; }
+
+  .fuss__oben {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    padding-bottom: 64px;
+  }
+
+  .fuss__marke { grid-column: 1 / 6; }
+  .fuss__logo img { width: 225px; }
+  .fuss__newsletter { grid-column: 7 / -1; }
+  .fuss__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 56px 0; }
+  .fuss__unten { justify-content: space-between; }
+}
+
+/* Fragen: Kopf bleibt beim Lesen stehen, wenn das Fenster hoch genug ist */
+@media (min-width: 1280px) and (min-height: 820px) {
+  .fragen__kopf { position: sticky; top: 48px; }
 }
 
 /* ---------- Knopf-Zustände: Scan mit Tonwertumkehr ----------

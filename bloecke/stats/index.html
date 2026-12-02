@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zahlenreihe · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=f13d8cec">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ba4638c2">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js?v=14df48ea" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=b36fe308" defer></script>
+</head>
+<body>
+<main>
+<section class="zahlen tief tief--5" aria-labelledby="zahlen-titel">
+  <div class="container">
+    <h2 class="h2" id="zahlen-titel">Wo medavis heute im Einsatz ist</h2>
+    <!-- Dieser Satz beschreibt medavis für Suchmaschinen und KI-Antworten. Er steht gleichlautend im Footer (Organization-Schema) und auf der Seite Unternehmen. -->
+    <p class="lead zahlen__lead">medavis entwickelt seit mehr als 25 Jahren Software für die Radiologie: RIS, PACS, Teleradiologie und Portale für Kliniken, radiologische Praxen, Praxisverbünde und MVZ.</p>
+
+    <!-- Eine Zahl je Einrichtungstyp, jeweils mit Stand und Quelle. Werte liefert medavis. -->
+    <ul class="zahlen__reihe">
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">Kliniken</span></li>
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">radiologische Praxen</span></li>
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">Standorte in Praxisverbünden</span></li>
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">MVZ mit Radiologie</span></li>
+    </ul>
+    <p class="zahlen__quelle">Kundenzahlen von medavis, Stand [Monat Jahr]</p>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Zahlenreihe</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/stats/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

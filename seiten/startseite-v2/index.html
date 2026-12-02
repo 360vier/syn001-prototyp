@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=e3ffc47a">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=f13d8cec">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ba4638c2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=14df48ea" defer></script>
-  <script src="../../gemeinsam/js/prototyp.js?v=4037f47c" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=b36fe308" defer></script>
 </head>
 <body class="farbfluss">
 <header class="kopf">
@@ -162,17 +162,75 @@
     <div class="ris__text">
       <h2 class="h2" id="portfolio-titel">Jede Übergabe zwischen zwei Systemen kostet Zeit</h2>
       <p>Kommen RIS und PACS von verschiedenen Anbietern, gleicht Ihr Team Daten ab und erfasst manches doppelt. medavis deckt die ganze Strecke ab, mit einem Ansprechpartner für alle vier Produkte.</p>
+      <!-- Hauptprodukte zuerst, je mit Link auf ihre Lösungsseite; die übrigen Lösungen folgen als Kacheln im nächsten Abschnitt -->
       <ul class="portfolio">
-        <li><span class="portfolio__name">medavis RIS</span> <span class="portfolio__text">steuert Termine, Abläufe und Befunde</span></li>
-        <li><span class="portfolio__name">image4med</span> <span class="portfolio__text">speichert die Bilder und zeigt sie im Browser</span></li>
-        <li><span class="portfolio__name">radiance365</span> <span class="portfolio__text">verbindet Standorte und Teleradiologie</span></li>
-        <li><span class="portfolio__name">portal4med</span> <span class="portfolio__text">bringt Bilder und Befunde zu den Zuweisern</span></li>
+        <li><a href="#"><span class="portfolio__name">medavis RIS</span> <span class="portfolio__text">steuert Termine, Abläufe und Befunde</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">image4med</span> <span class="portfolio__text">speichert die Bilder und zeigt sie im Browser</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">radiance365</span> <span class="portfolio__text">verbindet Standorte und Teleradiologie</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">portal4med</span> <span class="portfolio__text">bringt Bilder und Befunde zu den Zuweisern</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
       </ul>
       <a class="scan-knopf knopf knopf--hell" href="#">
         <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
         Lösungen im Überblick
       </a>
     </div>
+  </div>
+</section>
+
+<!-- Block: Kachelraster (medavis/tile-grid) · loesungen -->
+<section class="loesungen tief tief--2" aria-labelledby="loesungen-titel">
+  <div class="container">
+    <div class="loesungen__kopf">
+      <h2 class="h2" id="loesungen-titel">Jedes Modul lässt sich auch einzeln einsetzen</h2>
+      <p class="lead loesungen__lead">Sie können mit einem Modul beginnen und später ergänzen. Über offene Schnittstellen arbeitet es mit den Systemen zusammen, die Sie schon nutzen.</p>
+    </div>
+
+    <!-- Die vier Hauptprodukte stehen mit Namen im Abschnitt davor. Hier die übrigen Lösungen aus der Hauptnavigation.
+         Produktnamen fehlen, wo es keinen eigenen gibt oder er noch nicht bestätigt ist. -->
+    <ul class="loesungen__karten">
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Online-Terminbuchung</h3>
+          <p class="karte__text">Patienten buchen selbst, mit Erinnerung und Warteliste. Am Empfang klingelt das Telefon seltener.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Digitale Patientenaufklärung</h3>
+          <p class="karte__text">Den Aufklärungsbogen füllen Patienten vorab aus. Unterschrieben wird direkt im Vorgang.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Patientenportal</h3>
+          <p class="karte__text">Bilder und Befunde zum Abruf für Ihre Patienten, ohne CD und Papierausdruck.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">CD-Import</h3>
+          <p class="karte__text">Fremdaufnahmen von CD und DVD werden eingelesen und im PACS dem richtigen Patienten zugeordnet.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Telematikinfrastruktur</h3>
+          <p class="karte__text">Anbindung an die TI mit ePA und eAU, direkt aus dem RIS heraus.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Controlling und Auswertung</h3>
+          <p class="karte__text">Kennzahlen zu Auslastung und Leistungen, für alle Standorte aus einer Datenbank.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -296,6 +354,24 @@
   </div>
 </section>
 
+<!-- Block: Zahlenreihe (medavis/stats) · referenzen -->
+<section class="zahlen tief tief--5" aria-labelledby="zahlen-titel">
+  <div class="container">
+    <h2 class="h2" id="zahlen-titel">Wo medavis heute im Einsatz ist</h2>
+    <!-- Dieser Satz beschreibt medavis für Suchmaschinen und KI-Antworten. Er steht gleichlautend im Footer (Organization-Schema) und auf der Seite Unternehmen. -->
+    <p class="lead zahlen__lead">medavis entwickelt seit mehr als 25 Jahren Software für die Radiologie: RIS, PACS, Teleradiologie und Portale für Kliniken, radiologische Praxen, Praxisverbünde und MVZ.</p>
+
+    <!-- Eine Zahl je Einrichtungstyp, jeweils mit Stand und Quelle. Werte liefert medavis. -->
+    <ul class="zahlen__reihe">
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">Kliniken</span></li>
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">radiologische Praxen</span></li>
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">Standorte in Praxisverbünden</span></li>
+      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">MVZ mit Radiologie</span></li>
+    </ul>
+    <p class="zahlen__quelle">Kundenzahlen von medavis, Stand [Monat Jahr]</p>
+  </div>
+</section>
+
 <!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · betrieb -->
 <section class="stimmen tief tief--5" aria-labelledby="betrieb-titel">
   <div class="container">
@@ -394,9 +470,305 @@
         </button>
       </div>
     </div>
+
+    <a class="scan-knopf knopf knopf--hell stimmen__mehr" href="#">
+      <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+      Alle Customer Stories
+    </a>
+  </div>
+</section>
+
+<!-- Block: Ausgewählte Beiträge (medavis/featured-posts) · aktuell -->
+<section class="aktuell tief tief--1" aria-labelledby="aktuell-titel">
+  <div class="container">
+    <h2 class="h2" id="aktuell-titel">Was in der Radiologie-IT gerade ansteht</h2>
+    <p class="lead aktuell__lead">Ausgewählt für die nächsten Wochen: wo Sie uns treffen und welche Frist bald abläuft.</p>
+
+    <!-- Von Hand gewählt, keine News-Liste: nächste Messe, nächstes Webinar, eine Vorgabe mit Frist.
+         Jede Karte führt zu einer Handlung (Termin, Anmeldung, Überblick). Inhalte mit medavis abstimmen. -->
+    <ul class="aktuell__karten">
+      <li>
+        <a class="karte" href="#">
+          <p class="karte__art">Messe · [Datum]</p>
+          <h3 class="karte__titel">[Messe] in [Ort], Stand [Nr.]</h3>
+          <p class="karte__text">Mit festem Termin zeigen wir Ihnen RIS, PACS und Teleradiologie an Beispielen aus Ihrer Einrichtung.</p>
+          <span class="karte__aktion">Termin am Stand vereinbaren</span>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <p class="karte__art">Webinar · [Datum]</p>
+          <h3 class="karte__titel">RIS-Wechsel ohne Stillstand</h3>
+          <p class="karte__text">Wie Datenübernahme und Umstellung bei laufendem Betrieb ablaufen. Danach ist Zeit für Ihre Fragen. [Thema mit medavis abstimmen]</p>
+          <span class="karte__aktion">Zum Webinar anmelden</span>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <p class="karte__art">Gesetzliche Vorgaben · Stand [Monat Jahr]</p>
+          <h3 class="karte__titel">ePA in der Radiologie: was jetzt gilt</h3>
+          <p class="karte__text">Welche Pflichten bis wann gelten und wie medavis sie im RIS umsetzt. [Inhalt mit medavis prüfen]</p>
+          <span class="karte__aktion">Zum Überblick</span>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+    </ul>
+
+    <a class="scan-knopf knopf knopf--hell aktuell__mehr" href="#">
+      <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+      Alle Termine und Meldungen
+    </a>
+  </div>
+</section>
+
+<!-- Block: Häufige Fragen (medavis/faq) · wechsel -->
+<!-- Häufige Fragen als schema.org-FAQPage in Microdata: Frage = name, Antwort = acceptedAnswer.
+     Die Rolle über jeder Frage zeigt, für wen sie gedacht ist (Geschäftsführung, IT, Radiologie, Anwender). -->
+<section class="fragen tief tief--2" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
+  <div class="container fragen__raster">
+    <div class="fragen__kopf">
+      <h2 class="h2" id="fragen-titel">Was Kliniken und Praxen vor dem Wechsel zu medavis fragen</h2>
+      <p class="lead fragen__lead">Antworten für Geschäftsführung, IT und Radiologie. Was hier offen bleibt, klären wir im Vorab-Gespräch.</p>
+
+      <!-- Zweiter Weg für alle, die noch nicht bei der Demo sind: Unterlage gegen Kontaktdaten -->
+      <a class="karte fragen__unterlage" href="#">
+        <p class="karte__art">Checkliste · PDF</p>
+        <h3 class="karte__titel">Was Sie jeden RIS-Anbieter fragen sollten</h3>
+        <p class="karte__text">Für Ihre Ausschreibung, von der Datenübernahme bis zum Support. [Unterlage mit medavis klären]</p>
+        <span class="karte__aktion">Checkliste anfordern</span>
+        <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+      </a>
+    </div>
+
+    <div class="fragen__liste">
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">IT-Leitung</span>
+          <h3 class="frage__titel" itemprop="name">Wie wird medavis an unser KIS angebunden?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Das medavis RIS tauscht Aufträge, Leistungen und Befunde über HL7 mit dem KIS aus. Bilder laufen über DICOM. [Angebundene KIS-Systeme mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Geschäftsführung</span>
+          <h3 class="frage__titel" itemprop="name">Lässt sich das System bei laufendem Betrieb wechseln?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Ja. Die Umstellung wird in Etappen geplant, im Verbund zum Beispiel Standort für Standort. Team Radiologie Plus hat so zehn Standorte in der Nordostschweiz umgestellt, in drei Go-lives zwischen Juli und November.</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">IT-Leitung</span>
+          <h3 class="frage__titel" itemprop="name">Was passiert mit den Daten aus unserem bisherigen System?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">medavis übernimmt sie in das neue System. Welche Daten in welchem Umfang, legen wir vorab gemeinsam fest. [Umfang der Datenübernahme mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Radiologie</span>
+          <h3 class="frage__titel" itemprop="name">Müssen wir RIS und PACS gleichzeitig tauschen?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Nein. Jedes Produkt läuft auch einzeln, zum Beispiel image4med neben Ihrem vorhandenen RIS. Kommt später ein weiteres medavis-Produkt dazu, braucht es zwischen beiden keine fremde Schnittstelle.</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Geschäftsführung und IT</span>
+          <h3 class="frage__titel" itemprop="name">Läuft medavis bei uns im Haus oder in der Cloud?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Das hängt vom Produkt und von Ihren Vorgaben ab. Der Viewer von image4med läuft im Browser, ohne zusätzliche Software auf den Arbeitsplätzen. [Betriebsmodelle je Produkt und Hosting-Standort mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Anwender</span>
+          <h3 class="frage__titel" itemprop="name">Wie lernt unser Team das neue System?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Vor dem Start schult medavis Ihr Team. Danach helfen die Lernvideos der medavis Academy und ein Support, der Ihre Installation kennt. [Form und Umfang der Schulung mit medavis klären]</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Abschluss mit Demo-Anfrage (medavis/cta) · demo -->
+<!-- Abschluss der Seite und Ziel aller Links „Demo anfragen“ (#demo). Erster Schritt der Demo-Anfrage direkt auf der Seite:
+     Einrichtung und Anlass als Auswahl, ohne Kontaktdaten. Im Theme schickt das Formular die Auswahl per GET an /demo/,
+     dort ist die Fallabfrage vorbelegt und es fehlen nur noch Ausgangssystem und Kontaktdaten. Im Prototyp wird nichts gesendet. -->
+<section class="demo tief tief--3" id="demo" aria-labelledby="demo-titel">
+  <div class="container demo__raster">
+    <div class="demo__text">
+      <h2 class="h2" id="demo-titel">Erst Ihre Abläufe, dann die Demo</h2>
+      <p class="lead demo__lead">Vor der Demo fragen wir nach Ihrer Einrichtung, Ihrem bisherigen System und dem Anlass. In der Demo sehen Sie dann die Fälle, die bei Ihnen täglich vorkommen.</p>
+
+      <ol class="demo__schritte">
+        <li class="demo__schritt">
+          <span class="demo__nr" aria-hidden="true">01</span>
+          <h3 class="demo__schritt-titel">Lage schildern</h3>
+          <p class="demo__schritt-text">Einrichtung, bisheriges System und Anlass, dazu Ihre Kontaktdaten.</p>
+        </li>
+        <li class="demo__schritt">
+          <span class="demo__nr" aria-hidden="true">02</span>
+          <h3 class="demo__schritt-titel">Vorab-Gespräch</h3>
+          <p class="demo__schritt-text">Wir klären Geräte, Schnittstellen und Abläufe und stimmen mit Ihnen ab, was die Demo zeigen soll.</p>
+        </li>
+        <li class="demo__schritt">
+          <span class="demo__nr" aria-hidden="true">03</span>
+          <h3 class="demo__schritt-titel">Demo mit Ihren Fällen</h3>
+          <p class="demo__schritt-text">Online oder bei Ihnen vor Ort, mit den Abläufen, die Ihr Team jeden Tag erlebt.</p>
+        </li>
+      </ol>
+
+      <p class="demo__einwand">Die Demo ist unverbindlich. Danach entscheiden Sie, ob und wie es weitergeht.</p>
+      <ul class="demo__weitere">
+        <li>Lieber direkt sprechen? <a href="#">[Telefonnummer Vertrieb]</a></li>
+        <li>Schon medavis-Kunde? <a href="#">Zum Support</a></li>
+      </ul>
+    </div>
+
+    <form class="demo__wahl" action="#demo" method="get" data-ziel="/demo/" data-prototyp="Im Prototyp wird nichts gesendet. Auf der Website geht es hier mit Ihrer Auswahl zum Demo-Formular.">
+      <p class="demo__stufe"><span aria-hidden="true">1/2</span><span class="unsichtbar">Schritt 1 von 2</span></p>
+      <fieldset class="wahl">
+        <legend class="wahl__frage">Ihre Einrichtung</legend>
+        <div class="wahl__optionen">
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="klinik"><span>Klinik</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="praxis"><span>Radiologische Praxis</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="verbund"><span>Praxisverbund</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="mvz"><span>MVZ</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="wahl">
+        <legend class="wahl__frage">Ihr Anlass</legend>
+        <div class="wahl__optionen">
+            <label class="wahl__option"><input type="radio" name="anlass" value="supportende"><span>Altes System läuft aus</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="standorte"><span>Mehrere Standorte</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="bild-befund"><span>Bild und Befund zusammenführen</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="entlastung"><span>Entlastung am Empfang</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="vorgaben"><span>Neue Vorgaben</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="anderes"><span>Etwas anderes</span></label>
+        </div>
+      </fieldset>
+      <div class="demo__absenden">
+        <button class="scan-knopf knopf knopf--gruen" type="submit">
+          <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+          Demo anfragen
+        </button>
+        <p class="demo__hinweis">Im zweiten Schritt fehlen nur noch Ihr bisheriges System und Ihre Kontaktdaten.</p>
+      </div>
+      <p class="demo__rueckmeldung" data-rueckmeldung role="status"></p>
+    </form>
   </div>
 </section>
 </main>
+<!-- Footer: Kurzbeschreibung von medavis als schema.org-Organization (derselbe Satz wie in der Zahlenreihe und auf der Seite Unternehmen),
+     Newsletter, Seitenübersicht nach Sitemap, Rechtliches und Länderwahl. Kein Hinweis für Patienten (Abstimmung 02.12.). -->
+<footer class="fuss" itemscope itemtype="https://schema.org/Organization">
+  <meta itemprop="name" content="medavis GmbH">
+  <link itemprop="url" href="https://www.medavis.com/">
+  <div class="container">
+    <div class="fuss__oben">
+      <div class="fuss__marke">
+        <a class="fuss__logo" href="#"><img src="../../gemeinsam/assets/logo-medavis.svg" alt="medavis, zur Startseite" width="225" height="46"></a>
+        <p class="fuss__satz" itemprop="description">medavis entwickelt seit mehr als 25 Jahren Software für die Radiologie: RIS, PACS, Teleradiologie und Portale für Kliniken, radiologische Praxen, Praxisverbünde und MVZ.</p>
+      </div>
+
+      <form class="fuss__newsletter" action="#" method="post" data-prototyp="Im Prototyp wird nichts gesendet.">
+        <h2 class="fuss__newsletter-titel">Newsletter</h2>
+        <p class="fuss__newsletter-text">Neues zu RIS, PACS und gesetzlichen Vorgaben, [Rhythmus]. Abmelden können Sie sich jederzeit.</p>
+        <label class="fuss__label" for="newsletter-mail">E-Mail-Adresse</label>
+        <div class="fuss__eingabe">
+          <input id="newsletter-mail" name="email" type="email" autocomplete="email" required>
+          <button class="scan-knopf knopf knopf--gruen" type="submit">
+            <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+            Anmelden
+          </button>
+        </div>
+        <p class="fuss__klein">Mit der Anmeldung stimmen Sie dem Versand zu. Details in der <a href="#">Datenschutzerklärung</a>.</p>
+        <p class="fuss__klein" data-rueckmeldung role="status"></p>
+      </form>
+    </div>
+
+    <nav class="fuss__nav" aria-label="Seitenübersicht">
+      <div class="fuss__spalte">
+        <h2 class="fuss__titel">Einrichtungen</h2>
+        <ul>
+          <li><a href="#">Kliniken</a></li>
+          <li><a href="#">Radiologische Praxen</a></li>
+          <li><a href="#">Praxisverbünde und Ketten</a></li>
+          <li><a href="#">MVZ mit Radiologie</a></li>
+        </ul>
+      </div>
+      <div class="fuss__spalte">
+        <h2 class="fuss__titel">Lösungen</h2>
+        <ul>
+          <li><a href="#">Radiologie-Informationssystem</a></li>
+          <li><a href="#">PACS und Viewer</a></li>
+          <li><a href="#">Teleradiologie</a></li>
+          <li><a href="#">Zuweiserportal</a></li>
+          <li><a href="#">Patientenportal</a></li>
+          <li><a href="#">Online-Terminbuchung</a></li>
+          <li><a href="#">Digitale Patientenaufklärung</a></li>
+          <li><a href="#">CD-Import</a></li>
+          <li><a href="#">Telematikinfrastruktur</a></li>
+        </ul>
+      </div>
+      <div class="fuss__spalte">
+        <h2 class="fuss__titel">Wissen und Aktuelles</h2>
+        <ul>
+          <li><a href="#">Customer Stories</a></li>
+          <li><a href="#">Events und Webinare</a></li>
+          <li><a href="#">Fachartikel</a></li>
+          <li><a href="#">Downloads</a></li>
+          <li><a href="#">Häufige Fragen</a></li>
+          <li><a href="#">Glossar</a></li>
+        </ul>
+      </div>
+      <div class="fuss__spalte">
+        <h2 class="fuss__titel">medavis</h2>
+        <ul>
+          <li><a href="#">Unternehmen</a></li>
+          <li><a href="#">Partner</a></li>
+          <li><a href="#">Zertifikate</a></li>
+          <li><a href="#">Karriere</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="fuss__unten">
+      <p>© 2026 medavis GmbH</p>
+      <ul class="fuss__links">
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Datenschutz</a></li>
+        <li><a href="#">Barrierefreiheit</a></li>
+        <li><button type="button">Cookie-Einstellungen</button></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+      <ul class="fuss__laender" aria-label="Land und Sprache">
+        <li><a href="#" aria-current="page">Deutschland</a></li>
+        <li><a href="#">Schweiz</a></li>
+        <li><a href="#" lang="en">International</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
 <nav class="pt-leiste" aria-label="Prototyp">
   <a href="../../">← Übersicht</a>
   <span class="pt-leiste__titel">Seite: Startseite, Version 2</span>

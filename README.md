@@ -138,6 +138,19 @@ Antwort auf den Jour fixe vom 02.12.: medavis als Komplettanbieter, nicht nur RI
 - **H1 mit längeren Zeilen:** `hero__titel--breit` nimmt auf Desktop `hero-silhouette-breit.svg` (oben 58 px, unten 96 px breiter als die Figma-Form). Mobil rückt sie die Pillen nach ihrer Breite ein und verkleinert die Schrift unter 360 px, damit die mittlere Zeile passt.
 - **Bilder:** Das Röntgenfilm-Motiv im Kartenraster ist durch ein Standbild aus der Hero-Schleife ersetzt (`steuerraum-foto.jpg`, Steuerraum mit Monitoren). Die Bildform im Portfolio-Abschnitt ist türkis statt grün (`ris-form-tief*.svg`).
 
+### Startseite, Version 2: Von den Einstiegen bis zum Abschluss
+
+Die Abschnitte nach der Konzeptkarte der Startseite: Positionierung, Einstieg über Einrichtung und über Lösung, Referenzen und Zahlen, ausgewählte Anlässe, am Ende die Demo-Anfrage. Neu gegenüber der Konzeptkarte sind die häufigen Fragen. Alle neuen Teile nutzen vorhandene Bausteine (Karte mit Reiterform, Nummern-Pille, Trennlinien, Knöpfe mit Scan) und laufen im Farbfluss mit.
+
+- **Reihenfolge:** Hero · Einrichtungen · Portfolio · Lösungs-Kacheln · Wechselanlässe · Ein Vorgang · Zahlen · Kundenstimmen · Aktuelles · Häufige Fragen · Demo-Abschluss · Footer. Die Töne laufen 1 · 2 · 2 · 3 · 4 · 5 · 5 · 1 · 2 · 3, der Footer liegt auf `--surface-tief-4`.
+- **Einstieg über die Lösung:** Die vier Hauptprodukte im Portfolio sind Links auf ihre Lösungsseiten. Die übrigen sechs Lösungen der Hauptnavigation folgen im selben Ton als Kacheln (`tile-grid/loesungen`, Komponente Karte).
+- **Zahlen:** eine je Einrichtungstyp, mit Quelle und Stand (`stats/referenzen`). Die Einleitung ist der Satz, der medavis beschreibt; er steht gleichlautend im Footer als `description` des Organization-Schemas.
+- **Aktuelles:** drei von Hand gewählte Anlässe, keine News-Liste (`featured-posts/aktuell`). Jede Karte führt zu einer Handlung: Termin am Stand, Anmeldung zum Webinar, Überblick zur Vorgabe. Karten können über dem Titel eine Zeile mit Art und Datum tragen (`karte__art`) und unten eine Handlung (`karte__aktion`).
+- **Häufige Fragen:** `faq/wechsel`, je Frage ein `<details>` mit der Rolle darüber (Geschäftsführung, IT-Leitung, Radiologie, Anwender), als schema.org-`FAQPage` in Microdata. Links daneben eine Unterlage zum Anfordern für alle, die noch nicht bei der Demo sind. Auf Desktop bleibt die linke Spalte beim Lesen stehen, wenn das Fenster mindestens 820 px hoch ist.
+- **Demo-Abschluss:** `cta/demo` mit `id="demo"`, Ziel aller Links „Demo anfragen“ auf der Seite. Links Ablauf in drei Schritten, ein Satz gegen Bedenken, Telefon und Support für Bestandskunden. Rechts der erste Schritt der Anfrage in der Reiterform der Karte, im Reiter die Stufe „1/2“: Einrichtung und Anlass als Pillen (Optionsfelder, per Tastatur bedienbar). Im Theme schickt das Formular die Auswahl per GET an `/demo/`, dort ist die Fallabfrage vorbelegt. Im Prototyp sendet es nichts und zeigt stattdessen die Zieladresse an.
+- **Footer:** Template-Teil `footer` mit `"ort": "unten"` in `inhalt.json`; `erzeugen.py` setzt solche Teile hinter `<main>`. Inhalt: Kurzbeschreibung mit Organization-Schema, Newsletter, Seitenübersicht nach Sitemap, Rechtliches, Länderwahl. Kein Hinweis für Patienten (abgestimmt am 02.12.). Im Farbfluss läuft der Seitengrund oben weich in den Footer.
+- **Formulare im Prototyp:** `data-prototyp` an einem Formular verhindert das Senden und zeigt den Hinweis aus dem Attribut im Element mit `data-rueckmeldung` (`prototyp.js`).
+
 ## Offen
 
 - Hero-Video und weiteres Stock-Material sind Vorschauen mit Wasserzeichen. Vor dem Livegang der echten Website lizenzieren und mit denselben Werten neu schneiden.
@@ -148,4 +161,5 @@ Antwort auf den Jour fixe vom 02.12.: medavis als Komplettanbieter, nicht nur RI
 - Das Menü-Panel ist nicht gestaltet; es gibt eine schlichte Liste der Navigationspunkte.
 - Version 2: Die Schritttexte 2–7 im Abschnitt „Ein Vorgang“ und die Kurzbeschreibungen der vier Produkte sind Vorschläge aus dem bekannten Leistungsumfang, mit medavis abzustimmen.
 - Version 2: Die zweite Kundenstimme spricht von einer „Operation am offenen Herzen“. Als Zitat bleibt sie wörtlich; mit medavis klären, ob ein Bild aus der Chirurgie auf die Startseite gehört.
+- Version 2, neue Abschnitte: Kundenzahlen je Einrichtungstyp, Messe mit Datum und Stand, Webinar-Thema und -Datum, Stand zur ePA, die Checkliste zum Anfordern, Telefonnummer des Vertriebs, Rhythmus des Newsletters, angebundene KIS, Umfang der Datenübernahme, Betriebsmodelle und Schulung stehen als Platzhalter in eckigen Klammern. Die Kurztexte der sechs Lösungs-Kacheln sind Vorschläge aus der Sitemap, mit medavis abzustimmen.
 - Bildwelt nach dem Jour fixe vom 02.12.: Die Hero-Schleife enthält noch Einstellungen mit Stethoskop und mit Filmen am Leuchtkasten, das Platzhalterporträt der Kundenstimmen ebenfalls ein Stethoskop. Ersetzen, sobald der Bildfundus von medavis da ist.

@@ -154,10 +154,14 @@ def eintrag_von(art, eid):
 
 def seite(eintrag):
     basis = "../../"
-    vorne = ""
+    # Template-Teile stehen vor <main>, mit "ort": "unten" danach (Footer)
+    vorne = hinten = ""
     for tid in eintrag.get("template-teile", []):
-        eintrag_von("template-teile", tid)
-        vorne += teil(f"template-teile/{tid}", basis)
+        stueck = teil(f"template-teile/{tid}", basis)
+        if eintrag_von("template-teile", tid).get("ort") == "unten":
+            hinten += stueck
+        else:
+            vorne += stueck
     haupt = ""
     for ref in eintrag["bloecke"]:
         bid, _, iid = ref.partition("/")
@@ -167,14 +171,15 @@ def seite(eintrag):
         haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + teil(f"bloecke/{ref}", basis)
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
     return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", "")) + vorne + f"<main>{haupt}</main>\n"
-            + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
+            + hinten + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
 def blockseite(art, eintrag):
     """Blöcke und Template-Teile: der Baustein allein, ohne Prototyp-Kopf. Ein Block zeigt alle seine Instanzen."""
     basis = "../../"
     if art == "template-teile":
-        rumpf = teil(f"template-teile/{eintrag['id']}", basis) + "<main></main>\n"
+        stueck = teil(f"template-teile/{eintrag['id']}", basis)
+        rumpf = "<main></main>\n" + stueck if eintrag.get("ort") == "unten" else stueck + "<main></main>\n"
     else:
         instanzen = eintrag.get("instanzen") or []
         if not instanzen:

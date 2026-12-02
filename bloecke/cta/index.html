@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Abschluss mit Demo-Anfrage · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=f13d8cec">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ba4638c2">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js?v=14df48ea" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=b36fe308" defer></script>
+</head>
+<body>
+<main>
+<!-- Abschluss der Seite und Ziel aller Links „Demo anfragen“ (#demo). Erster Schritt der Demo-Anfrage direkt auf der Seite:
+     Einrichtung und Anlass als Auswahl, ohne Kontaktdaten. Im Theme schickt das Formular die Auswahl per GET an /demo/,
+     dort ist die Fallabfrage vorbelegt und es fehlen nur noch Ausgangssystem und Kontaktdaten. Im Prototyp wird nichts gesendet. -->
+<section class="demo tief tief--3" id="demo" aria-labelledby="demo-titel">
+  <div class="container demo__raster">
+    <div class="demo__text">
+      <h2 class="h2" id="demo-titel">Erst Ihre Abläufe, dann die Demo</h2>
+      <p class="lead demo__lead">Vor der Demo fragen wir nach Ihrer Einrichtung, Ihrem bisherigen System und dem Anlass. In der Demo sehen Sie dann die Fälle, die bei Ihnen täglich vorkommen.</p>
+
+      <ol class="demo__schritte">
+        <li class="demo__schritt">
+          <span class="demo__nr" aria-hidden="true">01</span>
+          <h3 class="demo__schritt-titel">Lage schildern</h3>
+          <p class="demo__schritt-text">Einrichtung, bisheriges System und Anlass, dazu Ihre Kontaktdaten.</p>
+        </li>
+        <li class="demo__schritt">
+          <span class="demo__nr" aria-hidden="true">02</span>
+          <h3 class="demo__schritt-titel">Vorab-Gespräch</h3>
+          <p class="demo__schritt-text">Wir klären Geräte, Schnittstellen und Abläufe und stimmen mit Ihnen ab, was die Demo zeigen soll.</p>
+        </li>
+        <li class="demo__schritt">
+          <span class="demo__nr" aria-hidden="true">03</span>
+          <h3 class="demo__schritt-titel">Demo mit Ihren Fällen</h3>
+          <p class="demo__schritt-text">Online oder bei Ihnen vor Ort, mit den Abläufen, die Ihr Team jeden Tag erlebt.</p>
+        </li>
+      </ol>
+
+      <p class="demo__einwand">Die Demo ist unverbindlich. Danach entscheiden Sie, ob und wie es weitergeht.</p>
+      <ul class="demo__weitere">
+        <li>Lieber direkt sprechen? <a href="#">[Telefonnummer Vertrieb]</a></li>
+        <li>Schon medavis-Kunde? <a href="#">Zum Support</a></li>
+      </ul>
+    </div>
+
+    <form class="demo__wahl" action="#demo" method="get" data-ziel="/demo/" data-prototyp="Im Prototyp wird nichts gesendet. Auf der Website geht es hier mit Ihrer Auswahl zum Demo-Formular.">
+      <p class="demo__stufe"><span aria-hidden="true">1/2</span><span class="unsichtbar">Schritt 1 von 2</span></p>
+      <fieldset class="wahl">
+        <legend class="wahl__frage">Ihre Einrichtung</legend>
+        <div class="wahl__optionen">
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="klinik"><span>Klinik</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="praxis"><span>Radiologische Praxis</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="verbund"><span>Praxisverbund</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="mvz"><span>MVZ</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="wahl">
+        <legend class="wahl__frage">Ihr Anlass</legend>
+        <div class="wahl__optionen">
+            <label class="wahl__option"><input type="radio" name="anlass" value="supportende"><span>Altes System läuft aus</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="standorte"><span>Mehrere Standorte</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="bild-befund"><span>Bild und Befund zusammenführen</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="entlastung"><span>Entlastung am Empfang</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="vorgaben"><span>Neue Vorgaben</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="anderes"><span>Etwas anderes</span></label>
+        </div>
+      </fieldset>
+      <div class="demo__absenden">
+        <button class="scan-knopf knopf knopf--gruen" type="submit">
+          <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+          Demo anfragen
+        </button>
+        <p class="demo__hinweis">Im zweiten Schritt fehlen nur noch Ihr bisheriges System und Ihre Kontaktdaten.</p>
+      </div>
+      <p class="demo__rueckmeldung" data-rueckmeldung role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Abschluss mit Demo-Anfrage</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/cta/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

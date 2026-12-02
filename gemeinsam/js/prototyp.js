@@ -23,6 +23,23 @@ document.querySelectorAll("[data-pt-scan]").forEach((knopf) => {
   knopf.addEventListener("click", () => window.scanWiederholen());
 });
 
+// ---------- Formulare ----------
+// Formulare mit data-prototyp senden nichts. Sie zeigen den Hinweis aus data-prototyp in ihrer Rückmeldung,
+// bei einer Auswahl (GET) dazu die Adresse, die die Website daraus bilden würde (data-ziel).
+document.querySelectorAll("form[data-prototyp]").forEach((formular) => {
+  formular.addEventListener("submit", (ereignis) => {
+    ereignis.preventDefault();
+    const rueckmeldung = formular.querySelector("[data-rueckmeldung]");
+    if (!rueckmeldung) return;
+    let hinweis = formular.dataset.prototyp;
+    if (formular.dataset.ziel) {
+      const auswahl = new URLSearchParams(new FormData(formular)).toString();
+      hinweis += ` Ziel: ${formular.dataset.ziel}${auswahl ? `?${auswahl}` : ""}`;
+    }
+    rueckmeldung.textContent = hinweis;
+  });
+});
+
 // ---------- SEO/GEO-Ebene ----------
 // Schalter in der Leiste: macht sichtbar, was Suchmaschinen und KI-Assistenten lesen, auf der Seite aber
 // nicht zu sehen ist: strukturierte Daten (schema.org-Microdata), Überschriften-Ebenen und Alternativtexte.
@@ -41,10 +58,12 @@ if (datenKnopf && (datenItems.length || ueberschriften.length || bilder.length))
     description: "Faktenzeile", keywords: "Suchbegriff", reviewBody: "Zitat", itemReviewed: "Produkt",
     author: "Person", name: "Name", jobTitle: "Funktion", worksFor: "Einrichtung", memberOf: "Verbund",
     address: "Adresse", addressLocality: "Ort", applicationCategory: "Kategorie",
+    mainEntity: "Frage", acceptedAnswer: "Antwort", text: "Text", url: "Adresse im Web",
   };
   const TYPEN = {
     Review: "Bewertung", SoftwareApplication: "Software", Person: "Person", Hospital: "Krankenhaus",
     MedicalOrganization: "Medizinische Einrichtung", MedicalClinic: "Praxis", PostalAddress: "Adresse",
+    FAQPage: "Häufige Fragen", Question: "Frage", Answer: "Antwort", Organization: "Organisation",
   };
 
   const h = (tag, klasse, text) => {
@@ -69,8 +88,10 @@ if (datenKnopf && (datenItems.length || ueberschriften.length || bilder.length))
       const kinder = lies(el);
       return { prop, el, typ: typ(el), kinder, sichtbar: kinder.some((k) => k.sichtbar) };
     }
-    const meta = el.tagName === "META";
-    return { prop, el, wert: meta ? el.content : el.textContent.replace(/\s+/g, " ").trim(), sichtbar: !meta };
+    // meta und link (für Adressen) stehen nicht auf der Seite
+    const meta = el.tagName === "META" || el.tagName === "LINK";
+    const wert = el.tagName === "LINK" ? el.getAttribute("href") : meta ? el.content : el.textContent.replace(/\s+/g, " ").trim();
+    return { prop, el, wert, sichtbar: !meta };
   });
 
   const alsJson = (t, felder) => felder.reduce((o, f) => {
