@@ -82,10 +82,16 @@ def feedback_url(art, eintrag):
     return url
 
 
+def fassung(pfad):
+    """Prüfsumme als ?v=… an CSS und JS: GitHub Pages lässt Browser 10 Minuten zwischenspeichern,
+    so lädt nach jeder Änderung jeder sofort die neue Datei."""
+    return f"{pfad}?v={hashlib.sha256((WURZEL / pfad).read_bytes()).hexdigest()[:8]}"
+
+
 def kopf(titel, basis, body_klasse="", mit_skript=True):
     skripte = (
-        f'  <script src="{basis}gemeinsam/js/seite.js" defer></script>\n'
-        f'  <script src="{basis}gemeinsam/js/prototyp.js" defer></script>\n'
+        f'  <script src="{basis}{fassung("gemeinsam/js/seite.js")}" defer></script>\n'
+        f'  <script src="{basis}{fassung("gemeinsam/js/prototyp.js")}" defer></script>\n'
     ) if mit_skript else ""
     klasse = f' class="{body_klasse}"' if body_klasse else ""
     return (
@@ -98,8 +104,8 @@ def kopf(titel, basis, body_klasse="", mit_skript=True):
         '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">\n'
-        f'  <link rel="stylesheet" href="{basis}gemeinsam/css/stil.css">\n'
-        f'  <link rel="stylesheet" href="{basis}gemeinsam/css/prototyp.css">\n'
+        f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/stil.css")}">\n'
+        f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/prototyp.css")}">\n'
         "  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->\n"
         '  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung");'
         ' if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>\n'

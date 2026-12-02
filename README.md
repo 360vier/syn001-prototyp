@@ -20,7 +20,7 @@ python3 erzeugen.py
 python3 -m http.server 8767
 ```
 
-Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen lassen und die erzeugten Dateien mit committen. Ein Push auf `main` ist nach etwa einer Minute online.
+Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen lassen und die erzeugten Dateien mit committen. Ein Push auf `main` ist nach etwa einer Minute online. CSS und JS hängen mit einer Prüfsumme (`?v=…`) an den Seiten, damit niemand nach einer Änderung eine zwischengespeicherte alte Fassung sieht.
 
 | Ort | Inhalt | Bearbeiten |
 |---|---|---|
@@ -86,7 +86,7 @@ Fünf Stimmen in `teile/module/kundenstimmen.html`, je eine `<figure class="zita
 
 - **Schrift:** Zitat mobil 20/30 px, Desktop 26/36 px statt der H2-Größe aus Figma, weil echte Stimmen drei- bis viermal so lang sind wie der Platzhalter.
 - **Abstände:** rundum ein Token als Innenabstand (`--zitat-rand`): mobil `--grid-gutter` (24), Desktop `--space-section-s` (48). Auf Desktop beginnt das Zitat diesen Wert unter der Oberkante der Rahmenfläche (`--form-oben`, 48 px laut Figma-Form), Pfeile und rechte Textkante halten ihn zum Rand.
-- **Quelle:** steht immer unten. Auf Desktop mittig auf der Linie der Pfeile; mobil direkt über den Pfeilen, damit Name und Funktion die volle Breite haben.
+- **Quelle:** steht immer unten bündig. Auf Desktop steht ihre letzte Zeile bei jeder Stimme mittig zu den Pfeilen, längere Quellen wachsen nach oben; mobil direkt über den Pfeilen, damit Name und Funktion die volle Breite haben.
 - **Hervorhebung:** `<mark class="zitat__pille">` um die Kernaussage, eine je Stimme. Auf Desktop am Stück, mobil darf sie umbrechen.
 - **Für Suchmaschinen und KI-Antworten (GEO):** Jede Stimme ist ein schema.org-`Review` in Microdata, nicht sichtbar, aber im HTML maschinenlesbar. Faktenzeile → `description`, Suchbegriff → `keywords`, Produkt → `itemReviewed` (`SoftwareApplication`), Zitat → `reviewBody`, Person mit Funktion und Einrichtung → `author` (`Person`, `jobTitle`, `worksFor` als `Hospital`, `MedicalOrganization` oder `MedicalClinic`). Die Kategorie aus der Vorlage (Einrichtung · Rolle · Produkt) steht in `data-kategorie`.
 - **Neue Stimme:** eine `figure` kopieren, `hidden` setzen, alle Felder ersetzen. Prüfen lässt sich das Markup mit dem Schema Markup Validator (validator.schema.org).

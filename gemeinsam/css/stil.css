@@ -960,14 +960,14 @@ mark { background: none; color: inherit; }
   /* Auf Desktop bleibt die Hervorhebung am Stück, mobil darf sie umbrechen */
   .zitat__pille { margin: 0 -4px; padding: 2px 12px; white-space: nowrap; }
 
-  /* Quelle mittig auf der Linie der Pfeile, links bündig mit dem Zitat, rechts Platz für die Pfeile */
+  /* Quelle unten bündig: Ihre letzte Zeile steht bei jeder Stimme mittig zu den Pfeilen,
+     längere Quellen wachsen nach oben. Links bündig mit dem Zitat, rechts Platz für die Pfeile. */
   .zitat__quelle {
     position: absolute;
     left: 384px;
     right: calc(var(--zitat-rand) + 2 * var(--pfeil) + var(--space-module-xs) + var(--grid-gutter));
-    bottom: calc(var(--zitat-rand) + var(--pfeil) / 2);
+    bottom: calc(var(--zitat-rand) + (var(--pfeil) - var(--type-body-lh)) / 2);
     margin: 0;
-    transform: translateY(50%);
   }
 
   .stimmen__steuerung { right: var(--zitat-rand); bottom: var(--zitat-rand); }
