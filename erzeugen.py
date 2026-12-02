@@ -260,6 +260,8 @@ _schutz = set(R.get("schutz_hashes", []))
 _verboten = []
 for name, text in ausgaben.items():
     sichtbar = re.sub(r"<script.*?</script>|<[^>]+>", " ", text, flags=re.S)
+    # Auch Text in Attributen ist öffentlich lesbar (strukturierte Daten, Alternativtexte, Beschriftungen)
+    sichtbar += " " + " ".join(re.findall(r'\b(?:content|alt|aria-label|title)="([^"]*)"', text))
     funde = {w for w in re.findall(r"\w+", sichtbar) if hashlib.sha256(w.lower().encode()).hexdigest() in _schutz}
     funde |= set(re.findall(r"\d+(?:,\d+)?\s*(?:h\b|Std|Stunden|€|EUR|Euro|%|Prozent|PT\b)", sichtbar))
     _verboten += [f"{name}: {f}" for f in sorted(funde)]

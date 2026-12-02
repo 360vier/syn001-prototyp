@@ -829,7 +829,7 @@ mark { background: none; color: inherit; }
   position: relative;
   isolation: isolate;
   margin-top: 24px;
-  padding: 177px 20px 49px;
+  padding: 177px 20px 100px;
   color: var(--brand-white);
 }
 
@@ -844,7 +844,11 @@ mark { background: none; color: inherit; }
   border-image: url("../assets/zitat-form-mobil.svg") 66 24 26 144 fill;
 }
 
-.zitat[hidden] { display: none; }
+/* Alle Stimmen liegen übereinander, die verborgenen nur unsichtbar: Der Rahmen ist so hoch
+   wie die längste Stimme und springt beim Blättern nicht. */
+.stimmen__folien { display: grid; }
+.zitat { grid-area: 1 / 1; }
+.zitat[hidden] { display: block; visibility: hidden; }
 
 .zitat__foto {
   position: absolute;
@@ -866,28 +870,35 @@ mark { background: none; color: inherit; }
   line-height: 96px;
 }
 
+/* Echte Stimmen sind drei- bis viermal so lang wie der Figma-Platzhalter: Zitat in H4-Größe statt H2 */
 .zitat__text {
   font-weight: 500;
-  font-size: var(--type-h2-size);
-  line-height: var(--type-h2-lh);
+  font-size: var(--type-h4-size);
+  line-height: 30px;
   letter-spacing: 0.01em;
+  text-wrap: pretty;
 }
 
+/* Hervorhebung läuft im Satz mit und darf umbrechen; jede Zeile bekommt ihre eigenen runden Enden */
 .zitat__pille {
-  display: block;
-  width: fit-content;
-  margin: 8px 0 0 -12px;
-  padding: 0 12px;
+  margin: 0 -2px;
+  padding: 1px 8px;
   border-radius: var(--radius-full);
   background: var(--brand-secondary-1);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-.zitat__quelle { max-width: calc(100% - 104px); margin-top: 26px; }
+.zitat__quelle { margin-top: 20px; }
+.zitat__name { display: block; font-weight: 500; }
+.zitat__funktion { display: block; }
 
+/* Mobil unter der Quelle, damit Name und Funktion die volle Breite haben */
 .stimmen__steuerung {
   position: absolute;
   right: 20px;
-  bottom: 51px;
+  bottom: 30px;
   display: flex;
   gap: 8px;
 }
@@ -924,22 +935,24 @@ mark { background: none; color: inherit; }
     transform: scaleY(-1);
   }
 
-  .zitat__foto { top: 64px; left: 32px; width: 216px; height: 272px; border-width: 10px; }
-
-  .zitat__marke { top: 84px; right: auto; left: 293px; font-size: 130px; line-height: 168px; }
-
-  /* Zeilenabstand 48 + 8 px wie die drei Zeilen in Figma */
-  .zitat__text { position: absolute; top: 116px; left: 384px; max-width: 700px; line-height: 56px; }
-
-  .zitat__pille {
-    display: inline-block;
-    margin: 0 0 0 4px;
-    padding: 0 20px;
-    border-radius: 24px;
-    line-height: 48px;
+  /* Jede Stimme deckt den ganzen Rahmen ab; Foto und Anführungszeichen stehen wie in Figma,
+     Zitat und Quelle laufen rechts davon untereinander. */
+  .zitat {
+    position: absolute;
+    inset: 0;
+    padding: 60px 72px 0 384px;
   }
 
-  .zitat__quelle { position: absolute; top: 320px; left: 384px; max-width: 520px; margin: 0; }
+  .zitat__foto { top: 64px; left: 32px; width: 216px; height: 272px; border-width: 10px; }
+
+  .zitat__marke { top: 34px; right: auto; left: 293px; font-size: 130px; line-height: 168px; }
+
+  .zitat__text { max-width: 720px; font-size: 26px; line-height: 36px; }
+
+  /* Auf Desktop bleibt die Hervorhebung am Stück, mobil darf sie umbrechen */
+  .zitat__pille { margin: 0 -4px; padding: 2px 12px; white-space: nowrap; }
+
+  .zitat__quelle { max-width: 640px; margin-top: 24px; }
 
   .stimmen__steuerung { top: 309px; right: 48px; bottom: auto; gap: 9px; }
 }

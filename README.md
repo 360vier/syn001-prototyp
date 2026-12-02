@@ -80,6 +80,15 @@ swift werkzeuge/video-ausschnitt.swift QUELLE.mp4 gemeinsam/assets/hero-video-ho
 swift werkzeuge/video-ausschnitt.swift QUELLE.mp4 gemeinsam/assets/hero-video-quer.mp4 1080 720 960 640 1100000 160,100,74,125,164,200,200
 ```
 
+### Kundenstimmen
+
+Fünf Stimmen in `teile/module/kundenstimmen.html`, je eine `<figure class="zitat">`; alle außer der ersten tragen `hidden`. Die Pfeile blättern, die Zählung „1 von 5“ setzt `seite.js`. Alle Stimmen liegen übereinander, verborgene nur unsichtbar: Der Rahmen ist so hoch wie die längste Stimme und springt beim Blättern nicht.
+
+- **Schrift:** Zitat mobil 20/30 px, Desktop 26/36 px statt der H2-Größe aus Figma, weil echte Stimmen drei- bis viermal so lang sind wie der Platzhalter. Auf Desktop bis fünf Zeilen Zitat und drei Zeilen Quelle im Rahmen; mobil stehen die Pfeile unter der Quelle.
+- **Hervorhebung:** `<mark class="zitat__pille">` um die Kernaussage, eine je Stimme. Auf Desktop am Stück, mobil darf sie umbrechen.
+- **Für Suchmaschinen und KI-Antworten (GEO):** Jede Stimme ist ein schema.org-`Review` in Microdata, nicht sichtbar, aber im HTML maschinenlesbar. Faktenzeile → `description`, Suchbegriff → `keywords`, Produkt → `itemReviewed` (`SoftwareApplication`), Zitat → `reviewBody`, Person mit Funktion und Einrichtung → `author` (`Person`, `jobTitle`, `worksFor` als `Hospital`, `MedicalOrganization` oder `MedicalClinic`). Die Kategorie aus der Vorlage (Einrichtung · Rolle · Produkt) steht in `data-kategorie`.
+- **Neue Stimme:** eine `figure` kopieren, `hidden` setzen, alle Felder ersetzen. Prüfen lässt sich das Markup mit dem Schema Markup Validator (validator.schema.org).
+
 ### Bewegung
 
 Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die Zustandswechsel der Buttons bleiben auch dann erhalten, sie springen nur sofort um. Ein kleines Skript im `<head>` setzt dafür die Klasse `bewegung` auf `<html>`.
@@ -95,5 +104,6 @@ Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die 
 
 - Hero-Video und weiteres Stock-Material sind Vorschauen mit Wasserzeichen. Vor dem Livegang der echten Website lizenzieren und mit denselben Werten neu schneiden.
 - Texte für die Schritte 2–7 im Abschnitt „Ein Datensatz“ fehlen in Figma; Platzhalter in eckigen Klammern.
-- Platzhalter aus dem Entwurf: „[Frist-Zusage mit medavis klären]“, „[Support-Zeiten]“, „Dr. Max Mustermann, Radiologie Klinikum Name“.
+- Platzhalter aus dem Entwurf: „[Frist-Zusage mit medavis klären]“, „[Support-Zeiten]“.
+- Kundenstimmen: Die Porträts der fünf Personen fehlen; alle zeigen bis dahin dasselbe Platzhalterfoto (ohne Alternativtext).
 - Das Menü-Panel ist nicht gestaltet; es gibt eine schlichte Liste der Navigationspunkte.
