@@ -14,6 +14,14 @@
   --surface-heading: var(--brand-primary-1);
   --surface-action-text: var(--brand-white);
 
+  /* Tiefe Flächen: dunkle Türkistöne statt Weiß, im Wechsel heller und dunkler für den Rhythmus.
+     Auf der ganzen Seite gehen sie beim Scrollen ineinander über (.farbfluss, js/seite.js). */
+  --surface-tief-1: #064b5a;
+  --surface-tief-2: #0a5a6c;
+  --surface-tief-3: #043d4a;
+  --surface-tief-4: #02313c;
+  --surface-tief-5: #08515f;
+
   --font: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Typo mobil */
@@ -164,6 +172,8 @@ mark { background: none; color: inherit; }
 
 .knopf--gruen { --flaeche: var(--brand-primary-2); background: var(--flaeche); color: var(--surface-body); }
 .knopf--dunkel { --flaeche: var(--brand-primary-1); background: var(--flaeche); color: var(--surface-action-text); }
+/* Auf tiefen Flächen statt Dunkel: hell, damit der Knopf nicht im Grund verschwindet */
+.knopf--hell { --flaeche: var(--brand-white); background: var(--flaeche); color: var(--brand-primary-1); }
 
 .knopf--broschuere {
   gap: 12px;
@@ -977,6 +987,70 @@ mark { background: none; color: inherit; }
   }
 
   .stimmen__steuerung { right: var(--zitat-rand); bottom: var(--zitat-rand); }
+}
+
+/* ---------- Tiefe Flächen und Farbfluss (Startseite, Version 2) ----------
+   .tief legt einen Abschnitt auf dunkles Türkis statt Weiß, .tief--1 … --5 wählen den Ton.
+   Allein (z. B. auf der Blockseite) trägt jeder Abschnitt seine Farbe selbst, mit harter Kante.
+   Auf der ganzen Seite (body.farbfluss) werden die Abschnitte durchsichtig, und der Seitengrund
+   mischt beim Scrollen von Ton zu Ton: js/seite.js setzt --fluss und dann .fluss-an.
+   Ohne Skript bleibt es bei den Flächen je Abschnitt. Grün bleibt Akzent, nie Fläche. */
+
+.tief--1 { --grund: var(--surface-tief-1); }
+.tief--2 { --grund: var(--surface-tief-2); }
+.tief--3 { --grund: var(--surface-tief-3); }
+.tief--4 { --grund: var(--surface-tief-4); }
+.tief--5 { --grund: var(--surface-tief-5); }
+
+.tief {
+  --surface-heading: var(--brand-white);
+  --text-leise: color-mix(in srgb, var(--brand-white) 84%, var(--grund, var(--brand-primary-1)));
+  background-color: var(--grund, var(--brand-primary-1));
+  color: var(--brand-white);
+}
+
+.tief .lead,
+.tief .ris__text > p { color: var(--text-leise); }
+
+.farbfluss { background-color: var(--fluss, var(--surface-tief-1)); }
+.farbfluss.fluss-an .tief { background-color: transparent; }
+
+/* Hero: läuft unten weich in den Seitengrund aus statt mit Kante */
+.farbfluss .hero--fluss::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 180px;
+  background: linear-gradient(to bottom, transparent, var(--fluss, var(--surface-tief-1)));
+  pointer-events: none;
+}
+
+/* Wechselanlässe: Die dunkle Fläche ab der Mitte entfällt, der Grund ist schon dunkel */
+.tief .gruende__unten::before { content: none; }
+
+/* Portfolio in Medien und Text: Produkte als ruhige Liste, Namen als Akzent */
+.portfolio { margin-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.18); }
+
+.portfolio li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+}
+
+.portfolio__name { color: var(--brand-secondary-3); font-weight: 600; }
+.portfolio__text { color: var(--text-leise, inherit); }
+
+.stimmen__lead { max-width: 760px; margin-top: 16px; }
+
+@media (min-width: 1280px) {
+  /* H1 mit längerer dritter Zeile: Silhouette mit um 48 px verlängerter unterer Zeile */
+  .hero__titel--lang { background-image: url("../assets/hero-silhouette-lang.svg"); }
+
+  .portfolio { max-width: 560px; margin-top: 28px; }
+  .portfolio li { grid-template-columns: 148px 1fr; gap: var(--grid-gutter); align-items: baseline; padding: 14px 0; }
+  .stimmen__lead { margin-top: 8px; }
 }
 
 /* ---------- Knopf-Zustände: Scan mit Tonwertumkehr ----------

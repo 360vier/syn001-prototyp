@@ -165,7 +165,8 @@ def seite(eintrag):
         if iid not in {x["id"] for x in block.get("instanzen", [])}:
             raise SystemExit(f"Seite „{eintrag['id']}“ nennt unbekannte Instanz „{ref}“")
         haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + teil(f"bloecke/{ref}", basis)
-    return (kopf(seitentitel("seiten", eintrag), basis) + vorne + f"<main>{haupt}</main>\n"
+    # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
+    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", "")) + vorne + f"<main>{haupt}</main>\n"
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
@@ -269,7 +270,8 @@ def tokens_html():
 
     farbe = lambda n: f'<span class="pt-farbe" style="background: var(--{n})"></span>'
     stufen = sorted({re.sub(r"-(size|lh)$", "", n)[5:] for n in mobil if n.startswith("type-")},
-                    key=lambda s: -int(re.sub(r"\D", "", wert(f"type-{s}-size", mobil)) or 0))
+                    # gleich große Stufen (body, body-l) nach Namen, sonst wechselt die Reihenfolge je Lauf
+                    key=lambda s: (-int(re.sub(r"\D", "", wert(f"type-{s}-size", mobil)) or 0), s))
     schrift_zeilen = "".join(
         f'<tr><td><code>{e(s)}</code></td>'
         f'<td>{e(wert(f"type-{s}-size", mobil))} / {e(wert(f"type-{s}-lh", mobil))}</td>'

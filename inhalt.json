@@ -23,6 +23,23 @@
         "tabs/datensatz",
         "testimonial-carousel/kundenstimmen"
       ]
+    },
+    {
+      "id": "startseite-v2",
+      "titel": "Startseite, Version 2",
+      "status": "abstimmung",
+      "stand": "2026-12-02",
+      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis. Beim Scrollen gehen die Hintergründe fließend ineinander über.",
+      "klasse": "farbfluss",
+      "template-teile": ["header"],
+      "bloecke": [
+        "hero/komplettanbieter",
+        "card-grid/einrichtungen",
+        "media-text/portfolio",
+        "feature-list/wechselanlaesse",
+        "tabs/vorgang",
+        "testimonial-carousel/betrieb"
+      ]
     }
   ],
   "bloecke": [
@@ -34,7 +51,10 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
-      "instanzen": [{ "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Startseite" }]
+      "instanzen": [
+        { "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Startseite" },
+        { "id": "komplettanbieter", "titel": "Ein Anbieter für alles, was Ihre Radiologie trägt", "seite": "Startseite, Version 2" }
+      ]
     },
     {
       "id": "card-grid",
@@ -44,7 +64,10 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Überschrift, Einleitung und Bild, darunter verlinkte Karten in einer Reihe.",
-      "instanzen": [{ "id": "arbeitsumfeld", "titel": "Das RIS in Ihrem Arbeitsumfeld", "seite": "Startseite" }]
+      "instanzen": [
+        { "id": "arbeitsumfeld", "titel": "Das RIS in Ihrem Arbeitsumfeld", "seite": "Startseite" },
+        { "id": "einrichtungen", "titel": "Jede Einrichtung organisiert Radiologie anders", "seite": "Startseite, Version 2" }
+      ]
     },
     {
       "id": "media-text",
@@ -54,7 +77,10 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Bild in Form neben Überschrift, Text und Button.",
-      "instanzen": [{ "id": "was-ist-ein-ris", "titel": "Was ist ein RIS?", "seite": "Startseite" }]
+      "instanzen": [
+        { "id": "was-ist-ein-ris", "titel": "Was ist ein RIS?", "seite": "Startseite" },
+        { "id": "portfolio", "titel": "Die meiste Zeit geht zwischen den Systemen verloren", "seite": "Startseite, Version 2" }
+      ]
     },
     {
       "id": "feature-list",
@@ -64,7 +90,10 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Nummerierte Punkte mit Titel und Text, dazu ein Button.",
-      "instanzen": [{ "id": "wechselgruende", "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln", "seite": "Startseite" }]
+      "instanzen": [
+        { "id": "wechselgruende", "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln", "seite": "Startseite" },
+        { "id": "wechselanlaesse", "titel": "Ein Wechsel beginnt selten aus Neugier", "seite": "Startseite, Version 2" }
+      ]
     },
     {
       "id": "tabs",
@@ -74,7 +103,10 @@
       "status": "entwurf",
       "stand": "2026-12-02",
       "beschreibung": "Prozessschritte als Reiter. In der Startseite die Schritte vom Termin bis zur Abrechnung; die Texte ab Schritt 2 folgen noch.",
-      "instanzen": [{ "id": "datensatz", "titel": "Ein Datensatz vom Termin bis zur Abrechnung", "seite": "Startseite" }]
+      "instanzen": [
+        { "id": "datensatz", "titel": "Ein Datensatz vom Termin bis zur Abrechnung", "seite": "Startseite" },
+        { "id": "vorgang", "titel": "Ein Vorgang, vom ersten Termin bis zur Abrechnung", "seite": "Startseite, Version 2" }
+      ]
     },
     {
       "id": "testimonial-carousel",
@@ -84,7 +116,10 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
-      "instanzen": [{ "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" }]
+      "instanzen": [
+        { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" },
+        { "id": "betrieb", "titel": "Was sich im laufenden Betrieb zeigt", "seite": "Startseite, Version 2" }
+      ]
     }
   ],
   "template-teile": [

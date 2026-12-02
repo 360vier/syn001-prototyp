@@ -9,15 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=f1fda745">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=5a87f73b">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ba4638c2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=7ffbb872" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=14df48ea" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=4037f47c" defer></script>
 </head>
 <body>
 <main>
+<p class="pt-instanz">Startseite: Ein Datensatz vom Termin bis zur Abrechnung</p>
 <section class="datensatz" aria-labelledby="datensatz-titel">
   <div class="container datensatz__raster">
     <h2 class="h2 datensatz__titel" id="datensatz-titel">Ein Datensatz vom Termin bis zur Abrechnung</h2>
@@ -81,6 +82,74 @@
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
       <h3 class="schritt__titel">Abrechnung</h3>
       <p class="schritt__text">[Kurztext zur Abrechnung folgt]</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+  </div>
+</section>
+<p class="pt-instanz">Startseite, Version 2: Ein Vorgang, vom ersten Termin bis zur Abrechnung</p>
+<section class="datensatz tief tief--4" aria-labelledby="vorgang-titel">
+  <div class="container datensatz__raster">
+    <h2 class="h2 datensatz__titel" id="vorgang-titel">Ein Vorgang, vom ersten Termin bis zur Abrechnung</h2>
+    <p class="lead datensatz__lead">Was bei der Terminvergabe erfasst wird, steht bei Aufklärung, Untersuchung, Befund und Abrechnung bereit. Niemand tippt doppelt, nichts geht zwischen zwei Systemen verloren.</p>
+
+    <div class="schritte" role="tablist" aria-label="Schritte eines Vorgangs vom Termin bis zur Abrechnung">
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-1" aria-controls="vorgang-schritt-1" aria-selected="true"><span class="schritte__nr">1</span><span class="schritte__name">Termin</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-2" aria-controls="vorgang-schritt-2" aria-selected="false" tabindex="-1"><span class="schritte__nr">2</span><span class="schritte__name">Aufklärung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-3" aria-controls="vorgang-schritt-3" aria-selected="false" tabindex="-1"><span class="schritte__nr">3</span><span class="schritte__name">Anmeldung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-4" aria-controls="vorgang-schritt-4" aria-selected="false" tabindex="-1"><span class="schritte__nr">4</span><span class="schritte__name">Untersuchung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-5" aria-controls="vorgang-schritt-5" aria-selected="false" tabindex="-1"><span class="schritte__nr">5</span><span class="schritte__name">Befundung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-6" aria-controls="vorgang-schritt-6" aria-selected="false" tabindex="-1"><span class="schritte__nr">6</span><span class="schritte__name">Befundversand</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-7" aria-controls="vorgang-schritt-7" aria-selected="false" tabindex="-1"><span class="schritte__nr">7</span><span class="schritte__name">Abrechnung</span></button>
+    </div>
+
+    <!-- Texte für 2–7 sind Vorschläge aus dem bekannten Leistungsumfang, mit medavis abzustimmen. -->
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-1" aria-labelledby="vorgang-tab-1">
+      <span class="schritt__zahl" aria-hidden="true">1</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="Patientin und Ärztin im Gespräch im Untersuchungsraum" width="2670" height="1780"></span>
+      <h3 class="schritt__titel">Termin</h3>
+      <p class="schritt__text">Online oder vom Zuweiser, mit Erinnerung und Warteliste</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-2" aria-labelledby="vorgang-tab-2" hidden>
+      <span class="schritt__zahl" aria-hidden="true">2</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Aufklärung</h3>
+      <p class="schritt__text">Digital vorab oder vor Ort, unterschrieben direkt im Vorgang</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-3" aria-labelledby="vorgang-tab-3" hidden>
+      <span class="schritt__zahl" aria-hidden="true">3</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Anmeldung</h3>
+      <p class="schritt__text">Termin und Aufklärung liegen bereit, die Anmeldung prüft nur noch</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-4" aria-labelledby="vorgang-tab-4" hidden>
+      <span class="schritt__zahl" aria-hidden="true">4</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Untersuchung</h3>
+      <p class="schritt__text">Das Gerät erhält den Auftrag aus der Arbeitsliste, die Bilder landen im PACS</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-5" aria-labelledby="vorgang-tab-5" hidden>
+      <span class="schritt__zahl" aria-hidden="true">5</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Befundung</h3>
+      <p class="schritt__text">Bild, Vorbefund und Befundmaske auf einen Blick, diktiert per Spracherkennung</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-6" aria-labelledby="vorgang-tab-6" hidden>
+      <span class="schritt__zahl" aria-hidden="true">6</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Befundversand</h3>
+      <p class="schritt__text">Befund und Bilder gehen automatisch an die Zuweiser, auch über das Portal</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-7" aria-labelledby="vorgang-tab-7" hidden>
+      <span class="schritt__zahl" aria-hidden="true">7</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Abrechnung</h3>
+      <p class="schritt__text">Die Leistungen aus dem Vorgang fließen ohne Abschreiben in die Abrechnung</p>
       <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
     </div>
   </div>

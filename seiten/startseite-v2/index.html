@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Startseite, Version 2 · Seite · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=5a87f73b">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ba4638c2">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js?v=14df48ea" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=4037f47c" defer></script>
+</head>
+<body class="farbfluss">
+<header class="kopf">
+  <div class="container kopf__innen">
+    <a class="kopf__logo" href="#">
+      <picture>
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/logo-medavis.svg">
+        <img src="../../gemeinsam/assets/logo-medavis-mobil.svg" alt="medavis – a synava company" width="150" height="31">
+      </picture>
+    </a>
+
+    <nav class="kopf__nav" aria-label="Hauptnavigation">
+      <div class="kopf__haupt">
+        <ul class="kopf__links">
+          <li><a href="#">Kliniken</a></li>
+          <li><a href="#">Praxen</a></li>
+          <li><a href="#">Praxisverbünde</a></li>
+          <li><a href="#">MVZ</a></li>
+          <li><a href="#">Lösungen</a></li>
+          <li><a href="#">Wissen</a></li>
+        </ul>
+        <div class="kopf__aktionen">
+          <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
+        </div>
+      </div>
+
+      <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
+        <span>Menü</span>
+        <span class="chip chip--dunkel" aria-hidden="true">
+          <svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg>
+        </span>
+      </button>
+    </nav>
+
+    <div class="menue" id="menue" hidden>
+      <ul>
+        <li><a href="#">Kliniken</a></li>
+        <li><a href="#">Praxen</a></li>
+        <li><a href="#">Praxisverbünde</a></li>
+        <li><a href="#">MVZ</a></li>
+        <li><a href="#">Lösungen</a></li>
+        <li><a href="#">Wissen</a></li>
+        <li><a href="#demo">Demo anfragen</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<main>
+<!-- Block: Hero (medavis/hero) · komplettanbieter -->
+<section class="hero hero--fluss" aria-labelledby="hero-komplett-titel">
+  <!-- Bei „Bewegung reduzieren“ im System: ruhende Fassung (erstes Bild der Schleife) -->
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/hero-hintergrund-ruhig.svg">
+    <img class="hero__hintergrund" src="../../gemeinsam/assets/hero-hintergrund.svg" alt="" width="1920" height="1080">
+  </picture>
+
+  <div class="container hero__buehne">
+    <!-- Video-Schleife (Stimmung, ohne eigene Information): quer bis 1279 px, hochkant ab 1280 px.
+         js/seite.js startet nur das sichtbare und nicht bei „Bewegung reduzieren“; sonst bleibt das Standbild. -->
+    <div class="rahmenbild hero__bild">
+      <video class="hero__video hero__video--quer" src="../../gemeinsam/assets/hero-video-quer.mp4" poster="../../gemeinsam/assets/hero-video-quer.jpg" width="960" height="640" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+      <video class="hero__video hero__video--hoch" src="../../gemeinsam/assets/hero-video-hoch.mp4" poster="../../gemeinsam/assets/hero-video-hoch.jpg" width="576" height="720" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+      <button class="scan-knopf video-knopf" type="button" aria-label="Bewegung anhalten" hidden>
+        <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+        <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+    </div>
+
+    <div class="hero__text">
+      <div class="hero__titelrahmen">
+        <h1 class="hero__titel hero__titel--lang" id="hero-komplett-titel">
+          <span class="hero__zeile"><span class="hero__pille">Ein Anbieter<span class="nur-mobil"> für</span></span></span>
+          <span class="hero__zeile"><span class="hero__pille"><span class="nur-desktop">für </span>alles, was Ihre</span></span>
+          <span class="hero__zeile"><span class="hero__pille">Radiologie trägt</span></span>
+        </h1>
+      </div>
+      <p class="hero__lead">RIS, PACS, Teleradiologie und Portale von medavis greifen ineinander. So bleiben Termin, Bild, Befund und Abrechnung ein durchgehender Vorgang, in der Einzelpraxis wie im Klinikverbund.</p>
+      <a class="scan-knopf knopf knopf--gruen" href="#demo">
+        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Demo anfragen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Kartenraster mit Bild (medavis/card-grid) · einrichtungen -->
+<section class="umfeld tief tief--1" aria-labelledby="einrichtungen-titel">
+  <div class="container umfeld__raster">
+    <div class="umfeld__text">
+      <h2 class="h2" id="einrichtungen-titel">Jede Einrichtung organisiert Radiologie anders</h2>
+      <p class="lead">Eine Klinik denkt vom Auftrag der Station her, eine Praxis vom Terminbuch, ein Verbund von der gemeinsamen Arbeitsliste. Die Software folgt Ihrer Organisation, nicht umgekehrt.</p>
+    </div>
+
+    <img class="umfeld__bild" src="../../gemeinsam/assets/steuerraum-foto.jpg" alt="Zwei Mitarbeitende sitzen im abgedunkelten Steuerraum vor Monitoren mit Schnittbildern, dahinter durch die Scheibe das MRT" width="960" height="640">
+
+    <ul class="umfeld__karten">
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Kliniken</h3>
+          <p class="karte__text">Eng mit dem KIS verbunden: Aufträge kommen direkt von Station, Bilder und Befunde stehen im ganzen Haus bereit.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Radiologische Praxen</h3>
+          <p class="karte__text">Vom Online-Termin bis zur Abrechnung durchgängig, an einem Standort oder an vielen.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">Praxisverbünde</h3>
+          <p class="karte__text">Eine Arbeitsliste über alle Häuser: Befundet wird dort, wo gerade Kapazität frei ist.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+      <li>
+        <a class="karte" href="#">
+          <h3 class="karte__titel">MVZ mit Radiologie</h3>
+          <p class="karte__text">Eigenständig oder eng an die Klinik angebunden, je nachdem, wie Ihr MVZ aufgestellt ist.</p>
+          <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Medien und Text (medavis/media-text) · portfolio -->
+<section class="ris tief tief--2" aria-labelledby="portfolio-titel">
+  <div class="container ris__raster">
+    <div class="ris__medien">
+      <picture class="ris__form">
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/ris-form-tief.svg" width="636" height="493">
+        <img src="../../gemeinsam/assets/ris-form-tief-mobil.svg" alt="" width="358" height="277">
+      </picture>
+      <span class="rahmenbild ris__bild">
+        <img src="../../gemeinsam/assets/ris-foto.jpg" alt="Ärztin erklärt einer Patientin die Untersuchung am Gerät" width="2670" height="1780">
+      </span>
+    </div>
+
+    <div class="ris__text">
+      <h2 class="h2" id="portfolio-titel">Die meiste Zeit geht zwischen den Systemen verloren</h2>
+      <p>Liegen Termin, Bild, Befund und Zuweiser in getrennten Systemen, wird übertragen, nachgefragt und doppelt erfasst. medavis deckt die ganze Strecke ab, mit einem Ansprechpartner für alles.</p>
+      <ul class="portfolio">
+        <li><span class="portfolio__name">medavis RIS</span> <span class="portfolio__text">steuert Termine, Abläufe und Befunde</span></li>
+        <li><span class="portfolio__name">image4med</span> <span class="portfolio__text">speichert die Bilder und zeigt sie im Browser</span></li>
+        <li><span class="portfolio__name">radiance365</span> <span class="portfolio__text">verbindet Standorte und Teleradiologie</span></li>
+        <li><span class="portfolio__name">portal4med</span> <span class="portfolio__text">bringt Bilder und Befunde zu den Zuweisern</span></li>
+      </ul>
+      <a class="scan-knopf knopf knopf--hell" href="#">
+        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Lösungen im Überblick
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Feature-Liste, nummeriert (medavis/feature-list) · wechselanlaesse -->
+<section class="gruende tief tief--3" aria-labelledby="anlaesse-titel">
+  <div class="container">
+    <h2 class="h2" id="anlaesse-titel">Ein Wechsel beginnt selten aus Neugier</h2>
+    <p class="lead gruende__lead">Niemand tauscht gern die Software, mit der ein ganzes Haus arbeitet. Meist gibt es einen konkreten Anlass. Diese sechs begegnen uns immer wieder, und so gehen wir sie an.</p>
+
+    <div class="gruende__unten">
+      <ol class="gruende__liste">
+        <li class="grund">
+          <span class="grund__nr" aria-hidden="true">01</span>
+          <h3 class="grund__titel">Ihr System wird abgekündigt</h3>
+          <p class="grund__text">Der Support läuft aus. Das Nachfolgesystem muss Ihre Daten übernehmen und ohne Stillstand starten, bei laufendem Betrieb.</p>
+        </li>
+        <li class="grund">
+          <span class="grund__nr" aria-hidden="true">02</span>
+          <h3 class="grund__titel">Aus einem Standort werden viele</h3>
+          <p class="grund__text">Alle Häuser arbeiten mit einer Arbeitsliste. Befundet wird dort, wo gerade Kapazität frei ist, auch über Teleradiologie.</p>
+        </li>
+        <li class="grund">
+          <span class="grund__nr" aria-hidden="true">03</span>
+          <h3 class="grund__titel">Termin, Bild und Befund leben getrennt</h3>
+          <p class="grund__text">Daten werden doppelt erfasst. RIS, PACS und Portal aus einer Hand schließen die Lücken, offene Schnittstellen binden den Rest an.</p>
+        </li>
+        <li class="grund">
+          <span class="grund__nr" aria-hidden="true">04</span>
+          <h3 class="grund__titel">Das Team ist knapp, die Geräte sind voll</h3>
+          <p class="grund__text">Online-Termine und digitale Aufklärung entlasten die Anmeldung. Die teuren Geräte bleiben ausgelastet.</p>
+        </li>
+        <li class="grund">
+          <span class="grund__nr" aria-hidden="true">05</span>
+          <h3 class="grund__titel">Neue Vorgaben haben eine Frist</h3>
+          <p class="grund__text">TI, ePA, eAU oder neue Screening-Programme: medavis setzt neue Vorgaben im System um. [Frist-Zusage mit medavis klären]</p>
+        </li>
+        <li class="grund">
+          <span class="grund__nr" aria-hidden="true">06</span>
+          <h3 class="grund__titel">Niemand kennt Ihre Installation</h3>
+          <p class="grund__text">Bei medavis antwortet ein Team, das Ihre Installation kennt, für alle Systeme aus einer Hand. [Support-Zeiten]</p>
+        </li>
+      </ol>
+
+      <div class="gruende__cta">
+        <a class="scan-knopf knopf knopf--gruen" href="#demo">
+          <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+          Demo anfragen
+        </a>
+        <p class="gruende__hinweis">Wir schneiden die Demo vorab auf Ihre Geräte und Abläufe zu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Tabs (medavis/tabs) · vorgang -->
+<section class="datensatz tief tief--4" aria-labelledby="vorgang-titel">
+  <div class="container datensatz__raster">
+    <h2 class="h2 datensatz__titel" id="vorgang-titel">Ein Vorgang, vom ersten Termin bis zur Abrechnung</h2>
+    <p class="lead datensatz__lead">Was bei der Terminvergabe erfasst wird, steht bei Aufklärung, Untersuchung, Befund und Abrechnung bereit. Niemand tippt doppelt, nichts geht zwischen zwei Systemen verloren.</p>
+
+    <div class="schritte" role="tablist" aria-label="Schritte eines Vorgangs vom Termin bis zur Abrechnung">
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-1" aria-controls="vorgang-schritt-1" aria-selected="true"><span class="schritte__nr">1</span><span class="schritte__name">Termin</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-2" aria-controls="vorgang-schritt-2" aria-selected="false" tabindex="-1"><span class="schritte__nr">2</span><span class="schritte__name">Aufklärung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-3" aria-controls="vorgang-schritt-3" aria-selected="false" tabindex="-1"><span class="schritte__nr">3</span><span class="schritte__name">Anmeldung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-4" aria-controls="vorgang-schritt-4" aria-selected="false" tabindex="-1"><span class="schritte__nr">4</span><span class="schritte__name">Untersuchung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-5" aria-controls="vorgang-schritt-5" aria-selected="false" tabindex="-1"><span class="schritte__nr">5</span><span class="schritte__name">Befundung</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-6" aria-controls="vorgang-schritt-6" aria-selected="false" tabindex="-1"><span class="schritte__nr">6</span><span class="schritte__name">Befundversand</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-7" aria-controls="vorgang-schritt-7" aria-selected="false" tabindex="-1"><span class="schritte__nr">7</span><span class="schritte__name">Abrechnung</span></button>
+    </div>
+
+    <!-- Texte für 2–7 sind Vorschläge aus dem bekannten Leistungsumfang, mit medavis abzustimmen. -->
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-1" aria-labelledby="vorgang-tab-1">
+      <span class="schritt__zahl" aria-hidden="true">1</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="Patientin und Ärztin im Gespräch im Untersuchungsraum" width="2670" height="1780"></span>
+      <h3 class="schritt__titel">Termin</h3>
+      <p class="schritt__text">Online oder vom Zuweiser, mit Erinnerung und Warteliste</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-2" aria-labelledby="vorgang-tab-2" hidden>
+      <span class="schritt__zahl" aria-hidden="true">2</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Aufklärung</h3>
+      <p class="schritt__text">Digital vorab oder vor Ort, unterschrieben direkt im Vorgang</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-3" aria-labelledby="vorgang-tab-3" hidden>
+      <span class="schritt__zahl" aria-hidden="true">3</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Anmeldung</h3>
+      <p class="schritt__text">Termin und Aufklärung liegen bereit, die Anmeldung prüft nur noch</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-4" aria-labelledby="vorgang-tab-4" hidden>
+      <span class="schritt__zahl" aria-hidden="true">4</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Untersuchung</h3>
+      <p class="schritt__text">Das Gerät erhält den Auftrag aus der Arbeitsliste, die Bilder landen im PACS</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-5" aria-labelledby="vorgang-tab-5" hidden>
+      <span class="schritt__zahl" aria-hidden="true">5</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Befundung</h3>
+      <p class="schritt__text">Bild, Vorbefund und Befundmaske auf einen Blick, diktiert per Spracherkennung</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-6" aria-labelledby="vorgang-tab-6" hidden>
+      <span class="schritt__zahl" aria-hidden="true">6</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Befundversand</h3>
+      <p class="schritt__text">Befund und Bilder gehen automatisch an die Zuweiser, auch über das Portal</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+    <div class="schritt" role="tabpanel" id="vorgang-schritt-7" aria-labelledby="vorgang-tab-7" hidden>
+      <span class="schritt__zahl" aria-hidden="true">7</span>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
+      <h3 class="schritt__titel">Abrechnung</h3>
+      <p class="schritt__text">Die Leistungen aus dem Vorgang fließen ohne Abschreiben in die Abrechnung</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Broschüre ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · betrieb -->
+<section class="stimmen tief tief--5" aria-labelledby="betrieb-titel">
+  <div class="container">
+    <h2 class="h2" id="betrieb-titel">Was sich im laufenden Betrieb zeigt</h2>
+    <p class="lead stimmen__lead">Kliniken, Verbünde und Praxen über RIS, PACS und Portal: wie die Einführung lief und was sich im Alltag verändert hat.</p>
+
+    <!-- Jede Stimme ist ein schema.org-Review in Microdata: Faktenzeile = description, Suchbegriff = keywords,
+         Produkt = itemReviewed, Person und Einrichtung = author. Beides ist nicht sichtbar, aber im HTML maschinenlesbar.
+         data-kategorie: Einrichtung · Rolle · Produkt, für spätere Filter. -->
+    <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen">
+      <div class="stimmen__folien" aria-live="polite">
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Klinik · Radiologie · medavis RIS" itemscope itemtype="https://schema.org/Review">
+          <meta itemprop="description" content="Das Evangelische Krankenhaus Mülheim an der Ruhr befundet mit dem medavis RIS direkt aus der Patientenliste per Spracherkennung. Das RIS ist eng an das KIS des Hauses gekoppelt.">
+          <meta itemprop="keywords" content="RIS Krankenhaus Befundung Spracherkennung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-foto.jpg" alt="" width="900" height="1350" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir arbeiten mit der Patientenliste, haben gleichzeitig das Bild aufgerufen, dazu poppt sofort die Befundmaske auf und wir diktieren direkt via Spracherkennung. Das <mark class="zitat__pille">erspart Zwischenschritte via Maus.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Claus Nolte-Ernsting</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Chefarzt der Klinik für Diagnostische und Interventionelle Radiologie</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Evangelisches Krankenhaus Mülheim an der Ruhr</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · Geschäftsführung · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Team Radiologie Plus hat das medavis RIS an 10 Standorten mit 14 Sites in der Nordostschweiz eingeführt. Die Einführung lief bei laufendem Betrieb in drei Go-lives zwischen Juli und November.">
+          <meta itemprop="keywords" content="RIS Einführung radiologischer Verbund mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-foto.jpg" alt="" width="900" height="1350" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Es war ja eine Operation am offenen Herzen, und wäre dort etwas schiefgegangen, hätten wir tagelang keine Patienten behandeln können. Auch die medavis Experten in der Projektgruppe <mark class="zitat__pille">wussten genau, was zu tun ist.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Gustav Andreisek</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Institutsdirektor der Radiologie</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Spital Thurgau AG</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Team Radiologie Plus</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · IT · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Klinik Dr. Hancken vergibt Termine für Stade, Bremervörde und Buxtehude zentral über ein gemeinsames medavis RIS. Statistiken für alle Standorte kommen aus einer Datenbank.">
+          <meta itemprop="keywords" content="zentrale Terminvergabe Radiologie mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-foto.jpg" alt="" width="900" height="1350" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir hatten im gesamten Projektverlauf <mark class="zitat__pille">nicht einen Tag Verzug,</mark> wir konnten jeden Termin, der geplant war, genau so einhalten.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Herr Brenk</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Projektleiter IT</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Klinik Dr. Hancken</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Stade</span></span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · Radiologie (Inhaber) · image4med PACS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Radiologische Praxis Senftenberg ist auf das PACS image4med umgestiegen und arbeitet mit dem Viewer im Browser. RIS und PACS kommen von medavis, mit einem Ansprechpartner für beide Systeme.">
+          <meta itemprop="keywords" content="PACS Browser Viewer Radiologie Praxis">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-foto.jpg" alt="" width="900" height="1350" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>image4med ist ein PACS, das man einfach intuitiv bedienen kann, ganz ohne zusätzliche Software. Der Viewer <mark class="zitat__pille">läuft direkt im Browser</mark> und passt damit perfekt in meinen Alltag als Praxisinhaber.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. André Deparade</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Facharzt für Radiologie und Inhaber</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Radiologische Praxis Senftenberg">Radiologischen Praxis Senftenberg</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · IT · RIS, PACS und Überweiserportal" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Über das Überweiserportal portal4med ist die Radiologie Mühleninsel mit etwa 60 zuweisenden Ärzten vernetzt. Aufnahmen und Befunde aus RIS und PACS gehen automatisch ins Portal.">
+          <meta itemprop="keywords" content="Überweiserportal Radiologie Befundübermittlung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="portal4med"><meta itemprop="applicationCategory" content="Überweiserportal"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-foto.jpg" alt="" width="900" height="1350" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>IT-seitig überzeugt mich insbesondere die voll automatisierte Übertragung der Aufnahmen und Befunde von RIS und PACS in das Portal – das funktioniert <mark class="zitat__pille">ganz ohne unser Zutun.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Manuel Hanke</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">IT-Leiter</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">Gemeinschaftspraxis Radiologie Mühleninsel</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Landshut</span></span></span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stimmen__steuerung">
+        <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Vorherige Kundenstimme">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+        </button>
+        <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Seite: Startseite, Version 2</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../mobil/#seiten/startseite-v2/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

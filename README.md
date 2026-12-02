@@ -126,7 +126,17 @@ Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die 
 - **Fokus:** zweifarbiger Ring, innen hellblau, außen dunkel; auf jedem Grund erreicht mindestens eine Linie 3:1 (WCAG 1.4.11, 2.4.13). Beim Fokussieren zieht er sich kurz zusammen.
 - **Parallax:** Bilder, Formen und Karten verschieben sich beim Scrollen unterschiedlich schnell. Faktoren gesammelt in `seite.js` (`ebene(...)`).
 
-`seite.js` läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente vorhanden sind.
+`seite.js` läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente vorhanden sind. Reiter, Kundenstimmen und Hero-Video laufen je Instanz, damit eine Blockseite mit mehreren Instanzen funktioniert. IDs in einer neuen Instanz deshalb eindeutig wählen (z. B. `vorgang-tab-1` statt `tab-1`).
+
+### Startseite, Version 2: Tiefe Flächen und Farbfluss
+
+Antwort auf den Jour fixe vom 02.12.: medavis als Komplettanbieter, nicht nur RIS; keine erklärenden Überschriften für ein Fachpublikum; dunklere Arbeitsrealität statt heller Räume; Hell-Dunkel-Wechsel ohne harte Kante; Grün nur als Akzent. Die Seite (`startseite-v2`) nutzt dieselben Blöcke wie die Startseite, aber eigene Instanzen mit neuen Texten.
+
+- **Überschriften mit Aussage:** Jede H2 sagt etwas über die Lage der Radiologie, statt den Abschnitt zu benennen („Was sich im laufenden Betrieb zeigt“ statt „Kundenstimmen“). Die Einleitung darunter liefert die Begründung.
+- **Tiefe Flächen:** `.tief` plus `.tief--1` … `--5` legt einen Abschnitt auf einen der Töne `--surface-tief-1` … `-5` (Token-Seite, Farbrollen). Überschriften werden weiß, Einleitungen leicht zurückgenommen (`--text-leise`). Buttons auf tiefem Grund: `knopf--gruen` für die Hauptaktion, `knopf--hell` statt `knopf--dunkel` für alles andere.
+- **Farbfluss:** `"klasse": "farbfluss"` in `inhalt.json` setzt die Klasse am `<body>`. `seite.js` liest die Töne der Abschnitte, macht sie durchsichtig und mischt den Seitengrund beim Scrollen: Sobald ein Abschnitt unten ins Bild kommt, geht der Grund über gut zwei Drittel der Fensterhöhe in seinen Ton über. Der Hero läuft unten weich in den ersten Ton aus (`hero--fluss`). Auf Blockseiten und ohne Skript trägt jeder Abschnitt seine Farbe selbst.
+- **H1 mit längerer dritter Zeile:** `hero__titel--lang` nimmt `hero-silhouette-lang.svg`, die untere Zeile der Silhouette ist 48 px länger.
+- **Bilder:** Das Röntgenfilm-Motiv im Kartenraster ist durch ein Standbild aus der Hero-Schleife ersetzt (`steuerraum-foto.jpg`, Steuerraum mit Monitoren). Die Bildform im Portfolio-Abschnitt ist türkis statt grün (`ris-form-tief*.svg`).
 
 ## Offen
 
@@ -136,3 +146,5 @@ Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die 
 - Block-Namen sind ein Vorschlag nach Gutenberg-Logik und noch nicht mit der Block-Liste des Themes abgeglichen.
 - Kundenstimmen: Die Porträts der fünf Personen fehlen; alle zeigen bis dahin dasselbe Platzhalterfoto (ohne Alternativtext).
 - Das Menü-Panel ist nicht gestaltet; es gibt eine schlichte Liste der Navigationspunkte.
+- Version 2: Die Schritttexte 2–7 im Abschnitt „Ein Vorgang“ und die Kurzbeschreibungen der vier Produkte sind Vorschläge aus dem bekannten Leistungsumfang, mit medavis abzustimmen.
+- Bildwelt nach dem Jour fixe vom 02.12.: Die Hero-Schleife enthält noch Einstellungen mit Stethoskop und mit Filmen am Leuchtkasten, das Platzhalterporträt der Kundenstimmen ebenfalls ein Stethoskop. Ersetzen, sobald der Bildfundus von medavis da ist.
