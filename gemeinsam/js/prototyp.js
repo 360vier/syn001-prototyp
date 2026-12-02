@@ -24,13 +24,19 @@ document.querySelectorAll("[data-pt-scan]").forEach((knopf) => {
 });
 
 // ---------- SEO/GEO-Ebene ----------
-// Schalter in der Leiste: zeigt die strukturierten Daten (schema.org-Microdata) der gerade sichtbaren
-// Abschnitte, also was Suchmaschinen und KI-Assistenten mitlesen, auf der Seite aber nicht zu sehen ist.
-// Fährt man über eine Zeile, wird die Stelle auf der Seite markiert. Nur auf Seiten mit solchen Daten.
+// Schalter in der Leiste: macht sichtbar, was Suchmaschinen und KI-Assistenten lesen, auf der Seite aber
+// nicht zu sehen ist: strukturierte Daten (schema.org-Microdata), Überschriften-Ebenen und Alternativtexte.
+// Auf der Seite stehen Marken an den Stellen; im Panel fährt man über eine Zeile, um die Stelle zu markieren,
+// ein Klick springt hin. Prototyp-Rahmen (Leiste, Musterseiten-Köpfe) zählt nicht mit.
 const datenKnopf = document.querySelector(".pt-leiste__daten");
-const datenItems = [...document.querySelectorAll("[itemscope]:not([itemprop])")];
+const RAHMEN = ".pt-leiste, .pt-daten, .pt-marken, .pt-muster__kopf, .pt-zeile > h2";
+const zumInhalt = (el) => !el.closest(RAHMEN) && !el.matches(RAHMEN);
 
-if (datenKnopf && datenItems.length) {
+const datenItems = [...document.querySelectorAll("[itemscope]:not([itemprop])")].filter(zumInhalt);
+const ueberschriften = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")].filter(zumInhalt);
+const bilder = [...document.querySelectorAll("img, video")].filter(zumInhalt);
+
+if (datenKnopf && (datenItems.length || ueberschriften.length || bilder.length)) {
   const NAMEN = {
     description: "Faktenzeile", keywords: "Suchbegriff", reviewBody: "Zitat", itemReviewed: "Produkt",
     author: "Person", name: "Name", jobTitle: "Funktion", worksFor: "Einrichtung", memberOf: "Verbund",
@@ -47,6 +53,11 @@ if (datenKnopf && datenItems.length) {
     if (text != null) el.textContent = text;
     return el;
   };
+  const text = (el) => (el.innerText || el.textContent).replace(/\s+/g, " ").trim();
+  const sichtbar = (el) => (el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0)
+    && el.getBoundingClientRect().width > 1;
+
+  // ----- Daten lesen -----
   const typ = (el) => (el.getAttribute("itemtype") || "").split("/").pop();
   const eigene = (item) => [...item.querySelectorAll("[itemprop]")]
     .filter((el) => el.parentElement.closest("[itemscope]") === item);
@@ -68,14 +79,68 @@ if (datenKnopf && datenItems.length) {
     return o;
   }, { "@type": t });
 
+  const ebene = (el) => Number(el.tagName[1]);
+  // Alternativtext: dekorativ bei alt="" oder wenn für Screenreader verborgen
+  const altInfo = (el) => {
+    const verborgen = !!el.closest('[aria-hidden="true"]');
+    if (el.tagName === "VIDEO") return { art: "dekorativ", text: verborgen ? "Video, für Screenreader verborgen" : "Video ohne Beschreibung" };
+    if (!el.hasAttribute("alt")) return { art: "fehlt", text: "Alternativtext fehlt" };
+    if (verborgen || el.alt.trim() === "") return { art: "dekorativ", text: "dekorativ (alt leer)" };
+    return { art: "text", text: el.alt };
+  };
+  const dateiname = (el) => decodeURIComponent((el.currentSrc || el.getAttribute("src") || "").split("/").pop().split("?")[0]);
+
+  // ----- Markierung -----
   let ziel = null;
   const markiere = (el) => {
     ziel?.classList.remove("pt-daten-ziel");
     ziel = el;
     ziel?.classList.add("pt-daten-ziel");
   };
+  const springe = (el) => {
+    if (!sichtbar(el)) return;
+    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    markiere(el);
+  };
+  const verknuepfe = (zeile, el) => {
+    zeile.addEventListener("pointerenter", () => markiere(el));
+    zeile.addEventListener("pointerleave", () => markiere(null));
+  };
 
-  const marke = (sichtbar) => h("span", `pt-daten__marke${sichtbar ? "" : " pt-daten__marke--unsichtbar"}`, sichtbar ? "sichtbar" : "unsichtbar");
+  // ----- Marken auf der Seite (eigene Ebene, damit am Layout nichts verrutscht) -----
+  const marken = h("div", "pt-marken");
+  marken.setAttribute("aria-hidden", "true");
+  marken.hidden = true;
+  document.body.append(marken);
+  const markenListe = [
+    ...datenItems.map((el) => ({ el, art: "daten", text: `schema.org/${typ(el)}` })),
+    ...ueberschriften.map((el) => ({ el, art: "ueberschrift", text: el.tagName })),
+    ...bilder.map((el) => { const a = altInfo(el); return { el, art: `bild pt-marke--${a.art}`, text: a.art === "text" ? `Alt: ${a.text}` : a.art === "fehlt" ? "Alt fehlt" : "" }; }),
+  ].filter((m) => m.text);
+  markenListe.forEach((m) => { m.marke = h("span", `pt-marke pt-marke--${m.art}`, m.text); marken.append(m.marke); });
+
+  // Läuft bei offener Ebene in jedem Bild mit, weil Parallax Bilder und Karten auch nach dem Scrollen noch bewegt
+  const setzeMarken = () => {
+    for (const m of markenListe) {
+      const r = m.el.getBoundingClientRect();
+      const zeigen = r.bottom > 0 && r.top < innerHeight && sichtbar(m.el);
+      if (m.marke.hidden === zeigen) m.marke.hidden = !zeigen;
+      if (!zeigen) continue;
+      const ueber = m.art === "ueberschrift";
+      m.marke.style.transform = `translate(${Math.round(r.left)}px, ${Math.round(ueber ? Math.max(0, r.top - 20) : r.top + 6)}px)`;
+      if (m.art.startsWith("bild")) m.marke.style.maxWidth = `${Math.max(120, Math.min(r.width - 12, 360))}px`;
+    }
+  };
+  let laeuft = false;
+  const schleife = () => {
+    if (marken.hidden) { laeuft = false; return; }
+    laeuft = true;
+    setzeMarken();
+    requestAnimationFrame(schleife);
+  };
+
+  // ----- Panel -----
+  const marke = (sichtbarWert) => h("span", `pt-daten__marke${sichtbarWert ? "" : " pt-daten__marke--unsichtbar"}`, sichtbarWert ? "sichtbar" : "unsichtbar");
 
   const feld = (f, item, tiefe) => {
     const zeile = h("div", "pt-daten__feld");
@@ -85,9 +150,7 @@ if (datenKnopf && datenItems.length) {
     const dd = h("dd", "", f.kinder ? `${TYPEN[f.typ] || f.typ} · schema.org/${f.typ}` : f.wert);
     zeile.append(dt, dd);
     // Sichtbare Werte zeigen auf ihre Stelle, unsichtbare auf den ganzen Abschnitt
-    const stelle = f.sichtbar ? f.el : item;
-    zeile.addEventListener("pointerenter", () => markiere(stelle));
-    zeile.addEventListener("pointerleave", () => markiere(null));
+    verknuepfe(zeile, f.sichtbar ? f.el : item);
     return [zeile, ...(f.kinder || []).flatMap((k) => feld(k, item, tiefe + 1))];
   };
 
@@ -95,7 +158,7 @@ if (datenKnopf && datenItems.length) {
     const t = typ(item);
     const felder = lies(item);
     const abschnitt = h("section", "pt-daten__eintrag");
-    const titel = h("h3", "", `${TYPEN[t] || t} `);
+    const titel = h("h4", "", `${TYPEN[t] || t} `);
     titel.append(h("code", "", `schema.org/${t}`));
     const liste = h("dl");
     liste.append(...felder.flatMap((f) => feld(f, item, 0)));
@@ -109,6 +172,60 @@ if (datenKnopf && datenItems.length) {
     return abschnitt;
   };
 
+  const sprungZeile = (el, klasse, ...inhalt) => {
+    const li = h("li");
+    const knopf = h("button", `pt-daten__sprung ${klasse}`);
+    knopf.type = "button";
+    knopf.append(...inhalt);
+    if (!sichtbar(el)) { knopf.classList.add("pt-daten__sprung--verborgen"); knopf.append(" ", h("span", "pt-daten__marke", "gerade verborgen")); }
+    knopf.addEventListener("click", () => springe(el));
+    verknuepfe(knopf, el);
+    li.append(knopf);
+    return li;
+  };
+
+  const hinweisZeile = (txt, warnung) => h("p", `pt-daten__pruefung${warnung ? " pt-daten__pruefung--warnung" : ""}`, txt);
+
+  const teilDaten = () => {
+    const sichtbare = datenItems.filter((it) => !it.closest("[hidden]"));
+    return { titel: "Strukturierte Daten", zahl: sichtbare.length, inhalt: sichtbare.length
+      ? sichtbare.map(eintrag)
+      : [hinweisZeile(datenItems.length ? "Im gerade sichtbaren Ausschnitt keine." : "Auf dieser Seite keine.")] };
+  };
+
+  const teilUeberschriften = () => {
+    const inhalt = [];
+    const h1 = ueberschriften.filter((u) => u.tagName === "H1").length;
+    if (h1 === 0) inhalt.push(hinweisZeile("Keine H1 in diesem Ausschnitt; auf Modul- und Komponentenseiten normal, die H1 steht auf der Seite."));
+    if (h1 > 1) inhalt.push(hinweisZeile(`${h1} H1 auf der Seite; es sollte genau eine geben.`, true));
+    const liste = h("ol", "pt-daten__gliederung");
+    let vorher = 0;
+    ueberschriften.forEach((u) => {
+      const e = ebene(u);
+      const sprung = vorher && e > vorher + 1;
+      const li = sprungZeile(u, "", h("span", "pt-daten__ebene", u.tagName), " ", text(u) || "(ohne Text)");
+      li.style.setProperty("--tiefe", e - 1);
+      if (sprung) li.firstChild.append(" ", h("span", "pt-daten__marke pt-daten__marke--unsichtbar", `springt von H${vorher}`));
+      liste.append(li);
+      vorher = e;
+    });
+    if (ueberschriften.some((u, i) => i && ebene(u) > ebene(ueberschriften[i - 1]) + 1)) inhalt.push(hinweisZeile("Mindestens eine Überschrift überspringt eine Ebene.", true));
+    inhalt.push(liste);
+    return { titel: "Überschriften", zahl: ueberschriften.length, inhalt };
+  };
+
+  const teilBilder = () => {
+    const infos = bilder.map((b) => ({ b, ...altInfo(b) }));
+    const mitText = infos.filter((i) => i.art === "text").length;
+    const fehlt = infos.filter((i) => i.art === "fehlt").length;
+    const inhalt = [hinweisZeile(`${mitText} mit Alternativtext, ${infos.length - mitText - fehlt} dekorativ${fehlt ? `, ${fehlt} ohne Angabe` : ""}. Dekorative Bilder überspringen Screenreader und Suchmaschinen bewusst.`, fehlt > 0)];
+    const liste = h("ul", "pt-daten__bilder");
+    infos.forEach((i) => liste.append(sprungZeile(i.b, `pt-daten__sprung--${i.art}`,
+      h("span", "pt-daten__alt", i.text), h("code", "", dateiname(i.b)))));
+    inhalt.push(liste);
+    return { titel: "Bilder und Alternativtexte", zahl: infos.length, inhalt };
+  };
+
   const panel = h("aside", "pt-daten");
   panel.id = "pt-daten";
   panel.setAttribute("aria-label", "SEO und GEO");
@@ -117,32 +234,44 @@ if (datenKnopf && datenItems.length) {
   const zu = h("button", "pt-daten__zu", "×");
   zu.type = "button";
   zu.setAttribute("aria-label", "SEO/GEO-Ebene schließen");
-  kopf.append(h("h2", "", "SEO/GEO · strukturierte Daten"), zu);
+  kopf.append(h("h2", "", "SEO/GEO"), zu);
   const liste = h("div", "pt-daten__liste");
   panel.append(
     kopf,
-    h("p", "pt-daten__hinweis", "Diese Angaben stehen im Code der Abschnitte, die du gerade siehst. Suchmaschinen und KI-Assistenten lesen sie mit; was als „unsichtbar“ markiert ist, steht nirgends auf der Seite. Fahr über eine Zeile, um die Stelle zu sehen."),
+    h("p", "pt-daten__hinweis", "Was Suchmaschinen und KI-Assistenten auf dieser Seite lesen. „Unsichtbar“ steht nirgends auf der Seite, nur im Code. Ein Klick auf eine Zeile springt zur Stelle und markiert sie."),
     liste,
   );
   document.body.append(panel);
 
+  // Welche Teile aufgeklappt sind, bleibt beim Neuzeichnen erhalten
+  const offen = { "Strukturierte Daten": true, "Überschriften": true, "Bilder und Alternativtexte": false };
   const zeichnen = () => {
     markiere(null);
-    const sichtbare = datenItems.filter((it) => !it.closest("[hidden]"));
-    liste.replaceChildren(...(sichtbare.length ? sichtbare.map(eintrag) : [h("p", "pt-daten__hinweis", "In diesem Ausschnitt gibt es keine strukturierten Daten.")]));
+    liste.replaceChildren(...[teilDaten(), teilUeberschriften(), teilBilder()].map((t) => {
+      const d = h("details", "pt-daten__teil");
+      d.open = offen[t.titel];
+      d.addEventListener("toggle", () => { offen[t.titel] = d.open; });
+      const sum = h("summary", "", `${t.titel} `);
+      sum.append(h("span", "pt-daten__zahl", String(t.zahl)));
+      d.append(sum, ...t.inhalt);
+      return d;
+    }));
   };
 
   const setzeDaten = (an) => {
     panel.hidden = !an;
+    marken.hidden = !an;
     datenKnopf.setAttribute("aria-pressed", String(an));
     document.documentElement.classList.toggle("pt-daten-an", an);
-    if (an) zeichnen(); else markiere(null);
+    if (an) { zeichnen(); if (!laeuft) schleife(); } else markiere(null);
     try { sessionStorage.setItem("pt-daten", an ? "1" : ""); } catch {}
   };
 
-  // Beim Blättern im Karussell ändert sich, was sichtbar ist
-  new MutationObserver(() => { if (!panel.hidden) zeichnen(); })
-    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  // Karussell und Reiter schalten mit hidden um: Panel und Marken ziehen mit
+  new MutationObserver((liste) => {
+    if (panel.hidden || liste.every((m) => m.target === panel || m.target === marken || marken.contains(m.target))) return;
+    zeichnen();
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
   datenKnopf.hidden = false;
   datenKnopf.addEventListener("click", () => setzeDaten(panel.hidden));

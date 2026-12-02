@@ -55,7 +55,10 @@ Repo und Seite sind öffentlich. `erzeugen.py` schreibt nichts, wenn der sichtba
 - **Übersicht** (`index.html`): Einstieg für den Kunden, in Kundensprache per du. Die Website-Texte selbst siezen.
 - **Prototyp-Leiste** unten links auf jeder Seite: zurück zur Übersicht, Titel und Status, Mobilansicht, Feedback, SEO/GEO. Lässt sich einklappen. Unter 700 px fallen Titel und Mobilansicht weg, unter 420 px auch der Status.
 - **Mobilansicht** (`mobil/#<pfad>`): zeigt einen Eintrag in einem 390 px breiten Rahmen. Lädt nur Ziele aus `inhalt.json`.
-- **SEO/GEO-Ebene:** Schalter „SEO/GEO“ in der Leiste, nur auf Seiten mit strukturierten Daten (schema.org-Microdata). Er öffnet links unten ein Panel mit allen Angaben der gerade sichtbaren Abschnitte, jeweils als „sichtbar“ oder „unsichtbar“ markiert, dazu dieselben Daten als JSON-LD. Abschnitte mit Daten bekommen einen gestrichelten Rahmen; fährt man über eine Zeile im Panel, wird die Stelle markiert. Beim Blättern im Karussell zieht das Panel mit. Der Zustand bleibt für die Sitzung erhalten. Neue Felder bekommen ihre deutsche Bezeichnung in `NAMEN` und `TYPEN` in `prototyp.js`.
+- **SEO/GEO-Ebene:** Schalter „SEO/GEO“ in der Leiste. Er macht sichtbar, was Suchmaschinen und KI-Assistenten lesen, auf der Seite aber nicht zu sehen ist. Prototyp-Rahmen zählt nicht mit; gibt es nichts zu zeigen (z. B. Buttons), fehlt der Schalter.
+  - **Auf der Seite:** Marken an den Stellen: `schema.org/…` an Abschnitten mit strukturierten Daten, `H1`–`H6` über Überschriften, der Alternativtext auf jedem Bild (dekorative Bilder nur gestrichelt umrandet, fehlende Angaben gelb). Die Marken liegen auf einer eigenen Ebene und verschieben nichts am Layout.
+  - **Im Panel** (links unten, Teile aufklappbar): strukturierte Daten der sichtbaren Abschnitte mit „sichtbar“/„unsichtbar“ und als JSON-LD; die Gliederung der Überschriften mit Hinweis bei übersprungenen Ebenen oder mehr als einer H1; alle Bilder mit Alternativtext oder „dekorativ“. Überfahren markiert die Stelle, ein Klick springt hin. Verborgenes (andere Folie, anderer Reiter) ist als „gerade verborgen“ gekennzeichnet.
+  - Karussell und Reiter: Panel und Marken ziehen mit. Der Zustand bleibt für die Sitzung erhalten. Deutsche Bezeichnungen neuer schema.org-Felder in `NAMEN` und `TYPEN` in `prototyp.js`.
 
 ## Design und Verhalten
 
