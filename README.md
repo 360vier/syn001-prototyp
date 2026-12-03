@@ -30,13 +30,14 @@ Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen la
 | `teile/komponenten/*.html`, `teile/elemente/*.html` | Musterseiten mit den Varianten und Zuständen | ja |
 | `teile/grundlagen/tokens.html` | Rahmen der Token-Seite; die Tabellen erzeugt `erzeugen.py` aus `stil.css` | selten |
 | `teile/grundlagen/icons.html` | Musterseite der Icons: Satz, Farbe je Fläche, Größen | bei neuem Icon |
-| `teile/ikonen/*.svg` | die Icons von medavis, in Bausteinen mit `{{ikon:name}}` eingesetzt | bei neuem Icon |
+| `teile/ikonen/*.svg` | die Icons von medavis, in Bausteinen mit `{{ikon:name}}` eingesetzt; **erzeugt** von `werkzeuge/ikonen.py` | nicht von Hand |
 | `gemeinsam/css/stil.css`, `gemeinsam/js/seite.js` | Design und Verhalten der Website | ja |
 | `gemeinsam/css/prototyp.css`, `gemeinsam/js/prototyp.js` | Übersicht, Prototyp-Leiste, Mobilansicht (nicht Teil des Designs, Klassen mit `pt-`) | ja |
 | `gemeinsam/assets/` | Bilder, Formen, Videos | ja |
 | `erzeugen.py` | baut alles zusammen, mit Schutzprüfung | selten |
 | `index.html`, `seiten/`, `bloecke/`, `template-teile/`, `komponenten/`, `elemente/`, `grundlagen/`, `mobil/`, `module/` | **erzeugt**, bei jedem Lauf neu (`module/` enthält nur noch Weiterleitungen) | nie von Hand |
 | `werkzeuge/video-ausschnitt.swift` | schneidet die Hero-Videos aus der Quelle | bei neuem Material |
+| `werkzeuge/ikonen.py` | baut `teile/ikonen` aus dem Figma-Export der Bestands-Icons und zeichnet die neuen Motive | bei neuem Icon |
 
 ### Ebenen und Namen
 
@@ -170,6 +171,12 @@ Die Icons von medavis nach dem Styleguide, Musterseite unter Grundlagen. Acht ko
 - **Größe:** `--ikon-hoehe`, Standard 48 px. Nicht unter 32 px, weil die Linien mitwachsen und dort nur noch 1,4 px stark sind.
 - **Bewegung:** Kommt ein Icon zur Hälfte ins Bild, entsteht es so, wie der Styleguide es konstruiert: erst zeichnet sich der Rahmen, dann das zweite Rechteck, dann erscheinen die Teile nacheinander, nach gut einer Sekunde steht es still. Kommen mehrere zugleich ins Bild, folgen sie im Abstand von 90 ms. Jedes Element trägt im Icon seine Klasse und mit `--start` seinen Zeitpunkt: `ikon__rahmen` (Rahmen, zweites Rechteck, Ringe) und `ikon__zug` (Linie im Motiv) werden gezeichnet und brauchen `pathLength="1"`, `ikon__teil` erscheint, `ikon__zeile` (waagerechte Kapsel) wächst von links. Einige Teile bewegen sich passend zum Motiv: `ikon__teil--nach-rechts` und `--nach-links` (Pfeile), `--drehen` (Zahnrad), `--stift`, `--zeiger` (Drehpunkt per `transform-origin` im Icon). Erst wenn ein Icon unten ganz aus dem Bild ist, baut es sich beim nächsten Mal neu auf. Im Prozess steht der Rahmen schon, das Motiv baut der Strahl auf. Keine Schleife, damit neben Scan, Laufband und Globus nicht noch mehr dauernd läuft. Bei „Bewegung reduzieren“ stehen die Icons gleich fertig da. Auf der Musterseite spielt „Aufbau abspielen“ den Aufbau erneut ab (`window.ikonenWiederholen`, `js/seite.js`).
 - **Barrierefreiheit:** Die Icons sind Schmuck (`aria-hidden`), die Aussage steht im Text daneben.
+- **Neu bauen:** `teile/ikonen` schreibt `werkzeuge/ikonen.py`, nicht von Hand ändern. Das Skript liest den SVG-Export der Bestands-Icons aus dem Styleguide (Group 4.svg bis Group 11.svg, nicht im Repo), normiert die Größe, macht aus den Rahmen Linien und setzt Klassen und Zeitpunkte für den Aufbau. Die neuen Motive sind im Skript gezeichnet. Ein neues Icon dort ergänzen, dann:
+
+```bash
+python3 werkzeuge/ikonen.py ORDNER-MIT-DEM-EXPORT
+python3 erzeugen.py
+```
 
 ### Bewegung
 
