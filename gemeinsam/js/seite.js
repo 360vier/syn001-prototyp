@@ -916,3 +916,46 @@ if (bewegung) {
     anstossen();
   }
 }
+
+// ---------- Icons bauen sich auf ----------
+// Ist ein Icon zur Hälfte im Bild, bekommt es .aufgebaut: Rahmen, zweites Rechteck und Teile des Motivs entstehen
+// nacheinander (stil.css, Abschnitt Icons). Kommen mehrere zugleich ins Bild, folgen sie in Leserichtung im
+// Abstand von 90 ms. Erst wenn ein Icon unten ganz aus dem Bild ist, baut es sich beim nächsten Mal neu auf; nach
+// oben oder zur Seite weggescrollte bleiben stehen. Die Icons im Prozess baut der Strahl auf (Abschnitt davor).
+if (bewegung) {
+  const ikonen = [...document.querySelectorAll(".ikon")].filter((ikon) => !ikon.closest(".prozess--icons"));
+  const imBild = new Set();
+
+  const aufbauen = (liste) => {
+    const lage = new Map(liste.map((ikon) => [ikon, ikon.getBoundingClientRect()]));
+    liste
+      .sort((a, b) => lage.get(a).top - lage.get(b).top || lage.get(a).left - lage.get(b).left)
+      .forEach((ikon, i) => {
+        ikon.style.setProperty("--verzug", `${i * 90}ms`);
+        ikon.classList.add("aufgebaut");
+      });
+  };
+
+  const beobachter = new IntersectionObserver((eintraege) => {
+    const neu = [];
+    for (const e of eintraege) {
+      if (e.intersectionRatio >= 0.5) {
+        imBild.add(e.target);
+        if (!e.target.classList.contains("aufgebaut")) neu.push(e.target);
+      } else {
+        imBild.delete(e.target);
+        if (!e.isIntersecting && e.boundingClientRect.top >= window.innerHeight) e.target.classList.remove("aufgebaut");
+      }
+    }
+    aufbauen(neu);
+  }, { threshold: [0, 0.5] });
+
+  for (const ikon of ikonen) beobachter.observe(ikon);
+
+  // Für die Musterseite: Aufbau auf Knopfdruck erneut abspielen, die Icons im Bild sofort, die übrigen beim Scrollen
+  window.ikonenWiederholen = () => {
+    for (const ikon of ikonen) ikon.classList.remove("aufgebaut");
+    void document.body.offsetWidth; // Animationen sicher neu beginnen
+    aufbauen([...imBild]);
+  };
+}

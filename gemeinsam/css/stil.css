@@ -607,6 +607,21 @@ mark { background: none; color: inherit; }
   line-height: var(--type-small-lh);
 }
 
+/* Mit Icons statt Nummern (Startseite, Version 2; Abschnitt Icons): Icon und Titel stehen in einer Zeile, der
+   Text darunter über die ganze Breite. Über dem Titel wäre das Icon höchstens 28 px hoch, weil die Reihen der
+   Silhouette fest 224 px hoch sind; dafür sind die Linien der medavis-Icons zu fein. Neben dem Titel hat es
+   44 px, und der längste Titel bricht in drei Zeilen. Weiß auf Sekundär 1. */
+.gruende--icons .grund {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 10px;
+  align-items: start;
+}
+
+.gruende--icons .grund .ikon { --ikon-hoehe: 44px; margin-top: 4px; } /* Oberkante auf Höhe der Versalien */
+.gruende--icons .grund__text { grid-column: 1 / -1; }
+
 .grund__titel {
   font-weight: 500;
   font-size: var(--type-body-l-size);
@@ -2515,7 +2530,7 @@ span.laufband__begriff { background: var(--flaeche); }
 
 .prozess__schritt:last-child { padding-bottom: 0; }
 
-/* Marke: Ziffer oder Icon im Kreis, belichtet in der Farbe des Lichts */
+/* Marke: Ziffer im Kreis, belichtet in der Farbe des Lichts; Variante Icons weiter unten */
 .prozess__marke {
   display: grid;
   grid-row: 1 / span 2;
@@ -2532,8 +2547,6 @@ span.laufband__begriff { background: var(--flaeche); }
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
-
-.prozess__marke svg { width: 24px; height: 24px; }
 
 /* Titel steht mittig zur Marke */
 .prozess__titel {
@@ -2587,7 +2600,6 @@ span.laufband__begriff { background: var(--flaeche); }
   .prozess__schritte { margin-top: 0; }
   .prozess__schritt { column-gap: 32px; padding-bottom: 48px; }
   .prozess__marke { font-size: 20px; }
-  .prozess__marke svg { width: 30px; height: 30px; }
 }
 
 /* Kopf läuft mit, mittig zur Fensterhöhe; Höhe misst js/seite.js (--kopf-hoehe) */
@@ -2637,3 +2649,171 @@ span.laufband__begriff { background: var(--flaeche); }
 }
 
 .bewegung .strahl-an .belichtet .prozess__marke { animation: prozess-belichten 0.9s cubic-bezier(0.25, 0.6, 0.3, 1); }
+
+/* Variante Icons (Block-Stil „Icons“, .prozess--icons): Das Icon ist selbst die Marke, ohne Kreis, so wie der
+   Styleguide Icons auf Weiß zeigt: im Verlauf von Primär 1 nach Primär 2, auf tiefen Flächen weiß (Abschnitt
+   Icons). Vor dem Strahl steht nur der Rahmen da, grau und blass; erreicht er die Marke, bekommt sie ihre
+   Farben, wird kurz heller und größer und setzt sich, und das Motiv baut sich im Rahmen auf (Aufbau wie im
+   Abschnitt Icons, ohne den Rahmen). Zurückscrollen blendet das Motiv wieder aus. */
+.prozess--icons .prozess__marke {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.prozess--icons .ikon { --ikon-hoehe: calc(var(--marke) * 0.72); }
+
+.bewegung .prozess--icons .strahl-an .prozess__marke { transition: filter 0.35s ease, opacity 0.35s ease; }
+
+.bewegung .prozess--icons .strahl-an .prozess__schritt:not(.belichtet) .prozess__marke {
+  color: var(--prozess-tinte);
+  filter: grayscale(1);
+  opacity: 0.42;
+}
+
+@keyframes prozess-entwickeln {
+  0% { filter: brightness(1.45) saturate(1.3); scale: 1.08; }
+  100% { filter: none; scale: 1; }
+}
+
+.bewegung .prozess--icons .strahl-an .belichtet .prozess__marke { animation-name: prozess-entwickeln; }
+
+.bewegung .prozess--icons .strahl-an .prozess__schritt:not(.belichtet) .ikon :is(.ikon__teil, .ikon__zeile, .ikon__zug) {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Der Rahmen steht schon, darum beginnt das Motiv gleich (--start zählt sonst ab dem Rahmen, Abschnitt Icons) */
+.bewegung .prozess--icons .strahl-an .belichtet .ikon :is(.ikon__teil, .ikon__zeile, .ikon__zug) {
+  animation-delay: calc(var(--start, 0s) - 0.35s);
+  animation-fill-mode: backwards;
+}
+
+/* ---------- Icons (teile/ikonen) ----------
+   Die Icons von medavis: Grundform ist ein Rechteck mit runden Ecken, bei Bedarf mit einem zweiten Rechteck
+   oben rechts; darin die Motive, alle Linien mit runden Enden. Einzelne Teile dürfen über den Rahmen ragen
+   (Ringe des Kalenders, Stift). Eingefügt mit {{ikon:name}} (erzeugen.py), inline, damit die Farbe aus der
+   Fläche kommt. Alle Icons haben denselben Hauptrahmen (220,9 Einheiten hoch); in gleicher Höhe sind sie gleich
+   groß, die Breite folgt dem Motiv.
+   Farbe: auf Weiß im Verlauf von Primär 1 (links) nach Primär 2 (rechts), jedes Element mit eigenem Verlauf
+   (#ikon-verlauf, erzeugen.py setzt ihn einmal je Seite an den Anfang von <body>; fehlt er, Primär 1). Auf
+   farbigen Flächen einfarbig in deren Textfarbe: weiß auf Primär 1, Sekundär 1 und den tiefen Flächen,
+   Primär 1 auf Primär 2 und Sekundär 3.
+   Größe über --ikon-hoehe, nicht unter 32 px: Die Linien wachsen mit der Höhe und sind bei 32 px nur noch
+   1,4 px stark. */
+.ikon-verlauf { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.ikon {
+  --ikon-farbe: url(#ikon-verlauf) var(--brand-primary-1);
+  display: block;
+  flex: none;
+  width: auto;
+  height: var(--ikon-hoehe, 48px);
+  overflow: visible;
+  fill: var(--ikon-farbe);
+}
+
+.ikon__linie {
+  fill: none;
+  stroke: var(--ikon-farbe);
+  stroke-width: 9.51; /* wie die Rahmen der Vorlagen, im Styleguide 14 pt */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(.tief, .gruende__liste) .ikon { --ikon-farbe: currentColor; }
+
+/* Aufbau: Kommt ein Icon ins Bild (.aufgebaut, js/seite.js), entsteht es so, wie der Styleguide es konstruiert.
+   Zuerst zeichnet sich der Rahmen, bei zweiteiligen danach das zweite Rechteck, dann erscheinen die Teile des
+   Motivs nacheinander. Klasse und Zeitpunkt (--start) stehen an jedem Element im Icon:
+   ikon__rahmen und ikon__zug werden gezeichnet (pathLength="1"), ikon__teil erscheint, ikon__zeile wächst von
+   links. Einzelne Teile bewegen sich passend zum Motiv: Pfeile gleiten in ihre Richtung, das Zahnrad dreht
+   sich ein, der Stift setzt an, die Zeiger der Uhr laufen an ihren Platz. --verzug staffelt Icons, die
+   zugleich ins Bild kommen.
+   Nach gut einer Sekunde steht das Icon still. Keine Schleife: Auf den Seiten laufen schon Scan, Laufband und
+   Globus, und ein Icon neben Text soll den Blick nicht dauernd auf sich ziehen. Ohne Bewegung steht das Icon
+   gleich fertig da. Im Prozess baut der Strahl das Motiv auf (Abschnitt Prozess, Variante Icons). */
+.ikon :is(.ikon__teil, .ikon__zeile) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ikon .ikon__zeile { transform-origin: left center; }
+.ikon .ikon__teil--zeiger { transform-box: view-box; } /* Drehpunkt ist die Mitte der Uhr, steht im Icon */
+.ikon__teil--nach-rechts { --von: -48px 0; }
+.ikon__teil--nach-links { --von: 48px 0; }
+.ikon__teil--stift { --von: 40px -40px; }
+
+.bewegung .ikon:not(.aufgebaut, .prozess--icons .ikon) :is(.ikon__rahmen, .ikon__teil, .ikon__zeile, .ikon__zug) {
+  opacity: 0;
+}
+
+.bewegung .ikon.aufgebaut :is(.ikon__rahmen, .ikon__teil, .ikon__zeile, .ikon__zug) {
+  animation-delay: calc(var(--verzug, 0s) + var(--start, 0s));
+  animation-fill-mode: backwards;
+}
+
+@keyframes ikon-zeichnen {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes ikon-auftauchen {
+  from { opacity: 0; scale: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes ikon-zeile {
+  from { opacity: 0; scale: 0 1; }
+  1% { opacity: 1; }
+}
+
+@keyframes ikon-drehen {
+  from { opacity: 0; rotate: -120deg; scale: 0.5; }
+  40% { opacity: 1; }
+}
+
+@keyframes ikon-gleiten {
+  from { opacity: 0; translate: var(--von); }
+  60% { opacity: 1; }
+}
+
+@keyframes ikon-zeiger {
+  from { opacity: 0; rotate: -180deg; }
+  30% { opacity: 1; }
+}
+
+/* beim Aufbau im Bild (.aufgebaut) und im Prozess (.belichtet); den Rahmen zeichnet nur der Aufbau im Bild */
+.bewegung .ikon.aufgebaut .ikon__rahmen,
+.bewegung :is(.ikon.aufgebaut, .strahl-an .belichtet .ikon) .ikon__zug {
+  animation-name: ikon-zeichnen;
+  animation-duration: var(--dauer, 0.6s);
+  animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1);
+}
+
+.bewegung :is(.ikon.aufgebaut, .strahl-an .belichtet .ikon) .ikon__teil {
+  animation-name: ikon-auftauchen;
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.bewegung :is(.ikon.aufgebaut, .strahl-an .belichtet .ikon) .ikon__zeile {
+  animation-name: ikon-zeile;
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bewegung :is(.ikon.aufgebaut, .strahl-an .belichtet .ikon) :is(.ikon__teil--drehen, .ikon__teil--zeiger) {
+  animation-name: ikon-drehen;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.bewegung :is(.ikon.aufgebaut, .strahl-an .belichtet .ikon) .ikon__teil--zeiger { animation-name: ikon-zeiger; }
+
+.bewegung :is(.ikon.aufgebaut, .strahl-an .belichtet .ikon) :is(.ikon__teil--nach-rechts, .ikon__teil--nach-links, .ikon__teil--stift) {
+  animation-name: ikon-gleiten;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
+}

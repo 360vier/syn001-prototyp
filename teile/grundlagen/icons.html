@@ -1,0 +1,63 @@
+<!-- Icons von medavis: Bestand aus dem Styleguide (Figma-Export) und neue Motive in derselben Konstruktion.
+     Die Dateien liegen in teile/ikonen, eingefügt über den Platzhalter „ikon:“ (erzeugen.py); Farben und Größe in stil.css, Abschnitt Icons.
+     Neue Motive hier mit pt-neu markieren, bis medavis sie geprüft hat. -->
+<div class="pt-flaeche pt-flaeche--hell">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Der Satz</h2>
+      <p>Acht Icons kommen aus dem Bestand von medavis. Vier haben wir für die Wechselanlässe und den Untersuchungstag in derselben Konstruktion ergänzt, sie sind mit „neu“ markiert. Schau dir vor allem die an: Passen Motiv und Linien zum Bestand?</p>
+      <ul class="pt-ikonen">
+        <li><figure>{{ikon:termin}}<figcaption>Termin<code>termin</code></figcaption></figure></li>
+        <li><figure>{{ikon:formular}}<figcaption>Formular mit Stift<code>formular</code></figcaption></figure></li>
+        <li><figure>{{ikon:dokument-lupe}}<figcaption>Befund und Lupe<code>dokument-lupe</code></figcaption></figure></li>
+        <li><figure>{{ikon:dokument-euro}}<figcaption>Befund und Euro<code>dokument-euro</code></figcaption></figure></li>
+        <li><figure>{{ikon:roentgen-austausch}}<figcaption>Röntgenbild und Austausch<code>roentgen-austausch</code></figcaption></figure></li>
+        <li><figure>{{ikon:person-zahnrad}}<figcaption>Person und Zahnrad<code>person-zahnrad</code></figcaption></figure></li>
+        <li><figure>{{ikon:lupe}}<figcaption>Lupe<code>lupe</code></figcaption></figure></li>
+        <li><figure>{{ikon:module}}<figcaption>Module<code>module</code></figcaption></figure></li>
+        <li><figure>{{ikon:roentgen-liste}}<figcaption>Röntgenbild mit Arbeitsliste <span class="pt-neu">neu</span><code>roentgen-liste</code></figcaption></figure></li>
+        <li><figure>{{ikon:dokument-frist}}<figcaption>Befund mit Frist <span class="pt-neu">neu</span><code>dokument-frist</code></figcaption></figure></li>
+        <li><figure>{{ikon:ausschalten}}<figcaption>Ausschalten <span class="pt-neu">neu</span><code>ausschalten</code></figcaption></figure></li>
+        <li><figure>{{ikon:standorte}}<figcaption>Verbundene Standorte <span class="pt-neu">neu</span><code>standorte</code></figcaption></figure></li>
+      </ul>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Farbe je Fläche</h2>
+      <p>Auf Weiß im Verlauf von Primär 1 nach Primär 2, jedes Element mit eigenem Verlauf. Auf farbigen Flächen einfarbig in der Textfarbe der Fläche. Das regelt das Stylesheet, im Block wählt niemand eine Farbe.</p>
+      <div class="pt-ikonfelder">
+        <div class="pt-ikonfeld pt-ikonfeld--weiss"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Weiß: Verlauf</p></div>
+        <div class="pt-ikonfeld tief"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Primär 1: Weiß</p></div>
+        <div class="pt-ikonfeld tief tief--3"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Tiefe Flächen: Weiß</p></div>
+        <div class="pt-ikonfeld pt-ikonfeld--petrol"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Sekundär 1: Weiß</p></div>
+        <div class="pt-ikonfeld pt-ikonfeld--hellblau"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Sekundär 2: Primär 1</p></div>
+        <div class="pt-ikonfeld pt-ikonfeld--hellgruen"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Sekundär 3: Primär 1</p></div>
+        <div class="pt-ikonfeld pt-ikonfeld--gruen"><div class="pt-ikonfeld__ikonen">{{ikon:termin}}{{ikon:dokument-lupe}}</div><p>Primär 2: Primär 1</p></div>
+      </div>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Aufbau und Größe</h2>
+      <p>Grundform ist ein Rechteck mit runden Ecken, bei Bedarf mit einem zweiten Rechteck oben rechts. Darin stehen die Motive, alle Linien haben runde Enden, einzelne Teile dürfen über den Rahmen ragen wie die Ringe des Kalenders oder der Stift. Alle Icons haben denselben Hauptrahmen: In gleicher Höhe sind sie gleich groß, die Breite folgt dem Motiv. Die Linien wachsen mit, darum nicht kleiner als 32 px setzen.</p>
+      <div class="pt-groessen">
+        <figure style="--ikon-hoehe: 32px">{{ikon:dokument-euro}}<figcaption>32 px</figcaption></figure>
+        <figure style="--ikon-hoehe: 44px">{{ikon:dokument-euro}}<figcaption>44 px, Wechselanlässe</figcaption></figure>
+        <figure style="--ikon-hoehe: 64px">{{ikon:dokument-euro}}<figcaption>64 px</figcaption></figure>
+        <figure style="--ikon-hoehe: 96px">{{ikon:dokument-euro}}<figcaption>96 px</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Bewegung</h2>
+      <p>Kommt ein Icon ins Bild, entsteht es so, wie der Styleguide es konstruiert: Zuerst zeichnet sich der Rahmen, dann das zweite Rechteck, dann erscheinen die Teile des Motivs nacheinander. Einzelne Teile bewegen sich passend zum Motiv: Die Pfeile gleiten in ihre Richtung, das Zahnrad dreht sich ein, der Stift setzt an, die Zeiger der Uhr laufen an ihren Platz. Nach gut einer Sekunde steht das Icon still.</p>
+      <p>Eine Schleife haben wir bewusst nicht gebaut. Auf den Seiten bewegen sich schon Scan, Laufband und Globus, und ein Icon neben einem Text soll den Blick nicht dauernd auf sich ziehen. Im Prozess baut der Strahl das Motiv auf, der Rahmen steht dort schon vorher. Wer am Gerät „Bewegung reduzieren“ eingestellt hat, sieht die Icons gleich fertig.</p>
+      <p><button class="pt-knopf" type="button" data-pt-ikonen>Aufbau abspielen</button></p>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Im Einsatz</h2>
+      <p>Wechselanlässe auf Startseite, Version 2: weiß auf Sekundär 1, neben dem Titel. Prozess in Schritten, Variante Icons: Das Icon ist die Marke an der Linie; vor dem Strahl steht nur der Rahmen grau da, belichtet bekommt das Icon seine Farben und das Motiv baut sich auf.</p>
+      <p><a class="pt-knopf" href="../../seiten/startseite-v2/#anlaesse-titel">Wechselanlässe ansehen</a> <a class="pt-knopf" href="../../bloecke/process-steps/#untersuchungstag-titel">Prozess mit Icons ansehen</a></p>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,5 @@
-// Prototyp-Hilfen: Leiste ein- und ausklappen, Scan auf Musterseiten erneut abspielen, Flächenwahl, SEO/GEO-Ebene.
+// Prototyp-Hilfen: Leiste ein- und ausklappen, Scan und Aufbau der Icons auf Musterseiten erneut abspielen,
+// Flächenwahl, SEO/GEO-Ebene.
 // Gehört nicht zum Design der Website.
 
 const leiste = document.querySelector(".pt-leiste");
@@ -21,6 +22,12 @@ if (leiste) {
 document.querySelectorAll("[data-pt-scan]").forEach((knopf) => {
   if (typeof window.scanWiederholen !== "function") { knopf.hidden = true; return; }
   knopf.addEventListener("click", () => window.scanWiederholen());
+});
+
+// Ebenso window.ikonenWiederholen: Aufbau der Icons erneut abspielen (Musterseite Icons)
+document.querySelectorAll("[data-pt-ikonen]").forEach((knopf) => {
+  if (typeof window.ikonenWiederholen !== "function") { knopf.hidden = true; return; }
+  knopf.addEventListener("click", () => window.ikonenWiederholen());
 });
 
 // ---------- Flächenwahl ----------

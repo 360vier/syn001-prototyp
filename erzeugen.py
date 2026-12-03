@@ -33,7 +33,7 @@ ARTEN = {
     "template-teile": ("Template-Teile", "Bereiche, die auf jeder Seite gleich sind.", "Template-Teil"),
     "komponenten": ("Komponenten", "Bausteine innerhalb der Blöcke. Sie werden nicht einzeln eingefügt.", "Komponente"),
     "elemente": ("Elemente", "Die kleinsten Bausteine: WordPress-Standardblöcke in unserem Stil, mit ihren Zuständen.", "Element"),
-    "grundlagen": ("Grundlagen", "Farben, Schrift, Abstände und Radien, auf denen alles aufbaut.", "Grundlage"),
+    "grundlagen": ("Grundlagen", "Farben, Schrift, Abstände, Radien und Icons, auf denen alles aufbaut.", "Grundlage"),
 }
 WEITER = I.get("weiterleitungen", {})
 # Flächen für die Vorschau eines Blocks ("flaechen": true in inhalt.json): Auf der Blockseite wählt man in der
@@ -70,8 +70,17 @@ def teil(name, basis):
     if not pfad.exists():
         raise SystemExit(f"Baustein fehlt: teile/{name}.html")
     text = zustaende(pfad.read_text(encoding="utf-8")).replace("{{assets}}", f"{basis}gemeinsam/assets/")
+    # {{ikon:name}}: Icon aus teile/ikonen/<name>.svg, inline, damit die Farbe aus der Fläche kommt (stil.css)
+    text = re.sub(r"\{\{ikon:([\w-]+)\}\}", ikon, text)
     # {{js:datei.js}}: eigenes Skript eines Bausteins aus gemeinsam/js, mit Prüfsumme wie seite.js
     return re.sub(r"\{\{js:([\w.-]+)\}\}", lambda m: basis + fassung(f"gemeinsam/js/{m.group(1)}"), text)
+
+
+def ikon(m):
+    pfad = WURZEL / "teile" / "ikonen" / f"{m.group(1)}.svg"
+    if not pfad.exists():
+        raise SystemExit(f"Icon fehlt: teile/ikonen/{m.group(1)}.svg")
+    return pfad.read_text(encoding="utf-8").strip()
 
 
 def zustaende(text):
@@ -135,6 +144,10 @@ def kopf(titel, basis, body_klasse="", mit_skript=True):
         '  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung");'
         ' if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>\n'
         f"{skripte}</head>\n<body{klasse}>\n"
+        # Verlauf der Icons auf Weiß, einmal je Seite (stil.css, Abschnitt Icons)
+        '<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf">'
+        '<stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/>'
+        "</linearGradient></svg>\n"
     )
 
 

@@ -399,6 +399,26 @@
 .pt-zustaende figcaption { font-size: 13px; line-height: 20px; opacity: 0.75; }
 .pt-zelle { display: flex; align-items: center; min-height: 56px; padding: 4px 12px; }
 
+/* Grundlagen: Icons (Satz, Farbe je Fläche, Größen) */
+.pt-ikonen { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 24px; margin-top: 24px; }
+.pt-ikonen figure, .pt-groessen figure { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pt-ikonen .ikon { --ikon-hoehe: 64px; }
+.pt-ikonen figcaption, .pt-groessen figcaption { font-size: 14px; line-height: 20px; }
+.pt-ikonen code { display: block; color: var(--pt-text-leise); font-size: 12px; }
+.pt-neu { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--brand-secondary-3); color: var(--brand-primary-1); font-size: 12px; line-height: 20px; font-weight: 500; }
+.pt-ikonfelder { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+.pt-ikonfeld { display: flex; flex-direction: column; gap: 20px; padding: 24px; border-radius: 16px; }
+.pt-ikonfeld__ikonen { display: flex; align-items: flex-end; gap: 20px; }
+.pt-ikonfeld .ikon { --ikon-hoehe: 48px; }
+.pt-ikonfeld p { font-size: 14px; line-height: 20px; }
+.pt-ikonfeld--weiss { border: 1px solid var(--pt-linie); background: var(--brand-white); color: var(--brand-primary-1); }
+.pt-ikonfeld--petrol { background: var(--brand-secondary-1); color: var(--brand-white); }
+.pt-ikonfeld--hellblau { background: var(--brand-secondary-2); color: var(--brand-primary-1); }
+.pt-ikonfeld--hellgruen { background: var(--brand-secondary-3); color: var(--brand-primary-1); }
+.pt-ikonfeld--gruen { background: var(--brand-primary-2); color: var(--brand-primary-1); }
+:where(.pt-ikonfeld:not(.pt-ikonfeld--weiss), .pt-probe--petrol, .pt-probe--hellgruen, .pt-probe--gruen) .ikon { --ikon-farbe: currentColor; }
+.pt-groessen { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 40px; margin-top: 24px; }
+
 /* Fokus-Zustand zum Ansehen, ohne dass etwas fokussiert ist (gleich wie :focus-visible in stil.css) */
 .pt-fokus { outline: 3px solid var(--fokus-aussen); outline-offset: var(--fokus-abstand); box-shadow: 0 0 0 var(--fokus-abstand) var(--fokus-innen); }
 
