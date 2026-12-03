@@ -29,7 +29,7 @@
       "titel": "Startseite, Version 2",
       "status": "abstimmung",
       "stand": "2026-12-03",
-      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, Zahlen, ein Globus mit den Referenzen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
+      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, Zahlen, ein Globus mit den Referenzen, der Startbildschirm des RIS, der sich beim Scrollen aufbaut, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
       "template-teile": ["header", "footer"],
       "bloecke": [
@@ -45,6 +45,7 @@
         "stats/referenzen",
         "globe/referenzen",
         "testimonial-carousel/betrieb",
+        "assemble/ris-start",
         "featured-posts/aktuell",
         "faq/wechsel",
         "cta/demo"
@@ -187,7 +188,7 @@
       "stand": "2026-12-03",
       "beschreibung": "Links Überschrift, Lead und die Stationen des Ablaufs, rechts der Startbildschirm des medavis RIS als geometrische Ansicht, räumlich gekippt. Beim Scrollen setzt er sich zusammen: erst die Leisten, dann das Logo, dann die Kacheln Station für Station, zuletzt zwei Hinweise. Jede Station links läuft synchron mit ihren Kacheln: Text, Marke und eine Linie in ihrer Farbe. Auf Desktop bleibt der Abschnitt dafür stehen, mobil läuft der Aufbau mit dem Bild durchs Fenster. Bei „Bewegung reduzieren“ steht das fertige Bild da.",
       "instanzen": [
-        { "id": "ris-start", "titel": "Ein Startbildschirm für den ganzen Arbeitstag", "seite": "noch keiner Seite zugeordnet" }
+        { "id": "ris-start", "titel": "Ein Startbildschirm für den ganzen Arbeitstag", "seite": "Startseite, Version 2" }
       ]
     },
     {

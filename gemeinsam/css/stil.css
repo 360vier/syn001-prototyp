@@ -1736,6 +1736,9 @@ mark { background: none; color: inherit; }
   /* Hoher Abschnitt, die Bühne klebt mittig im Fenster, solange er durchläuft */
   .aufbau--an { height: 260vh; padding: 0; }
   .aufbau--an .aufbau__buehne { position: sticky; top: 0; display: grid; align-content: center; min-height: 100vh; padding-block: 48px; }
+  /* Im Farbfluss ohne --abschnitt oben und unten: Die Bühne steht mittig im Fenster, ihr Rand ergibt mit dem
+     Abstand der Nachbarn etwa den üblichen Takt. Doppelte Klasse, weil der Abstands-Abschnitt weiter unten steht. */
+  .farbfluss main > .aufbau.aufbau--an { padding-block: 0; }
 }
 
 /* Kundenstimmen: Link zu allen Geschichten unter dem Karussell */
