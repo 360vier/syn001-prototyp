@@ -18,20 +18,19 @@
 </head>
 <body>
 <main>
-<p class="pt-instanz">Variante Ziffern: So läuft der Wechsel zu medavis</p>
+<p class="pt-instanz">Startseite, Version 2: So läuft der Wechsel zu medavis</p>
 <!-- Prozess in Schritten, Variante Ziffern. Der Ablauf ist ein Vorschlag: Reihenfolge, Umfang der Datenübernahme und
      Begleitung nach dem Start vor dem Livegang mit medavis abstimmen. Die Ziffern in .prozess__marke sind Schmuck
      (aria-hidden); die Reihenfolge liest der Screenreader aus der nummerierten Liste. Verhalten: js/seite.js,
-     Abschnitt „Prozess in Schritten“. -->
-<section class="prozess tief tief--3" aria-labelledby="umstieg-titel">
+     Abschnitt „Prozess in Schritten“.
+     Auf Startseite, Version 2 direkt nach den Wechselanlässen: Sie zeigen, warum gewechselt wird, dieser Block, wie.
+     Ohne Button, weil die Wechselanlässe direkt davor mit „Demo anfragen“ enden. Tief 1 setzt sich zwischen
+     Tief 3 davor und Tief 4 danach ab. -->
+<section class="prozess tief tief--1" aria-labelledby="umstieg-titel">
   <div class="container prozess__raster">
     <div class="prozess__kopf">
       <h2 class="h2" id="umstieg-titel">So läuft der Wechsel zu medavis</h2>
       <p class="lead prozess__lead">Eine Radiologie kann für einen Systemwechsel nicht eine Woche schließen. Darum planen wir den Umstieg gemeinsam mit Ihrem Team und an Ihren Abläufen entlang.</p>
-      <a class="scan-knopf knopf knopf--gruen" href="#demo">
-        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-        Demo anfragen
-      </a>
     </div>
 
     <ol class="prozess__schritte">
@@ -66,12 +65,17 @@
 <p class="pt-instanz">Variante Icons: Sechs Stationen, ein Datensatz</p>
 <!-- Prozess in Schritten, Variante Icons (im Theme ein Block-Stil). Die Stationen beschreiben den Ablauf im RIS;
      Funktionen vor dem Livegang mit medavis abgleichen, vor allem Aufklärung am Tablet und Versand über das Portal.
-     Icons: 24 × 24, Strich 1,75 in currentColor, runde Enden wie die Icons der Knöpfe. Sie sind Schmuck (aria-hidden). -->
+     Icons: 24 × 24, Strich 1,75 in currentColor, runde Enden wie die Icons der Knöpfe. Sie sind Schmuck (aria-hidden).
+     Zeigt den optionalen Button im Kopf; auf einer Seite nur setzen, wenn nicht schon der Abschnitt davor mit demselben Ziel endet. -->
 <section class="prozess" aria-labelledby="untersuchungstag-titel">
   <div class="container prozess__raster">
     <div class="prozess__kopf">
       <h2 class="h2" id="untersuchungstag-titel">Sechs Stationen, ein Datensatz</h2>
       <p class="lead prozess__lead">Was am Empfang erfasst wird, steht bei der Untersuchung, im Befund und in der Abrechnung bereit. Niemand tippt dieselben Angaben ein zweites Mal ab.</p>
+      <a class="scan-knopf knopf knopf--gruen" href="#demo">
+        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Demo anfragen
+      </a>
     </div>
 
     <ol class="prozess__schritte">

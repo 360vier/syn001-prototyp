@@ -29,7 +29,7 @@
       "titel": "Startseite, Version 2",
       "status": "abstimmung",
       "stand": "2026-12-03",
-      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, Zahlen, ein Globus mit den Referenzen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
+      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, Zahlen, ein Globus mit den Referenzen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
       "template-teile": ["header", "footer"],
       "bloecke": [
@@ -40,6 +40,7 @@
         "tile-grid/loesungen",
         "statement/fortschritt",
         "feature-list/wechselanlaesse",
+        "process-steps/umstieg",
         "tabs/vorgang",
         "stats/referenzen",
         "globe/referenzen",
@@ -233,9 +234,9 @@
       "basis": "eigener Block, je Schritt Marke, Titel und Satz; Block-Stile „Ziffern“ und „Icons“",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder Icon. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen; noch auf keiner Seite eingesetzt.",
+      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder Icon. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Auf Startseite, Version 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen.",
       "instanzen": [
-        { "id": "umstieg", "titel": "So läuft der Wechsel zu medavis", "seite": "Variante Ziffern" },
+        { "id": "umstieg", "titel": "So läuft der Wechsel zu medavis", "seite": "Startseite, Version 2" },
         { "id": "untersuchungstag", "titel": "Sechs Stationen, ein Datensatz", "seite": "Variante Icons" }
       ]
     }
