@@ -179,6 +179,18 @@
       ]
     },
     {
+      "id": "assemble",
+      "titel": "Aufbau beim Scrollen",
+      "block": "medavis/assemble",
+      "basis": "eigener Block: Produktansicht als geometrischer Nachbau in HTML, Teile mit Schritt-Nummer, Aufbau per Skript",
+      "status": "entwurf",
+      "stand": "2026-12-03",
+      "beschreibung": "Links Überschrift, Lead und die Stationen des Ablaufs, rechts der Startbildschirm des medavis RIS als geometrische Ansicht, räumlich gekippt. Beim Scrollen setzt er sich zusammen: erst die Leisten, dann das Logo, dann die Kacheln Station für Station, zuletzt zwei Hinweise. Jede Station links läuft synchron mit ihren Kacheln: Text, Marke und eine Linie in ihrer Farbe. Auf Desktop bleibt der Abschnitt dafür stehen, mobil läuft der Aufbau mit dem Bild durchs Fenster. Bei „Bewegung reduzieren“ steht das fertige Bild da.",
+      "instanzen": [
+        { "id": "ris-start", "titel": "Ein Startbildschirm für den ganzen Arbeitstag", "seite": "noch keiner Seite zugeordnet" }
+      ]
+    },
+    {
       "id": "featured-posts",
       "titel": "Ausgewählte Beiträge",
       "block": "medavis/featured-posts",
