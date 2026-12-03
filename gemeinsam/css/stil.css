@@ -1280,6 +1280,117 @@ mark { background: none; color: inherit; }
 .zahl__name { color: var(--text-leise); }
 .zahlen__quelle { margin-top: 24px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
 
+/* Globus: veröffentlichte Referenzen auf einem drehenden Globus (bloecke/globe, js/globus.js mit cobe).
+   Raster mobil Kopf, Globus, Angaben; auf Desktop Kopf und Angaben links, der Globus rechts über beide Zeilen. */
+.globus { padding: 56px 0; overflow: clip; } /* clip statt hidden: Ortsnamen am Rand ohne Querscrollen, sticky bleibt möglich */
+.globus__raster { display: grid; grid-template-areas: "kopf" "buehne" "info"; gap: 32px; }
+.globus__kopf { grid-area: kopf; }
+.globus__info { grid-area: info; }
+.globus__lead { margin-top: 16px; }
+
+.globus__legende { display: grid; gap: 8px; }
+.globus__art { display: flex; align-items: baseline; gap: 12px; color: var(--text-leise); }
+.globus__punkt { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--punkt); }
+.globus__art--klinik { --punkt: var(--brand-secondary-2); }
+.globus__art--praxis { --punkt: var(--brand-primary-2); }
+.globus__art--sitz { --punkt: var(--brand-white); }
+.globus__art--sitz .globus__punkt { box-shadow: 0 0 0 3px rgb(255 255 255 / 0.25); }
+.globus__wert { color: var(--brand-white); font-weight: 600; }
+
+.globus__hinweis { margin-top: 32px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.globus__laender { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.globus__land {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  border-radius: var(--radius-full);
+  color: var(--brand-white);
+  font-size: 15px;
+  line-height: 22px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.globus__land:hover { border-color: var(--brand-white); }
+.globus__land[aria-pressed="true"] { border-color: var(--brand-white); background: var(--brand-white); color: var(--brand-primary-1); }
+.globus__land:disabled { cursor: default; }
+.globus__land:disabled:hover { border-color: rgb(255 255 255 / 0.32); }
+.globus__anzahl { color: var(--brand-secondary-2); font-weight: 600; }
+.globus__land[aria-pressed="true"] .globus__anzahl { color: var(--brand-secondary-1); }
+.globus--ohne .globus__hinweis { display: none; }
+.globus--ohne .globus__laender { margin-top: 32px; }
+
+.globus__quelle { margin-top: 24px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+
+/* Bühne: quadratisch, dahinter ein weiches Leuchten in Sekundär 2. Der Globus blendet ein, sobald cobe zeichnet. */
+.globus__buehne { grid-area: buehne; position: relative; width: min(100%, 560px); aspect-ratio: 1; margin-inline: auto; }
+.globus__buehne::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(66 191 224 / 0.22), rgb(66 191 224 / 0) 68%);
+  pointer-events: none;
+}
+.globus__leinwand { display: block; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity 0.8s; }
+.globus--bereit .globus__leinwand { opacity: 1; }
+.globus--ziehen .globus__leinwand { cursor: grabbing; }
+.globus--ohne .globus__buehne { display: none; }
+/* Doppelte Klasse, weil .scan-knopf weiter unten position: relative setzt */
+.globus__buehne .globus__halt { position: absolute; right: 0; bottom: 0; z-index: 1; }
+
+/* Ortsnamen: hängen per Anchor Positioning an den Markierungen von cobe. cobe setzt --cobe-visible-… nur,
+   solange der Ort vorn liegt; der Wert ist dann absichtlich ungültig, opacity fällt dabei auf 1 zurück.
+   Das innere span blendet die Namen erst nach dem Einstieg ein (.globus--namen). */
+.globus__ort {
+  position: absolute;
+  top: anchor(center);
+  translate: 0 -50%;
+  opacity: var(--sichtbar);
+  transition: opacity 0.4s;
+  pointer-events: none;
+  position-try-fallbacks: flip-inline; /* ragt der Name aus der Bühne, steht er auf der anderen Seite des Punkts */
+}
+.globus__ort--r { left: anchor(center); margin-left: 9px; }
+.globus__ort--l { right: anchor(center); margin-right: 9px; }
+.globus__ort--oben { translate: 0 calc(-100% - 2px); }
+.globus__ort--unten { translate: 0 2px; }
+.globus__ort--oben, .globus__ort--unten { margin-inline: 5px; }
+.globus__ort--breit { display: none; }
+.globus__ort > span {
+  display: block;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgb(2 49 60 / 0.78);
+  color: var(--brand-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.globus--namen .globus__ort > span { opacity: 1; }
+/* Mit gewähltem Land stehen nur dessen Namen da; Namen mit --wahl erscheinen nur dann */
+.globus--namen .globus__ort--wahl > span,
+.globus--namen.globus--wahl .globus__ort > span { opacity: 0; }
+.globus--namen.globus--wahl .globus__ort--gewaehlt > span { opacity: 1; }
+.globus__ort--breit.globus__ort--gewaehlt { display: block; } /* mobil nur, wenn das Land gewählt ist */
+
+@media (min-width: 1280px) {
+  .globus { padding: 120px 0; }
+  .globus__raster {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "kopf buehne" "info buehne";
+    gap: 40px var(--grid-gutter);
+  }
+  .globus__buehne { align-self: start; width: min(100%, 680px); }
+  .globus__ort--breit { display: block; }
+}
+
 /* Kundenstimmen: Link zu allen Geschichten unter dem Karussell */
 .stimmen__mehr { margin-top: 32px; }
 
@@ -1648,7 +1759,8 @@ span.laufband__begriff { background: var(--flaeche); }
 .farbfluss main > .tief { padding-block: var(--abschnitt); }
 .farbfluss main > .ris,
 .farbfluss main > .zahlen { padding-bottom: var(--abschnitt-nah); }
-.farbfluss main > .laufband { padding-block: var(--abschnitt-nah); }
+.farbfluss main > .laufband,
+.farbfluss main > .globus { padding-block: var(--abschnitt-nah); }
 .farbfluss main > .loesungen,
 .farbfluss main > .stimmen { padding-top: var(--abschnitt-nah); }
 .farbfluss .fuss { padding-top: var(--abschnitt); }

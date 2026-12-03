@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Globus mit Referenzen · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=f2158f1f">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f796bf65">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js?v=1245e577" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=5d44c512" defer></script>
+</head>
+<body>
+<main>
+<section class="globus tief tief--4" aria-labelledby="globus-titel">
+  <div class="container globus__raster">
+    <div class="globus__kopf">
+      <h2 class="h2" id="globus-titel">Im Einsatz von Cambridge bis Bandung</h2>
+      <p class="lead globus__lead">medavis nennt 76 Kliniken und radiologische Praxen in neun Ländern öffentlich als Referenz. Das ist eine Auswahl: Insgesamt ist medavis in mehr als 20 Ländern im Einsatz.</p>
+    </div>
+
+    <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
+         Die Ortsnamen auf dem Globus hängen per CSS Anchor Positioning an unsichtbaren Markierungen von cobe; ohne diese Technik fehlen nur die Namen.
+         Reihenfolge im Raster: mobil Kopf, Globus, Angaben; auf Desktop Kopf und Angaben links, der Globus rechts. -->
+    <div class="globus__buehne">
+      <canvas class="globus__leinwand" role="img" aria-label="Globus mit den Orten der Referenzen. Die Liste der Länder und Einrichtungen steht im Text."></canvas>
+      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Globus anhalten" hidden>
+        <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+        <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+    </div>
+
+    <div class="globus__info">
+      <ul class="globus__legende">
+        <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">36</span> Kliniken und Krankenhäuser</span></li>
+        <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">40</span> radiologische Praxen und Verbünde</span></li>
+        <li class="globus__art globus__art--sitz"><span class="globus__punkt" aria-hidden="true"></span><span>Firmensitz Karlsruhe, die Linien führen zu den Referenzen im Ausland</span></li>
+      </ul>
+
+      <!-- Länder als Knöpfe: drehen den Globus zum Land und halten die Drehung an. Ohne WebGL bleiben sie gesperrt
+           und zeigen nur die Zahl je Land. -->
+      <p class="globus__hinweis" id="globus-laender">Zum Land drehen</p>
+      <ul class="globus__laender" aria-labelledby="globus-laender">
+        <li><button class="globus__land" type="button" data-land="Deutschland" aria-pressed="false" disabled>Deutschland <span class="globus__anzahl">54</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Schweiz" aria-pressed="false" disabled>Schweiz <span class="globus__anzahl">9</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Kroatien" aria-pressed="false" disabled>Kroatien <span class="globus__anzahl">7</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Bahrain" aria-pressed="false" disabled>Bahrain <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Belgien" aria-pressed="false" disabled>Belgien <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Indonesien" aria-pressed="false" disabled>Indonesien <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Nordmazedonien" aria-pressed="false" disabled>Nordmazedonien <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Südafrika" aria-pressed="false" disabled>Südafrika <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Vereinigtes Königreich" aria-pressed="false" disabled>Vereinigtes Königreich <span class="globus__anzahl">1</span></button></li>
+      </ul>
+
+      <!-- Alle Referenzen nach Land: Textfassung des Globus für Screenreader, nicht sichtbar -->
+      <div class="unsichtbar">
+        <h3>Alle 76 Referenzen nach Land</h3>
+        <ul>
+        <li>
+          <h4>Deutschland: 54</h4>
+          <ul>
+            <li>GeRN, Aurich</li>
+            <li>MEOCLINIC, Berlin</li>
+            <li>Radiological Centre North, Berlin</li>
+            <li>Radiologie im Klinikum Bernau, Bernau bei Berlin</li>
+            <li>Marienhaus Klinikum Eifel, Bitburg</li>
+            <li>Praxisnetz Radiologie &amp; Nuklearmedizin Bonn, Bonn</li>
+            <li>Klinikum Darmstadt, Darmstadt</li>
+            <li>Radiologicum Donauwörth, Donauwörth</li>
+            <li>Praxis für Radiologie, Dresden</li>
+            <li>Evangelisches Krankenhaus Düsseldorf, Düsseldorf</li>
+            <li>Kliniken Essen-Mitte, Essen</li>
+            <li>Praxis für Radiologie und Nuklearmedizin Euskirchen, Euskirchen</li>
+            <li>Gemeinschaftspraxis Friedrichshafen, Friedrichshafen</li>
+            <li>Radiologie Greven, Greven</li>
+            <li>Asklepios Klinik Altona, Hamburg</li>
+            <li>Asklepios Klinik Barmbek, Hamburg</li>
+            <li>Asklepios Klinik Harburg, Hamburg</li>
+            <li>Radiologie Hoheluft, Hamburg</li>
+            <li>Radiologie im Israelitischen Krankenhaus, Hamburg</li>
+            <li>Radiologische Allianz, Hamburg</li>
+            <li>Radiologie Oberland, Agatharied Hospital, Hausham</li>
+            <li>Radiologie Herne, Herne</li>
+            <li>Radiologie Herrsching, Herrsching</li>
+            <li>MVZ Radiologie und Nuklearmedizin Hildesheim, Hildesheim</li>
+            <li>Klinik Nordfriesland, Husum</li>
+            <li>Diagnosticum Bavaria Center, Ingolstadt</li>
+            <li>Radiologie Iserlohn, Iserlohn</li>
+            <li>iRad, Karlsruhe</li>
+            <li>Radiologie und Nuklearmedizin Kaufbeuren–Landsberg–Füssen, Kaufbeuren</li>
+            <li>Radiologie Mühleninsel, Landshut</li>
+            <li>Eichhof-Stiftung, Lauterbach</li>
+            <li>Caritas-Krankenhaus, Lebach</li>
+            <li>Gemeinschaftspraxis Ludwigsburg, Ludwigsburg</li>
+            <li>Röntgeninstitut Mechernich am Kreiskrankenhaus, Mechernich</li>
+            <li>Radiologisches Zentrum Mühlhausen, Mühlhausen</li>
+            <li>Evangelisches Krankenhaus Mülheim an der Ruhr, Mülheim an der Ruhr</li>
+            <li>Gemeinschaftspraxis München-Nord, München</li>
+            <li>Gemeinschaftspraxis München-Ost, München</li>
+            <li>Radiologicum München, München</li>
+            <li>Radiologie Munich Center, München</li>
+            <li>Radiologie am Prinzregentenplatz, München</li>
+            <li>Radiologie Franken-Hohenlohe, Neckarsulm</li>
+            <li>Radiologie am Neumarkt, Neuss</li>
+            <li>310KLINIK, Nürnberg</li>
+            <li>Praxis für Radiologie und Nuklearmedizin Ravensburg, Ravensburg</li>
+            <li>Diakonie-Klinikum, Schwäbisch Hall</li>
+            <li>MVZ Siegen, Siegen</li>
+            <li>radiox, Soest</li>
+            <li>Klinik Dr. Hancken, Stade</li>
+            <li>Karl-Olga-Krankenhaus (Sana), Stuttgart</li>
+            <li>MediClin Müritz-Klinikum, Waren</li>
+            <li>Radiologie Wittlich, Wittlich</li>
+            <li>Diagnostikzentrum Wolfsburg, Wolfsburg</li>
+            <li>radprax Holding, Wuppertal</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Schweiz: 9</h4>
+          <ul>
+            <li>IMAMED Radiologie Nordwest, Basel</li>
+            <li>Merian Iselin Klinik, Basel</li>
+            <li>radiologie gersag, Emmenbrücke</li>
+            <li>RODIAG Diagnostikzentren, Olten</li>
+            <li>Spital Oberengadin, Samedan</li>
+            <li>Radiologie Spital Uster, Uster</li>
+            <li>Team Radiologie Plus, Spital Thurgau AG, Weinfelden</li>
+            <li>MRI Station Square, Medizinisch-Radiologisches Institut, Zürich</li>
+            <li>Uniklinik Balgrist, Zürich</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Kroatien: 7</h4>
+          <ul>
+            <li>MARIN MED Policlinic, Dubrovnik</li>
+            <li>Special Hospital Thallasotherapia, Opatija</li>
+            <li>Special Hospital Medico, Rijeka</li>
+            <li>Affidea Croatia, Zagreb</li>
+            <li>Clinical Hospital Merkur, Zagreb</li>
+            <li>MEDIKOL Policlinic Chain, Zagreb</li>
+            <li>University Hospital Dubrava, Zagreb</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Bahrain: 1</h4>
+          <ul>
+            <li>Bahrain Defence Force Hospital, Manama</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Belgien: 1</h4>
+          <ul>
+            <li>AZ Sint-Lucas, Gent</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Indonesien: 1</h4>
+          <ul>
+            <li>St. Borromeus Hospital, Bandung</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Nordmazedonien: 1</h4>
+          <ul>
+            <li>Acibadem Sistina Hospital, Skopje</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Südafrika: 1</h4>
+          <ul>
+            <li>Northern Radiologists, Netcare Pholoso Hospital, Polokwane</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Vereinigtes Königreich: 1</h4>
+          <ul>
+            <li>Wolfson Brain Image Centre, University of Cambridge, Cambridge</li>
+          </ul>
+        </li>
+        </ul>
+      </div>
+
+      <p class="globus__quelle">Auswahl aus den Referenzlisten von medavis für Kliniken und radiologische Praxen, Orte auf Stadtebene. Der Globus zeigt nicht alle Kunden von medavis.</p>
+    </div>
+
+  </div>
+
+  <!-- Daten: [Einrichtung, Ort, Land, Breite, Länge, Art] mit Art k = Klinik, p = radiologische Praxis oder Verbund.
+       Quelle: Recherche in den Referenzlisten auf medavis.de (Kliniken und Krankenhäuser, radiologische Praxen), Dezember 2026.
+       Koordinaten auf Stadtebene; Stade korrigiert (die Recherche nannte die Lage von Hamburg-Altona).
+       Vor dem Livegang Namen und Orte mit den Referenzseiten von medavis abgleichen und den Firmensitz bestätigen. -->
+  <script type="application/json" class="globus__daten">
+  [
+    ["Klinik Dr. Hancken", "Stade", "Deutschland", 53.6, 9.476, "k"],
+    ["Asklepios Klinik Altona", "Hamburg", "Deutschland", 53.551, 9.936, "k"],
+    ["Asklepios Klinik Barmbek", "Hamburg", "Deutschland", 53.586, 10.024, "k"],
+    ["Asklepios Klinik Harburg", "Hamburg", "Deutschland", 53.458, 9.987, "k"],
+    ["Radiologie im Israelitischen Krankenhaus", "Hamburg", "Deutschland", 53.569, 9.984, "k"],
+    ["MEOCLINIC", "Berlin", "Deutschland", 52.507, 13.335, "k"],
+    ["Karl-Olga-Krankenhaus (Sana)", "Stuttgart", "Deutschland", 48.775, 9.182, "k"],
+    ["Diakonie-Klinikum", "Schwäbisch Hall", "Deutschland", 49.112, 9.738, "k"],
+    ["310KLINIK", "Nürnberg", "Deutschland", 49.452, 11.077, "k"],
+    ["Evangelisches Krankenhaus Düsseldorf", "Düsseldorf", "Deutschland", 51.226, 6.773, "k"],
+    ["Kliniken Essen-Mitte", "Essen", "Deutschland", 51.456, 7.012, "k"],
+    ["Röntgeninstitut Mechernich am Kreiskrankenhaus", "Mechernich", "Deutschland", 50.593, 6.653, "k"],
+    ["Klinikum Darmstadt", "Darmstadt", "Deutschland", 49.873, 8.65, "k"],
+    ["Eichhof-Stiftung", "Lauterbach", "Deutschland", 50.635, 9.638, "k"],
+    ["Marienhaus Klinikum Eifel", "Bitburg", "Deutschland", 49.968, 6.529, "k"],
+    ["Caritas-Krankenhaus", "Lebach", "Deutschland", 49.405, 6.907, "k"],
+    ["Radiologie im Klinikum Bernau", "Bernau bei Berlin", "Deutschland", 52.676, 13.503, "k"],
+    ["MediClin Müritz-Klinikum", "Waren", "Deutschland", 53.516, 12.682, "k"],
+    ["Klinik Nordfriesland", "Husum", "Deutschland", 54.481, 9.052, "k"],
+    ["Evangelisches Krankenhaus Mülheim an der Ruhr", "Mülheim an der Ruhr", "Deutschland", 51.428, 6.883, "k"],
+    ["Radiologie Spital Uster", "Uster", "Schweiz", 47.492, 8.718, "k"],
+    ["Uniklinik Balgrist", "Zürich", "Schweiz", 47.367, 8.548, "k"],
+    ["Team Radiologie Plus, Spital Thurgau AG", "Weinfelden", "Schweiz", 47.568, 9.102, "k"],
+    ["Spital Oberengadin", "Samedan", "Schweiz", 46.469, 9.839, "k"],
+    ["Merian Iselin Klinik", "Basel", "Schweiz", 47.546, 7.588, "k"],
+    ["Wolfson Brain Image Centre, University of Cambridge", "Cambridge", "Vereinigtes Königreich", 52.205, 0.121, "k"],
+    ["AZ Sint-Lucas", "Gent", "Belgien", 51.054, 3.724, "k"],
+    ["University Hospital Dubrava", "Zagreb", "Kroatien", 45.832, 16.019, "k"],
+    ["Affidea Croatia", "Zagreb", "Kroatien", 45.815, 15.982, "k"],
+    ["Clinical Hospital Merkur", "Zagreb", "Kroatien", 45.832, 15.976, "k"],
+    ["Special Hospital Thallasotherapia", "Opatija", "Kroatien", 45.337, 14.305, "k"],
+    ["Special Hospital Medico", "Rijeka", "Kroatien", 45.327, 14.442, "k"],
+    ["Acibadem Sistina Hospital", "Skopje", "Nordmazedonien", 41.996, 21.409, "k"],
+    ["Bahrain Defence Force Hospital", "Manama", "Bahrain", 26.218, 50.585, "k"],
+    ["Northern Radiologists, Netcare Pholoso Hospital", "Polokwane", "Südafrika", -23.905, 29.469, "k"],
+    ["St. Borromeus Hospital", "Bandung", "Indonesien", -6.914, 107.609, "k"],
+    ["Radiologie Hoheluft", "Hamburg", "Deutschland", 53.57, 9.984, "p"],
+    ["radprax Holding", "Wuppertal", "Deutschland", 51.256, 7.15, "p"],
+    ["Praxis für Radiologie", "Dresden", "Deutschland", 51.05, 13.738, "p"],
+    ["Radiological Centre North", "Berlin", "Deutschland", 52.522, 13.405, "p"],
+    ["Radiologie Iserlohn", "Iserlohn", "Deutschland", 51.376, 7.7, "p"],
+    ["iRad", "Karlsruhe", "Deutschland", 49.007, 8.404, "p"],
+    ["Radiologie Franken-Hohenlohe", "Neckarsulm", "Deutschland", 49.204, 9.226, "p"],
+    ["Gemeinschaftspraxis Ludwigsburg", "Ludwigsburg", "Deutschland", 48.896, 9.19, "p"],
+    ["Radiologie und Nuklearmedizin Kaufbeuren–Landsberg–Füssen", "Kaufbeuren", "Deutschland", 47.879, 10.622, "p"],
+    ["Praxis für Radiologie und Nuklearmedizin Ravensburg", "Ravensburg", "Deutschland", 47.782, 9.611, "p"],
+    ["Gemeinschaftspraxis Friedrichshafen", "Friedrichshafen", "Deutschland", 47.651, 9.479, "p"],
+    ["MVZ Radiologie und Nuklearmedizin Hildesheim", "Hildesheim", "Deutschland", 52.118, 9.798, "p"],
+    ["Diagnostikzentrum Wolfsburg", "Wolfsburg", "Deutschland", 52.423, 10.787, "p"],
+    ["Radiologie Oberland, Agatharied Hospital", "Hausham", "Deutschland", 47.776, 11.848, "p"],
+    ["Radiologie Herne", "Herne", "Deutschland", 51.539, 7.222, "p"],
+    ["Praxisnetz Radiologie & Nuklearmedizin Bonn", "Bonn", "Deutschland", 50.737, 7.098, "p"],
+    ["Radiologie Wittlich", "Wittlich", "Deutschland", 49.986, 6.889, "p"],
+    ["radiox", "Soest", "Deutschland", 51.575, 8.106, "p"],
+    ["Radiologisches Zentrum Mühlhausen", "Mühlhausen", "Deutschland", 51.209, 10.457, "p"],
+    ["Radiologie Greven", "Greven", "Deutschland", 52.094, 7.606, "p"],
+    ["Radiologie Mühleninsel", "Landshut", "Deutschland", 48.537, 12.151, "p"],
+    ["MVZ Siegen", "Siegen", "Deutschland", 50.875, 8.024, "p"],
+    ["GeRN", "Aurich", "Deutschland", 53.469, 7.482, "p"],
+    ["Radiologische Allianz", "Hamburg", "Deutschland", 53.551, 9.993, "p"],
+    ["Gemeinschaftspraxis München-Nord", "München", "Deutschland", 48.197, 11.601, "p"],
+    ["Radiologicum München", "München", "Deutschland", 48.137, 11.575, "p"],
+    ["Radiologie Herrsching", "Herrsching", "Deutschland", 47.955, 11.175, "p"],
+    ["Radiologie am Prinzregentenplatz", "München", "Deutschland", 48.142, 11.594, "p"],
+    ["Radiologie Munich Center", "München", "Deutschland", 48.137, 11.575, "p"],
+    ["Gemeinschaftspraxis München-Ost", "München", "Deutschland", 48.125, 11.648, "p"],
+    ["Diagnosticum Bavaria Center", "Ingolstadt", "Deutschland", 48.766, 11.425, "p"],
+    ["Radiologicum Donauwörth", "Donauwörth", "Deutschland", 48.714, 10.78, "p"],
+    ["Praxis für Radiologie und Nuklearmedizin Euskirchen", "Euskirchen", "Deutschland", 50.657, 6.792, "p"],
+    ["Radiologie am Neumarkt", "Neuss", "Deutschland", 51.197, 6.697, "p"],
+    ["IMAMED Radiologie Nordwest", "Basel", "Schweiz", 47.559, 7.588, "p"],
+    ["RODIAG Diagnostikzentren", "Olten", "Schweiz", 47.35, 7.904, "p"],
+    ["MRI Station Square, Medizinisch-Radiologisches Institut", "Zürich", "Schweiz", 47.377, 8.541, "p"],
+    ["radiologie gersag", "Emmenbrücke", "Schweiz", 47.096, 8.306, "p"],
+    ["MEDIKOL Policlinic Chain", "Zagreb", "Kroatien", 45.815, 15.982, "p"],
+    ["MARIN MED Policlinic", "Dubrovnik", "Kroatien", 42.649, 18.094, "p"]
+  ]
+  </script>
+  <script type="module" src="../../gemeinsam/js/globus.js?v=820ab9d2"></script>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Globus mit Referenzen</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/globe/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

@@ -69,7 +69,9 @@ def teil(name, basis):
     pfad = WURZEL / "teile" / f"{name}.html"
     if not pfad.exists():
         raise SystemExit(f"Baustein fehlt: teile/{name}.html")
-    return zustaende(pfad.read_text(encoding="utf-8")).replace("{{assets}}", f"{basis}gemeinsam/assets/")
+    text = zustaende(pfad.read_text(encoding="utf-8")).replace("{{assets}}", f"{basis}gemeinsam/assets/")
+    # {{js:datei.js}}: eigenes Skript eines Bausteins aus gemeinsam/js, mit Prüfsumme wie seite.js
+    return re.sub(r"\{\{js:([\w.-]+)\}\}", lambda m: basis + fassung(f"gemeinsam/js/{m.group(1)}"), text)
 
 
 def zustaende(text):
