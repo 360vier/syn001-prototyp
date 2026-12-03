@@ -716,3 +716,99 @@ for (const flow of document.querySelectorAll(".statement--flow")) {
 for (const kopf of document.querySelectorAll(".fragen__kopf")) {
   new ResizeObserver(() => kopf.style.setProperty("--kopf-hoehe", `${kopf.offsetHeight}px`)).observe(kopf);
 }
+
+// ---------- Zahlen zählen hoch, ein Scan belichtet sie dabei ----------
+// Wie der Scan der Headlines: läuft bei jedem Eintritt in den sichtbaren Bereich und setzt sich
+// zurück, sobald die Reihe den Bildschirm ganz verlassen hat. Der Endwert steht im Markup; ohne
+// Script und bei „Bewegung reduzieren“ bleibt er einfach stehen. Screenreader lesen .unsichtbar.
+if (bewegung) {
+  // cubic-bezier(0.55, 0.05, 0.3, 1) wie beim Scan der H2, als Funktion von t (0…1)
+  const kurve = (x1, y1, x2, y2) => {
+    const b = (t, a, c) => 3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3;
+    return (x) => {
+      let lo = 0, hi = 1, t = x;
+      for (let i = 0; i < 24; i++) {
+        t = (lo + hi) / 2;
+        if (b(t, x1, x2) < x) lo = t; else hi = t;
+      }
+      return b(t, y1, y2);
+    };
+  };
+  const lauf = kurve(0.55, 0.05, 0.3, 1);
+  const strahl = (p) => (p <= 0 || p >= 1 ? 0 : p < 0.12 ? p / 0.12 : p > 0.82 ? (1 - p) / 0.18 : 1);
+  const format = new Intl.NumberFormat("de-DE");
+  const DAUER = 1600; // ms je Zahl
+  const VERSATZ = 140; // ms zwischen den Zahlen einer Reihe
+
+  for (const reihe of document.querySelectorAll(".zahlen__reihe")) {
+    const zahlen = [...reihe.querySelectorAll("[data-zaehlen]")].flatMap((wert) => {
+      const sicht = wert.querySelector('[aria-hidden="true"]');
+      const ziel = Number(wert.dataset.zaehlen);
+      if (!sicht || !Number.isFinite(ziel)) return [];
+      const text = sicht.textContent.trim();
+      const zusatz = text.match(/[^\d.\s]*$/)[0]; // etwa „+“
+      const platz = document.createElement("span");
+      platz.className = "zahl__platz";
+      platz.textContent = text;
+      const laufend = document.createElement("span");
+      laufend.className = "zahl__lauf";
+      sicht.classList.add("zahl__ziffern");
+      sicht.replaceChildren(platz, laufend);
+      return [{ sicht, laufend, ziel, zusatz }];
+    });
+    if (!zahlen.length) continue;
+
+    const setzen = (z, p) => {
+      const e = lauf(p);
+      z.laufend.textContent = format.format(Math.round(z.ziel * e)) + z.zusatz;
+      z.sicht.style.setProperty("--scan-x", `${(e * 100).toFixed(2)}%`);
+      z.sicht.style.setProperty("--strahl", strahl(p).toFixed(3));
+    };
+
+    let start = null;
+    let rahmen = 0;
+    let laeuft = false;
+
+    const schritt = (jetzt) => {
+      start ??= jetzt;
+      let fertig = true;
+      zahlen.forEach((z, i) => {
+        const p = Math.min(1, Math.max(0, (jetzt - start - i * VERSATZ) / DAUER));
+        if (p < 1) fertig = false;
+        setzen(z, p);
+      });
+      if (fertig) {
+        laeuft = false;
+        reihe.classList.add("gezaehlt");
+        return;
+      }
+      rahmen = requestAnimationFrame(schritt);
+    };
+
+    const zuruecksetzen = () => {
+      cancelAnimationFrame(rahmen);
+      laeuft = false;
+      start = null;
+      reihe.classList.remove("gezaehlt");
+      zahlen.forEach((z) => setzen(z, 0));
+    };
+
+    const starten = () => {
+      if (laeuft || reihe.classList.contains("gezaehlt")) return;
+      laeuft = true;
+      start = null;
+      rahmen = requestAnimationFrame(schritt);
+    };
+
+    zuruecksetzen();
+    reihe.classList.add("zaehlbar");
+
+    new IntersectionObserver((eintraege) => {
+      if (eintraege.some((e) => e.isIntersecting)) starten();
+    }, { threshold: 0.6, rootMargin: "0px 0px -15% 0px" }).observe(reihe);
+
+    new IntersectionObserver((eintraege) => {
+      if (eintraege.some((e) => !e.isIntersecting)) zuruecksetzen();
+    }, { threshold: 0 }).observe(reihe);
+  }
+}

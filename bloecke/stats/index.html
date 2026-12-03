@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=e948ec0c">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=250990f2">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f796bf65">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=e71adaf4" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=1245e577" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=5d44c512" defer></script>
 </head>
 <body>
@@ -24,14 +24,26 @@
     <!-- Dieser Satz beschreibt medavis für Suchmaschinen und KI-Antworten. Er steht gleichlautend im Footer (Organization-Schema) und auf der Seite Unternehmen. -->
     <p class="lead zahlen__lead">medavis entwickelt seit mehr als 25 Jahren Software für die Radiologie: RIS, PACS, Teleradiologie und Portale für Kliniken, radiologische Praxen, Praxisverbünde und MVZ.</p>
 
-    <!-- Eine Zahl je Einrichtungstyp, jeweils mit Stand und Quelle. Werte liefert medavis. -->
+    <!-- Öffentliche Angaben von medavis, gelesen am 03.12.2026: medavis.com/radiology-workflows (Installationen, Länder)
+         und medavis.com/clinics (Installationen mit KIS). Vor dem Livegang von medavis bestätigen lassen.
+         Zahlen je Einrichtungstyp veröffentlicht medavis nicht; die Referenzlisten sind ausdrücklich eine Auswahl.
+         data-zaehlen ist der Zielwert fürs Hochzählen (js/seite.js). Ohne Script und bei „Bewegung reduzieren“
+         steht der Wert fest da; Screenreader lesen den Text in .unsichtbar. -->
     <ul class="zahlen__reihe">
-      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">Kliniken</span></li>
-      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">radiologische Praxen</span></li>
-      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">Standorte in Praxisverbünden</span></li>
-      <li class="zahl"><span class="zahl__wert">[Zahl]</span> <span class="zahl__name">MVZ mit Radiologie</span></li>
+      <li class="zahl">
+        <span class="zahl__wert" data-zaehlen="900"><span class="unsichtbar">mehr als 900</span><span aria-hidden="true">900+</span></span>
+        <span class="zahl__name">Installationen</span>
+      </li>
+      <li class="zahl">
+        <span class="zahl__wert" data-zaehlen="20"><span class="unsichtbar">mehr als 20</span><span aria-hidden="true">20+</span></span>
+        <span class="zahl__name">Länder</span>
+      </li>
+      <li class="zahl">
+        <span class="zahl__wert" data-zaehlen="200"><span class="unsichtbar">mehr als 200</span><span aria-hidden="true">200+</span></span>
+        <span class="zahl__name">Installationen mit KIS-Anbindung</span>
+      </li>
     </ul>
-    <p class="zahlen__quelle">Kundenzahlen von medavis, Stand [Monat Jahr]</p>
+    <p class="zahlen__quelle">Angaben von medavis, Stand Dezember 2026</p>
   </div>
 </section>
 </main>

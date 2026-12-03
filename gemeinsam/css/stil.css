@@ -1262,7 +1262,7 @@ mark { background: none; color: inherit; }
 .loesungen__lead { margin-top: 16px; }
 .loesungen__karten { display: grid; gap: 8px; margin-top: 32px; }
 
-/* Zahlen: eine je Einrichtungstyp, mit Quelle und Stand */
+/* Zahlen: bis zu vier Kennziffern mit Quelle und Stand. Hochzählen mit Scan: Abschnitt „Zahlen zählen hoch“ am Dateiende */
 .zahlen { padding: 48px 0 0; }
 .zahlen__lead { max-width: 760px; margin-top: 16px; }
 
@@ -1500,7 +1500,8 @@ mark { background: none; color: inherit; }
 
   .zahlen { padding-top: 102px; }
   .zahlen__lead { margin-top: 8px; }
-  .zahlen__reihe { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; padding-top: 32px; }
+  /* Eine Zeile, gleich breite Spalten, egal ob zwei, drei oder vier Zahlen */
+  .zahlen__reihe { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 48px; padding-top: 32px; }
   .zahl + .zahl { padding-left: var(--grid-gutter); border-left: 1px solid rgb(255 255 255 / 0.18); }
   .zahl__wert { font-size: 64px; line-height: 72px; }
 
@@ -1984,4 +1985,45 @@ span.laufband__begriff { background: var(--flaeche); }
 
 @media (min-width: 1280px) {
   .statement--flow .statement__halt { bottom: 40px; }
+}
+
+/* ==========================================================================
+   Zahlen zählen hoch (stats). Prinzip wie der Scan der Headlines: Vor dem Strahl liegt die Zahl
+   als schwaches latentes Bild, hinter ihm ist sie belichtet. Während der Strahl von links nach
+   rechts fährt, zählt die Zahl von 0 auf ihren Wert; die Zahlen einer Reihe starten kurz versetzt.
+   js/seite.js baut die Ziffern um (Platzhalter mit dem Endwert hält die Breite, darüber der
+   laufende Wert) und setzt --scan-x und --strahl. Nur mit .bewegung; ohne steht der Endwert da.
+   ========================================================================== */
+
+.zahl__ziffern {
+  display: inline-grid;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.zahl__ziffern > * { grid-area: 1 / 1; }
+.zahl__platz { visibility: hidden; }
+
+.zaehlbar:not(.gezaehlt) .zahl__lauf {
+  background-image: linear-gradient(90deg,
+    var(--brand-secondary-2) var(--scan-x),
+    color-mix(in srgb, var(--brand-secondary-2) 14%, transparent) var(--scan-x));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zaehlbar:not(.gezaehlt) .zahl__ziffern::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--scan-x);
+  width: 56px;
+  margin-left: -56px;
+  border-right: 2px solid var(--scan-strahl);
+  background: linear-gradient(90deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.22));
+  box-shadow: 8px 0 14px -6px rgb(66 191 224 / 0.9);
+  opacity: var(--strahl, 0);
+  pointer-events: none;
 }

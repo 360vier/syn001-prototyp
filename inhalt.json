@@ -158,8 +158,8 @@
       "block": "medavis/stats",
       "basis": "eigener Block, je Zahl Wert und Bezeichnung, darunter Quelle und Stand",
       "status": "entwurf",
-      "stand": "2026-12-02",
-      "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe.",
+      "stand": "2026-12-03",
+      "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe. Die Zahlen zählen beim Eintritt in den sichtbaren Bereich hoch, ein Scan wie bei den Headlines belichtet sie dabei.",
       "instanzen": [
         { "id": "referenzen", "titel": "Wo medavis heute im Einsatz ist", "seite": "Startseite, Version 2" }
       ]
