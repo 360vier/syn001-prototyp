@@ -709,3 +709,10 @@ for (const flow of document.querySelectorAll(".statement--flow")) {
     bild.src = angehalten ? ruhig : bewegt;
   });
 }
+
+// ---------- Fragen: Kopf mittig mitlaufen lassen ----------
+// Die linke Spalte klebt (sticky) mittig zur Fensterhöhe. CSS kennt die eigene Höhe nicht, darum steht sie hier
+// als --kopf-hoehe und wird bei jeder Größenänderung neu gemessen (Schrift, Fensterbreite).
+for (const kopf of document.querySelectorAll(".fragen__kopf")) {
+  new ResizeObserver(() => kopf.style.setProperty("--kopf-hoehe", `${kopf.offsetHeight}px`)).observe(kopf);
+}

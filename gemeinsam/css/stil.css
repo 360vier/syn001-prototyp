@@ -1559,9 +1559,11 @@ mark { background: none; color: inherit; }
   .fuss__unten { justify-content: space-between; }
 }
 
-/* Fragen: Kopf bleibt beim Lesen stehen, wenn das Fenster hoch genug ist */
-@media (min-width: 1280px) and (min-height: 820px) {
-  .fragen__kopf { position: sticky; top: 48px; }
+/* Fragen: Der Kopf läuft mit und steht dabei mittig zur Fensterhöhe, bis die Fragen rechts durchgescrollt sind.
+   Seine Höhe misst js/seite.js (--kopf-hoehe); ohne Skript steht er 48 px unter dem oberen Rand.
+   Nur wenn das Fenster hoch genug ist, damit der Kopf ganz zu sehen bleibt. */
+@media (min-width: 1280px) and (min-height: 640px) {
+  .fragen__kopf { position: sticky; top: max(48px, (100vh - var(--kopf-hoehe, 0px)) / 2); }
 }
 
 /* ---------- Laufband ----------
