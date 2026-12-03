@@ -1470,6 +1470,25 @@ span.laufband__begriff { background: var(--flaeche); }
   .bewegung .laufband__zeile { --rand: 160px; }
 }
 
+/* ---------- Abstände zwischen den Abschnitten (Startseite, Version 2) ----------
+   Im Farbfluss trennen keine Kanten die Abschnitte, nur der Abstand. Darum ein fester Takt:
+   Jeder Abschnitt hat oben und unten --abschnitt, zwischen zwei Abschnitten liegt das Doppelte.
+   Was inhaltlich zusammengehört, rückt mit --abschnitt-nah enger zusammen: Portfolio, Laufband
+   und Lösungs-Kacheln; Zahlen und Kundenstimmen. Gilt nur auf Seiten mit body.farbfluss. */
+.farbfluss { --abschnitt: 56px; --abschnitt-nah: 36px; }
+
+.farbfluss main > .tief { padding-block: var(--abschnitt); }
+.farbfluss main > .ris,
+.farbfluss main > .zahlen { padding-bottom: var(--abschnitt-nah); }
+.farbfluss main > .laufband { padding-block: var(--abschnitt-nah); }
+.farbfluss main > .loesungen,
+.farbfluss main > .stimmen { padding-top: var(--abschnitt-nah); }
+.farbfluss .fuss { padding-top: var(--abschnitt); }
+
+@media (min-width: 1280px) {
+  .farbfluss { --abschnitt: 120px; --abschnitt-nah: 72px; }
+}
+
 /* ---------- Knopf-Zustände: Scan mit Tonwertumkehr ----------
    Prinzip wie bei den Headlines: Ein Strahl fährt über den Knopf, dahinter liegt sein Negativ.
    Helle Knöpfe werden zum Film (dunkel, helle Konturlinie), dunkle zum Leuchtkasten
