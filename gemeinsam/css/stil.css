@@ -2826,7 +2826,8 @@ span.laufband__begriff { background: var(--flaeche); }
    (kontakt-akzent.svg) oben links; rechts daneben Überschrift und Einleitung; darunter der Kasten in Primär 1 mit
    Sprechblase (kontakt-form.svg), der das Portrait überlappt. Der Kasten wächst mit dem Text: Die Form liegt als
    9-Slice hinter ihm und ragt mit der Blase nach links und oben über ihn hinaus. --s skaliert Blase und Ecken
-   (mobil 0,55, Desktop 0,85). Gedacht für Weiß. */
+   (mobil 0,55, Desktop 0,85). Gedacht für Weiß; auf den tiefen Flächen steht der Kasten in Sekundär 1
+   (kontakt-form-tief.svg), weil Primär 1 dort im Grund verschwände. */
 .kontakt { padding: 48px 0 64px; }
 
 .kontakt__raster { display: flex; flex-direction: column; }
@@ -2872,6 +2873,12 @@ span.laufband__begriff { background: var(--flaeche); }
   border-width: calc(242px * var(--s)) calc(24px * var(--s)) calc(24px * var(--s)) calc(240px * var(--s));
   border-image: url("../assets/kontakt-form.svg") 242 24 24 240 fill;
 }
+
+/* Auf Tief: Kasten in Sekundär 1. Telefonzeile weiß, weil --text-leise mit dem Ton der Fläche mischt, nicht mit dem
+   Kasten (auf Sekundär 1 sonst unter 4,5 : 1); Anführungszeichen weiß, Sekundär 2 stünde dort zu schwach. */
+.tief .kontakt__kasten::before { border-image-source: url("../assets/kontakt-form-tief.svg"); }
+.tief .kontakt__marke,
+.tief .kontakt__telefon { color: var(--brand-white); }
 
 /* Anführungszeichen mittig in der Blase (Mitte bei 33/-119 in Einheiten der Form) */
 .kontakt__marke {

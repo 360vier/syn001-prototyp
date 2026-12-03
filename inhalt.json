@@ -29,7 +29,7 @@
       "titel": "Beispiel-Seitenaufbau 2",
       "status": "abstimmung",
       "stand": "2026-12-03",
-      "beschreibung": "Nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, Zahlen, ein Globus mit den Referenzen, der Startbildschirm des RIS, der sich beim Scrollen aufbaut, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
+      "beschreibung": "Nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, ein Ansprechpartner aus dem Vertrieb, Zahlen, ein Globus mit den Referenzen, der Startbildschirm des RIS, der sich beim Scrollen aufbaut, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
       "template-teile": ["header", "footer"],
       "bloecke": [
@@ -41,6 +41,7 @@
         "statement/fortschritt",
         "feature-list/wechselanlaesse",
         "process-steps/umstieg",
+        "cta/ansprechpartner",
         "tabs/vorgang",
         "stats/referenzen",
         "globe/referenzen",
@@ -222,10 +223,10 @@
       "basis": "eigener Block: Ablauf, Vorauswahl als Formular, Weiterleitung zur Demo-Seite; zweite Variante mit Ansprechpartner aus dem Vertrieb",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“. Variante Demo: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken. Variante Ansprechpartner: Portrait und Einladung einer Person aus dem Vertrieb, Button zum Demo-Termin und Telefonnummer.",
+      "beschreibung": "Der Weg zur Demo. Variante Demo: letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“, mit drei Schritten, Auswahl von Einrichtung und Anlass, Button und einem Satz gegen Bedenken. Variante Ansprechpartner: Portrait und Einladung einer Person aus dem Vertrieb, Button zum Demo-Termin und Telefonnummer; im Beispiel-Seitenaufbau 2 direkt nach dem Ablauf des Wechsels.",
       "instanzen": [
         { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Beispiel-Seitenaufbau 2" },
-        { "id": "ansprechpartner", "titel": "Ihre Demo beginnt mit einem Gespräch", "seite": "Variante Ansprechpartner" }
+        { "id": "ansprechpartner", "titel": "Ihre Demo beginnt mit einem Gespräch", "seite": "Beispiel-Seitenaufbau 2", "flaeche": "tief tief--1" }
       ]
     },
     {
