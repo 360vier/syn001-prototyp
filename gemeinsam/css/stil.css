@@ -881,6 +881,9 @@ mark { background: none; color: inherit; }
 
 .zitat__foto img { object-position: top; }
 
+/* Logo der Einrichtung statt Porträt: ganz sichtbar auf dem weißen Grund des Rahmens, nicht beschnitten */
+.zitat__foto--logo img { padding: 12%; object-fit: contain; object-position: center; }
+
 .zitat__marke {
   position: absolute;
   top: 109px;

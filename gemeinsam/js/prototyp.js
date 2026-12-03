@@ -57,13 +57,13 @@ if (datenKnopf && (datenItems.length || ueberschriften.length || bilder.length))
   const NAMEN = {
     description: "Faktenzeile", keywords: "Suchbegriff", reviewBody: "Zitat", itemReviewed: "Produkt",
     author: "Person", name: "Name", jobTitle: "Funktion", worksFor: "Einrichtung", memberOf: "Verbund",
-    address: "Adresse", addressLocality: "Ort", applicationCategory: "Kategorie",
+    address: "Adresse", addressLocality: "Ort", applicationCategory: "Kategorie", workLocation: "Arbeitsort",
     mainEntity: "Frage", acceptedAnswer: "Antwort", text: "Text", url: "Adresse im Web",
   };
   const TYPEN = {
     Review: "Bewertung", SoftwareApplication: "Software", Person: "Person", Hospital: "Krankenhaus",
     MedicalOrganization: "Medizinische Einrichtung", MedicalClinic: "Praxis", PostalAddress: "Adresse",
-    FAQPage: "Häufige Fragen", Question: "Frage", Answer: "Antwort", Organization: "Organisation",
+    FAQPage: "Häufige Fragen", Question: "Frage", Answer: "Antwort", Organization: "Organisation", Place: "Ort",
   };
 
   const h = (tag, klasse, text) => {

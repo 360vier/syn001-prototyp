@@ -120,7 +120,7 @@
       "block": "medavis/testimonial-carousel",
       "basis": "eigener Block, Einträge als Zitat mit schema.org-Review",
       "status": "abstimmung",
-      "stand": "2026-12-02",
+      "stand": "2026-12-03",
       "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
       "instanzen": [
         { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" },
