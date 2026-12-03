@@ -189,7 +189,13 @@ def seite(eintrag):
         block = eintrag_von("bloecke", bid)
         if iid not in {x["id"] for x in block.get("instanzen", [])}:
             raise SystemExit(f"Seite „{eintrag['id']}“ nennt unbekannte Instanz „{ref}“")
-        haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + teil(f"bloecke/{ref}", basis)
+        stueck = teil(f"bloecke/{ref}", basis)
+        # flaeche: Klassen der Fläche (z. B. "tief tief--3") für Blöcke mit Flächenwahl. Sie gelten nur im
+        # Seitenablauf; auf der Blockseite wählt man die Fläche weiter in der Leiste.
+        flaeche = next(x for x in block["instanzen"] if x["id"] == iid).get("flaeche")
+        if flaeche:
+            stueck = re.sub(r'(<section class="[^"]*)"', lambda m: f'{m.group(1)} {flaeche}"', stueck, count=1)
+        haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
     return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", "")) + vorne + f"<main>{haupt}</main>\n"
             + hinten + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")

@@ -26,7 +26,8 @@
 
   /* Typo mobil */
   --type-h1-size: 31px;   --type-h1-lh: 36px;
-  --type-statement-size: 28px; --type-statement-lh: 36px;
+  --type-zitat-size: 20px; --type-zitat-lh: 30px; /* Zitat der Kundenstimmen */
+  --type-statement-size: var(--type-zitat-size); --type-statement-lh: var(--type-zitat-lh); /* Statement wie das Zitat */
   --type-h2-size: 25px;   --type-h2-lh: 32px;
   --type-h4-size: 20px;   --type-h4-lh: 28px;
   --type-body-l-size: 16px; --type-body-l-lh: 24px;
@@ -48,7 +49,7 @@
 
 @media (min-width: 1280px) {
   :root {
-    --type-statement-size: 56px; --type-statement-lh: 68px;
+    --type-zitat-size: 26px; --type-zitat-lh: 36px;
     --type-h2-size: 39px;   --type-h2-lh: 48px;
     --type-h4-size: 25px;   --type-h4-lh: 32px;
     --type-body-l-size: 20px; --type-body-l-lh: 32px;
@@ -902,8 +903,8 @@ mark { background: none; color: inherit; }
 .zitat__text {
   margin-bottom: var(--zitat-rand);
   font-weight: 500;
-  font-size: var(--type-h4-size);
-  line-height: 30px;
+  font-size: var(--type-zitat-size);
+  line-height: var(--type-zitat-lh);
   letter-spacing: 0.01em;
   text-wrap: pretty;
 }
@@ -985,7 +986,7 @@ mark { background: none; color: inherit; }
 
   .zitat__marke { top: calc(var(--form-oben) + var(--zitat-rand) - 26px); right: auto; left: 293px; font-size: 130px; line-height: 168px; }
 
-  .zitat__text { margin-bottom: 0; font-size: 26px; line-height: 36px; }
+  .zitat__text { margin-bottom: 0; }
 
   /* Auf Desktop bleibt die Hervorhebung am Stück, mobil darf sie umbrechen */
   .zitat__pille { margin: 0 -4px; padding: 2px 12px; white-space: nowrap; }
@@ -1887,7 +1888,7 @@ span.laufband__begriff { background: var(--flaeche); }
 .statement { padding-block: var(--abschnitt, 64px); }
 
 .statement__text {
-  max-width: 1120px;
+  max-width: 30em; /* gut 60 Zeichen je Zeile, wie das Zitat der Kundenstimmen */
   font-weight: 500;
   font-size: var(--type-statement-size);
   line-height: var(--type-statement-lh);

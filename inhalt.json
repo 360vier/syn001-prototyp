@@ -29,7 +29,7 @@
       "titel": "Startseite, Version 2",
       "status": "abstimmung",
       "stand": "2026-12-03",
-      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, Zahlen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
+      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, Zahlen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
       "template-teile": ["header", "footer"],
       "bloecke": [
@@ -38,6 +38,7 @@
         "media-text/portfolio",
         "marquee/module",
         "tile-grid/loesungen",
+        "statement/fortschritt",
         "feature-list/wechselanlaesse",
         "tabs/vorgang",
         "stats/referenzen",
@@ -209,7 +210,7 @@
       "beschreibung": "Eine Aussage in großer Schrift. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Funktioniert auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
       "flaechen": true,
       "instanzen": [
-        { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Noch auf keiner Seite" }
+        { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Startseite, Version 2", "flaeche": "tief tief--3" }
       ]
     }
   ],
