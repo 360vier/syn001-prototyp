@@ -936,7 +936,7 @@ mark { background: none; color: inherit; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 12px; /* bei 390 px passen sieben Punkte und die Knöpfe noch in eine Zeile */
 }
 
 .stimmen__knoepfe { display: flex; gap: var(--space-module-xs); margin-left: auto; }
