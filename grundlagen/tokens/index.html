@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ac456968">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ed0bcfd8">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b27291a2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=4953d646" defer></script>
@@ -18,12 +18,17 @@
 </head>
 <body>
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
 <main class="pt-muster">
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Grundlage</p>
   <h1>Design-Tokens</h1>
   <p>Alles auf diesen Seiten baut auf diesen Werten auf. Sie kommen direkt aus dem Stylesheet und stehen später als Vorgaben in der theme.json. Die Beispiele zeigen die Größe für die Fensterbreite, in der du gerade schaust.</p>
-  <p class="pt-technik"><code>theme.json</code> · Farben, Schrift, Abstände, Radien</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>theme.json</code></dd></div>
+    <div><dt>Aufbau</dt><dd>Farben, Schrift, Abstände, Radien</dd></div>
+    <div><dt>Stand</dt><dd>02.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
+  </dl>
 </div></header>
 <!-- Die Werte setzt erzeugen.py aus den :root-Variablen in gemeinsam/css/stil.css ein (mobil und ab 1280 px).
      So gibt es nur eine Quelle: Änderungen an den Tokens stehen nach dem nächsten Lauf automatisch hier. -->

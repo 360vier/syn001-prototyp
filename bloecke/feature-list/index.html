@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ac456968">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ed0bcfd8">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b27291a2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=4953d646" defer></script>
@@ -18,6 +18,19 @@
 </head>
 <body>
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block</p>
+  <h1>Feature-Liste mit Nummer oder Icon</h1>
+  <p>Punkte mit Titel und Text, je Punkt eine Nummer oder ein Icon, dazu ein Button. Auf der Startseite nummeriert, im Beispiel-Seitenaufbau 2 mit den Icons von medavis neben dem Titel, weil die Anlässe keine Reihenfolge haben und der Ablauf des Wechsels direkt danach nummeriert ist.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/feature-list</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block oder <code>core/list</code> mit Block-Stil</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite/">Startseite</a> · Sechs Gründe, warum Radiologien ihr RIS wechseln</li><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Ein Systemwechsel beginnt selten aus Neugier</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../elemente/button/">Button</a> · <a href="../../elemente/heading/">Überschrift</a> · <a href="../../grundlagen/icons/">Icons</a></dd></div>
+    <div><dt>Stand</dt><dd>03.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
+  </dl>
+</div></header>
 <main>
 <p class="pt-instanz">Startseite: Sechs Gründe, warum Radiologien ihr RIS wechseln</p>
 <section class="gruende" aria-labelledby="gruende-titel">
@@ -69,7 +82,7 @@
     </div>
   </div>
 </section>
-<p class="pt-instanz">Startseite, Version 2: Ein Systemwechsel beginnt selten aus Neugier</p>
+<p class="pt-instanz">Beispiel-Seitenaufbau 2: Ein Systemwechsel beginnt selten aus Neugier</p>
 <!-- Wechselanlässe mit Icons statt Nummern-Pillen (03.12.): Die Anlässe haben keine Reihenfolge, darum <ul>, und der
      Ablauf des Wechsels direkt danach ist schon nummeriert. Icons von medavis (teile/ikonen, Abschnitt Icons in
      stil.css), weiß auf Sekundär 1, Schmuck und für Screenreader verborgen. Bestand: Röntgenbild und Austausch,

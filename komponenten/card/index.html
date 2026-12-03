@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ac456968">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ed0bcfd8">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b27291a2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=4953d646" defer></script>
@@ -18,12 +18,17 @@
 </head>
 <body>
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
 <main class="pt-muster">
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Komponente</p>
   <h1>Karte</h1>
   <p>Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit.</p>
-  <p class="pt-technik"><code>Teil von medavis/card-grid</code></p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd>Teil eines Blocks, nicht einzeln einfügbar</dd></div>
+    <div><dt>Gehört zu</dt><dd><a href="../../bloecke/card-grid/">Kartenraster mit Bild</a> · <a href="../../bloecke/tile-grid/">Kachelraster</a> · <a href="../../bloecke/featured-posts/">Beitrags-Teaser</a> · <a href="../../bloecke/faq/">Häufige Fragen</a></dd></div>
+    <div><dt>Stand</dt><dd>02.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
+  </dl>
 </div></header>
 <div class="pt-flaeche pt-flaeche--hell">
   <div class="container">

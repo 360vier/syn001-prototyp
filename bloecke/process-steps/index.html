@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ac456968">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ed0bcfd8">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b27291a2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=4953d646" defer></script>
@@ -18,8 +18,21 @@
 </head>
 <body>
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block</p>
+  <h1>Prozess in Schritten</h1>
+  <p>Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder einem Icon von medavis. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Im Beispiel-Seitenaufbau 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/process-steps</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block, je Schritt Marke, Titel und Satz; Block-Stile „Ziffern“ und „Icons“</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · So läuft der Wechsel zu medavis</li><li>Variante Icons · Sechs Stationen, ein Datensatz</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../elemente/button/">Button</a> · <a href="../../elemente/heading/">Überschrift</a> · <a href="../../grundlagen/icons/">Icons</a></dd></div>
+    <div><dt>Stand</dt><dd>03.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+  </dl>
+</div></header>
 <main>
-<p class="pt-instanz">Startseite, Version 2: So läuft der Wechsel zu medavis</p>
+<p class="pt-instanz">Beispiel-Seitenaufbau 2: So läuft der Wechsel zu medavis</p>
 <!-- Prozess in Schritten, Variante Ziffern. Der Ablauf ist ein Vorschlag: Reihenfolge, Umfang der Datenübernahme und
      Begleitung nach dem Start vor dem Livegang mit medavis abstimmen. Die Ziffern in .prozess__marke sind Schmuck
      (aria-hidden); die Reihenfolge liest der Screenreader aus der nummerierten Liste. Verhalten: js/seite.js,

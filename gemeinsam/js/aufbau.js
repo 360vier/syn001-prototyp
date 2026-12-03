@@ -1,4 +1,4 @@
-// Aufbau beim Scrollen (bloecke/assemble): Der Startbildschirm des RIS setzt sich beim Scrollen Teil für Teil zusammen.
+// Scrollytelling mit Produktansicht (bloecke/assemble): Der Startbildschirm des RIS setzt sich beim Scrollen Teil für Teil zusammen.
 // Nur mit Bewegung (html.bewegung); ohne Skript und bei „Bewegung reduzieren“ steht das fertige Bild da.
 //
 // Strecke: Ab 1280 px ist der Abschnitt hoch und die Bühne klebt (CSS). Der Aufbau beginnt, sobald sie klebt (bis dahin

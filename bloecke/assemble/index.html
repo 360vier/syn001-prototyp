@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Aufbau beim Scrollen · Block · Prototyp SYN001</title>
+  <title>Scrollytelling mit Produktansicht · Block · Prototyp SYN001</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ac456968">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=ed0bcfd8">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b27291a2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=4953d646" defer></script>
@@ -18,15 +18,28 @@
 </head>
 <body>
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block</p>
+  <h1>Scrollytelling mit Produktansicht</h1>
+  <p>Links Überschrift, Lead und die Stationen des Ablaufs, rechts der Startbildschirm des medavis RIS als geometrische Ansicht, räumlich gekippt. Beim Scrollen setzt er sich zusammen: erst die Leisten, dann das Logo, dann die Kacheln Station für Station, zuletzt zwei Hinweise. Jede Station links läuft synchron mit ihren Kacheln: Text, Marke und eine Linie in ihrer Farbe. Auf Desktop bleibt der Abschnitt dafür stehen, mobil läuft der Aufbau mit dem Bild durchs Fenster. Bei „Bewegung reduzieren“ steht das fertige Bild da.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/assemble</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block: Produktansicht als geometrischer Nachbau in HTML, Teile mit Schritt-Nummer, Aufbau per Skript</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Ein Startbildschirm für den ganzen Arbeitstag</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../elemente/heading/">Überschrift</a></dd></div>
+    <div><dt>Stand</dt><dd>03.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+  </dl>
+</div></header>
 <main>
-<!-- Aufbau beim Scrollen: Der Startbildschirm des medavis RIS setzt sich beim Scrollen Teil für Teil zusammen.
+<!-- Scrollytelling mit Produktansicht: Der Startbildschirm des medavis RIS setzt sich beim Scrollen Teil für Teil zusammen.
      Vorlage ist ein Bildschirmfoto des RIS; nachgebaut als geometrische Ansicht in HTML, damit sie scharf bleibt und die
      Farben der Marke trägt. Die Beschriftungen der Kacheln sind sinngemäß übersetzt; vor dem Livegang mit der deutschen
      Oberfläche abgleichen. Die Ansicht ist für Screenreader ein Bild (role="img"); was sie zeigt, steht in Lead und Stationen.
      Schritte (data-schritt): 1 Leisten, 2 Logo, 3 bis 7 die Kachelgruppen nach Station, 8 die beiden Hinweise.
      Die Station links mit derselben Nummer läuft synchron mit ihren Kacheln (dasselbe --t). Farbe je Station: --ton.
      Verhalten: js/aufbau.js. Ohne Skript und bei „Bewegung reduzieren“ steht das fertige Bild da.
-     Auf Startseite, Version 2 direkt nach den Kundenstimmen, auf Tief 3 zwischen Tief 5 und Tief 1. -->
+     Im Beispiel-Seitenaufbau 2 direkt nach den Kundenstimmen, auf Tief 3 zwischen Tief 5 und Tief 1. -->
 <section class="aufbau tief tief--3" aria-labelledby="ris-start-titel">
   <div class="aufbau__buehne">
     <div class="container aufbau__raster">
@@ -199,12 +212,12 @@
       </div>
     </div>
   </div>
-  <script type="module" src="../../gemeinsam/js/aufbau.js?v=ae4dc1a0"></script>
+  <script type="module" src="../../gemeinsam/js/aufbau.js?v=7e52e52e"></script>
 </section>
 </main>
 <nav class="pt-leiste" aria-label="Prototyp">
   <a href="../../">← Übersicht</a>
-  <span class="pt-leiste__titel">Block: Aufbau beim Scrollen</span>
+  <span class="pt-leiste__titel">Block: Scrollytelling mit Produktansicht</span>
   <span class="pt-status pt-status--entwurf">In Arbeit</span>
   <a class="pt-nur-breit" href="../../mobil/#bloecke/assemble/">Mobil</a>
   <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>

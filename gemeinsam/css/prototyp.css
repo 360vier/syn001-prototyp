@@ -46,9 +46,34 @@
 .pt-karte h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pt-karte p { font-size: 15px; line-height: 23px; }
 .pt-karte__stand { color: var(--pt-text-leise); font-size: 13px !important; }
-.pt-karte__technik { color: var(--pt-text-leise); font-size: 13px !important; line-height: 20px !important; }
-.pt-karte__verwendung { font-size: 14px !important; line-height: 21px !important; }
-.pt-karte code, .pt-technik code, .pt-tokens code { font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand-secondary-1); }
+/* Beschreibung höchstens vier Zeilen, der Rest steht im Kopf der Detailseite */
+.pt-karte__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.pt-tokens code { font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand-secondary-1); }
+
+/* Miniatur oben auf der Karte: die Detailseite in vierfacher Größe geladen und auf ein Viertel verkleinert,
+   Seiten und Blöcke also in Desktopbreite. Kleinere Bausteine (--nah) doppelt so groß. Klick führt zur Detailseite. */
+.pt-karte__miniatur {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin: -20px -20px 6px;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--pt-linie);
+  border-radius: 15px 15px 0 0;
+  background: var(--pt-grund);
+}
+.pt-karte__miniatur iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400%;
+  height: 400%;
+  border: 0;
+  transform: scale(0.25);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.pt-karte__miniatur--nah iframe { width: 200%; height: 200%; transform: scale(0.5); }
 
 .pt-teile { display: flex; flex-wrap: wrap; gap: 6px; }
 .pt-teile a { padding: 2px 10px; border-radius: 999px; background: var(--pt-grund); font-size: 13px; line-height: 22px; }
@@ -308,7 +333,18 @@
 .im-rahmen .pt-leiste { display: none; }
 
 /* Header als Template-Teil allein: braucht eine dunkle Bühne, sonst ist er weiß auf weiß */
+.pt-buehne { position: relative; }
 .pt-buehne--dunkel { min-height: 100vh; background: var(--brand-primary-1); }
+
+/* Als Miniatur in der Übersicht geladen (#miniatur): nur der Baustein, ohne Leiste, Kopf und Beschriftungen */
+:root:has(#miniatur:target) { overflow: hidden; scrollbar-width: none; }
+:root:has(#miniatur:target) :is(.pt-leiste, .pt-daten, .pt-muster__kopf, .pt-instanz) { display: none; }
+/* Kurze Bausteine mittig auf hellem Grund statt oben mit weißer Fläche darunter */
+:root:has(#miniatur:target) body { display: flex; flex-direction: column; min-height: 100vh; background: var(--pt-grund); }
+:root:has(#miniatur:target) body > :is(main, .pt-buehne) { margin-block: auto; }
+:root:has(#miniatur:target) body > main:empty { display: none; }
+/* Ohne Skripte blendet der Browser die Bedienleiste der Videos ein */
+:root:has(#miniatur:target) video::-webkit-media-controls { display: none !important; }
 
 /* ---------- Mobilansicht ---------- */
 
@@ -359,7 +395,32 @@
 .pt-muster__kopf .pt-kennung { color: var(--brand-secondary-1); }
 .pt-muster__kopf h1 { margin-top: 6px; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 500; }
 .pt-muster__kopf p:not(.pt-kennung) { max-width: 720px; margin-top: 12px; font-size: 17px; line-height: 27px; }
-.pt-muster__kopf p.pt-technik { margin-top: 16px; color: var(--pt-text-leise); font-size: 14px; line-height: 21px; }
+
+/* Angaben im Kopf der Detailseite: Technik, Verwendung, Modulzugehörigkeit, Stand */
+.pt-angaben {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 24px;
+  max-width: 820px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pt-linie);
+  font-size: 15px;
+  line-height: 23px;
+}
+.pt-angaben > div { display: contents; }
+.pt-angaben dt { color: var(--pt-text-leise); }
+.pt-angaben dd { margin: 0; }
+.pt-angaben ul { display: grid; gap: 2px; }
+.pt-angaben a { text-decoration: underline; text-decoration-color: var(--brand-secondary-2); text-underline-offset: 3px; }
+.pt-angaben a:hover { text-decoration-color: currentColor; }
+.pt-angaben code { font: 14px/23px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand-secondary-1); }
+.pt-angaben .pt-status { margin-left: 8px; vertical-align: 1px; }
+@media (max-width: 600px) {
+  .pt-angaben { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pt-angaben dt { font-size: 13px; line-height: 20px; }
+  .pt-angaben > div + div dt { margin-top: 10px; }
+}
 
 /* Block mit mehreren Instanzen: Beschriftung zwischen den Instanzen */
 .pt-instanz { padding: 8px 16px; background: var(--pt-dunkel); color: var(--brand-white); font: 500 14px/20px var(--font); }

@@ -29,7 +29,7 @@ STATUS = {"entwurf": "In Arbeit", "abstimmung": "Zur Abstimmung", "freigegeben":
 # Reihenfolge der Übersicht: vom Ganzen zum Kleinsten
 ARTEN = {
     "seiten": ("Seiten", "Ganze Seiten, so wie sie später im Browser stehen.", "Seite"),
-    "bloecke": ("Blöcke", "Die Abschnitte, die im Editor einzeln eingefügt werden. Darunter steht, wo der Block gerade verwendet wird.", "Block"),
+    "bloecke": ("Blöcke", "Die Abschnitte, die im Editor einzeln eingefügt werden.", "Block"),
     "template-teile": ("Template-Teile", "Bereiche, die auf jeder Seite gleich sind.", "Template-Teil"),
     "komponenten": ("Komponenten", "Bausteine innerhalb der Blöcke. Sie werden nicht einzeln eingefügt.", "Komponente"),
     "elemente": ("Elemente", "Die kleinsten Bausteine: WordPress-Standardblöcke in unserem Stil, mit ihren Zuständen.", "Element"),
@@ -50,6 +50,10 @@ FLAECHEN = [
     ("Sekundär 3, Hellgrün", "pt-probe--hellgruen"),
     ("Primär 2, Grün", "pt-probe--gruen"),
 ]
+# Detailseiten: Blöcke und Template-Teile setzen sich aus Bausteinen zusammen (Komponenten, Elemente, Grundlagen).
+# Welcher Baustein wo steckt, liest erzeugen.py aus dem HTML: "merkmale" am Baustein (".klasse" oder Tag wie "h2").
+TRAEGER = ("bloecke", "template-teile")
+BAUSTEINE = ("komponenten", "elemente", "grundlagen")
 GENERIERT = list(ARTEN) + ["mobil"] + sorted({alt.split("/")[0] for alt in WEITER} - set(ARTEN))
 
 e = html.escape
@@ -148,6 +152,8 @@ def kopf(titel, basis, body_klasse="", mit_skript=True):
         '<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf">'
         '<stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/>'
         "</linearGradient></svg>\n"
+        # Ziel für die Miniatur in der Übersicht (Adresse mit #miniatur): prototyp.css blendet dann den Prototyp-Rahmen aus
+        '<span id="miniatur" hidden></span>\n'
     )
 
 
@@ -217,10 +223,13 @@ def seite(eintrag):
 
 
 def blockseite(art, eintrag):
-    """Blöcke und Template-Teile: der Baustein allein, ohne Prototyp-Kopf. Ein Block zeigt alle seine Instanzen."""
+    """Blöcke und Template-Teile: Kopf mit den Angaben wie auf den Musterseiten, darunter der Baustein.
+    Ein Block zeigt alle seine Instanzen."""
     basis = "../../"
+    dunkel = " pt-buehne--dunkel" if eintrag.get("buehne") == "dunkel" else ""
     if art == "template-teile":
-        stueck = teil(f"template-teile/{eintrag['id']}", basis)
+        # Eigene Bühne: Der Header steht absolut oben in ihr, also unter dem Kopf der Detailseite
+        stueck = f'<div class="pt-buehne{dunkel}">\n' + teil(f"template-teile/{eintrag['id']}", basis) + "</div>\n"
         rumpf = "<main></main>\n" + stueck if eintrag.get("ort") == "unten" else stueck + "<main></main>\n"
     else:
         instanzen = eintrag.get("instanzen") or []
@@ -232,41 +241,114 @@ def blockseite(art, eintrag):
                 inhalt += f'<p class="pt-instanz">{e(x["seite"])}: {e(x["titel"])}</p>\n'
             inhalt += teil(f"bloecke/{eintrag['id']}/{x['id']}", basis)
         # Mit Flächenwahl: <main> ist die Bühne, die die Fläche trägt, unten mit Platz zum Weiterscrollen
-        buehne = ' class="pt-probe" data-pt-flaechen' if eintrag.get("flaechen") else ""
+        klassen = ("pt-probe" if eintrag.get("flaechen") else "") + dunkel
+        buehne = f' class="{klassen.strip()}"' if klassen else ""
+        buehne += " data-pt-flaechen" if eintrag.get("flaechen") else ""
         rumpf = f"<main{buehne}>\n{inhalt}</main>\n"
-    klasse = "pt-buehne--dunkel" if eintrag.get("buehne") == "dunkel" else ""
-    return kopf(seitentitel(art, eintrag), basis, klasse) + rumpf + leiste(art, eintrag, basis) + "</body>\n</html>\n"
+    return (kopf(seitentitel(art, eintrag), basis) + detailkopf(art, eintrag) + rumpf
+            + leiste(art, eintrag, basis) + "</body>\n</html>\n")
 
 
-def technik(eintrag, klasse):
-    if not eintrag.get("block"):
-        return ""
-    zusatz = f' · {e(eintrag["basis"])}' if eintrag.get("basis") else ""
-    return f'<p class="{klasse}"><code>{e(eintrag["block"])}</code>{zusatz}</p>'
+_html = {}
 
 
-def verwendung(art, eintrag):
-    if art == "bloecke":
-        orte = "; ".join(f'{x["seite"]} · {x["titel"]}' for x in eintrag.get("instanzen", []))
+def quelltext(art, eintrag):
+    """HTML eines Blocks (alle Instanzen) oder Template-Teils, für die Suche nach Bausteinen."""
+    schluessel = (art, eintrag["id"])
+    if schluessel not in _html:
+        if art == "bloecke":
+            _html[schluessel] = "".join(teil(f"bloecke/{eintrag['id']}/{x['id']}", "") for x in eintrag.get("instanzen", []))
+        else:
+            _html[schluessel] = teil(f"{art}/{eintrag['id']}", "")
+    return _html[schluessel]
+
+
+def hat_merkmal(text, merkmal):
+    """".klasse": ein Element mit dieser Klasse; sonst ein Tag (z. B. "h2")."""
+    if merkmal.startswith("."):
+        muster_ = r'class="[^"]*(?<![\w-])' + re.escape(merkmal[1:]) + r'(?![\w-])[^"]*"'
     else:
-        orte = eintrag.get("verwendung", "")
-    return f'<p class="pt-karte__verwendung">Verwendung: {e(orte)}</p>' if orte else ""
+        muster_ = rf"<{re.escape(merkmal)}[\s>]"
+    return re.search(muster_, text) is not None
+
+
+def gehoert_zu(eintrag):
+    """Modulzugehörigkeit eines Bausteins: die Blöcke und Template-Teile, in denen er vorkommt."""
+    merkmale = eintrag.get("merkmale", [])
+    return [(art, x) for art in TRAEGER for x in I.get(art, [])
+            if any(hat_merkmal(quelltext(art, x), m) for m in merkmale)]
+
+
+def bausteine(art, eintrag):
+    """Die Komponenten, Elemente und Grundlagen, die in einem Block oder Template-Teil stecken."""
+    text = quelltext(art, eintrag)
+    return [(a, x) for a in BAUSTEINE for x in I.get(a, []) if any(hat_merkmal(text, m) for m in x.get("merkmale", []))]
+
+
+def verweise(paare):
+    links = [f'<a href="../../{a}/{x["id"]}/">{e(x["titel"])}</a>' for a, x in paare]
+    # Steckt ein Baustein in allen Blöcken, reicht das statt der langen Liste
+    bloecke = [x for a, x in paare if a == "bloecke"]
+    if len(I.get("bloecke", [])) > 3 and len(bloecke) == len(I["bloecke"]):
+        links = ["alle Blöcke"] + [l for (a, _), l in zip(paare, links) if a != "bloecke"]
+    return " · ".join(links)
+
+
+def technisch(text):
+    """Namen aus WordPress (medavis/hero, core/button, theme.json) als Code."""
+    return re.sub(r"\b(?:medavis|core)/[a-z0-9-]+|\btheme\.json\b", lambda m: f"<code>{m.group()}</code>", e(text))
+
+
+def detailkopf(art, eintrag):
+    """Kopf jeder Detailseite außer den Seiten: Ebene, Titel, Beschreibung und die Angaben zum Baustein,
+    die in der Übersicht nicht auf der Karte stehen (Technik, Verwendung, Modulzugehörigkeit, Stand)."""
+    angaben = []
+    if eintrag.get("block"):
+        angaben.append(("WordPress", technisch(eintrag["block"])))
+    elif art == "komponenten":
+        angaben.append(("WordPress", "Teil eines Blocks, nicht einzeln einfügbar"))
+    if eintrag.get("basis"):
+        angaben.append(("Aufbau", technisch(eintrag["basis"])))
+    if art == "bloecke":
+        seiten = {x["titel"]: x["id"] for x in I.get("seiten", [])}
+        orte = []
+        for x in eintrag.get("instanzen", []):
+            ort = e(x["seite"])
+            if x["seite"] in seiten:
+                ort = f'<a href="../../seiten/{seiten[x["seite"]]}/">{ort}</a>'
+            orte.append(f"<li>{ort} · {e(x['titel'])}</li>")
+        angaben.append(("Verwendung", f'<ul>{"".join(orte)}</ul>'))
+    elif eintrag.get("verwendung"):
+        angaben.append(("Verwendung", e(eintrag["verwendung"])))
+    if art in TRAEGER:
+        teile_ = bausteine(art, eintrag)
+        if teile_:
+            angaben.append(("Bausteine", verweise(teile_)))
+    else:
+        module = gehoert_zu(eintrag)
+        if module:
+            angaben.append(("Gehört zu", verweise(module)))
+    angaben.append(("Stand", f'{datum(eintrag["stand"])} {status_chip(eintrag["status"])}'))
+    zeilen = "".join(f"\n    <div><dt>{titel}</dt><dd>{wert}</dd></div>" for titel, wert in angaben)
+    einleitung = eintrag.get("einleitung", eintrag["beschreibung"])
+    return (
+        '<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">\n'
+        f'  <p class="pt-kennung">{e(ARTEN[art][2])}</p>\n  <h1>{e(eintrag["titel"])}</h1>\n  <p>{e(einleitung)}</p>\n'
+        f'  <dl class="pt-angaben">{zeilen}\n  </dl>\n'
+        "</div></header>\n"
+    )
 
 
 def muster(art, eintrag):
-    """Komponenten, Elemente und Grundlagen: Musterseite mit Kopf (Ebene, Titel, Einleitung, Technik)."""
+    """Komponenten, Elemente und Grundlagen: Musterseite mit Kopf und den Beispielen."""
     basis = "../../"
-    einleitung = eintrag.get("einleitung", eintrag["beschreibung"])
     inhalt = teil(f"{art}/{eintrag['id']}", basis)
     if "<!-- tokens -->" in inhalt:
         inhalt = inhalt.replace("<!-- tokens -->", tokens_html())
     return (
         kopf(seitentitel(art, eintrag), basis)
         + '<main class="pt-muster">\n'
-        '<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">\n'
-        f'  <p class="pt-kennung">{e(ARTEN[art][2])}</p>\n  <h1>{e(eintrag["titel"])}</h1>\n  <p>{e(einleitung)}</p>\n'
-        f'  {technik(eintrag, "pt-technik")}\n'
-        "</div></header>\n"
+        + detailkopf(art, eintrag)
         + inhalt
         + "</main>\n" + leiste(art, eintrag, basis) + "</body>\n</html>\n"
     )
@@ -359,11 +441,18 @@ def karte(art, eintrag):
         teile = '<div class="pt-teile">' + "".join(f'<a href="{h}">{e(t)}</a>' for h, t in links) + "</div>"
     fb = feedback_url(art, eintrag)
     fb_link = f'<a class="pt-aktion" href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>' if fb else ""
+    # Miniatur: die Detailseite selbst, verkleinert, ohne Skripte (fertiger Zustand) und ohne Prototyp-Rahmen (#miniatur).
+    # Seiten und Blöcke in Desktopbreite, die kleineren Bausteine näher dran. sandbox sperrt die Skripte; dieselbe Herkunft
+    # bleibt erlaubt, sonst laden manche Browser den Rahmen gar nicht.
+    nah = " pt-karte__miniatur--nah" if art in BAUSTEINE else ""
+    miniatur = (
+        f'<a class="pt-karte__miniatur{nah}" href="{pfad}" tabindex="-1" aria-hidden="true">'
+        f'<iframe src="{pfad}#miniatur" loading="lazy" sandbox="allow-same-origin" tabindex="-1" title="Vorschau"></iframe></a>'
+    )
     return (
-        '<li class="pt-karte">'
+        f'<li class="pt-karte">{miniatur}'
         f'<div class="pt-karte__kopf"><h3><a href="{pfad}">{e(eintrag["titel"])}</a></h3>{status_chip(eintrag["status"])}</div>'
-        f'{technik(eintrag, "pt-karte__technik")}'
-        f'<p>{e(eintrag["beschreibung"])}</p>{teile}{verwendung(art, eintrag)}'
+        f'<p class="pt-karte__text">{e(eintrag["beschreibung"])}</p>{teile}'
         f'<p class="pt-karte__stand">Stand {datum(eintrag["stand"])}</p>'
         '<div class="pt-karte__aktionen">'
         f'<a class="pt-aktion pt-aktion--haupt" href="{pfad}">Ansehen<span class="pt-unsichtbar">: {e(eintrag["titel"])}</span></a>'

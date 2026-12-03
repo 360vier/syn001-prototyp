@@ -26,7 +26,7 @@
     },
     {
       "id": "startseite-v2",
-      "titel": "Startseite, Version 2",
+      "titel": "Beispiel-Seitenaufbau 2",
       "status": "abstimmung",
       "stand": "2026-12-03",
       "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, Zahlen, ein Globus mit den Referenzen, der Startbildschirm des RIS, der sich beim Scrollen aufbaut, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
@@ -63,7 +63,7 @@
       "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
       "instanzen": [
         { "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Startseite" },
-        { "id": "komplettanbieter", "titel": "RIS, PACS und Teleradiologie vom selben Hersteller", "seite": "Startseite, Version 2" }
+        { "id": "komplettanbieter", "titel": "RIS, PACS und Teleradiologie vom selben Hersteller", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -76,7 +76,7 @@
       "beschreibung": "Überschrift, Einleitung und Bild, darunter verlinkte Karten in einer Reihe.",
       "instanzen": [
         { "id": "arbeitsumfeld", "titel": "Das RIS in Ihrem Arbeitsumfeld", "seite": "Startseite" },
-        { "id": "einrichtungen", "titel": "medavis richtet sich nach Ihrer Organisation", "seite": "Startseite, Version 2" }
+        { "id": "einrichtungen", "titel": "medavis richtet sich nach Ihrer Organisation", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -89,7 +89,7 @@
       "beschreibung": "Bild in Form neben Überschrift, Text und Button.",
       "instanzen": [
         { "id": "was-ist-ein-ris", "titel": "Was ist ein RIS?", "seite": "Startseite" },
-        { "id": "portfolio", "titel": "Jede Übergabe zwischen zwei Systemen kostet Zeit", "seite": "Startseite, Version 2" }
+        { "id": "portfolio", "titel": "Jede Übergabe zwischen zwei Systemen kostet Zeit", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -99,10 +99,10 @@
       "basis": "eigener Block oder core/list mit Block-Stil",
       "status": "abstimmung",
       "stand": "2026-12-03",
-      "beschreibung": "Punkte mit Titel und Text, je Punkt eine Nummer oder ein Icon, dazu ein Button. Auf der Startseite nummeriert, auf Startseite, Version 2 mit den Icons von medavis neben dem Titel, weil die Anlässe keine Reihenfolge haben und der Ablauf des Wechsels direkt danach nummeriert ist.",
+      "beschreibung": "Punkte mit Titel und Text, je Punkt eine Nummer oder ein Icon, dazu ein Button. Auf der Startseite nummeriert, im Beispiel-Seitenaufbau 2 mit den Icons von medavis neben dem Titel, weil die Anlässe keine Reihenfolge haben und der Ablauf des Wechsels direkt danach nummeriert ist.",
       "instanzen": [
         { "id": "wechselgruende", "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln", "seite": "Startseite" },
-        { "id": "wechselanlaesse", "titel": "Ein Systemwechsel beginnt selten aus Neugier", "seite": "Startseite, Version 2" }
+        { "id": "wechselanlaesse", "titel": "Ein Systemwechsel beginnt selten aus Neugier", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -115,7 +115,7 @@
       "beschreibung": "Prozessschritte als Reiter. In der Startseite die Schritte vom Termin bis zur Abrechnung; die Texte ab Schritt 2 folgen noch.",
       "instanzen": [
         { "id": "datensatz", "titel": "Ein Datensatz vom Termin bis zur Abrechnung", "seite": "Startseite" },
-        { "id": "vorgang", "titel": "Ein Vorgang, vom ersten Termin bis zur Abrechnung", "seite": "Startseite, Version 2" }
+        { "id": "vorgang", "titel": "Ein Vorgang, vom ersten Termin bis zur Abrechnung", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -128,7 +128,7 @@
       "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
       "instanzen": [
         { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" },
-        { "id": "betrieb", "titel": "Was Radiologien nach dem Umstieg berichten", "seite": "Startseite, Version 2" }
+        { "id": "betrieb", "titel": "Was Radiologien nach dem Umstieg berichten", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -140,7 +140,7 @@
       "stand": "2026-12-03",
       "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
       "instanzen": [
-        { "id": "module", "titel": "Module und Funktionen vom Termin bis zur Auswertung", "seite": "Startseite, Version 2" }
+        { "id": "module", "titel": "Module und Funktionen vom Termin bis zur Auswertung", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -152,7 +152,7 @@
       "stand": "2026-12-02",
       "beschreibung": "Verlinkte Kacheln in der Reiterform der Karte, mit Überschrift und Einleitung. Drei Spalten auf Desktop.",
       "instanzen": [
-        { "id": "loesungen", "titel": "Jedes Modul lässt sich auch einzeln einsetzen", "seite": "Startseite, Version 2" }
+        { "id": "loesungen", "titel": "Jedes Modul lässt sich auch einzeln einsetzen", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -164,7 +164,7 @@
       "stand": "2026-12-03",
       "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe. Die Zahlen zählen beim Eintritt in den sichtbaren Bereich hoch, ein Scan wie bei den Headlines belichtet sie dabei.",
       "instanzen": [
-        { "id": "referenzen", "titel": "Wo medavis heute im Einsatz ist", "seite": "Startseite, Version 2" }
+        { "id": "referenzen", "titel": "Wo medavis heute im Einsatz ist", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -176,31 +176,31 @@
       "stand": "2026-12-03",
       "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Knopf hält ihn an. Die Länderknöpfe zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup.",
       "instanzen": [
-        { "id": "referenzen", "titel": "Von Cambridge bis Bandung", "seite": "Startseite, Version 2" }
+        { "id": "referenzen", "titel": "Von Cambridge bis Bandung", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
       "id": "assemble",
-      "titel": "Aufbau beim Scrollen",
+      "titel": "Scrollytelling mit Produktansicht",
       "block": "medavis/assemble",
       "basis": "eigener Block: Produktansicht als geometrischer Nachbau in HTML, Teile mit Schritt-Nummer, Aufbau per Skript",
       "status": "entwurf",
       "stand": "2026-12-03",
       "beschreibung": "Links Überschrift, Lead und die Stationen des Ablaufs, rechts der Startbildschirm des medavis RIS als geometrische Ansicht, räumlich gekippt. Beim Scrollen setzt er sich zusammen: erst die Leisten, dann das Logo, dann die Kacheln Station für Station, zuletzt zwei Hinweise. Jede Station links läuft synchron mit ihren Kacheln: Text, Marke und eine Linie in ihrer Farbe. Auf Desktop bleibt der Abschnitt dafür stehen, mobil läuft der Aufbau mit dem Bild durchs Fenster. Bei „Bewegung reduzieren“ steht das fertige Bild da.",
       "instanzen": [
-        { "id": "ris-start", "titel": "Ein Startbildschirm für den ganzen Arbeitstag", "seite": "Startseite, Version 2" }
+        { "id": "ris-start", "titel": "Ein Startbildschirm für den ganzen Arbeitstag", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
       "id": "featured-posts",
-      "titel": "Ausgewählte Beiträge",
+      "titel": "Beitrags-Teaser",
       "block": "medavis/featured-posts",
       "basis": "eigener Block, Beiträge und Events von Hand gewählt, je Eintrag eine Karte",
       "status": "entwurf",
       "stand": "2026-12-02",
       "beschreibung": "Drei von Hand gewählte Anlässe als Karten, je mit Art, Datum und einer Handlung, dazu ein Button zur Übersicht.",
       "instanzen": [
-        { "id": "aktuell", "titel": "Was in der Radiologie-IT gerade ansteht", "seite": "Startseite, Version 2" }
+        { "id": "aktuell", "titel": "Was in der Radiologie-IT gerade ansteht", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -212,7 +212,7 @@
       "stand": "2026-12-02",
       "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind. Daneben Überschrift und eine Unterlage zum Anfordern.",
       "instanzen": [
-        { "id": "wechsel", "titel": "Was Kliniken und Praxen vor dem Wechsel zu medavis fragen", "seite": "Startseite, Version 2" }
+        { "id": "wechsel", "titel": "Was Kliniken und Praxen vor dem Wechsel zu medavis fragen", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -224,7 +224,7 @@
       "stand": "2026-12-02",
       "beschreibung": "Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken.",
       "instanzen": [
-        { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Startseite, Version 2" }
+        { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Beispiel-Seitenaufbau 2" }
       ]
     },
     {
@@ -237,7 +237,7 @@
       "beschreibung": "Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
       "flaechen": true,
       "instanzen": [
-        { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Startseite, Version 2", "flaeche": "tief tief--3" }
+        { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Beispiel-Seitenaufbau 2", "flaeche": "tief tief--3" }
       ]
     },
     {
@@ -247,9 +247,9 @@
       "basis": "eigener Block, je Schritt Marke, Titel und Satz; Block-Stile „Ziffern“ und „Icons“",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder einem Icon von medavis. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Auf Startseite, Version 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen.",
+      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder einem Icon von medavis. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Im Beispiel-Seitenaufbau 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen.",
       "instanzen": [
-        { "id": "umstieg", "titel": "So läuft der Wechsel zu medavis", "seite": "Startseite, Version 2" },
+        { "id": "umstieg", "titel": "So läuft der Wechsel zu medavis", "seite": "Beispiel-Seitenaufbau 2" },
         { "id": "untersuchungstag", "titel": "Sechs Stationen, ein Datensatz", "seite": "Variante Icons" }
       ]
     }
@@ -274,7 +274,7 @@
       "status": "entwurf",
       "stand": "2026-12-02",
       "beschreibung": "Steht auf jeder Seite unter dem letzten Block.",
-      "verwendung": "alle Seiten, im Prototyp bisher auf der Startseite, Version 2",
+      "verwendung": "alle Seiten, im Prototyp bisher im Beispiel-Seitenaufbau 2",
       "ort": "unten"
     }
   ],
@@ -282,21 +282,19 @@
     {
       "id": "card",
       "titel": "Karte",
-      "block": "Teil von medavis/card-grid",
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Verlinkte Teaser-Karte mit Reiterform.",
-      "verwendung": "Kartenraster mit Bild, Kachelraster, Ausgewählte Beiträge, Häufige Fragen; die Form auch im Abschluss mit Demo-Anfrage",
+      "merkmale": [".karte"],
       "einleitung": "Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit."
     },
     {
       "id": "icon-button",
       "titel": "Icon-Button",
-      "block": "Teil von Header, Hero und Zitat-Karussell",
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Suche, Pfeile und Pause, dazu der Menü-Button mit Beschriftung, jeweils mit ihren Zuständen.",
-      "verwendung": "Header, Hero, Zitat-Karussell",
+      "merkmale": [".menue-knopf", ".pfeil-knopf", ".video-knopf", ".kopf__suche"],
       "einleitung": "Icon-Buttons reagieren wie die Buttons: Ein Strahl fährt darüber und zeigt sie als Röntgennegativ. Links steht jeweils der echte Button, daneben die Zustände im Stillstand."
     }
   ],
@@ -309,7 +307,7 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Die Block-Stile mit ihren Zuständen. Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ.",
-      "verwendung": "Hero, Medien und Text, Feature-Liste, Tabs, Laufband",
+      "merkmale": [".knopf"],
       "einleitung": "So reagieren die Buttons: Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ. Links steht jeweils der echte Button: Fahr mit der Maus darüber oder geh mit der Tab-Taste durch die Seite. Daneben siehst du die Zustände im Stillstand."
     },
     {
@@ -320,7 +318,7 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "H1 und H2, beide mit dem Scan beim Einblenden.",
-      "verwendung": "alle Blöcke",
+      "merkmale": ["h1", "h2"],
       "einleitung": "Überschriften erscheinen wie ein Röntgenbild, das belichtet wird. Der Scan läuft jedes Mal, wenn eine Überschrift ins Bild kommt."
     }
   ],
@@ -344,7 +342,7 @@
       "stand": "2026-12-03",
       "beschreibung": "Die Icons von medavis in einer Höhe, mit der Farbe je Fläche. Acht aus dem Bestand, vier neu in derselben Konstruktion gezeichnet. Kommen sie ins Bild, bauen sie sich so auf, wie sie konstruiert sind.",
       "einleitung": "Alle Icons auf dieser Seite sind dieselben Dateien wie in den Blöcken. Sie stehen in einer gemeinsamen Höhe und bekommen ihre Farbe von der Fläche, auf der sie stehen.",
-      "verwendung": "Wechselanlässe (Startseite, Version 2); Prozess in Schritten, Variante Icons"
+      "merkmale": [".ikon"]
     }
   ],
   "weiterleitungen": {
