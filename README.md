@@ -135,6 +135,18 @@ Block `globe/referenzen`, auf der Startseite, Version 2, direkt unter den Zahlen
 - **Liste aller Referenzen:** nach Land gruppiert, nur für Screenreader (`.unsichtbar`) als Textfassung des Globus. Eine sichtbare Liste zum Aufklappen war im Entwurf und wurde als nicht nötig gestrichen (03.12.).
 - **Laden:** cobe kommt im Prototyp von jsDelivr, fest auf Version 2.0.1, und wird erst geladen, wenn der Block in die Nähe des Bildes kommt. Gezeichnet wird nur, solange er sichtbar ist. Für die echte Website cobe selbst ausliefern, damit der Browser dafür keinen fremden Server anfragt.
 
+### Prozess in Schritten
+
+Block `process-steps`, noch auf keiner Seite. Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt eine Marke, ein Titel und ein Satz. Vorbild ist das Prozessmodul der ABG (`multi-step-process` auf abg.de, Faire Wohnungsvergabe): Ziffer, Icon und Text an einer gepunkteten Linie, die sich beim Scrollen füllt. Hier ganz in den Mitteln dieser Seite gebaut.
+
+- **Varianten:** Ziffern (`umstieg`, „01“ bis „05“) oder Icons (`untersuchungstag`), im Theme zwei Block-Stile. Das Markup ist bis auf den Inhalt der Marke gleich. Die Marke ist Schmuck (`aria-hidden`), die Reihenfolge kommt für Screenreader aus der nummerierten Liste (`<ol>`).
+- **Icons:** 24 × 24, Strich 1,75 in `currentColor`, runde Enden und Ecken wie die Icons der Knöpfe; mobil 24 px, Desktop 30 px groß. Neue Icons im selben Raster zeichnen.
+- **Aufbau:** Mobil steht der Kopf (H2, Einleitung, optional ein Button) über den Schritten. Ab 1280 px steht er links (5 zu 7 Spalten) und läuft mittig zur Fensterhöhe mit wie bei den Häufigen Fragen. Marke mobil 48 px, Desktop 64 px; der Titel steht mittig zur Marke.
+- **Flächen:** Spur, Ring und latente Teile kommen aus der Textfarbe der Fläche, das Licht ist auf Weiß Sekundär 1 (weiße Ziffern), auf den tiefen Flächen Sekundär 2 (dunkle Ziffern). Im Seitenablauf trägt die Instanz ihre Fläche selbst (`umstieg` auf Tief 3, `untersuchungstag` auf Weiß).
+- **Zeilen gleiten ein:** Kommt eine Zeile ins Bild (Oberkante bei 88 % der Fensterhöhe), gleiten Titel und Text 28 px von rechts an ihre Marke und blenden dabei auf, der Text knapp nach dem Titel. Kommen mehrere Zeilen zugleich ins Bild, etwa beim Laden, folgen sie im Abstand von 0,09 s. Marke und Linie stehen von Anfang an da. Eine Zeile spielt erneut, wenn sie unten ganz aus dem Bild war; nach oben weggescrollte bleiben stehen.
+- **Bewegung:** Die Linie zwischen zwei Marken ist gepunktet. Der Strahl der Headlines steht bei 62 % der Fensterhöhe und läuft beim Scrollen gedämpft an ihr entlang, das Licht folgt ihm. Erreicht er eine Marke, wird sie belichtet: Sie füllt sich mit dem Licht, leuchtet kurz auf, ein Ring löst sich vom Kreis, und der Titel geht von gedämpft auf voll. Zurückscrollen nimmt das zurück. Bei einem Sprung läuft der Strahl höchstens 1200 px je Sekunde, damit man den Weg sieht; am Seitenende ist alles belichtet. Bei „Bewegung reduzieren“ und ohne Skript steht alles da, alle Marken belichtet.
+- **Inhalt:** Beide Abläufe sind Vorschläge und vor dem Livegang mit medavis abzustimmen, vor allem Begleitung nach dem Start, Aufklärung am Tablet und Versand über das Portal.
+
 ### Bewegung
 
 Animationen laufen nur, wenn das System keine reduzierte Bewegung wünscht. Die Zustandswechsel der Buttons bleiben auch dann erhalten, sie springen nur sofort um. Ein kleines Skript im `<head>` setzt dafür die Klasse `bewegung` auf `<html>`.

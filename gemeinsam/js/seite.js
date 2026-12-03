@@ -812,3 +812,107 @@ if (bewegung) {
     }, { threshold: 0 }).observe(reihe);
   }
 }
+
+// ---------- Prozess in Schritten: der Strahl läuft die Linie entlang ----------
+// Der Kopf läuft auf Desktop mittig zur Fensterhöhe mit; dafür seine Höhe als --kopf-hoehe (wie bei den Fragen).
+for (const kopf of document.querySelectorAll(".prozess__kopf")) {
+  new ResizeObserver(() => kopf.style.setProperty("--kopf-hoehe", `${kopf.offsetHeight}px`)).observe(kopf);
+}
+
+// Der Strahl steht bei 62 % der Fensterhöhe und folgt dem Scrollen gedämpft, höchstens 1200 px je Sekunde,
+// damit man auch bei einem Sprung sieht, wie er von Marke zu Marke läuft. Das Licht reicht je Linie bis zum
+// Strahl (--teil), jede Marke, deren Mitte er erreicht hat, ist belichtet. Am Seitenende ist alles belichtet,
+// auch wenn die letzte Marke die Höhe des Strahls nie erreicht. Zurückscrollen nimmt die Belichtung zurück.
+// Vorher gleiten Titel und Text jeder Zeile von rechts an ihre Marke: sobald die Oberkante der Zeile 88 % der
+// Fensterhöhe erreicht (.sichtbar), also kurz bevor der Strahl ihre Marke trifft. Kommen mehrere Zeilen zugleich
+// ins Bild (beim Laden, nach einem Sprung), folgen sie im Abstand von 90 ms. Erst wenn eine Zeile unten ganz aus
+// dem Bild ist, ist sie wieder bereit; nach oben weggescrollte Zeilen bleiben stehen.
+// Die Lage wird in jedem Bild neu gemessen, damit nachladende Bilder darüber nichts verschieben.
+if (bewegung) {
+  const LUECKE = 8; // Abstand der Linie zu den Marken, wie --linie-luecke in stil.css
+
+  for (const liste of document.querySelectorAll(".prozess__schritte")) {
+    const schritte = [...liste.children];
+    const marken = schritte.map((s) => s.querySelector(".prozess__marke"));
+    if (!schritte.length || marken.some((m) => !m)) continue;
+
+    const messen = () => {
+      const y = window.scrollY;
+      return schritte.map((s, i) => {
+        const m = marken[i].getBoundingClientRect();
+        const r = s.getBoundingClientRect();
+        return { mitte: m.top + y + m.height / 2, oben: m.bottom + y + LUECKE, unten: r.bottom + y - LUECKE, kante: r.top };
+      });
+    };
+
+    // Zeilen einblenden: hängt am tatsächlichen Scrollen, nicht am gedämpften Strahl
+    const zeigen = (lage) => {
+      const vh = window.innerHeight;
+      const amEnde = window.scrollY >= document.documentElement.scrollHeight - vh - 2;
+      let neu = 0;
+      schritte.forEach((s, i) => {
+        const kante = lage[i].kante;
+        const an = s.classList.contains("sichtbar");
+        if (!an && (kante < vh * 0.88 || (amEnde && kante < vh))) {
+          s.style.setProperty("--verzug", `${neu++ * 90}ms`);
+          s.classList.add("sichtbar");
+        } else if (an && kante > vh) {
+          s.style.setProperty("--verzug", "0ms");
+          s.classList.remove("sichtbar");
+        }
+      });
+    };
+
+    const ziel = (lage) => {
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      if (y >= document.documentElement.scrollHeight - vh - 2) return lage.at(-1).mitte + 1;
+      return y + vh * 0.62;
+    };
+
+    const zeichnen = (lage, a) => {
+      schritte.forEach((s, i) => {
+        s.classList.toggle("belichtet", a >= lage[i].mitte);
+        if (i === schritte.length - 1) return;
+        const { oben, unten } = lage[i];
+        const teil = Math.min(1, Math.max(0, (a - oben) / Math.max(1, unten - oben)));
+        const strahl = Math.max(0, Math.min(1, teil / 0.06, (1 - teil) / 0.06));
+        s.style.setProperty("--teil", teil.toFixed(4));
+        s.style.setProperty("--strahl", strahl.toFixed(3));
+      });
+    };
+
+    // Start vor der ersten Marke: Ist der Block beim Laden schon im Bild, läuft der Strahl einmal bis zu seiner Höhe
+    let ist = messen()[0].mitte - 1;
+    let laeuft = false;
+    let letzteZeit = 0;
+
+    const bild = (zeit) => {
+      const dt = letzteZeit ? Math.min(64, zeit - letzteZeit) : 16.7;
+      letzteZeit = zeit;
+      const lage = messen();
+      zeigen(lage);
+      const z = ziel(lage);
+      const rest = z - ist;
+      const schritt = rest * (1 - Math.pow(1 - 0.12, dt / 16.7));
+      const grenze = (1200 * dt) / 1000;
+      ist = Math.abs(rest) < 0.5 ? z : ist + Math.max(-grenze, Math.min(grenze, schritt));
+      zeichnen(lage, ist);
+      if (ist !== z) requestAnimationFrame(bild);
+      else { laeuft = false; letzteZeit = 0; }
+    };
+
+    const anstossen = () => {
+      if (laeuft) return;
+      laeuft = true;
+      requestAnimationFrame(bild);
+    };
+
+    liste.classList.add("strahl-an");
+    zeichnen(messen(), ist);
+    window.addEventListener("scroll", anstossen, { passive: true });
+    window.addEventListener("resize", anstossen);
+    new ResizeObserver(anstossen).observe(liste);
+    anstossen();
+  }
+}

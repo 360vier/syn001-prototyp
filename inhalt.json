@@ -225,6 +225,19 @@
       "instanzen": [
         { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Startseite, Version 2", "flaeche": "tief tief--3" }
       ]
+    },
+    {
+      "id": "process-steps",
+      "titel": "Prozess in Schritten",
+      "block": "medavis/process-steps",
+      "basis": "eigener Block, je Schritt Marke, Titel und Satz; Block-Stile „Ziffern“ und „Icons“",
+      "status": "entwurf",
+      "stand": "2026-12-03",
+      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder Icon. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen; noch auf keiner Seite eingesetzt.",
+      "instanzen": [
+        { "id": "umstieg", "titel": "So läuft der Wechsel zu medavis", "seite": "Variante Ziffern" },
+        { "id": "untersuchungstag", "titel": "Sechs Stationen, ein Datensatz", "seite": "Variante Icons" }
+      ]
     }
   ],
   "template-teile": [

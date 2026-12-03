@@ -2234,3 +2234,169 @@ span.laufband__begriff { background: var(--flaeche); }
   opacity: var(--strahl, 0);
   pointer-events: none;
 }
+
+/* ---------- Prozess in Schritten (bloecke/process-steps) ----------
+   Ein Ablauf als senkrechte Linie mit Marken, je Schritt eine Ziffer oder ein Icon (im Theme Block-Stile
+   „Ziffern“ und „Icons“), dazu Titel und ein Satz. Vorbild ist das Prozessmodul der ABG, umgesetzt mit den
+   Mitteln dieser Seite: Die Linie ist gepunktet wie eine Messstrecke. Beim Scrollen fährt der Strahl der
+   Headlines an ihr entlang, das Licht folgt ihm, und jede Marke, die er erreicht, wird belichtet.
+   js/seite.js setzt dafür je Schritt --teil (0 … 1, wie weit das Licht bis zur nächsten Marke reicht),
+   --strahl (Deckkraft des Strahls), .belichtet und .sichtbar (Zeile ist ins Bild gekommen und gleitet ein),
+   auf der Liste .strahl-an. Ohne Skript und bei „Bewegung reduzieren“ steht alles da, alle Marken belichtet,
+   die Linie gepunktet.
+   Farben: Spur, Ring und latente Teile aus der Textfarbe der Fläche (--prozess-tinte), das Licht auf Weiß
+   in Sekundär 1, auf tiefen Flächen in Sekundär 2. Mobil steht der Kopf über den Schritten, auf Desktop
+   links daneben und läuft mittig zur Fensterhöhe mit wie bei den Häufigen Fragen. */
+.prozess {
+  --marke: 48px;
+  --linie-luecke: 8px; /* Abstand der Linie zu den Marken, auch in js/seite.js */
+  --prozess-tinte: var(--surface-body);
+  --prozess-licht: var(--brand-secondary-1);
+  --prozess-auf-licht: var(--brand-white);
+  padding: 48px 0;
+}
+
+:where(.tief) .prozess,
+.prozess.tief {
+  --prozess-tinte: var(--brand-white);
+  --prozess-licht: var(--brand-secondary-2);
+  --prozess-auf-licht: var(--brand-primary-1);
+}
+
+.prozess__lead { margin-top: 16px; }
+.prozess__kopf .knopf { margin-top: 32px; }
+.prozess__schritte { margin-top: 40px; }
+
+.prozess__schritt {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marke) minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--space-module-sm);
+  padding-bottom: 32px;
+}
+
+.prozess__schritt:last-child { padding-bottom: 0; }
+
+/* Marke: Ziffer oder Icon im Kreis, belichtet in der Farbe des Lichts */
+.prozess__marke {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: var(--marke);
+  height: var(--marke);
+  border: 2px solid var(--prozess-licht);
+  border-radius: var(--radius-full);
+  background: var(--prozess-licht);
+  color: var(--prozess-auf-licht);
+  font-weight: 600;
+  font-size: var(--type-body-size);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.prozess__marke svg { width: 24px; height: 24px; }
+
+/* Titel steht mittig zur Marke */
+.prozess__titel {
+  padding-top: calc((var(--marke) - var(--type-h4-lh)) / 2);
+  font-weight: 500;
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-lh);
+}
+
+.prozess__text {
+  max-width: 34em;
+  margin-top: 4px;
+  color: var(--text-leise, color-mix(in srgb, var(--prozess-tinte) 84%, transparent));
+}
+
+/* Linie zur nächsten Marke: darunter die gepunktete Spur, darüber das Licht bis --teil */
+.prozess__schritt:not(:last-child)::before,
+.prozess__schritt:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--marke) + var(--linie-luecke));
+  pointer-events: none;
+}
+
+.prozess__schritt:not(:last-child)::before {
+  bottom: var(--linie-luecke);
+  left: calc(var(--marke) / 2 - 2px);
+  width: 4px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--prozess-tinte) 36%, transparent) 1.25px, transparent 1.75px) center top / 4px 8px repeat-y;
+}
+
+.prozess__schritt:not(:last-child)::after {
+  left: calc(var(--marke) / 2 - 1.5px);
+  width: 3px;
+  height: calc((100% - var(--marke) - 2 * var(--linie-luecke)) * var(--teil, 0));
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--prozess-licht) calc(100% - 32px * var(--strahl, 0)), var(--scan-strahl));
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--brand-secondary-2) calc(var(--strahl, 0) * 90%), transparent);
+}
+
+@media (min-width: 1280px) {
+  .prozess { --marke: 64px; padding: 96px 0; }
+
+  .prozess__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    column-gap: 96px;
+  }
+
+  .prozess__schritte { margin-top: 0; }
+  .prozess__schritt { column-gap: 32px; padding-bottom: 48px; }
+  .prozess__marke { font-size: 20px; }
+  .prozess__marke svg { width: 30px; height: 30px; }
+}
+
+/* Kopf läuft mit, mittig zur Fensterhöhe; Höhe misst js/seite.js (--kopf-hoehe) */
+@media (min-width: 1280px) and (min-height: 640px) {
+  .prozess__kopf { position: sticky; top: max(48px, (100vh - var(--kopf-hoehe, 0px)) / 2); }
+}
+
+/* Mit Bewegung: Titel und Text gleiten von rechts an ihre Marke, sobald die Zeile ins Bild kommt
+   (.sichtbar, js/seite.js); kommen mehrere zugleich, nacheinander im Abstand von --verzug. Der Text folgt dem
+   Titel knapp. Marke und Linie stehen von Anfang an da, damit man den Ablauf schon vorher sieht. */
+.bewegung .strahl-an .prozess__titel,
+.bewegung .strahl-an .prozess__text {
+  transition:
+    opacity 0.6s ease var(--verzug, 0s),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--verzug, 0s),
+    color 0.35s ease;
+}
+
+.bewegung .strahl-an .prozess__text { transition-delay: calc(var(--verzug, 0s) + 0.08s), calc(var(--verzug, 0s) + 0.08s), 0s; }
+
+.bewegung .strahl-an .prozess__schritt:not(.sichtbar) .prozess__titel,
+.bewegung .strahl-an .prozess__schritt:not(.sichtbar) .prozess__text {
+  opacity: 0;
+  translate: 28px 0;
+}
+
+/* Vor dem Strahl sind Marke und Titel nur latent zu sehen */
+.bewegung .strahl-an .prozess__marke {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.bewegung .strahl-an .prozess__schritt:not(.belichtet) .prozess__marke {
+  border-color: color-mix(in srgb, var(--prozess-tinte) 26%, transparent);
+  background-color: transparent;
+  color: color-mix(in srgb, var(--prozess-tinte) 50%, transparent);
+}
+
+.bewegung .strahl-an .prozess__schritt:not(.belichtet) .prozess__titel {
+  color: color-mix(in srgb, var(--prozess-tinte) 70%, transparent);
+}
+
+/* Belichten: kurzes Aufleuchten mit einem Ring, der sich vom Kreis löst */
+@keyframes prozess-belichten {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-secondary-2) 70%, transparent); scale: 1; filter: brightness(1.35); }
+  30% { scale: 1.06; }
+  100% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--brand-secondary-2) 0%, transparent); scale: 1; filter: brightness(1); }
+}
+
+.bewegung .strahl-an .belichtet .prozess__marke { animation: prozess-belichten 0.9s cubic-bezier(0.25, 0.6, 0.3, 1); }
