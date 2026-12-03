@@ -846,11 +846,13 @@ mark { background: none; color: inherit; }
 .stimmen__slider {
   --zitat-rand: var(--grid-gutter);
   --pfeil: 46px;
+  --pfeil-breit: 54px; /* je Hälfte der geteilten Pille */
   position: relative;
   isolation: isolate;
   margin-top: 24px;
-  /* oben: Foto (156) + Rand; unten: Rand + Pfeile + Rand */
-  padding: calc(156px + var(--zitat-rand)) var(--zitat-rand) calc(var(--pfeil) + 2 * var(--zitat-rand));
+  /* oben: Foto (156) + Rand; unten: Rand + Steuerung + Rand. Die Höhe der Steuerung misst
+     js/seite.js (--steuerung-hoehe): eine Zeile, oder zwei, wenn die Punkte nicht daneben passen. */
+  padding: calc(156px + var(--zitat-rand)) var(--zitat-rand) calc(var(--steuerung-hoehe, var(--pfeil)) + 2 * var(--zitat-rand));
   color: var(--brand-white);
 }
 
@@ -919,14 +921,21 @@ mark { background: none; color: inherit; }
 .zitat__name { display: block; font-weight: 500; }
 .zitat__funktion { display: block; }
 
-/* Mobil unter der Quelle, damit Name und Funktion die volle Breite haben */
+/* Mobil unter der Quelle über die volle Breite, damit Name und Funktion Platz haben:
+   Punkte links, Pause und Pfeile rechts. Ist es zu schmal, rücken die Knöpfe in eine zweite Zeile. */
 .stimmen__steuerung {
   position: absolute;
   right: var(--zitat-rand);
   bottom: var(--zitat-rand);
+  left: var(--zitat-rand);
+  z-index: 2;
   display: flex;
-  gap: var(--space-module-xs);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
+
+.stimmen__knoepfe { display: flex; gap: var(--space-module-xs); margin-left: auto; }
 
 .pfeil-knopf {
   display: grid;
@@ -984,13 +993,162 @@ mark { background: none; color: inherit; }
   .zitat__quelle {
     position: absolute;
     left: 384px;
-    right: calc(var(--zitat-rand) + 2 * var(--pfeil) + var(--space-module-xs) + var(--grid-gutter));
+    right: calc(var(--zitat-rand) + var(--knoepfe, calc(2 * var(--pfeil-breit) + 3px)) + var(--grid-gutter));
     bottom: calc(var(--zitat-rand) + (var(--pfeil) - var(--type-body-lh)) / 2);
     margin: 0;
   }
 
-  .stimmen__steuerung { right: var(--zitat-rand); bottom: var(--zitat-rand); }
+  /* Desktop: Punkte unter dem Foto, Knöpfe unten rechts; die Steuerung selbst bildet keinen Kasten */
+  .stimmen__steuerung { display: contents; }
+
+  .stimmen__knoepfe {
+    position: absolute;
+    right: var(--zitat-rand);
+    bottom: var(--zitat-rand);
+    z-index: 2;
+  }
 }
+
+/* ---------- Kundenstimmen: Punkte, Pause, geteilte Pille, Wechsel ----------
+   js/seite.js legt die Anzeige (.stimmen__anzeige) vor die Knöpfe: ein Punkt je Stimme, die
+   aktuelle als Balken. Der Balken füllt sich im automatischen Wechsel über die Lesezeit der Stimme
+   (--lesezeit) und hält an, solange .stimmen--pause gilt; ohne automatischen Wechsel ist er voll.
+   Mobil stehen die Punkte links in der Zeile der Knöpfe, ab 1280 px rechtsbündig unter dem Foto.
+   Jeder Punkt führt direkt zu seiner Stimme. Trefferfläche 16 × 24 px; dieselben Stimmen erreichen
+   Zurück und Weiter mit 46 px Höhe (WCAG 2.5.8, Ausnahme „gleichwertige Bedienung“). */
+.stimmen__anzeige { display: flex; }
+
+.stimmen__strich {
+  display: grid;
+  width: 16px;
+  height: 24px;
+  padding: 9px 5px;
+  border-radius: 6px;
+  transition: width 0.6s cubic-bezier(0.35, 0, 0.15, 1);
+}
+
+.stimmen__strich[aria-current] { width: 34px; }
+
+.stimmen__strich::before,
+.stimmen__strich::after {
+  content: "";
+  grid-area: 1 / 1;
+  border-radius: var(--radius-full);
+}
+
+/* Punkt und Bahn: 3:1 zum Rahmengrund (WCAG 1.4.11) */
+.stimmen__strich::before { background: rgb(255 255 255 / 0.45); transition: background-color 0.3s ease; }
+
+.stimmen__strich::after {
+  background: var(--scan-strahl);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.stimmen__strich[aria-current]::after { transform: none; }
+
+@media (hover: hover) {
+  .stimmen__strich:not([aria-current]):hover::before { background: rgb(255 255 255 / 0.85); }
+}
+
+.stimmen--auto .stimmen__strich[aria-current]::after { animation: stimme-lesen var(--lesezeit, 10s) linear both; }
+.stimmen--pause .stimmen__strich[aria-current]::after { animation-play-state: paused; }
+
+@keyframes stimme-lesen { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (forced-colors: active) {
+  .stimmen__strich::before,
+  .stimmen__strich::after { forced-color-adjust: none; }
+  .stimmen__strich::before { background: GrayText; }
+  .stimmen__strich::after { background: CanvasText; }
+}
+
+/* Pause-Taste: runder Knopf links der Pille, Symbol wie bei Video und Laufband */
+.stimmen__halt[hidden] { display: none; }
+.stimmen__halt .icon--abspielen,
+.stimmen__halt[data-angehalten] .icon--anhalten { display: none; }
+.stimmen__halt[data-angehalten] .icon--abspielen { display: block; }
+
+/* Zurück und Weiter als geteilte Pille: gleiche Höhe wie die Taste, außen rund, in der Mitte
+   nur eine schmale Lücke, keine Kontur */
+.stimmen__blaettern { display: flex; gap: 3px; }
+.stimmen__blaettern .pfeil-knopf { width: var(--pfeil-breit); }
+.stimmen__blaettern .pfeil-knopf[data-richtung="-1"] { border-radius: calc(var(--pfeil) / 2) 4px 4px calc(var(--pfeil) / 2); }
+.stimmen__blaettern .pfeil-knopf[data-richtung="1"] { border-radius: 4px calc(var(--pfeil) / 2) calc(var(--pfeil) / 2) 4px; }
+
+@media (min-width: 1280px) {
+  /* Rechtsbündig unter dem Foto (Fotokante bei 248 px), mittig zwischen Fotounterkante (336 px)
+     und Rahmenunterkante. Links davon endet die Rahmenfläche, darum nicht mittig unter dem Foto. */
+  .stimmen__anzeige {
+    position: absolute;
+    top: 365px;
+    right: calc(100% - 248px);
+    z-index: 2;
+  }
+}
+
+/* Wechsel „neu belichten“, nur mit Bewegung (Klassen und data-wechsel setzt js/seite.js):
+   Die neue Stimme liegt oben. Ihr Foto wird hinter dem Strahl freigelegt, in Pfeilrichtung, und
+   leuchtet kurz nach. Bis dahin bleibt das alte Foto darunter stehen; der Rahmen ist bei allen
+   Stimmen gleich, darum wird nur das Bild ersetzt. Das alte Zitat geht unscharf aus, das neue
+   wird scharf, danach zieht der Textmarker die Hervorhebung von links nach. Kurven weich ein und aus. */
+.bewegung .zitat.zitat--raus { visibility: visible; }
+.zitat--rein { z-index: 1; }
+
+.zitat--raus .zitat__text,
+.zitat--raus .zitat__quelle { animation: stimme-aus 0.5s cubic-bezier(0.45, 0, 0.55, 1) both; }
+.zitat--raus .zitat__marke { visibility: hidden; }
+
+.zitat--rein .zitat__text { animation: stimme-ein 0.9s cubic-bezier(0.35, 0, 0.15, 1) 0.32s both; }
+.zitat--rein .zitat__quelle { animation: stimme-ein 0.9s cubic-bezier(0.35, 0, 0.15, 1) 0.44s both; }
+.zitat--rein .zitat__marke { animation: belichten 1s cubic-bezier(0.45, 0, 0.55, 1) 0.5s both; }
+
+.zitat--rein .zitat__pille {
+  background: linear-gradient(var(--brand-secondary-1) 0 0) no-repeat 0 0 / 100% 100%;
+  animation: textmarker 0.8s cubic-bezier(0.35, 0, 0.15, 1) 0.75s both;
+}
+
+.zitat--rein .zitat__foto {
+  background: transparent;
+  animation: scan-x 1s cubic-bezier(0.55, 0.05, 0.3, 1) both;
+}
+
+.zitat--rein .zitat__foto img {
+  background: var(--brand-white); /* Logos: weißer Grund nur im freigelegten Teil */
+  clip-path: inset(0 calc(100% - var(--scan-x)) 0 0);
+  animation: nachleuchten 1.4s cubic-bezier(0.35, 0, 0.15, 1) both;
+}
+
+.zitat--rein .zitat__foto::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--scan-x);
+  width: 64px;
+  margin-left: -64px;
+  border-right: 2px solid var(--scan-strahl);
+  background: linear-gradient(90deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.3));
+  box-shadow: 8px 0 14px -6px rgb(66 191 224 / 0.9);
+  animation: strahl 1s ease both;
+  pointer-events: none;
+}
+
+[data-wechsel="zurueck"] .zitat--rein .zitat__foto img { clip-path: inset(0 0 0 calc(100% - var(--scan-x))); }
+
+[data-wechsel="zurueck"] .zitat--rein .zitat__foto::after {
+  left: calc(100% - var(--scan-x));
+  margin-left: 0;
+  border-right: 0;
+  border-left: 2px solid var(--scan-strahl);
+  background: linear-gradient(270deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.3));
+  box-shadow: -8px 0 14px -6px rgb(66 191 224 / 0.9);
+}
+
+@keyframes stimme-aus { to { opacity: 0; filter: blur(6px); transform: translateY(-6px); } }
+@keyframes stimme-ein { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } }
+@keyframes textmarker { from { background-size: 0% 100%; } }
+@keyframes nachleuchten { from { filter: brightness(1.3) saturate(0.7); } }
 
 /* ---------- Tiefe Flächen und Farbfluss (Startseite, Version 2) ----------
    .tief legt einen Abschnitt auf dunkles Türkis statt Weiß, .tief--1 … --5 wählen den Ton.

@@ -1,4 +1,4 @@
-// medavis Prototyp: Menü, Schritt-Reiter, Kundenstimmen-Karussell, Hero-Video, Laufband, Farbfluss, Scan-Headlines, Parallax.
+// medavis Prototyp: Menü, Schritt-Reiter, Kundenstimmen-Karussell mit Autoplay, Hero-Video, Laufband, Farbfluss, Scan-Headlines, Parallax.
 // Läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente da sind.
 
 const desktop = window.matchMedia("(min-width: 1280px)");
@@ -91,20 +91,144 @@ for (const reiterleiste of document.querySelectorAll(".schritte")) {
 }
 
 // ---------- Kundenstimmen ----------
+// Wechsel „neu belichten“: Ein Strahl wie bei den Headlines fährt in Pfeilrichtung über das Foto
+// und legt die nächste Person frei. Das alte Zitat geht unscharf aus, das neue wird scharf wie ein
+// Film im Entwickler, danach zieht der Textmarker die Hervorhebung nach. Alles weich ein- und
+// ausgeblendet; ohne Bewegung wechselt die Stimme sofort.
+// Punkte zeigen Zahl und Stelle der Stimmen (die aktuelle als Balken) und führen direkt zu einer
+// Stimme. Im automatischen Wechsel füllt sich der Balken über die Lesezeit der Stimme (Wortzahl, 8 bis 14 s).
+// Der automatische Wechsel läuft nur mit Bewegung und nur, solange das Karussell im Bild ist.
+// Er pausiert, solange der Zeiger auf dem Zitat liegt oder der Tastaturfokus im Karussell steht.
+// Die Taste hält ihn an (WCAG 2.2.2). Wer selbst blättert, übernimmt: Er bleibt dann aus, bis die
+// Taste ihn wieder startet. Währenddessen sagt der Screenreader keine Wechsel an (aria-live off).
 for (const slider of document.querySelectorAll(".stimmen__slider")) {
   const folien = [...slider.querySelectorAll(".zitat")];
+  const liste = slider.querySelector(".stimmen__folien");
+  const steuerung = slider.querySelector(".stimmen__steuerung");
+  const knoepfe = slider.querySelector(".stimmen__knoepfe");
+  const haltKnopf = slider.querySelector(".stimmen__halt");
   let aktuelleFolie = Math.max(0, folien.findIndex((f) => !f.hidden));
+  folien.forEach((f, i) => f.setAttribute("aria-label", `${i + 1} von ${folien.length}`));
+  if (folien.length < 2 || !steuerung) continue;
 
-  slider.querySelectorAll(".pfeil-knopf").forEach((knopf) => {
+  let angehalten = !bewegung;
+  let zeiger = false;
+  let fokus = false;
+  let sichtbar = false;
+  let aufraeumen = null;
+
+  const zustand = () => {
+    slider.classList.toggle("stimmen--auto", !angehalten);
+    slider.classList.toggle("stimmen--pause", zeiger || fokus || !sichtbar || document.hidden);
+    liste?.setAttribute("aria-live", angehalten ? "polite" : "off");
+  };
+
+  const setzeAngehalten = (wert) => {
+    angehalten = wert;
+    if (haltKnopf) {
+      haltKnopf.toggleAttribute("data-angehalten", wert);
+      haltKnopf.setAttribute("aria-label", wert ? "Kundenstimmen abspielen" : "Kundenstimmen anhalten");
+    }
+    zustand();
+  };
+
+  const anzeige = document.createElement("div");
+  anzeige.className = "stimmen__anzeige";
+  anzeige.setAttribute("role", "group");
+  anzeige.setAttribute("aria-label", "Kundenstimme wählen");
+
+  const markiere = () => striche.forEach((s, i) => {
+    if (i === aktuelleFolie) s.setAttribute("aria-current", "true");
+    else s.removeAttribute("aria-current");
+  });
+
+  const zeige = (ziel, richtung) => {
+    ziel = (ziel + folien.length) % folien.length;
+    if (ziel === aktuelleFolie) return;
+    aufraeumen?.();
+    const raus = folien[aktuelleFolie];
+    const rein = folien[ziel];
+    raus.hidden = true;
+    rein.hidden = false;
+    aktuelleFolie = ziel;
+    markiere();
+    parallaxAnstossen();
+    if (!bewegung) return;
+
+    // Die alte Stimme bleibt für die Dauer des Wechsels sichtbar, für Screenreader aber schon weg
+    slider.dataset.wechsel = richtung < 0 ? "zurueck" : "vor";
+    raus.setAttribute("aria-hidden", "true");
+    raus.classList.add("zitat--raus");
+    rein.classList.add("zitat--rein");
+    const uhr = setTimeout(() => aufraeumen?.(), 1700);
+    aufraeumen = () => {
+      clearTimeout(uhr);
+      raus.classList.remove("zitat--raus");
+      raus.removeAttribute("aria-hidden");
+      rein.classList.remove("zitat--rein");
+      aufraeumen = null;
+    };
+  };
+
+  const selbstBlaettern = (ziel, richtung) => {
+    if (!angehalten) setzeAngehalten(true);
+    zeige(ziel, richtung);
+  };
+
+  const striche = folien.map((folie, i) => {
+    const strich = document.createElement("button");
+    strich.type = "button";
+    strich.className = "stimmen__strich";
+    strich.setAttribute("aria-label", `Kundenstimme ${i + 1} von ${folien.length}`);
+    const woerter = (folie.querySelector(".zitat__text")?.textContent.trim().split(/\s+/) || []).length;
+    strich.style.setProperty("--lesezeit", `${Math.min(14, Math.max(8, 4 + woerter * 0.25))}s`);
+    strich.addEventListener("click", () => selbstBlaettern(i, i < aktuelleFolie ? -1 : 1));
+    anzeige.append(strich);
+    return strich;
+  });
+  markiere();
+  steuerung.prepend(anzeige);
+
+  slider.querySelectorAll(".pfeil-knopf[data-richtung]").forEach((knopf) => {
     knopf.addEventListener("click", () => {
-      if (folien.length < 2) return;
-      folien[aktuelleFolie].hidden = true;
-      aktuelleFolie = (aktuelleFolie + Number(knopf.dataset.richtung) + folien.length) % folien.length;
-      folien[aktuelleFolie].hidden = false;
+      const richtung = Number(knopf.dataset.richtung);
+      selbstBlaettern(aktuelleFolie + richtung, richtung);
     });
   });
 
-  folien.forEach((f, i) => f.setAttribute("aria-label", `${i + 1} von ${folien.length}`));
+  // Ende der Lesezeit: nächste Stimme
+  anzeige.addEventListener("animationend", (e) => {
+    if (e.animationName === "stimme-lesen" && !angehalten) zeige(aktuelleFolie + 1, 1);
+  });
+
+  if (haltKnopf && bewegung) {
+    haltKnopf.hidden = false;
+    haltKnopf.addEventListener("click", () => setzeAngehalten(!angehalten));
+  }
+
+  // Pause beim Lesen: Zeiger auf dem Zitat (nicht auf den Knöpfen) oder Tastaturfokus im Karussell.
+  // Die Taste selbst zählt nicht, sonst liefe nach „abspielen“ nichts, solange sie den Fokus hat.
+  liste?.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { zeiger = true; zustand(); } });
+  liste?.addEventListener("pointerleave", () => { zeiger = false; zustand(); });
+  slider.addEventListener("focusin", (e) => { fokus = e.target !== haltKnopf; zustand(); });
+  slider.addEventListener("focusout", (e) => {
+    fokus = slider.contains(e.relatedTarget) && e.relatedTarget !== haltKnopf;
+    zustand();
+  });
+  document.addEventListener("visibilitychange", zustand);
+  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; zustand(); }, { threshold: 0.4 }).observe(slider);
+
+  // Mobil reserviert der Rahmen unten die Höhe der Steuerung (eine oder zwei Zeilen);
+  // auf Desktop enden Name und Funktion vor den Knöpfen, deren Breite von der Pause-Taste abhängt.
+  const messen = () => {
+    slider.style.setProperty("--steuerung-hoehe", `${steuerung.offsetHeight}px`);
+    if (knoepfe) slider.style.setProperty("--knoepfe", `${knoepfe.offsetWidth}px`);
+  };
+  const beobachter = new ResizeObserver(messen);
+  beobachter.observe(steuerung);
+  if (knoepfe) beobachter.observe(knoepfe);
+
+  setzeAngehalten(angehalten);
 }
 
 // ---------- Hero-Video ----------
