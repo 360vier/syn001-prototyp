@@ -9,20 +9,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ee75fd4f">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=bfbc4010">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f796bf65">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=39c40a42" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=a5cdb66d" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=5d44c512" defer></script>
 </head>
 <body>
 <main class="pt-probe" data-pt-flaechen>
 <!-- Statement: eine Aussage in großer Schrift, ohne Bild und ohne Button. Der ganze Text steht von Anfang an als schwaches
      latentes Bild da; beim Scrollen belichtet der Scan der Headlines ihn Zeile für Zeile (js/seite.js teilt den Text in Zeilen).
-     Ohne Skript und bei „Bewegung reduzieren“ steht er gleich voll da. Die Fläche gibt der Abschnitt vor (z. B. tief tief--3),
-     die Schrift nimmt die Textfarbe der Fläche. Absätze nur als reiner Text, ohne Links oder Hervorhebung. -->
-<section class="statement" aria-labelledby="statement-fortschritt">
+     Ohne Skript und bei „Bewegung reduzieren“ steht er gleich voll da. Der Textblock steht mittig, der Text linksbündig.
+     Absätze nur als reiner Text, ohne Links oder Hervorhebung.
+     Variante Flow (statement--flow): Dahinter läuft die animierte Grafik „synava Flow 07 Faltung“, rein dekorativ, Schrift weiß.
+     Bei „Bewegung reduzieren“ nimmt der Browser das ruhige Standbild; sonst hält die Taste unten rechts die Bewegung an
+     (WCAG 2.2.2), wie im Hero. Ohne Flow nimmt die Schrift die Textfarbe der Fläche (z. B. tief tief--3). -->
+<section class="statement statement--flow" aria-labelledby="statement-fortschritt">
+  <picture class="statement__hintergrund">
+    <source srcset="../../gemeinsam/assets/statement-hintergrund-ruhig.svg" media="(prefers-reduced-motion: reduce)">
+    <img src="../../gemeinsam/assets/statement-hintergrund.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+  </picture>
   <div class="container">
     <div class="statement__text" data-statement>
       <h2 id="statement-fortschritt">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
@@ -30,6 +37,10 @@
       <p>Für wirtschaftlich starke Praxen und Kliniken. Für Teams, die entlastet werden. Für Ihren wirtschaftlichen Vorsprung. Und für das, was am Ende wirklich zählt: das Wohl Ihrer Patientinnen und Patienten.</p>
     </div>
   </div>
+  <button class="scan-knopf video-knopf statement__halt" type="button" aria-label="Hintergrund anhalten" hidden>
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
 </section>
 </main>
 <nav class="pt-leiste" aria-label="Prototyp">

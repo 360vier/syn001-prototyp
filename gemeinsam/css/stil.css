@@ -27,7 +27,7 @@
   /* Typo mobil */
   --type-h1-size: 31px;   --type-h1-lh: 36px;
   --type-zitat-size: 20px; --type-zitat-lh: 30px; /* Zitat der Kundenstimmen */
-  --type-statement-size: var(--type-zitat-size); --type-statement-lh: var(--type-zitat-lh); /* Statement wie das Zitat */
+  --type-statement-size: 24px; --type-statement-lh: 32px;
   --type-h2-size: 25px;   --type-h2-lh: 32px;
   --type-h4-size: 20px;   --type-h4-lh: 28px;
   --type-body-l-size: 16px; --type-body-l-lh: 24px;
@@ -49,6 +49,7 @@
 
 @media (min-width: 1280px) {
   :root {
+    --type-statement-size: 44px; --type-statement-lh: 56px;
     --type-zitat-size: 26px; --type-zitat-lh: 36px;
     --type-h2-size: 39px;   --type-h2-lh: 48px;
     --type-h4-size: 25px;   --type-h4-lh: 32px;
@@ -1888,7 +1889,8 @@ span.laufband__begriff { background: var(--flaeche); }
 .statement { padding-block: var(--abschnitt, 64px); }
 
 .statement__text {
-  max-width: 30em; /* gut 60 Zeichen je Zeile, wie das Zitat der Kundenstimmen */
+  max-width: 22em; /* gut 40 Zeichen je Zeile; der Block steht mittig, der Text bleibt linksbündig */
+  margin-inline: auto;
   font-weight: 500;
   font-size: var(--type-statement-size);
   line-height: var(--type-statement-lh);
@@ -1935,4 +1937,49 @@ span.laufband__begriff { background: var(--flaeche); }
 
 @media (min-width: 1280px) {
   .statement { padding-block: var(--abschnitt, 120px); }
+}
+
+/* Variante Flow (.statement--flow): Hinter dem Text läuft die animierte Grafik „synava Flow 07 Faltung“
+   (8-s-Schleife im SVG), wie der Flow hinter dem Hero. Der Abschnitt ist eine Bühne von Fensterhöhe, der Text
+   steht darin mittig. Oben und unten läuft die Grafik weich aus, damit sie im Farbfluss ohne Kante steht.
+   Ein dunkler Schleier in der Mitte nimmt die hellen Falten hinter dem Text zurück. Die Schrift ist immer weiß,
+   weil der Flow immer dunkel ist. Bei „Bewegung reduzieren“ lädt das ruhige Standbild (<source media>),
+   sonst tauscht die Taste unten rechts die Grafik dagegen (WCAG 2.2.2, js/seite.js). */
+.statement--flow {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  overflow: clip;
+  color: var(--brand-white);
+}
+
+.statement__hintergrund {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.statement__hintergrund img { width: 100%; max-width: none; height: 100%; object-fit: cover; }
+
+.statement__hintergrund::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgb(2 49 60 / 0.62), rgb(2 49 60 / 0) 100%);
+}
+
+/* Doppelte Klasse, weil .scan-knopf weiter oben position: relative setzt */
+.statement--flow .statement__halt {
+  position: absolute;
+  right: var(--bleed);
+  bottom: 24px;
+  z-index: 1;
+}
+
+@media (min-width: 1280px) {
+  .statement--flow .statement__halt { bottom: 40px; }
 }

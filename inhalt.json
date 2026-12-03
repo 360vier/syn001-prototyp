@@ -207,7 +207,7 @@
       "basis": "eigener Block: Überschrift und Absätze als reiner Text, ein Skript bildet die Zeilen für den Scan",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Eine Aussage in großer Schrift. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Funktioniert auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
+      "beschreibung": "Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
       "flaechen": true,
       "instanzen": [
         { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Startseite, Version 2", "flaeche": "tief tief--3" }

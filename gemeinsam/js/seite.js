@@ -691,3 +691,21 @@ if (bewegung) {
     });
   }
 }
+
+// ---------- Statement mit Flow: Hintergrund anhalten ----------
+// Wie im Hero: Die Taste tauscht die animierte Grafik gegen das ruhige Standbild (WCAG 2.2.2).
+// Bei „Bewegung reduzieren“ wählt der Browser das Standbild selbst (<source media> im Baustein), die Taste bleibt verborgen.
+for (const flow of document.querySelectorAll(".statement--flow")) {
+  const bild = flow.querySelector(".statement__hintergrund img");
+  const knopf = flow.querySelector(".statement__halt");
+  if (!bewegung || !bild || !knopf) continue;
+  const bewegt = bild.getAttribute("src");
+  const ruhig = bewegt.replace("statement-hintergrund.svg", "statement-hintergrund-ruhig.svg");
+  knopf.hidden = false;
+  knopf.addEventListener("click", () => {
+    const angehalten = !knopf.hasAttribute("data-angehalten");
+    knopf.toggleAttribute("data-angehalten", angehalten);
+    knopf.setAttribute("aria-label", angehalten ? "Hintergrund abspielen" : "Hintergrund anhalten");
+    bild.src = angehalten ? ruhig : bewegt;
+  });
+}
