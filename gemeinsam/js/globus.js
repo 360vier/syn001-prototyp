@@ -1,7 +1,9 @@
 // medavis Prototyp: Globus mit den Referenzen (bloecke/globe).
 // cobe (MIT, github.com/shuding/cobe) zeichnet den Globus per WebGL. Das Skript lädt cobe erst, kurz bevor der
 // Block ins Bild kommt, und zeichnet nur, solange er sichtbar ist. Ohne WebGL oder ohne Netz bleibt der Text mit
-// Länderzahlen und Liste stehen, der Globus fällt weg.
+// Länderzahlen stehen, der Globus fällt weg.
+// Länderknöpfe zoomen zum Land. Dort stehen Städtemarken (HTML-Knöpfe an unsichtbaren Markierungen von cobe);
+// ein Klick zeigt die Einrichtungen der Stadt in einer Karte (Popover).
 
 const COBE = "https://cdn.jsdelivr.net/npm/cobe@2.0.1/dist/index.esm.js";
 const bewegung = document.documentElement.classList.contains("bewegung");
@@ -9,23 +11,29 @@ const GRAD = Math.PI / 180;
 
 // Farben 0–1 aus den Tokens: Sekundär 2 (#42bfe0) Kliniken, Primär 2 (#95c23d) Praxen, Strahl (#aae2f1) Linien
 const FARBE = { k: [0.26, 0.75, 0.88], p: [0.58, 0.76, 0.24], sitz: [1, 1, 1], linie: [0.67, 0.89, 0.95] };
-const GROESSE = { punkt: 0.028, sitz: 0.05, gewaehlt: 1.6 };
+const GROESSE = { punkt: 0.028, sitz: 0.05, gewaehlt: 1.4 };
 const SITZ = [49.007, 8.404]; // Firmensitz Karlsruhe
 
-// Orte mit Namen auf dem Globus und Ziele der Linien vom Firmensitz. lage: Name rechts (r) oder links (l) vom Punkt,
-// in Europa dazu leicht darüber (oben) oder darunter (unten), damit sich die Namen nicht decken. breit: nur auf Desktop.
-// wahl: Name nur, wenn das Land gewählt ist; dann stehen nur die Namen dieses Landes da.
-// In Mitteleuropa liegen die Punkte zu dicht für weitere Namen.
+// Zoom zum Land: Das Land füllt etwa zwei Drittel der Bühne. Die Grenze setzt die Weltkarte von cobe (256 × 128
+// Pixel, ohne Grenzen): Mehr als PX_MAX Bildschirmpixel je Bogenmaß werden zu grob. Das ist auf der Desktop-Bühne
+// (680 px) siebenfach, auf dem Handy entsprechend mehr. Länder mit einem Ort zeigt der Globus mit ZOOM_EINZELN.
+const PX_MAX = 1900;
+const ZOOM_EINZELN = 3;
+// Städtemarken, die auf der Bühne näher als MARKE px beieinander lägen, fasst das Skript zu einer Marke zusammen
+const MARKE = 28;
+
+// Orte mit Namen in der Weltansicht und Ziele der Linien vom Firmensitz. lage: Name rechts (r) oder links (l) vom
+// Punkt, in Europa dazu leicht darüber (oben) oder darunter (unten), damit sich die Namen nicht decken.
+// breit: nur auf Desktop. In Mitteleuropa liegen die Punkte zu dicht für weitere Namen.
 const ORTE = [
-  { id: "karlsruhe", name: "Karlsruhe", land: "Deutschland", ort: SITZ, lage: "r oben" },
-  { id: "cambridge", name: "Cambridge", land: "Vereinigtes Königreich", ort: [52.205, 0.121], lage: "l oben", linie: true },
-  { id: "gent", name: "Gent", land: "Belgien", ort: [51.054, 3.724], lage: "l unten", wahl: true, linie: true },
-  { id: "zuerich", name: "Zürich", land: "Schweiz", ort: [47.367, 8.548], lage: "r unten", wahl: true },
-  { id: "zagreb", name: "Zagreb", land: "Kroatien", ort: [45.815, 15.982], lage: "r unten", linie: true },
-  { id: "skopje", name: "Skopje", land: "Nordmazedonien", ort: [41.996, 21.409], lage: "r unten", breit: true, linie: true },
-  { id: "manama", name: "Manama", land: "Bahrain", ort: [26.218, 50.585], lage: "r", linie: true },
-  { id: "polokwane", name: "Polokwane", land: "Südafrika", ort: [-23.905, 29.469], lage: "r", linie: true },
-  { id: "bandung", name: "Bandung", land: "Indonesien", ort: [-6.914, 107.609], lage: "r", linie: true },
+  { id: "karlsruhe", name: "Karlsruhe", ort: SITZ, lage: "r oben" },
+  { id: "cambridge", name: "Cambridge", ort: [52.205, 0.121], lage: "l oben", linie: true },
+  { id: "gent", ort: [51.054, 3.724], linie: true },
+  { id: "zagreb", name: "Zagreb", ort: [45.815, 15.982], lage: "r unten", linie: true },
+  { id: "skopje", name: "Skopje", ort: [41.996, 21.409], lage: "r unten", breit: true, linie: true },
+  { id: "manama", name: "Manama", ort: [26.218, 50.585], lage: "r", linie: true },
+  { id: "polokwane", name: "Polokwane", ort: [-23.905, 29.469], lage: "r", linie: true },
+  { id: "bandung", name: "Bandung", ort: [-6.914, 107.609], lage: "r", linie: true },
 ];
 
 // cobe dreht mit phi um die Hochachse: Diese Länge steht in der Bildmitte
@@ -34,6 +42,10 @@ const naechstesPhi = (ziel, von) => ziel + 2 * Math.PI * Math.round((von - ziel)
 const abstand = ([b1, l1], [b2, l2]) =>
   Math.acos(Math.min(1, Math.sin(b1 * GRAD) * Math.sin(b2 * GRAD) + Math.cos(b1 * GRAD) * Math.cos(b2 * GRAD) * Math.cos((l2 - l1) * GRAD)));
 const begrenzt = (x, min, max) => Math.min(max, Math.max(min, x));
+const mittel = (lagen, gewichte = lagen.map(() => 1)) => {
+  const summe = gewichte.reduce((a, b) => a + b, 0);
+  return [0, 1].map((i) => lagen.reduce((s, lage, j) => s + lage[i] * gewichte[j], 0) / summe);
+};
 
 function webgl() {
   try {
@@ -44,12 +56,14 @@ function webgl() {
   }
 }
 
-for (const block of document.querySelectorAll(".globus")) aufbauen(block);
+let zaehler = 0;
+for (const block of document.querySelectorAll(".globus")) aufbauen(block, ++zaehler);
 
-function aufbauen(block) {
+function aufbauen(block, nummer) {
   const buehne = block.querySelector(".globus__buehne");
   const leinwand = block.querySelector(".globus__leinwand");
   const haltKnopf = block.querySelector(".globus__halt");
+  const weltKnopf = block.querySelector(".globus__welt");
   const laenderKnoepfe = [...block.querySelectorAll(".globus__land")];
   let daten = null;
   try {
@@ -59,26 +73,36 @@ function aufbauen(block) {
     block.classList.add("globus--ohne");
     return;
   }
+  const anker = Boolean(CSS.supports?.("anchor-name: --a"));
+  const popover = Object.hasOwn(HTMLElement.prototype, "popover");
 
   // Einstieg: Die Punkte erscheinen vom Firmensitz aus nach Entfernung, danach die Linien
-  const referenzen = daten.map(([, , land, breite, laenge, art]) => ({
-    land, art, lage: [breite, laenge], verzoegerung: abstand(SITZ, [breite, laenge]) / Math.PI,
+  const referenzen = daten.map(([name, ort, land, breite, laenge, art]) => ({
+    name, ort, land, art, lage: [breite, laenge], verzoegerung: abstand(SITZ, [breite, laenge]) / Math.PI,
   }));
-  const mitte = {};
-  for (const r of referenzen) (mitte[r.land] ??= []).push(r.lage);
-  for (const land in mitte) {
-    const lagen = mitte[land];
-    mitte[land] = [0, 1].map((i) => lagen.reduce((summe, lage) => summe + lage[i], 0) / lagen.length);
+
+  // Städte je Land: alle Einrichtungen eines Orts an einer Stelle
+  const staedte = {};
+  for (const r of referenzen) {
+    const land = (staedte[r.land] ??= {});
+    (land[r.ort] ??= { ort: r.ort, land: r.land, eintraege: [] }).eintraege.push(r);
+  }
+  const laender = {};
+  for (const land in staedte) {
+    const liste = Object.values(staedte[land]);
+    for (const s of liste) s.lage = mittel(s.eintraege.map((e) => e.lage));
+    const mitte = mittel(liste.map((s) => s.lage), liste.map((s) => s.eintraege.length));
+    const weite = Math.max(0, ...liste.map((s) => abstand(mitte, s.lage)));
+    laender[land] = { staedte: liste, mitte, weite };
   }
 
   // Namen an den unsichtbaren Markierungen von cobe (CSS Anchor Positioning, siehe stil.css)
-  if (CSS.supports?.("anchor-name: --a")) {
+  if (anker) {
     for (const o of ORTE.filter((x) => x.name)) {
       const name = document.createElement("span");
-      name.className = ["globus__ort", ...o.lage.split(" "), ...(o.breit ? ["breit"] : []), ...(o.wahl ? ["wahl"] : [])]
+      name.className = ["globus__ort", ...o.lage.split(" "), ...(o.breit ? ["breit"] : [])]
         .map((x, i) => (i ? `globus__ort--${x}` : x))
         .join(" ");
-      name.dataset.land = o.land;
       name.setAttribute("aria-hidden", "true");
       name.append(document.createElement("span"));
       name.firstChild.textContent = o.name;
@@ -86,6 +110,17 @@ function aufbauen(block) {
       name.style.setProperty("--sichtbar", `var(--cobe-visible-globus-${o.id}, 0)`);
       buehne.append(name);
     }
+  }
+
+  // Karte mit den Einrichtungen einer Städtemarke: ein Popover für alle Marken, schließt mit Esc und Klick daneben
+  let karte = null;
+  if (anker && popover) {
+    karte = document.createElement("div");
+    karte.className = "globus__karte";
+    karte.id = `globus-karte-${nummer}`;
+    karte.setAttribute("popover", "auto");
+    karte.setAttribute("role", "dialog");
+    buehne.append(karte);
   }
 
   let globus = null;
@@ -96,31 +131,43 @@ function aufbauen(block) {
   let markenNeu = true;
   let phi = phiFuer(12);
   let theta = 0.42;
+  let zoom = 1;
   let zielPhi = phi;
   let zielTheta = theta;
+  let zielZoom = 1;
   let angehalten = !bewegung;
   let sichtbar = false;
   let zeiger = null;
   let gewaehlt = null;
+  let marken = [];
+  let dichteKarte = false;
+  let unterwegs = false; // Zoom oder Drehung zum Land noch nicht angekommen
+  let mitteLand = null; // phi und theta des gewählten Lands: Ziehen im Zoom bleibt in seiner Nähe
+  let angehaltenVorher = angehalten; // Pause-Stand der Weltansicht, gilt wieder nach dem Zoom
 
   const wachsen = (t, verzoegerung) => {
     const x = begrenzt((t - 0.2 - verzoegerung * 1.6) / 0.6, 0, 1);
     return 1 - (1 - x) ** 3;
   };
 
+  // Beim Zoomen bleiben die Punkte klein, die Landpunkte werden dunkler, damit die Referenzen vorn stehen
   function markierungen(t) {
+    const klein = zoom ** -0.8;
     const liste = referenzen.map((r) => ({
       location: r.lage,
-      size: GROESSE.punkt * wachsen(t, r.verzoegerung) * (r.land === gewaehlt ? GROESSE.gewaehlt : 1),
+      size: GROESSE.punkt * klein * wachsen(t, r.verzoegerung) * (r.land === gewaehlt ? GROESSE.gewaehlt : 1),
       color: FARBE[r.art],
     }));
-    liste.push({ location: SITZ, size: GROESSE.sitz * wachsen(t, 0), color: FARBE.sitz });
+    liste.push({ location: SITZ, size: GROESSE.sitz * klein * wachsen(t, 0), color: FARBE.sitz });
     for (const o of ORTE) if (o.name) liste.push({ id: `globus-${o.id}`, location: o.ort, size: 0 });
+    marken.forEach((m, i) => liste.push({ id: `globus-${nummer}-m${i}`, location: m.lage, size: 0 }));
     return liste;
   }
 
   const linien = (t) =>
-    ORTE.filter((o) => o.linie && t > 0.9 + (abstand(SITZ, o.ort) / Math.PI) * 1.6).map((o) => ({ from: SITZ, to: o.ort, color: FARBE.linie }));
+    zoom > 1.3
+      ? []
+      : ORTE.filter((o) => o.linie && t > 0.9 + (abstand(SITZ, o.ort) / Math.PI) * 1.6).map((o) => ({ from: SITZ, to: o.ort, color: FARBE.linie }));
 
   function zeichnen(jetzt) {
     bild = 0;
@@ -137,9 +184,22 @@ function aufbauen(block) {
     const nachziehen = bewegung ? 1 - Math.exp(-dt * (zeiger ? 16 : 3.2)) : 1;
     phi += (zielPhi - phi) * nachziehen;
     theta += (zielTheta - theta) * nachziehen;
+    const zoomVorher = zoom;
+    zoom = Math.exp(Math.log(zoom) + (Math.log(zielZoom) - Math.log(zoom)) * nachziehen);
+    if (Math.abs(zoom - zielZoom) < 0.002) zoom = zielZoom;
+    const zoomt = zoom !== zoomVorher;
 
     const neu = { phi, theta };
-    if (einstieg || markenNeu) {
+    if (zoomt) {
+      neu.scale = zoom;
+      neu.mapBrightness = Math.max(1.3, 5 / (1 + 0.8 * (zoom - 1))); // dunkler, aber die Küsten bleiben lesbar
+      neu.markerElevation = 0.02 / zoom;
+      if (zoom > 1.6 !== dichteKarte) {
+        dichteKarte = zoom > 1.6;
+        neu.mapSamples = dichteKarte ? 60000 : 20000; // dichter: die Punkte fließen zur Fläche, statt grob zu wirken
+      }
+    }
+    if (einstieg || markenNeu || zoomt) {
       const zeit = einstieg ? t : Infinity;
       neu.markers = markierungen(zeit);
       neu.arcs = linien(zeit);
@@ -148,9 +208,14 @@ function aufbauen(block) {
       if (t > 3.6) einstieg = false;
     }
     globus.update(neu);
+    // Städtemarken erst zeigen, wenn Zoom und Drehung angekommen sind
+    if (unterwegs && zoom === zielZoom && Math.abs(zielPhi - phi) < 0.01 && Math.abs(zielTheta - theta) < 0.01) unterwegs = false;
+    block.classList.toggle("globus--nah", Boolean(gewaehlt) && !unterwegs);
 
     // Ruhe erst nach 1,5 s: cobe lädt die Weltkarte nach und zeichnet sie erst beim nächsten update()
-    const ruhig = angehalten && !zeiger && !einstieg && t > 1.5 && Math.abs(zielPhi - phi) < 1e-4 && Math.abs(zielTheta - theta) < 1e-4;
+    const ruhig =
+      angehalten && !zeiger && !einstieg && t > 1.5 && !zoomt &&
+      Math.abs(zielPhi - phi) < 1e-4 && Math.abs(zielTheta - theta) < 1e-4;
     if (sichtbar && !ruhig) bild = requestAnimationFrame(zeichnen);
     else letzte = 0;
   }
@@ -169,35 +234,139 @@ function aufbauen(block) {
     anstossen();
   }
 
-  function waehle(land) {
-    gewaehlt = land;
-    markenNeu = true;
-    for (const k of laenderKnoepfe) k.setAttribute("aria-pressed", String(k.dataset.land === land));
-    block.classList.toggle("globus--wahl", Boolean(land));
-    for (const name of buehne.querySelectorAll(".globus__ort")) name.classList.toggle("globus__ort--gewaehlt", name.dataset.land === land);
-    if (land && mitte[land]) {
-      const [breite, laenge] = mitte[land];
-      zielPhi = naechstesPhi(phiFuer(laenge), phi);
-      zielTheta = begrenzt(breite * GRAD, -0.8, 0.8);
-      setzeAngehalten(true);
+  // ---------- Städtemarken ----------
+  // Je Marke eine Stadt als Mitte, dazu alle Städte, die beim Zielzoom näher als MARKE px lägen. Mitte wird zuerst
+  // die Stadt mit den meisten eigenen Referenzen (Hamburg, München), bei Gleichstand die mit den meisten im Umkreis.
+  // Die Mitten liegen so mindestens MARKE px auseinander.
+  const summe = (staedte) => staedte.reduce((n, s) => n + s.eintraege.length, 0);
+  function markenFuer(land, zielzoom) {
+    const grenze = MARKE / (0.8 * (buehne.clientWidth / 2) * zielzoom); // px je Bogenmaß in der Bildmitte
+    const offen = new Set(laender[land].staedte);
+    const liste = [];
+    while (offen.size) {
+      let beste = null;
+      for (const stadt of offen) {
+        const nah = [...offen].filter((s) => abstand(stadt.lage, s.lage) < grenze);
+        const wert = stadt.eintraege.length * 1000 + summe(nah);
+        if (!beste || wert > beste.wert) beste = { stadt, nah, wert };
+      }
+      const mitte = beste.stadt;
+      const staedte = beste.nah.sort(
+        (a, b) => (b === mitte) - (a === mitte) || b.eintraege.length - a.eintraege.length || a.ort.localeCompare(b.ort, "de"),
+      );
+      for (const s of staedte) offen.delete(s);
+      liste.push({ staedte, lage: mitte.lage, anzahl: summe(staedte), name: staedte.length > 1 ? `${mitte.ort} und Umgebung` : mitte.ort });
     }
+    return liste;
+  }
+
+  const referenzWort = (n) => (n === 1 ? "1 Referenz" : `${n} Referenzen`);
+
+  function zeigeKarte(m, knopf) {
+    karte.replaceChildren();
+    const titel = document.createElement("p");
+    titel.className = "globus__karte-titel";
+    titel.textContent = `${m.name}: ${referenzWort(m.anzahl)}`;
+    karte.append(titel);
+    for (const stadt of m.staedte) {
+      if (m.staedte.length > 1) {
+        const ort = document.createElement("p");
+        ort.className = "globus__karte-ort";
+        ort.textContent = stadt.ort;
+        karte.append(ort);
+      }
+      const ul = document.createElement("ul");
+      for (const e of stadt.eintraege) {
+        const li = document.createElement("li");
+        li.className = `globus__karte-eintrag globus__karte-eintrag--${e.art}`;
+        li.textContent = e.name;
+        ul.append(li);
+      }
+      karte.append(ul);
+    }
+    const zu = document.createElement("button");
+    zu.type = "button";
+    zu.className = "globus__karte-zu";
+    zu.setAttribute("aria-label", "Schließen");
+    zu.setAttribute("popovertarget", karte.id);
+    zu.setAttribute("popovertargetaction", "hide");
+    zu.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+    karte.prepend(zu);
+    karte.setAttribute("aria-label", m.name);
+    karte.style.setProperty("position-anchor", knopf.style.getPropertyValue("position-anchor"));
+  }
+
+  function setzeMarken(land) {
+    karte?.hidePopover?.();
+    for (const alt of buehne.querySelectorAll(".globus__stadt")) alt.remove();
+    marken = land && anker ? markenFuer(land, zielZoom) : [];
+    marken.forEach((m, i) => {
+      const knopf = document.createElement("button");
+      knopf.type = "button";
+      knopf.className = `globus__stadt${m.anzahl === 1 ? " globus__stadt--eins" : ""}`;
+      knopf.dataset.name = m.name;
+      knopf.setAttribute("aria-label", `${m.name}: ${referenzWort(m.anzahl)}`);
+      if (m.anzahl > 1) knopf.textContent = String(m.anzahl);
+      knopf.style.setProperty("position-anchor", `--cobe-globus-${nummer}-m${i}`);
+      knopf.style.setProperty("--sichtbar", `var(--cobe-visible-globus-${nummer}-m${i}, hidden)`);
+      if (karte) {
+        // show statt toggle: Ein Klick auf eine andere Marke zeigt deren Karte, statt die offene zu schließen
+        knopf.setAttribute("popovertarget", karte.id);
+        knopf.setAttribute("popovertargetaction", "show");
+        knopf.addEventListener("click", () => zeigeKarte(m, knopf));
+      }
+      buehne.append(knopf);
+    });
+    markenNeu = true;
+  }
+
+  // ---------- Länderwahl und Zoom ----------
+  function waehle(land) {
+    if (land && !gewaehlt) angehaltenVorher = angehalten;
+    gewaehlt = land;
+    unterwegs = Boolean(land);
+    for (const k of laenderKnoepfe) k.setAttribute("aria-pressed", String(k.dataset.land === land));
+    block.classList.toggle("globus--zoom", Boolean(land));
+    if (weltKnopf) weltKnopf.hidden = !land;
+    if (land && laender[land]) {
+      const { mitte, weite, staedte: orte } = laender[land];
+      zielPhi = naechstesPhi(phiFuer(mitte[1]), phi);
+      zielTheta = begrenzt(mitte[0] * GRAD, -1.35, 1.35);
+      const zoomMax = begrenzt(PX_MAX / (0.4 * buehne.clientWidth), ZOOM_EINZELN, 12);
+      zielZoom = orte.length === 1 ? ZOOM_EINZELN : begrenzt(0.775 / Math.sin(Math.max(weite, 0.001)), ZOOM_EINZELN, zoomMax);
+      mitteLand = { phi: zielPhi, theta: zielTheta };
+      setzeAngehalten(true);
+    } else {
+      zielZoom = 1;
+      zielTheta = 0.42;
+      mitteLand = null;
+      setzeAngehalten(angehaltenVorher);
+    }
+    setzeMarken(land);
     anstossen();
   }
 
   for (const knopf of laenderKnoepfe) {
     knopf.addEventListener("click", () => waehle(knopf.getAttribute("aria-pressed") === "true" ? null : knopf.dataset.land));
   }
+  // Weltansicht: zoomt heraus. Der Knopf verschwindet dabei, der Fokus geht zum Knopf des Lands zurück.
+  weltKnopf?.addEventListener("click", () => {
+    const vorher = laenderKnoepfe.find((k) => k.dataset.land === gewaehlt);
+    waehle(null);
+    vorher?.focus({ preventScroll: true });
+  });
 
-  // Pause-Taste (WCAG 2.2.2), nur wenn sich etwas von selbst bewegt. Weiterdrehen hebt die Länderwahl auf.
+  // Pause-Taste (WCAG 2.2.2), nur wenn sich etwas von selbst bewegt. Weiterdrehen führt zurück zur Weltansicht.
   if (haltKnopf && bewegung) {
     haltKnopf.hidden = false;
     haltKnopf.addEventListener("click", () => {
-      if (angehalten) waehle(null);
-      setzeAngehalten(!angehalten);
+      if (angehalten && gewaehlt) waehle(null);
+      else setzeAngehalten(!angehalten);
     });
   }
 
-  // Ziehen dreht den Globus. Auf Touch bleibt senkrechtes Wischen beim Scrollen (touch-action: pan-y).
+  // Ziehen dreht den Globus, im Zoom feiner und nur in der Nähe des Lands. Auf Touch bleibt senkrechtes Wischen beim Scrollen
+  // (touch-action: pan-y).
   leinwand.addEventListener("pointerdown", (ereignis) => {
     if (!globus || ereignis.button > 0) return;
     zeiger = { x: ereignis.clientX, y: ereignis.clientY, phi: zielPhi, theta: zielTheta, id: ereignis.pointerId };
@@ -207,9 +376,14 @@ function aufbauen(block) {
   });
   leinwand.addEventListener("pointermove", (ereignis) => {
     if (!zeiger || ereignis.pointerId !== zeiger.id) return;
-    const masz = Math.PI / Math.max(200, leinwand.clientWidth);
+    const masz = Math.PI / Math.max(200, leinwand.clientWidth) / zoom;
     zielPhi = zeiger.phi + (ereignis.clientX - zeiger.x) * masz;
     zielTheta = begrenzt(zeiger.theta + (ereignis.clientY - zeiger.y) * masz, -0.8, 0.8);
+    if (mitteLand) {
+      const spiel = 0.35 / zoom;
+      zielPhi = begrenzt(zielPhi, mitteLand.phi - spiel, mitteLand.phi + spiel);
+      zielTheta = begrenzt(zeiger.theta + (ereignis.clientY - zeiger.y) * masz, mitteLand.theta - spiel, mitteLand.theta + spiel);
+    }
   });
   const loslassen = (ereignis) => {
     if (!zeiger || ereignis.pointerId !== zeiger.id) return;
@@ -248,9 +422,13 @@ function aufbauen(block) {
         markers: markierungen(bewegung ? 0 : Infinity),
         arcs: linien(bewegung ? 0 : Infinity),
       });
+      let breiteVorher = breite;
       new ResizeObserver(() => {
         const neu = groesse();
+        if (neu === breiteVorher) return;
+        breiteVorher = neu;
         globus.update({ width: neu, height: neu });
+        if (gewaehlt) waehle(gewaehlt); // Zoom und Städtemarken hängen an der Breite der Bühne
         markenNeu = true;
         anstossen();
       }).observe(buehne);

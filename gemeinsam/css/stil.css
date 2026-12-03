@@ -1285,6 +1285,7 @@ mark { background: none; color: inherit; }
 .globus { padding: 56px 0; overflow: clip; } /* clip statt hidden: Ortsnamen am Rand ohne Querscrollen, sticky bleibt möglich */
 .globus__raster { display: grid; grid-template-areas: "kopf" "buehne" "info"; gap: 32px; }
 .globus__kopf { grid-area: kopf; }
+.globus__kopf .h2 { text-wrap: balance; } /* Desktop: „Von Cambridge / bis Bandung“ statt eines einzelnen Worts in Zeile 2 */
 .globus__info { grid-area: info; }
 .globus__lead { margin-top: 16px; }
 
@@ -1373,11 +1374,105 @@ mark { background: none; color: inherit; }
   transition: opacity 0.6s;
 }
 .globus--namen .globus__ort > span { opacity: 1; }
-/* Mit gewähltem Land stehen nur dessen Namen da; Namen mit --wahl erscheinen nur dann */
-.globus--namen .globus__ort--wahl > span,
-.globus--namen.globus--wahl .globus__ort > span { opacity: 0; }
-.globus--namen.globus--wahl .globus__ort--gewaehlt > span { opacity: 1; }
-.globus__ort--breit.globus__ort--gewaehlt { display: block; } /* mobil nur, wenn das Land gewählt ist */
+
+/* Zoom zum Land (.globus--zoom): Die Namen der Weltansicht und die Pause-Taste treten zurück, unten links steht
+   „Weltansicht“. Sobald Zoom und Drehung angekommen sind (.globus--nah), stehen an den Städten Knöpfe mit der
+   Zahl der Referenzen (einzelne Referenz: Ring). Ein Klick öffnet die Karte mit den Einrichtungen. */
+.globus--zoom .globus__ort > span { opacity: 0; }
+.globus--zoom .globus__halt { display: none; }
+.globus__buehne .globus__welt { position: absolute; left: 0; bottom: 0; z-index: 1; height: 40px; padding: 2px 16px 2px 2px; font-size: 15px; }
+.globus__welt[hidden] { display: none; }
+
+.globus__stadt {
+  position: absolute;
+  top: anchor(center);
+  left: anchor(center);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand-white);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 0.25);
+  color: var(--brand-primary-1);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  /* cobe setzt --cobe-visible-… nur, solange die Stadt vorn liegt; der Wert ist ungültig, visibility erbt dann */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0s 0.3s, background-color 0.2s;
+}
+.globus--nah .globus__stadt { visibility: var(--sichtbar); opacity: 1; transition: opacity 0.3s, background-color 0.2s; }
+.globus__stadt:hover { background: var(--brand-secondary-2); }
+.globus__stadt--eins { background: transparent; box-shadow: none; }
+.globus__stadt--eins::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--brand-white); border-radius: 50%; transition: border-color 0.2s; }
+.globus__stadt--eins:hover { background: transparent; }
+.globus__stadt--eins:hover::before { border-color: var(--brand-secondary-2); }
+/* Name der Stadt beim Zeigen */
+.globus__stadt::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgb(2 49 60 / 0.88);
+  color: var(--brand-white);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.globus__stadt:hover::after,
+.globus__stadt:focus-visible::after { opacity: 1; }
+
+/* Karte mit den Einrichtungen: Popover in der obersten Ebene, hängt an der Markierung der Stadt */
+.globus__karte {
+  inset: auto;
+  position-area: top;
+  position-try-fallbacks: flip-block;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: min(60vh, 420px);
+  margin: 0 16px 12px; /* seitlich: Abstand zum Fensterrand, wenn die Karte am Rand anstößt */
+  padding: 16px 48px 16px 16px;
+  overflow: auto;
+  border: 0;
+  border-radius: 12px;
+  background: var(--brand-white);
+  color: var(--brand-primary-1);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  font-size: 15px;
+  line-height: 22px;
+}
+.globus__karte-titel { font-weight: 600; }
+.globus__karte-ort { margin-top: 12px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--brand-secondary-1); }
+.globus__karte ul { display: grid; gap: 6px; margin-top: 8px; }
+.globus__karte-eintrag { display: flex; align-items: baseline; gap: 10px; }
+.globus__karte-eintrag::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--punkt); translate: 0 -1px; }
+.globus__karte-eintrag--k { --punkt: var(--brand-secondary-2); }
+.globus__karte-eintrag--p { --punkt: var(--brand-primary-2); }
+.globus__karte-zu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--brand-primary-1);
+  cursor: pointer;
+}
+.globus__karte-zu:hover { background: rgb(2 49 60 / 0.08); }
 
 @media (min-width: 1280px) {
   .globus { padding: 120px 0; }

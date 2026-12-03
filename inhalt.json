@@ -172,9 +172,9 @@
       "basis": "eigener Block: WebGL-Globus mit cobe (MIT), Daten aus den Referenzlisten von medavis im Block",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, die Länderknöpfe drehen ihn zum Land, ein Knopf hält ihn an. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup.",
+      "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Knopf hält ihn an. Die Länderknöpfe zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup.",
       "instanzen": [
-        { "id": "referenzen", "titel": "Im Einsatz von Cambridge bis Bandung", "seite": "Startseite, Version 2" }
+        { "id": "referenzen", "titel": "Von Cambridge bis Bandung", "seite": "Startseite, Version 2" }
       ]
     },
     {
