@@ -28,14 +28,15 @@
       "id": "startseite-v2",
       "titel": "Startseite, Version 2",
       "status": "abstimmung",
-      "stand": "2026-12-02",
-      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: Lösungs-Kacheln, Zahlen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
+      "stand": "2026-12-03",
+      "beschreibung": "Die Startseite nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, Zahlen, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
       "template-teile": ["header", "footer"],
       "bloecke": [
         "hero/komplettanbieter",
         "card-grid/einrichtungen",
         "media-text/portfolio",
+        "marquee/module",
         "tile-grid/loesungen",
         "feature-list/wechselanlaesse",
         "tabs/vorgang",
@@ -124,6 +125,18 @@
       "instanzen": [
         { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Startseite" },
         { "id": "betrieb", "titel": "Was Radiologien nach dem Umstieg berichten", "seite": "Startseite, Version 2" }
+      ]
+    },
+    {
+      "id": "marquee",
+      "titel": "Laufband",
+      "block": "medavis/marquee",
+      "basis": "eigener Block, zwei Listen mit Begriffen in der Größe des Buttons ohne Icon",
+      "status": "entwurf",
+      "stand": "2026-12-03",
+      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
+      "instanzen": [
+        { "id": "module", "titel": "Module und Funktionen vom Termin bis zur Auswertung", "seite": "Startseite, Version 2" }
       ]
     },
     {
@@ -242,7 +255,7 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Die Block-Stile mit ihren Zuständen. Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ.",
-      "verwendung": "Hero, Medien und Text, Feature-Liste, Tabs",
+      "verwendung": "Hero, Medien und Text, Feature-Liste, Tabs, Laufband",
       "einleitung": "So reagieren die Buttons: Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ. Links steht jeweils der echte Button: Fahr mit der Maus darüber oder geh mit der Tab-Taste durch die Seite. Daneben siehst du die Zustände im Stillstand."
     },
     {

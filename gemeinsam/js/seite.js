@@ -1,4 +1,4 @@
-// medavis Prototyp: Menü, Schritt-Reiter, Kundenstimmen-Karussell, Hero-Video, Farbfluss, Scan-Headlines, Parallax.
+// medavis Prototyp: Menü, Schritt-Reiter, Kundenstimmen-Karussell, Hero-Video, Laufband, Farbfluss, Scan-Headlines, Parallax.
 // Läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente da sind.
 
 const desktop = window.matchMedia("(min-width: 1280px)");
@@ -148,6 +148,143 @@ for (const hero of document.querySelectorAll(".hero")) {
     videoAktualisieren();
   }).observe(hero);
   setzeAngehalten(angehalten);
+}
+
+// ---------- Laufband ----------
+// Zwei Zeilen mit Begriffen ziehen langsam gegeneinander vorbei (data-richtung: 1 nach links, -1 nach rechts).
+// Für die Endlosschleife legt das Skript Kopien der Liste davor und dahinter. Die Kopien sind für
+// Screenreader verborgen und nicht per Tab erreichbar; mit der Maus lassen sich ihre Links trotzdem anklicken.
+// Zeiger oder Tastaturfokus in einer Zeile bremsen sie weich ab, ein fokussierter Begriff rückt ganz ins Bild.
+// Der Knopf hält beide Zeilen an (WCAG 2.2.2). Ohne Bewegung bleibt das Band stehen und bricht um (nur CSS).
+const laufband = document.querySelector(".laufband");
+
+if (laufband && bewegung) {
+  const TEMPO = 24; // Pixel pro Sekunde
+  const haltKnopf = laufband.querySelector(".laufband__halt");
+  const raster = laufband.querySelector(".laufband__steuerung");
+  let angehalten = false;
+  let sichtbar = false;
+  let schleife = 0;
+  let zuletzt = 0;
+
+  const zeilen = [...laufband.querySelectorAll(".laufband__zeile")].map((zeile) => ({
+    zeile,
+    spur: zeile.querySelector(".laufband__spur"),
+    liste: zeile.querySelector(".laufband__liste"),
+    richtung: Number(zeile.dataset.richtung) || 1,
+    pos: null,
+    tempo: 1,
+    nachzug: 0,
+    periode: 0,
+    zeiger: false,
+    fokus: false,
+  }));
+
+  const setzen = (z) => {
+    z.spur.style.transform = `translate3d(${-(z.periode + z.pos)}px, 0, 0)`;
+  };
+
+  const kopie = (liste) => {
+    const k = liste.cloneNode(true);
+    k.removeAttribute("aria-label");
+    k.setAttribute("aria-hidden", "true");
+    k.classList.add("laufband__liste--kopie");
+    k.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+    return k;
+  };
+
+  const aufbauen = () => {
+    for (const z of zeilen) {
+      z.spur.querySelectorAll(".laufband__liste--kopie").forEach((k) => k.remove());
+      const abstand = parseFloat(getComputedStyle(z.spur).columnGap) || 0;
+      z.periode = z.liste.getBoundingClientRect().width + abstand;
+      if (!z.periode) continue;
+      z.spur.prepend(kopie(z.liste));
+      const anzahl = Math.ceil(z.zeile.clientWidth / z.periode) + 1;
+      for (let i = 0; i < anzahl; i++) z.spur.append(kopie(z.liste));
+      // Start: erster Begriff bündig mit dem Inhaltsraster
+      if (z.pos === null) z.pos = -(z.zeile.clientWidth - (raster?.clientWidth ?? z.zeile.clientWidth)) / 2;
+      if (!z.fokus) z.pos = ((z.pos % z.periode) + z.periode) % z.periode;
+      setzen(z);
+    }
+  };
+
+  const bild = (zeit) => {
+    const dt = zuletzt ? Math.min((zeit - zuletzt) / 1000, 0.05) : 0;
+    zuletzt = zeit;
+    let ruht = true;
+    for (const z of zeilen) {
+      if (!z.periode) continue;
+      const ziel = angehalten || z.zeiger || z.fokus ? 0 : 1;
+      z.tempo += (ziel - z.tempo) * Math.min(1, dt * 3);
+      if (Math.abs(ziel - z.tempo) < 0.002) z.tempo = ziel;
+      let schritt = z.tempo * TEMPO * z.richtung * dt;
+      if (z.nachzug) {
+        const teil = Math.abs(z.nachzug) < 0.5 ? z.nachzug : z.nachzug * Math.min(1, dt * 8);
+        z.nachzug -= teil;
+        schritt += teil;
+      }
+      z.pos += schritt;
+      if (!z.fokus) z.pos = ((z.pos % z.periode) + z.periode) % z.periode;
+      setzen(z);
+      if (ziel || z.tempo || z.nachzug) ruht = false;
+    }
+    schleife = sichtbar && !ruht ? requestAnimationFrame(bild) : 0;
+    if (!schleife) zuletzt = 0;
+  };
+
+  const starten = () => {
+    if (schleife || !sichtbar) return;
+    zuletzt = 0;
+    schleife = requestAnimationFrame(bild);
+  };
+
+  for (const z of zeilen) {
+    z.zeile.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "touch") z.zeiger = true;
+    });
+    z.zeile.addEventListener("pointerleave", () => {
+      z.zeiger = false;
+      starten();
+    });
+    z.zeile.addEventListener("focusin", (e) => {
+      z.fokus = true;
+      const rand = (parseFloat(getComputedStyle(z.zeile).getPropertyValue("--rand")) || 48) + 8;
+      const r = e.target.getBoundingClientRect();
+      const b = z.zeile.getBoundingClientRect();
+      if (r.left < b.left + rand) z.nachzug = r.left - (b.left + rand);
+      else if (r.right > b.right - rand) z.nachzug = r.right - (b.right - rand);
+      else z.nachzug = 0;
+      starten();
+    });
+    z.zeile.addEventListener("focusout", (e) => {
+      if (!z.zeile.contains(e.relatedTarget)) z.fokus = false;
+      starten();
+    });
+  }
+
+  if (haltKnopf) {
+    haltKnopf.hidden = false;
+    haltKnopf.addEventListener("click", () => {
+      angehalten = !angehalten;
+      haltKnopf.toggleAttribute("data-angehalten", angehalten);
+      haltKnopf.setAttribute("aria-label", angehalten ? "Laufband abspielen" : "Laufband anhalten");
+      starten();
+    });
+  }
+
+  let breite = 0;
+  new ResizeObserver(() => {
+    if (laufband.clientWidth === breite) return;
+    breite = laufband.clientWidth;
+    aufbauen();
+  }).observe(laufband);
+  document.fonts?.ready.then(aufbauen);
+
+  new IntersectionObserver(([e]) => {
+    sichtbar = e.isIntersecting;
+    starten();
+  }).observe(laufband);
 }
 
 // ---------- Farbfluss (Startseite, Version 2) ----------

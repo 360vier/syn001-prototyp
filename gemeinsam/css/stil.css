@@ -1399,6 +1399,77 @@ mark { background: none; color: inherit; }
   .fragen__kopf { position: sticky; top: 48px; }
 }
 
+/* ---------- Laufband ----------
+   Zwei Zeilen mit Schlagworten zu Modulen und Funktionen, gegenläufig und langsam.
+   Jeder Begriff hat Größe und Form eines Knopfs, ohne Icon. Schlagworte liegen leise in der Fläche,
+   verlinkte Begriffe sind heller, haben eine feine Kontur und den Scan der Knöpfe.
+   Mit Bewegung laufen die Zeilen über die volle Breite und blenden an den Rändern weich aus;
+   js/seite.js legt die Kopien für die Endlosschleife an und bewegt die Spuren.
+   Ohne Bewegung (und ohne Skript) stehen die Listen still: auf Desktop im Inhaltsraster und
+   umbrechend, darunter je Liste eine Zeile zum Wischen. */
+.laufband { padding: 0 0 48px; overflow-x: clip; }
+
+.laufband__zeile { width: var(--inhalt); margin-inline: auto; }
+.laufband__zeile + .laufband__zeile { margin-top: 24px; }
+.laufband__liste { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 1279px) {
+  .laufband__zeile {
+    width: auto;
+    padding: 12px calc((100% - var(--inhalt)) / 2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .laufband__zeile + .laufband__zeile { margin-top: -12px; }
+  .laufband__liste { flex-wrap: nowrap; width: max-content; }
+}
+
+.laufband__begriff {
+  --flaeche: rgb(0 0 0 / 0.14);
+  padding: 12px 24px;
+  color: var(--text-leise);
+}
+
+span.laufband__begriff { background: var(--flaeche); }
+
+.laufband__begriff--link.scan-knopf {
+  --flaeche: rgb(255 255 255 / 0.1);
+  /* Negativ wie bei dunklen Knöpfen: Leuchtkasten */
+  --n-flaeche: var(--scan-strahl);
+  --n-text: var(--brand-primary-1);
+  --n-kontur: var(--brand-primary-1);
+  --n-strahl: var(--brand-secondary-2);
+  color: var(--brand-white);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+}
+
+.laufband__steuerung { display: none; }
+
+.bewegung .laufband__zeile {
+  --rand: 48px;
+  width: auto;
+  /* Platz für den Fokusring, den die Maske sonst abschneidet */
+  padding: 12px 0;
+  overflow-x: clip;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--rand), #000 calc(100% - var(--rand)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--rand), #000 calc(100% - var(--rand)), transparent);
+}
+
+.bewegung .laufband__zeile + .laufband__zeile { margin-top: -12px; }
+.bewegung .laufband__spur { display: flex; gap: 12px; width: max-content; will-change: transform; }
+.bewegung .laufband__liste { flex-wrap: nowrap; }
+
+.bewegung .laufband__steuerung { display: flex; justify-content: flex-end; margin-top: 4px; }
+
+@media (forced-colors: active) {
+  .laufband__begriff { outline: 1px solid CanvasText; outline-offset: -1px; }
+}
+
+@media (min-width: 1280px) {
+  .laufband { padding-bottom: 64px; }
+  .bewegung .laufband__zeile { --rand: 160px; }
+}
+
 /* ---------- Knopf-Zustände: Scan mit Tonwertumkehr ----------
    Prinzip wie bei den Headlines: Ein Strahl fährt über den Knopf, dahinter liegt sein Negativ.
    Helle Knöpfe werden zum Film (dunkel, helle Konturlinie), dunkle zum Leuchtkasten
