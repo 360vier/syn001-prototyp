@@ -26,6 +26,7 @@
 
   /* Typo mobil */
   --type-h1-size: 31px;   --type-h1-lh: 36px;
+  --type-statement-size: 28px; --type-statement-lh: 36px;
   --type-h2-size: 25px;   --type-h2-lh: 32px;
   --type-h4-size: 20px;   --type-h4-lh: 28px;
   --type-body-l-size: 16px; --type-body-l-lh: 24px;
@@ -47,6 +48,7 @@
 
 @media (min-width: 1280px) {
   :root {
+    --type-statement-size: 56px; --type-statement-lh: 68px;
     --type-h2-size: 39px;   --type-h2-lh: 48px;
     --type-h4-size: 25px;   --type-h4-lh: 32px;
     --type-body-l-size: 20px; --type-body-l-lh: 32px;
@@ -1873,4 +1875,63 @@ span.laufband__begriff { background: var(--flaeche); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Statement: große Aussage, Zeile für Zeile belichtet ----------
+   Prinzip wie der Scan der Headlines: Der ganze Text steht als schwaches latentes Bild da, der Strahl
+   belichtet ihn Zeile für Zeile. Hier hängt der Strahl am Scrollen: js/seite.js teilt den Text nach dem
+   Umbruch im Browser in Zeilen (.statement__zeile) und setzt je Zeile --scan-x (0 … 100 %) und --strahl
+   (Deckkraft des Strahls). Alle Farben leiten sich aus der Textfarbe der Fläche ab (currentColor), darum
+   funktioniert der Block auf jeder Fläche, hell wie dunkel. Ohne Skript und bei „Bewegung reduzieren“
+   steht der Text voll da. */
+.statement { padding-block: var(--abschnitt, 64px); }
+
+.statement__text {
+  max-width: 1120px;
+  font-weight: 500;
+  font-size: var(--type-statement-size);
+  line-height: var(--type-statement-lh);
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.statement__text > * { font: inherit; letter-spacing: inherit; }
+.statement__text > * + * { margin-top: calc(var(--type-statement-lh) / 2); }
+
+/* Latentes Bild: vom ersten Zeichnen an, bis das Skript die Zeilen gebildet hat */
+.bewegung .statement__text:not(.statement--zeilen) { color: color-mix(in srgb, currentColor 24%, transparent); }
+
+.statement__zeile {
+  position: relative;
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.statement__latent { color: color-mix(in srgb, currentColor 24%, transparent); }
+
+/* Belichteter Teil: deckungsgleiche Kopie in voller Textfarbe, freigegeben bis zum Strahl */
+.statement__licht {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-0.2em calc(100% - var(--scan-x)) -0.2em -0.2em);
+}
+
+.statement__zeile::after {
+  content: "";
+  position: absolute;
+  top: 0.08em;
+  bottom: 0.08em;
+  left: var(--scan-x);
+  width: 1.4em;
+  margin-left: -1.4em;
+  border-right: 2px solid var(--scan-strahl);
+  background: linear-gradient(90deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.22));
+  box-shadow: 8px 0 14px -6px rgb(66 191 224 / 0.9);
+  opacity: var(--strahl, 0);
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .statement { padding-block: var(--abschnitt, 120px); }
 }

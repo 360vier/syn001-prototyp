@@ -567,3 +567,127 @@ if (bewegung) {
   window.addEventListener("resize", parallaxAnstossen);
   parallaxAnstossen();
 }
+
+// ---------- Statement: Zeile für Zeile belichten ----------
+// Der Text steht als latentes Bild da; derselbe Strahl wie bei den Headlines belichtet ihn beim Scrollen
+// Zeile für Zeile. Die Zeilen entstehen aus dem Umbruch im Browser und werden bei neuer Breite neu gebildet.
+// Strecke: beginnt, wenn die Oberkante des Texts 85 % der Fensterhöhe erreicht, und endet, wenn seine
+// Unterkante bei 45 % steht (spätestens am Seitenende). Jede Zeile bekommt davon einen gleich großen Teil
+// und läuft darin weich an und aus; der Fortschritt zieht gedämpft nach wie beim Parallax.
+// Gibt es keine Strecke (kurze Seite, Text schon oben), belichtet er einmal Zeile für Zeile im Takt.
+// Screenreader lesen den Text am Stück (.unsichtbar), die Zeilen sind für sie verborgen.
+if (bewegung) {
+  const schriftDa = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
+  const weich = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+  const span = (klasse, text) => {
+    const el = document.createElement("span");
+    if (klasse) el.className = klasse;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+
+  for (const statement of document.querySelectorAll("[data-statement]")) {
+    const absaetze = [...statement.children];
+    // Nur gewöhnliche Leerzeichen trennen; geschützte (&nbsp;) halten Wörter zusammen
+    const texte = absaetze.map((a) => a.textContent.trim().replace(/[ \t\n\r\f]+/g, " "));
+    let zeilen = [];
+    let breite = 0;
+
+    const teilen = () => {
+      breite = statement.clientWidth;
+      zeilen = [];
+      absaetze.forEach((absatz, i) => {
+        // erst Wort für Wort setzen und messen, wo der Browser umbricht …
+        const woerter = texte[i].split(" ").map((w) => span("", w));
+        const probe = span();
+        woerter.forEach((w, j) => probe.append(w, j < woerter.length - 1 ? " " : ""));
+        absatz.replaceChildren(probe);
+        const gruppen = [];
+        let oben = null;
+        for (const w of woerter) {
+          if (oben === null || Math.abs(w.offsetTop - oben) > 2) { gruppen.push([]); oben = w.offsetTop; }
+          gruppen.at(-1).push(w.textContent);
+        }
+        // … dann je Zeile: latentes Bild plus deckungsgleiche Kopie, die der Strahl freigibt
+        const sichtbar = span();
+        sichtbar.setAttribute("aria-hidden", "true");
+        for (const g of gruppen) {
+          const text = g.join(" ");
+          const zeile = span("statement__zeile");
+          zeile.append(span("statement__latent", text), span("statement__licht", text));
+          zeile.style.setProperty("--scan-x", "0%");
+          sichtbar.append(zeile);
+          zeilen.push({ el: zeile, ist: 0 });
+        }
+        absatz.replaceChildren(span("unsichtbar", texte[i]), sichtbar);
+      });
+      statement.classList.add("statement--zeilen");
+    };
+
+    let ist = 0; // gedämpfter Fortschritt über alle Zeilen, 0 … 1
+    let imTakt = false;
+
+    const ziel = () => {
+      const r = statement.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - vh;
+      const start = Math.max(0, r.top + y - vh * 0.85);
+      const ende = Math.min(r.bottom + y - vh * 0.45, max);
+      imTakt = ende - start < 40;
+      if (imTakt) return r.top < vh && r.bottom > 0 ? 1 : 0;
+      return Math.min(1, Math.max(0, (y - start) / (ende - start)));
+    };
+
+    const zeichnen = () => {
+      const n = zeilen.length;
+      zeilen.forEach((z, i) => {
+        const roh = Math.min(1, Math.max(0, ist * n - i));
+        if (Math.abs(roh - z.ist) < 0.0005) return;
+        z.ist = roh;
+        const strahl = Math.max(0, Math.min(1, roh / 0.12, (1 - roh) / 0.18));
+        z.el.style.setProperty("--scan-x", `${(weich(roh) * 100).toFixed(2)}%`);
+        z.el.style.setProperty("--strahl", strahl.toFixed(3));
+      });
+    };
+
+    let laeuft = false;
+    let letzteZeit = 0;
+    const bild = (zeit) => {
+      const dt = letzteZeit ? Math.min(64, zeit - letzteZeit) : 16.7;
+      letzteZeit = zeit;
+      const z = ziel();
+      const rest = z - ist;
+      if (imTakt) {
+        // eine Zeile je 0,9 s, wie der Scan einer Headline
+        const schritt = dt / (900 * Math.max(1, zeilen.length));
+        ist = Math.abs(rest) <= schritt ? z : ist + Math.sign(rest) * schritt;
+      } else {
+        ist = Math.abs(rest) < 0.0005 ? z : ist + rest * (1 - Math.pow(1 - 0.14, dt / 16.7));
+      }
+      zeichnen();
+      if (ist !== z) requestAnimationFrame(bild);
+      else { laeuft = false; letzteZeit = 0; }
+    };
+
+    const anstossen = () => {
+      if (laeuft || !zeilen.length) return;
+      laeuft = true;
+      requestAnimationFrame(bild);
+    };
+
+    schriftDa.then(() => {
+      teilen();
+      window.addEventListener("scroll", anstossen, { passive: true });
+      window.addEventListener("resize", anstossen);
+      // Neue Breite: Zeilen neu bilden, Fortschritt bleibt
+      new ResizeObserver(() => {
+        if (Math.abs(statement.clientWidth - breite) < 1) return;
+        teilen();
+        zeichnen();
+        anstossen();
+      }).observe(statement);
+      anstossen();
+    });
+  }
+}

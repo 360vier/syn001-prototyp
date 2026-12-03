@@ -147,6 +147,32 @@
 }
 
 .pt-leiste__daten[hidden] { display: none; }
+
+/* Flächenwahl auf Blockseiten mit "flaechen": true (erzeugen.py, FLAECHEN) */
+.pt-leiste__flaeche { display: inline-flex; align-items: center; gap: 6px; padding: 0 4px 0 12px; white-space: nowrap; }
+.pt-leiste__flaeche select {
+  min-height: 32px;
+  max-width: 11em;
+  padding: 0 8px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 999px;
+  background: var(--pt-dunkel);
+  color: var(--brand-white);
+  font: inherit;
+}
+.pt-leiste__flaeche select:focus-visible { outline: 2px solid var(--brand-secondary-2); outline-offset: 0; box-shadow: none; }
+
+@media (max-width: 700px) {
+  /* schmal: nur die Auswahl, das Wort „Fläche“ bleibt für Screenreader */
+  .pt-leiste__flaeche { gap: 0; padding-left: 4px; font-size: 0; }
+  .pt-leiste__flaeche select { max-width: 8.5em; font-size: 14px; }
+}
+
+/* Bühne der Flächenwahl: trägt die Fläche über die ganze Höhe, unten Platz, damit Scroll-Effekte bis zum Ende laufen */
+.pt-probe { min-height: 100vh; padding-bottom: 60vh; }
+.pt-probe--petrol { --surface-heading: var(--brand-white); background: var(--brand-secondary-1); color: var(--brand-white); }
+.pt-probe--hellgruen { background: var(--brand-secondary-3); color: var(--brand-primary-1); }
+.pt-probe--gruen { background: var(--brand-primary-2); color: var(--brand-primary-1); }
 .pt-leiste__daten[aria-pressed="true"],
 .pt-leiste__daten[aria-pressed="true"]:hover { background: var(--pt-markierung); color: var(--pt-dunkel); }
 

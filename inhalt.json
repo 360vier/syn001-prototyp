@@ -198,6 +198,19 @@
       "instanzen": [
         { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Startseite, Version 2" }
       ]
+    },
+    {
+      "id": "statement",
+      "titel": "Statement mit Zeilen-Scan",
+      "block": "medavis/statement",
+      "basis": "eigener Block: Überschrift und Absätze als reiner Text, ein Skript bildet die Zeilen für den Scan",
+      "status": "entwurf",
+      "stand": "2026-12-03",
+      "beschreibung": "Eine Aussage in großer Schrift. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Funktioniert auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
+      "flaechen": true,
+      "instanzen": [
+        { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Noch auf keiner Seite" }
+      ]
     }
   ],
   "template-teile": [

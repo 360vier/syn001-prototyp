@@ -1,4 +1,4 @@
-// Prototyp-Hilfen: Leiste ein- und ausklappen, Scan auf Musterseiten erneut abspielen, SEO/GEO-Ebene.
+// Prototyp-Hilfen: Leiste ein- und ausklappen, Scan auf Musterseiten erneut abspielen, Flächenwahl, SEO/GEO-Ebene.
 // Gehört nicht zum Design der Website.
 
 const leiste = document.querySelector(".pt-leiste");
@@ -22,6 +22,25 @@ document.querySelectorAll("[data-pt-scan]").forEach((knopf) => {
   if (typeof window.scanWiederholen !== "function") { knopf.hidden = true; return; }
   knopf.addEventListener("click", () => window.scanWiederholen());
 });
+
+// ---------- Flächenwahl ----------
+// Blockseiten mit "flaechen": true: Die Auswahl in der Leiste legt die Klassen der Fläche auf die Bühne (<main>).
+// Die Wahl gilt für die Sitzung, auch nach dem Neuladen.
+const flaechenWahl = document.querySelector("[data-pt-flaeche]");
+const flaechenBuehne = document.querySelector("[data-pt-flaechen]");
+if (flaechenWahl && flaechenBuehne) {
+  const alleKlassen = [...flaechenWahl.options].flatMap((o) => o.value.split(" ")).filter(Boolean);
+  const setzeFlaeche = (wert) => {
+    flaechenBuehne.classList.remove(...alleKlassen);
+    if (wert) flaechenBuehne.classList.add(...wert.split(" "));
+    try { sessionStorage.setItem("pt-flaeche", wert); } catch {}
+  };
+  let gemerkt = null;
+  try { gemerkt = sessionStorage.getItem("pt-flaeche"); } catch {}
+  if (gemerkt !== null && [...flaechenWahl.options].some((o) => o.value === gemerkt)) flaechenWahl.value = gemerkt;
+  setzeFlaeche(flaechenWahl.value);
+  flaechenWahl.addEventListener("change", () => setzeFlaeche(flaechenWahl.value));
+}
 
 // ---------- Formulare ----------
 // Formulare mit data-prototyp senden nichts. Sie zeigen den Hinweis aus data-prototyp in ihrer Rückmeldung,
@@ -72,7 +91,13 @@ if (datenKnopf && (datenItems.length || ueberschriften.length || bilder.length))
     if (text != null) el.textContent = text;
     return el;
   };
-  const text = (el) => (el.innerText || el.textContent).replace(/\s+/g, " ").trim();
+  // Text wie ein Screenreader ihn liest: Teile mit aria-hidden (z. B. die Zeilen des Statements) zählen nicht
+  const text = (el) => {
+    if (!el.querySelector('[aria-hidden="true"]')) return (el.innerText || el.textContent).replace(/\s+/g, " ").trim();
+    const kopie = el.cloneNode(true);
+    kopie.querySelectorAll('[aria-hidden="true"]').forEach((x) => x.remove());
+    return kopie.textContent.replace(/\s+/g, " ").trim();
+  };
   const sichtbar = (el) => (el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0)
     && el.getBoundingClientRect().width > 1;
 

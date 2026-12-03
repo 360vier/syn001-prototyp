@@ -36,6 +36,20 @@ ARTEN = {
     "grundlagen": ("Grundlagen", "Farben, Schrift, Abstände und Radien, auf denen alles aufbaut.", "Grundlage"),
 }
 WEITER = I.get("weiterleitungen", {})
+# Flächen für die Vorschau eines Blocks ("flaechen": true in inhalt.json): Auf der Blockseite wählt man in der
+# Leiste, auf welcher Fläche der Block steht. Klassen aus stil.css (tief) oder prototyp.css (pt-probe--…).
+FLAECHEN = [
+    ("Weiß", ""),
+    ("Tief 1", "tief tief--1"),
+    ("Tief 2", "tief tief--2"),
+    ("Tief 3", "tief tief--3"),
+    ("Tief 4", "tief tief--4"),
+    ("Tief 5", "tief tief--5"),
+    ("Primär 1, Dunkel", "tief"),
+    ("Sekundär 1, Petrol", "pt-probe--petrol"),
+    ("Sekundär 3, Hellgrün", "pt-probe--hellgruen"),
+    ("Primär 2, Grün", "pt-probe--gruen"),
+]
 GENERIERT = list(ARTEN) + ["mobil"] + sorted({alt.split("/")[0] for alt in WEITER} - set(ARTEN))
 
 e = html.escape
@@ -122,8 +136,14 @@ def kopf(titel, basis, body_klasse="", mit_skript=True):
     )
 
 
+def flaechenwahl():
+    optionen = "".join(f'<option value="{e(k)}">{e(t)}</option>' for t, k in FLAECHEN)
+    return f'  <label class="pt-leiste__flaeche">Fläche <select data-pt-flaeche>{optionen}</select></label>\n'
+
+
 def leiste(art, eintrag, basis):
     pfad = f"{art}/{eintrag['id']}/"
+    wahl = flaechenwahl() if eintrag.get("flaechen") else ""
     fb = feedback_url(art, eintrag)
     fb_link = f'  <a href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>\n' if fb else ""
     return (
@@ -133,6 +153,7 @@ def leiste(art, eintrag, basis):
         f"  {status_chip(eintrag['status'])}\n"
         f'  <a class="pt-nur-breit" href="{basis}mobil/#{pfad}">Mobil</a>\n'
         f"{fb_link}"
+        f"{wahl}"
         '  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>\n'
         '  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden">'
         '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" '
@@ -189,7 +210,9 @@ def blockseite(art, eintrag):
             if len(instanzen) > 1:
                 inhalt += f'<p class="pt-instanz">{e(x["seite"])}: {e(x["titel"])}</p>\n'
             inhalt += teil(f"bloecke/{eintrag['id']}/{x['id']}", basis)
-        rumpf = f"<main>\n{inhalt}</main>\n"
+        # Mit Flächenwahl: <main> ist die Bühne, die die Fläche trägt, unten mit Platz zum Weiterscrollen
+        buehne = ' class="pt-probe" data-pt-flaechen' if eintrag.get("flaechen") else ""
+        rumpf = f"<main{buehne}>\n{inhalt}</main>\n"
     klasse = "pt-buehne--dunkel" if eintrag.get("buehne") == "dunkel" else ""
     return kopf(seitentitel(art, eintrag), basis, klasse) + rumpf + leiste(art, eintrag, basis) + "</body>\n</html>\n"
 

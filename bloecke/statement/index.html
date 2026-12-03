@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Statement mit Zeilen-Scan · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=891ac061">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f796bf65">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/js/seite.js?v=39c40a42" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=5d44c512" defer></script>
+</head>
+<body>
+<main class="pt-probe" data-pt-flaechen>
+<!-- Statement: eine Aussage in großer Schrift, ohne Bild und ohne Button. Der ganze Text steht von Anfang an als schwaches
+     latentes Bild da; beim Scrollen belichtet der Scan der Headlines ihn Zeile für Zeile (js/seite.js teilt den Text in Zeilen).
+     Ohne Skript und bei „Bewegung reduzieren“ steht er gleich voll da. Die Fläche gibt der Abschnitt vor (z. B. tief tief--3),
+     die Schrift nimmt die Textfarbe der Fläche. Absätze nur als reiner Text, ohne Links oder Hervorhebung. -->
+<section class="statement" aria-labelledby="statement-fortschritt">
+  <div class="container">
+    <div class="statement__text" data-statement>
+      <h2 id="statement-fortschritt">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
+      <p>Wir entwickeln Software, die sich nahtlos in Ihre Systemlandschaft einfügt. Damit schützen Sie Ihre bisherigen Investitionen und sichern sich gleichzeitig die technologische Spitzenposition von morgen.</p>
+      <p>Für wirtschaftlich starke Praxen und Kliniken. Für Teams, die entlastet werden. Für Ihren wirtschaftlichen Vorsprung. Und für das, was am Ende wirklich zählt: das Wohl Ihrer Patientinnen und Patienten.</p>
+    </div>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Statement mit Zeilen-Scan</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/statement/">Mobil</a>
+  <label class="pt-leiste__flaeche">Fläche <select data-pt-flaeche><option value="">Weiß</option><option value="tief tief--1">Tief 1</option><option value="tief tief--2">Tief 2</option><option value="tief tief--3">Tief 3</option><option value="tief tief--4">Tief 4</option><option value="tief tief--5">Tief 5</option><option value="tief">Primär 1, Dunkel</option><option value="pt-probe--petrol">Sekundär 1, Petrol</option><option value="pt-probe--hellgruen">Sekundär 3, Hellgrün</option><option value="pt-probe--gruen">Primär 2, Grün</option></select></label>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>
