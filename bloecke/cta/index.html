@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=ac456968">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=a14112ed">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=b27291a2">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
@@ -22,16 +22,17 @@
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Block</p>
   <h1>Abschluss mit Demo-Anfrage</h1>
-  <p>Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken.</p>
+  <p>Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“. Variante Demo: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken. Variante Ansprechpartner: Portrait und Einladung einer Person aus dem Vertrieb, Button zum Demo-Termin und Telefonnummer.</p>
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd><code>medavis/cta</code></dd></div>
-    <div><dt>Aufbau</dt><dd>eigener Block: Ablauf, Vorauswahl als Formular, Weiterleitung zur Demo-Seite</dd></div>
-    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Erst Ihre Abläufe, dann die Demo</li></ul></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block: Ablauf, Vorauswahl als Formular, Weiterleitung zur Demo-Seite; zweite Variante mit Ansprechpartner aus dem Vertrieb</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Erst Ihre Abläufe, dann die Demo</li><li>Variante Ansprechpartner · Ihre Demo beginnt mit einem Gespräch</li></ul></dd></div>
     <div><dt>Bausteine</dt><dd><a href="../../elemente/button/">Button</a> · <a href="../../elemente/heading/">Überschrift</a></dd></div>
-    <div><dt>Stand</dt><dd>02.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+    <div><dt>Stand</dt><dd>03.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
   </dl>
 </div></header>
 <main>
+<p class="pt-instanz">Beispiel-Seitenaufbau 2: Erst Ihre Abläufe, dann die Demo</p>
 <!-- Abschluss der Seite und Ziel aller Links „Demo anfragen“ (#demo). Erster Schritt der Demo-Anfrage direkt auf der Seite:
      Einrichtung und Anlass als Auswahl, ohne Kontaktdaten. Im Theme schickt das Formular die Auswahl per GET an /demo/,
      dort ist die Fallabfrage vorbelegt und es fehlen nur noch Ausgangssystem und Kontaktdaten. Im Prototyp wird nichts gesendet. -->
@@ -97,6 +98,50 @@
       </div>
       <p class="demo__rueckmeldung" data-rueckmeldung role="status"></p>
     </form>
+  </div>
+</section>
+<p class="pt-instanz">Variante Ansprechpartner: Ihre Demo beginnt mit einem Gespräch</p>
+<!-- Abschluss mit Ansprechpartner (Block cta, Variante „Ansprechpartner“): Eine Person aus dem Vertrieb lädt zur Demo ein.
+     Aufbau nach der Skizze vom 03.12.: Portrait mit der hellblauen Form oben links, darüber rechts Überschrift und
+     Einleitung, unten rechts der Kasten in Primär 1 mit Sprechblase und Anführungszeichen; er überlappt das Portrait.
+     Im Kasten die Einladung in der Ich-Form, Name und Funktion, ein Button und der Weg per Telefon. Gedacht für Weiß.
+     Offen mit medavis: Wortlaut der Einladung mit Herrn Thron abstimmen, aktuelle Funktion, Telefonnummer; Ziel des
+     Buttons (Demo-Anfrage #demo wie im Prototyp oder direkt der Buchungskalender des Vertriebs).
+     Person, Funktion und Themen stehen als schema.org/Person im HTML (Microdata), sichtbar ist davon nur Name und Funktion. -->
+<section class="kontakt" aria-labelledby="ansprechpartner-titel">
+  <div class="container kontakt__raster" itemscope itemtype="https://schema.org/Person">
+    <meta itemprop="knowsAbout" content="Radiologie-Informationssystem (RIS)">
+    <meta itemprop="knowsAbout" content="Teleradiologie">
+    <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="medavis GmbH"></span>
+
+    <div class="kontakt__kopf">
+      <h2 class="h2" id="ansprechpartner-titel">Ihre Demo beginnt mit einem Gespräch</h2>
+      <p class="lead kontakt__lead">Roland Thron berät Radiologien seit 2007 zum medavis RIS und zur Teleradiologie. Mit ihm legen Sie vorab fest, welche Abläufe die Demo zeigt.</p>
+    </div>
+
+    <div class="kontakt__bild">
+      <span class="rahmenbild kontakt__foto"><img src="../../gemeinsam/assets/vertrieb-thron.jpg" alt="" width="896" height="1200" loading="lazy" itemprop="image"></span>
+    </div>
+
+    <div class="kontakt__kasten">
+      <span class="kontakt__marke" aria-hidden="true">“</span>
+      <figure class="kontakt__aussage">
+        <blockquote class="kontakt__zitat">
+          <p>Erzählen Sie mir, wie Ihre Radiologie heute arbeitet. In der Demo sehen Sie, was das medavis RIS davon übernimmt.</p>
+        </blockquote>
+        <figcaption class="kontakt__person">
+          <span class="kontakt__name" itemprop="name">Roland Thron</span>
+          <span class="kontakt__funktion" itemprop="jobTitle">Ihr Ansprechpartner im Vertrieb</span>
+        </figcaption>
+      </figure>
+      <div class="kontakt__handeln">
+        <a class="scan-knopf knopf knopf--gruen" href="#demo">
+          <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+          Demo-Termin vereinbaren
+        </a>
+        <p class="kontakt__telefon">Lieber gleich anrufen? <a href="#">[Telefonnummer]</a></p>
+      </div>
+    </div>
   </div>
 </section>
 </main>

@@ -2820,3 +2820,140 @@ span.laufband__begriff { background: var(--flaeche); }
   animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1);
 }
+
+/* ---------- Abschluss mit Ansprechpartner (bloecke/cta, Variante „Ansprechpartner“) ----------
+   Eine Person aus dem Vertrieb lädt zur Demo ein, nach der Skizze vom 03.12. Portrait mit der hellblauen Form
+   (kontakt-akzent.svg) oben links; rechts daneben Überschrift und Einleitung; darunter der Kasten in Primär 1 mit
+   Sprechblase (kontakt-form.svg), der das Portrait überlappt. Der Kasten wächst mit dem Text: Die Form liegt als
+   9-Slice hinter ihm und ragt mit der Blase nach links und oben über ihn hinaus. --s skaliert Blase und Ecken
+   (mobil 0,55, Desktop 0,85). Gedacht für Weiß. */
+.kontakt { padding: 48px 0 64px; }
+
+.kontakt__raster { display: flex; flex-direction: column; }
+
+.kontakt__lead { margin-top: 16px; }
+
+.kontakt__bild {
+  position: relative;
+  width: min(78%, 320px);
+  margin: 56px 0 0 32px;
+}
+
+.kontakt__foto { aspect-ratio: 4 / 5; }
+.kontakt__foto img { object-position: 50% 15%; }
+
+/* Form oben links, vor dem Portrait */
+.kontakt__bild::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: -44px;
+  z-index: 1;
+  width: 140px;
+  aspect-ratio: 295 / 217;
+  background: url("../assets/kontakt-akzent.svg") no-repeat 0 0 / 100% 100%;
+}
+
+.kontakt__kasten {
+  --s: 0.55;
+  position: relative;
+  isolation: isolate;
+  margin: -64px 0 0 24px;
+  padding: 24px 16px;
+  color: var(--brand-white);
+}
+
+.kontakt__kasten::before {
+  content: "";
+  position: absolute;
+  inset: calc(-194px * var(--s)) 0 0 calc(-64px * var(--s));
+  z-index: -1;
+  border-style: solid;
+  border-width: calc(242px * var(--s)) calc(24px * var(--s)) calc(24px * var(--s)) calc(240px * var(--s));
+  border-image: url("../assets/kontakt-form.svg") 242 24 24 240 fill;
+}
+
+/* Anführungszeichen mittig in der Blase (Mitte bei 33/-119 in Einheiten der Form) */
+.kontakt__marke {
+  position: absolute;
+  top: calc(-119px * var(--s));
+  left: calc(33px * var(--s));
+  translate: -50% -25%;
+  color: var(--brand-secondary-2);
+  font-weight: 600;
+  font-size: calc(150px * var(--s));
+  line-height: 1;
+}
+
+.kontakt__zitat {
+  font-weight: 500;
+  font-size: var(--type-zitat-size);
+  line-height: var(--type-zitat-lh);
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+.kontakt__person { margin-top: 16px; }
+.kontakt__name { display: block; font-weight: 500; }
+.kontakt__funktion { display: block; }
+
+.kontakt__handeln {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+.kontakt__telefon { color: var(--text-leise); }
+.kontakt__telefon a { color: var(--brand-white); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* schmale Telefone: Button rückt enger zusammen, damit „Demo-Termin vereinbaren“ in einer Zeile bleibt */
+@media (max-width: 374px) {
+  .kontakt__handeln .knopf { gap: 10px; padding-right: 14px; }
+}
+@media (max-width: 359px) {
+  .kontakt__kasten { --s: 0.45; margin-left: 16px; padding-inline: 12px; }
+  .kontakt__handeln .knopf { font-size: 14px; }
+}
+
+@media (min-width: 1280px) {
+  .kontakt { padding: 102px 0 120px; }
+
+  /* Spalten: Rand für die Form, Portrait, Rest. Der Kasten beginnt bei 63 % der Bildhöhe (Zeile 1 ist
+     mindestens so hoch) und ragt 54 px ins Portrait, so weit wie die Blase links über ihn hinaus. */
+  .kontakt__raster {
+    display: grid;
+    grid-template-columns: 64px 470px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .kontakt__bild {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: auto;
+    margin: 0;
+  }
+
+  .kontakt__foto { --rahmen: 10px; }
+  .kontakt__bild::before { top: -37px; left: -77px; width: 245px; }
+
+  /* rechts neben der Blase, über dem Kasten */
+  .kontakt__kopf {
+    grid-column: 3;
+    grid-row: 1;
+    min-height: 372px;
+    padding: 24px 0 48px 112px;
+  }
+
+  .kontakt__kasten {
+    --s: 0.85;
+    grid-column: 3;
+    grid-row: 2;
+    margin: 0 0 0 -54px;
+    padding: 48px;
+  }
+
+  .kontakt__handeln { margin-top: 32px; }
+}

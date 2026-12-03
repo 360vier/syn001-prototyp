@@ -219,12 +219,13 @@
       "id": "cta",
       "titel": "Abschluss mit Demo-Anfrage",
       "block": "medavis/cta",
-      "basis": "eigener Block: Ablauf, Vorauswahl als Formular, Weiterleitung zur Demo-Seite",
+      "basis": "eigener Block: Ablauf, Vorauswahl als Formular, Weiterleitung zur Demo-Seite; zweite Variante mit Ansprechpartner aus dem Vertrieb",
       "status": "entwurf",
-      "stand": "2026-12-02",
-      "beschreibung": "Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken.",
+      "stand": "2026-12-03",
+      "beschreibung": "Letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“. Variante Demo: drei Schritte, Auswahl von Einrichtung und Anlass, Button und ein Satz gegen Bedenken. Variante Ansprechpartner: Portrait und Einladung einer Person aus dem Vertrieb, Button zum Demo-Termin und Telefonnummer.",
       "instanzen": [
-        { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Beispiel-Seitenaufbau 2" }
+        { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Beispiel-Seitenaufbau 2" },
+        { "id": "ansprechpartner", "titel": "Ihre Demo beginnt mit einem Gespräch", "seite": "Variante Ansprechpartner" }
       ]
     },
     {

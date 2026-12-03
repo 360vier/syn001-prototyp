@@ -1,0 +1,43 @@
+<!-- Abschluss mit Ansprechpartner (Block cta, Variante „Ansprechpartner“): Eine Person aus dem Vertrieb lädt zur Demo ein.
+     Aufbau nach der Skizze vom 03.12.: Portrait mit der hellblauen Form oben links, darüber rechts Überschrift und
+     Einleitung, unten rechts der Kasten in Primär 1 mit Sprechblase und Anführungszeichen; er überlappt das Portrait.
+     Im Kasten die Einladung in der Ich-Form, Name und Funktion, ein Button und der Weg per Telefon. Gedacht für Weiß.
+     Offen mit medavis: Wortlaut der Einladung mit Herrn Thron abstimmen, aktuelle Funktion, Telefonnummer; Ziel des
+     Buttons (Demo-Anfrage #demo wie im Prototyp oder direkt der Buchungskalender des Vertriebs).
+     Person, Funktion und Themen stehen als schema.org/Person im HTML (Microdata), sichtbar ist davon nur Name und Funktion. -->
+<section class="kontakt" aria-labelledby="ansprechpartner-titel">
+  <div class="container kontakt__raster" itemscope itemtype="https://schema.org/Person">
+    <meta itemprop="knowsAbout" content="Radiologie-Informationssystem (RIS)">
+    <meta itemprop="knowsAbout" content="Teleradiologie">
+    <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="medavis GmbH"></span>
+
+    <div class="kontakt__kopf">
+      <h2 class="h2" id="ansprechpartner-titel">Ihre Demo beginnt mit einem Gespräch</h2>
+      <p class="lead kontakt__lead">Roland Thron berät Radiologien seit 2007 zum medavis RIS und zur Teleradiologie. Mit ihm legen Sie vorab fest, welche Abläufe die Demo zeigt.</p>
+    </div>
+
+    <div class="kontakt__bild">
+      <span class="rahmenbild kontakt__foto"><img src="{{assets}}vertrieb-thron.jpg" alt="" width="896" height="1200" loading="lazy" itemprop="image"></span>
+    </div>
+
+    <div class="kontakt__kasten">
+      <span class="kontakt__marke" aria-hidden="true">“</span>
+      <figure class="kontakt__aussage">
+        <blockquote class="kontakt__zitat">
+          <p>Erzählen Sie mir, wie Ihre Radiologie heute arbeitet. In der Demo sehen Sie, was das medavis RIS davon übernimmt.</p>
+        </blockquote>
+        <figcaption class="kontakt__person">
+          <span class="kontakt__name" itemprop="name">Roland Thron</span>
+          <span class="kontakt__funktion" itemprop="jobTitle">Ihr Ansprechpartner im Vertrieb</span>
+        </figcaption>
+      </figure>
+      <div class="kontakt__handeln">
+        <a class="scan-knopf knopf knopf--gruen" href="#demo">
+          <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+          Demo-Termin vereinbaren
+        </a>
+        <p class="kontakt__telefon">Lieber gleich anrufen? <a href="#">[Telefonnummer]</a></p>
+      </div>
+    </div>
+  </div>
+</section>

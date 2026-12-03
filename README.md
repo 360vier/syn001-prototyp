@@ -222,6 +222,15 @@ Die Abschnitte nach der Konzeptkarte der Startseite: Positionierung, Einstieg ü
 - **Footer:** Template-Teil `footer` mit `"ort": "unten"` in `inhalt.json`; `erzeugen.py` setzt solche Teile hinter `<main>`. Inhalt: Kurzbeschreibung mit Organization-Schema, Newsletter, Seitenübersicht nach Sitemap, Rechtliches, Länderwahl. Kein Hinweis für Patienten (abgestimmt am 02.12.). Im Farbfluss läuft der Seitengrund oben weich in den Footer.
 - **Formulare im Prototyp:** `data-prototyp` an einem Formular verhindert das Senden und zeigt den Hinweis aus dem Attribut im Element mit `data-rueckmeldung` (`prototyp.js`).
 
+### Abschluss mit Ansprechpartner
+
+`cta/ansprechpartner` ist die zweite Variante des Abschlusses, nach der Skizze vom 03.12.: Statt der Anfrage in zwei Schritten lädt eine Person aus dem Vertrieb zur Demo ein. Gedacht für Seiten, auf denen der persönliche Kontakt mehr zählt als die Vorauswahl, etwa Lösungs- oder Kampagnenseiten.
+
+- **Aufbau:** Links das Portrait im weißen Fotorahmen (`vertrieb-thron.jpg`, 896 × 1200 px), oben links davor die hellblaue Form (`kontakt-akzent.svg`). Rechts Überschrift und Einleitung, darunter ein Kasten in Primär 1 mit Sprechblase und Anführungszeichen, der ins Portrait ragt. Im Kasten stehen die Einladung in der Ich-Form, Name und Funktion, der Button „Demo-Termin vereinbaren“ und die Telefonnummer. Mobil steht alles untereinander, der Kasten überlappt das Portrait unten.
+- **Form des Kastens:** `kontakt-form.svg` liegt als 9-Slice (`border-image`) hinter dem Kasten. So wächst der Kasten mit dem Text, und Blase und Ecken behalten ihre Form. Die Blase ragt links und oben über den Kasten hinaus; `--s` skaliert sie (mobil 0,55, Desktop 0,85). Das Anführungszeichen sitzt in ihrer Mitte.
+- **Strukturierte Daten:** Die Person steht als schema.org-`Person` mit `jobTitle`, `worksFor` (medavis GmbH) und `knowsAbout` (RIS, Teleradiologie) im HTML.
+- **Fläche:** Weiß. Auf den tiefen Flächen verschwände der Kasten im Grund.
+
 ## Offen
 
 - Hero-Video und weiteres Stock-Material sind Vorschauen mit Wasserzeichen. Vor dem Livegang der echten Website lizenzieren und mit denselben Werten neu schneiden.
@@ -236,4 +245,5 @@ Die Abschnitte nach der Konzeptkarte der Startseite: Positionierung, Einstieg ü
 - Beispiel-Seitenaufbau 2, neue Abschnitte: Messe mit Datum und Stand, Webinar-Thema und -Datum, Stand zur ePA, die Checkliste zum Anfordern, Telefonnummer des Vertriebs, Rhythmus des Newsletters, angebundene KIS, Umfang der Datenübernahme, Betriebsmodelle und Schulung stehen als Platzhalter in eckigen Klammern. Die Kurztexte der sechs Lösungs-Kacheln sind Vorschläge aus der Sitemap, mit medavis abzustimmen.
 - Laufband: Auswahl der Begriffe aus der Modulübersicht von medavis, gekürzt auf die aussagekräftigen. Welche Begriffe ein Ziel bekommen und wohin sie führen, ist offen; die neun verlinkten zeigen vorerst auf `#`.
 - Globus: Namen, Orte und Arten der Referenzen stammen aus einer Recherche, die Referenzseiten von medavis ließen sich automatisch nicht abrufen. Vor dem Livegang mit den Referenzlisten von medavis abgleichen, englische Namen aus der Recherche (etwa „Radiological Centre North“) durch die deutschen ersetzen und den Firmensitz bestätigen.
+- Abschluss mit Ansprechpartner: Die Einladung in der Ich-Form ist ein Vorschlag und mit Herrn Thron abzustimmen, ebenso seine aktuelle Funktion und die Telefonnummer. Offen ist auch das Ziel des Buttons: die Demo-Anfrage wie im Prototyp oder direkt der Buchungskalender des Vertriebs.
 - Bildwelt nach dem Jour fixe vom 02.12.: Die Hero-Schleife enthält noch Einstellungen mit Stethoskop und mit Filmen am Leuchtkasten, das Platzhalterporträt der Kundenstimmen ebenfalls ein Stethoskop. Ersetzen, sobald der Bildfundus von medavis da ist.
