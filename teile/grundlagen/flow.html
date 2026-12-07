@@ -1,0 +1,70 @@
+<!-- Flow: die Bildwelt aus dem Styleguide von medavis (Flow 05 Horizont im Hero, Flow 07 Faltung im Statement) und was sie auf der Website kann.
+     Bewegt nur im Hero, sonst die Standbilder hero-hintergrund-ruhig.svg und statement-hintergrund-ruhig.svg.
+     Hilfsklassen in stil.css, Abschnitt Ruhiges Grunddesign: .mit-flow am Abschnitt, darin .flow-grund (mit Schleier, --klar ohne),
+     .flow-band zwischen zwei Bereichen, .flow-kante an Karten oder Kennzahlen. Die pt-Klassen hier sind nur für die Musterseite. -->
+<div class="pt-flaeche pt-flaeche--hell">
+  <div class="pt-breite">
+    <div class="pt-zeile">
+      <h2>Ausschnitte</h2>
+      <p>Der Styleguide erlaubt, den Flow zu spiegeln, zu drehen, zuzuschneiden und zu verzerren. Farbe, Helligkeit und Kontrast bleiben, wie sie sind. So entstehen aus zwei Grafiken viele Hintergründe, die trotzdem zusammengehören.</p>
+      <ul class="pt-flowreihe">
+        <li><figure><div class="mit-flow pt-flowbild"><div class="flow-grund flow-grund--klar"><img src="{{assets}}hero-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div><figcaption>Flow 05 Horizont, wie im Hero<code>hero-hintergrund-ruhig.svg</code></figcaption></figure></li>
+        <li><figure><div class="mit-flow pt-flowbild"><div class="flow-grund flow-grund--klar flow-grund--gedreht"><img src="{{assets}}hero-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div><figcaption>Gedreht, wie im Abschluss<code>.flow-grund--gedreht</code></figcaption></figure></li>
+        <li><figure><div class="mit-flow pt-flowbild"><div class="flow-grund flow-grund--klar flow-grund--gespiegelt"><img src="{{assets}}hero-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div><figcaption>Gespiegelt<code>.flow-grund--gespiegelt</code></figcaption></figure></li>
+        <li><figure><div class="mit-flow pt-flowbild"><div class="flow-grund flow-grund--klar"><img src="{{assets}}statement-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div></div><figcaption>Flow 07 Faltung, wie im Statement<code>statement-hintergrund-ruhig.svg</code></figcaption></figure></li>
+      </ul>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Hintergrund einer Fläche</h2>
+      <p>Auf einer dunklen Fläche liegt der Flow hinter dem ganzen Abschnitt. Ein Schleier in der Farbe der Fläche hält den Bereich mit dem Text ruhig, auf dem Desktop links, mobil oben. So bleibt die Schrift lesbar, und der Flow zeigt sich daneben.</p>
+      <div class="mit-flow tief tief--4 pt-flowprobe">
+        <div class="flow-grund flow-grund--gedreht" aria-hidden="true"><img src="{{assets}}hero-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <h3>Überschrift auf dem Flow</h3>
+        <p>Text steht immer auf dem dunklen Bereich, nie auf den hellen Bahnen.</p>
+      </div>
+      <p><a class="pt-knopf" href="../../seiten/seitenaufbau-3/#demo">Abschluss im Seitenaufbau 3 ansehen</a> <a class="pt-knopf" href="../../seiten/seitenaufbau-3/#statement-fortschritt">Statement ansehen</a></p>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Hinter einem Screenshot</h2>
+      <p>Steht ein Screenshot auf dem Flow, bekommt er wie im Styleguide einen weißen Rahmen. Auf Weiß steht er ohne Rahmen. Im Hero von Seitenaufbau 3 siehst du das mit dem nachgebauten Startbildschirm von RIS, später mit echten Screenshots von medavis.</p>
+      <div class="mit-flow tief tief--4 pt-flowprobe pt-flowprobe--bild">
+        <div class="flow-grund flow-grund--klar flow-grund--gespiegelt" aria-hidden="true"><img src="{{assets}}hero-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <div class="rahmenbild pt-schirmplatz"><p>Screenshot aus RIS oder PACS</p></div>
+      </div>
+      <p><a class="pt-knopf" href="../../seiten/seitenaufbau-3/">Hero mit Produktansicht ansehen</a></p>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Band zwischen zwei Bereichen</h2>
+      <p>Ein flacher Ausschnitt trennt zwei Bereiche, etwa einen hellen Abschnitt vom Footer. Im Seitenaufbau 3 haben wir das Band nicht gesetzt, damit der Flow nicht zu oft vorkommt. Es ist eine Möglichkeit für Seiten ohne Flow im Hero.</p>
+      <div class="pt-bandprobe">
+        <div class="pt-bandprobe__teil">Heller Abschnitt</div>
+        <div class="flow-band" aria-hidden="true"><img src="{{assets}}hero-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+        <div class="pt-bandprobe__teil tief tief--4">Dunkler Bereich, etwa der Footer</div>
+      </div>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Kante an kleinen Elementen</h2>
+      <p>Als schmale Kante oben an einer Karte oder Kennzahl bringt der Flow Farbe in einen Abschnitt, ohne eine ganze Fläche zu füllen. Gedacht für einzelne Elemente, die herausstechen sollen, nicht für jede Karte einer Reihe.</p>
+      <div class="pt-kanten">
+        <div class="pt-kantenkarte flow-kante"><strong>Kennzahl</strong><p>Auf Weiß mit feiner Linie</p></div>
+        <div class="pt-kantenkarte pt-kantenkarte--hell flow-kante"><strong>Karte</strong><p>Auf hellem Grau</p></div>
+        <div class="pt-kantenkarte tief tief--4 flow-kante"><strong>Hinweis</strong><p>Auf der dunklen Fläche</p></div>
+      </div>
+    </div>
+
+    <div class="pt-zeile">
+      <h2>Regeln</h2>
+      <ul class="pt-regeln">
+        <li>Bewegt nur im Hero, immer mit Taste zum Anhalten. Wer am Gerät „Bewegung reduzieren“ eingestellt hat, sieht das Standbild.</li>
+        <li>Text nur auf dem dunklen Bereich des Flows, bei Bedarf mit Schleier in der Farbe der Fläche.</li>
+        <li>Spiegeln, drehen, zuschneiden und verzerren ja, Farbe, Helligkeit und Kontrast ändern nein.</li>
+        <li>Screenshots auf dem Flow mit weißem Rahmen, auf Weiß ohne.</li>
+        <li>Wenige Stellen je Seite: Im Seitenaufbau 3 sind es Hero, Statement und Abschluss.</li>
+      </ul>
+    </div>
+  </div>
+</div>

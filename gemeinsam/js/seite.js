@@ -3,13 +3,28 @@
 
 const desktop = window.matchMedia("(min-width: 1280px)");
 const bewegung = document.documentElement.classList.contains("bewegung");
+// Ruhiges Design von Beispiel-Seitenaufbau 3 (<html class="ruhig">, nur Einträge mit "ruhig": true, erzeugen.py): Es bewegen sich nur der Flow im Hero, der Aufbau des
+// RIS-Startbildschirms, der Globus und der Scan der Überschriften. Alles, was nur mit „effekte“ läuft, steht dann still:
+// Scan der Knöpfe, Parallax, Statement, Zahlen, Prozess, Laufband, Wechsel und Automatik der Kundenstimmen.
+const ruhig = document.documentElement.classList.contains("ruhig");
+const effekte = bewegung && !ruhig;
 let parallaxAnstossen = () => {};
+
+// ---------- Kopf: feste Fläche beim Scrollen (nur im ruhigen Grunddesign) ----------
+// Oben liegt der Kopf auf dem Hero; sobald gescrollt wird, bekommt er eine dunkle Fläche, damit Logo und
+// Navigation auch vor hellen Abschnitten lesbar bleiben.
+const seitenkopf = document.querySelector(".kopf");
+if (seitenkopf && ruhig) {
+  const kopfSetzen = () => seitenkopf.classList.toggle("kopf--fest", window.scrollY > 24);
+  window.addEventListener("scroll", kopfSetzen, { passive: true });
+  kopfSetzen();
+}
 
 // ---------- Knöpfe: Negativ für den Scan ----------
 // Jeder .scan-knopf bekommt eine deckungsgleiche Kopie seines Inhalts. CSS färbt sie als
 // Negativ und gibt sie mit dem Strahl frei (--belichtung 0 → 1). Für Screenreader verborgen,
 // der Name kommt weiter vom Original.
-for (const knopf of document.querySelectorAll(".scan-knopf")) {
+for (const knopf of ruhig ? [] : document.querySelectorAll(".scan-knopf")) {
   const negativ = document.createElement("span");
   negativ.className = "negativ";
   negativ.setAttribute("aria-hidden", "true");
@@ -111,7 +126,7 @@ for (const slider of document.querySelectorAll(".stimmen__slider")) {
   folien.forEach((f, i) => f.setAttribute("aria-label", `${i + 1} von ${folien.length}`));
   if (folien.length < 2 || !steuerung) continue;
 
-  let angehalten = !bewegung;
+  let angehalten = !effekte;
   let zeiger = false;
   let fokus = false;
   let sichtbar = false;
@@ -153,7 +168,7 @@ for (const slider of document.querySelectorAll(".stimmen__slider")) {
     aktuelleFolie = ziel;
     markiere();
     parallaxAnstossen();
-    if (!bewegung) return;
+    if (!effekte) return;
 
     // Die alte Stimme bleibt für die Dauer des Wechsels sichtbar, für Screenreader aber schon weg
     slider.dataset.wechsel = richtung < 0 ? "zurueck" : "vor";
@@ -201,7 +216,7 @@ for (const slider of document.querySelectorAll(".stimmen__slider")) {
     if (e.animationName === "stimme-lesen" && !angehalten) zeige(aktuelleFolie + 1, 1);
   });
 
-  if (haltKnopf && bewegung) {
+  if (haltKnopf && effekte) {
     haltKnopf.hidden = false;
     haltKnopf.addEventListener("click", () => setzeAngehalten(!angehalten));
   }
@@ -238,9 +253,10 @@ for (const slider of document.querySelectorAll(".stimmen__slider")) {
 // Hintergrund die ruhende Fassung, das erste Bild seiner Schleife; danach läuft er von dort weiter.
 for (const hero of document.querySelectorAll(".hero")) {
   const heroVideos = [...hero.querySelectorAll(".hero__video")];
-  const videoKnopf = hero.querySelector(".hero__bild .video-knopf");
+  // Hero ohne Video (etwa mit Produktansicht): die Taste .hero__halt hält nur den Hintergrund an
+  const videoKnopf = hero.querySelector(".hero__bild .video-knopf, .hero__halt");
   const heroHintergrund = hero.querySelector(".hero__hintergrund");
-  if (!videoKnopf || !heroHintergrund || !heroVideos.length) continue;
+  if (!videoKnopf || !heroHintergrund || (!heroVideos.length && !hero.querySelector(".hero__halt"))) continue;
 
   const hintergrundBewegt = heroHintergrund.getAttribute("src");
   const hintergrundRuhig = hintergrundBewegt.replace("hero-hintergrund.svg", "hero-hintergrund-ruhig.svg");
@@ -282,7 +298,7 @@ for (const hero of document.querySelectorAll(".hero")) {
 // Der Knopf hält beide Zeilen an (WCAG 2.2.2). Ohne Bewegung bleibt das Band stehen und bricht um (nur CSS).
 const laufband = document.querySelector(".laufband");
 
-if (laufband && bewegung) {
+if (laufband && effekte) {
   const TEMPO = 24; // Pixel pro Sekunde
   const haltKnopf = laufband.querySelector(".laufband__halt");
   const raster = laufband.querySelector(".laufband__steuerung");
@@ -504,6 +520,10 @@ if (bewegung) {
   // Für Komponentenseiten: Scan auf Knopfdruck erneut abspielen
   window.scanWiederholen = () => scanZiele.forEach(([el]) => scanStarten(el));
 
+}
+
+// Parallax nur mit allen Effekten (nicht im ruhigen Grunddesign)
+if (effekte) {
   // Parallax. Faktor k: positiv = langsamer als der Scroll (weiter hinten), negativ = schneller (weiter vorn).
   // "seite": Versatz = Scrollweg × k (Hero, damit die Komposition oben unverändert steht).
   // "mitte": Versatz = Abstand zur Viewportmitte × k (null, wenn das Element mittig steht).
@@ -576,7 +596,7 @@ if (bewegung) {
 // und läuft darin weich an und aus; der Fortschritt zieht gedämpft nach wie beim Parallax.
 // Gibt es keine Strecke (kurze Seite, Text schon oben), belichtet er einmal Zeile für Zeile im Takt.
 // Screenreader lesen den Text am Stück (.unsichtbar), die Zeilen sind für sie verborgen.
-if (bewegung) {
+if (effekte) {
   const schriftDa = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
   const weich = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
   const span = (klasse, text) => {
@@ -698,15 +718,18 @@ if (bewegung) {
 for (const flow of document.querySelectorAll(".statement--flow")) {
   const bild = flow.querySelector(".statement__hintergrund img");
   const knopf = flow.querySelector(".statement__halt");
-  if (!bewegung || !bild || !knopf) continue;
+  if (!bild || !knopf) continue;
   const bewegt = bild.getAttribute("src");
-  const ruhig = bewegt.replace("statement-hintergrund.svg", "statement-hintergrund-ruhig.svg");
+  const standbild = bewegt.replace("statement-hintergrund.svg", "statement-hintergrund-ruhig.svg");
+  // Im ruhigen Grunddesign bewegt sich der Flow nur im Hero: hier immer das Standbild, ohne Taste
+  if (ruhig) { if (bewegt !== standbild) bild.src = standbild; continue; }
+  if (!bewegung) continue;
   knopf.hidden = false;
   knopf.addEventListener("click", () => {
     const angehalten = !knopf.hasAttribute("data-angehalten");
     knopf.toggleAttribute("data-angehalten", angehalten);
     knopf.setAttribute("aria-label", angehalten ? "Hintergrund abspielen" : "Hintergrund anhalten");
-    bild.src = angehalten ? ruhig : bewegt;
+    bild.src = angehalten ? standbild : bewegt;
   });
 }
 
@@ -721,7 +744,7 @@ for (const kopf of document.querySelectorAll(".fragen__kopf")) {
 // Wie der Scan der Headlines: läuft bei jedem Eintritt in den sichtbaren Bereich und setzt sich
 // zurück, sobald die Reihe den Bildschirm ganz verlassen hat. Der Endwert steht im Markup; ohne
 // Script und bei „Bewegung reduzieren“ bleibt er einfach stehen. Screenreader lesen .unsichtbar.
-if (bewegung) {
+if (effekte) {
   // cubic-bezier(0.55, 0.05, 0.3, 1) wie beim Scan der H2, als Funktion von t (0…1)
   const kurve = (x1, y1, x2, y2) => {
     const b = (t, a, c) => 3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3;
@@ -828,7 +851,7 @@ for (const kopf of document.querySelectorAll(".prozess__kopf")) {
 // ins Bild (beim Laden, nach einem Sprung), folgen sie im Abstand von 90 ms. Erst wenn eine Zeile unten ganz aus
 // dem Bild ist, ist sie wieder bereit; nach oben weggescrollte Zeilen bleiben stehen.
 // Die Lage wird in jedem Bild neu gemessen, damit nachladende Bilder darüber nichts verschieben.
-if (bewegung) {
+if (effekte) {
   const LUECKE = 8; // Abstand der Linie zu den Marken, wie --linie-luecke in stil.css
 
   for (const liste of document.querySelectorAll(".prozess__schritte")) {

@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Ruhiges Design für Beispiel-Seitenaufbau 3 (Feedback vom 07.12.)
+   Nur auf Seiten mit "ruhig": true in inhalt.json: erzeugen.py setzt dort <html class="ruhig"> und lädt diese Datei
+   nach stil.css. Alle anderen Seiten, Blöcke und Bausteine laden sie nicht und bleiben, wie sie sind.
+   Weniger verspielt, weniger bunt, technischer; Vorbild ist die Farbwelt des Globus und der Aufbau des
+   RIS-Startbildschirms.
+   - Formen aus dem Logo (Reiter, Silhouetten, Versätze als 9-Slice) entfallen. Karten, Kästen und Rahmen sind
+     Rechtecke mit runden Ecken (--radius-karte), Bilder mit --radius-image (Styleguide: 20 px bei 800 px Breite).
+   - Flächen: Weiß, Hellgrau (.hellgrau) und ein dunkler Ton (Tief 4). Hellblau (Sekundär 2) und Grün (Primär 2)
+     nur als Akzent: Hauptknopf, Marken, Zahlen.
+   - Linien und Akzente kommen aus der Fläche (--linie, --akzent, --text-leise), damit jeder Block auf Weiß wie auf
+     Dunkel steht; helle und dunkle Knöpfe tauschen je nach Fläche.
+   - Knöpfe ohne Scan, mit schlichtem Zustandswechsel. Der Kopf liegt fest oben und bekommt beim Scrollen eine
+     dunkle Fläche (js/seite.js, .kopf--fest). Was sich noch bewegt, steuert js/seite.js („effekte“).
+   ========================================================================== */
+
+/* ---------- Tokens: größerer Fließtext, Radien, Flächen ---------- */
+.ruhig {
+  --type-body-l-size: 18px; --type-body-l-lh: 28px;
+  --type-body-size: 17px; --type-body-lh: 26px;
+  --type-small-size: 14px; --type-small-lh: 22px;
+  --radius-image: 12px;
+  --radius-karte: 12px; /* Karten, Kästen, Rahmen: Rechtecke mit runden Ecken statt Formen aus dem Logo */
+  --surface-hell: #f2f5f6; /* Hellgrau für ruhige Wechsel zwischen Weiß und Dunkel (Styleguide: Weiß oder Hellgrau) */
+  --surface-dunkel: var(--surface-tief-4); /* dunkle Abschnitte im Ton des Globus */
+}
+
+@media (min-width: 1280px) {
+  .ruhig {
+    --type-body-l-size: 22px; --type-body-l-lh: 34px;
+    --type-body-size: 18px; --type-body-lh: 28px;
+    --type-small-size: 15px; --type-small-lh: 24px;
+    --radius-image: 20px; /* Styleguide: Bilder 16:9 bei 800 px mit 20 px Eckradius */
+  }
+}
+
+/* ---------- Bewegung: Effekte aus stil.css, die an .bewegung hängen, stehen hier still ---------- */
+.ruhig .knopf:hover .chip .icon,
+.ruhig .knopf:focus-visible .chip .icon { animation: none; }
+.ruhig .scan-knopf:active { transform: none; }
+/* Das Statement steht gleich voll da (kein Zeilen-Scan, js/seite.js) */
+.ruhig .statement__text:not(.statement--zeilen) { color: inherit; }
+
+.hellgrau { background-color: var(--surface-hell); }
+
+.ruhig {
+  --linie: rgb(4 68 84 / 0.16);
+  --akzent: var(--brand-secondary-1);
+  --text-leise: color-mix(in srgb, var(--brand-primary-1) 80%, var(--brand-white)); /* 6:1 auf Weiß */
+}
+
+.ruhig :is(.tief, .hero, .fuss, .statement--flow) {
+  --linie: rgb(255 255 255 / 0.18);
+  --akzent: var(--brand-secondary-2);
+}
+
+@media (min-width: 1280px) {
+  .ruhig { --radius-karte: 16px; }
+}
+
+/* ---------- Kopf: fest oben, dunkle Fläche beim Scrollen ---------- */
+.ruhig .kopf { position: fixed; transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+.ruhig .kopf__innen { align-items: center; padding-block: 16px; transition: padding 0.3s ease; }
+
+.ruhig .kopf--fest {
+  background: color-mix(in srgb, var(--surface-tief-4) 94%, transparent);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Auf dem Hero: oben eine Fläche in Primär 1, die nach unten in Transparenz übergeht, damit Logo und Navigation
+   auch vor den hellen Stellen des Flows lesbar sind (Styleguide: Informationen im hellen Bereich des Flows hinterlegen) */
+.ruhig .hero__hintergrund { z-index: -2; }
+
+.ruhig .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 260px;
+  background: linear-gradient(to bottom, rgb(2 49 60 / 0.82), rgb(2 49 60 / 0));
+  pointer-events: none;
+}
+
+/* Text nur auf dem dunklen Bereich des Flows (Styleguide): links ein Schleier in Primär 1, rechts zeigt sich der Flow.
+   Mobil steht der Text über die ganze Breite, dort dunkelt der Schleier nach unten ab. */
+.ruhig .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(2 49 60 / 0.35), rgb(2 49 60 / 0.78) 55%, rgb(2 49 60 / 0.6));
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .ruhig .hero::after { background: linear-gradient(100deg, rgb(2 49 60 / 0.84) 0, rgb(2 49 60 / 0.66) 42%, rgb(2 49 60 / 0) 70%); }
+}
+
+.ruhig .menue-knopf {
+  --flaeche: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  color: var(--brand-white);
+}
+
+.ruhig .menue-knopf .chip { background: var(--brand-white); color: var(--brand-primary-1); }
+
+@media (min-width: 1280px) {
+  .ruhig .kopf__innen { padding-block: 36px; }
+  .ruhig .kopf--fest .kopf__innen { padding-block: 16px; }
+  .ruhig .kopf__logo { margin-top: 0; }
+  .ruhig .kopf__logo img { transition: width 0.3s ease; }
+  .ruhig .kopf--fest .kopf__logo img { width: 180px; } /* Styleguide: digital nicht unter 180 px */
+  .ruhig .kopf__demo { --flaeche: var(--brand-white); color: var(--brand-primary-1); }
+}
+
+/* ---------- Knöpfe: ohne Scan, schlichter Zustandswechsel ---------- */
+.ruhig .scan-knopf {
+  background: var(--flaeche, transparent);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ruhig .scan-knopf::after { content: none; }
+
+@media (hover: hover) {
+  .ruhig .scan-knopf:hover { background: color-mix(in srgb, var(--flaeche, transparent) 84%, var(--hover-mix, var(--brand-white))); }
+}
+
+.ruhig .scan-knopf:active,
+.ruhig .scan-knopf[aria-expanded="true"] { background: color-mix(in srgb, var(--flaeche, transparent) 76%, var(--hover-mix, var(--brand-white))); }
+
+.ruhig :is(.knopf--hell, .kopf__demo) { --hover-mix: var(--brand-secondary-2); }
+.ruhig .menue-knopf { --hover-mix: var(--brand-white); }
+.ruhig .menue-knopf:hover { background: rgb(255 255 255 / 0.12); }
+
+/* Helle und dunkle Knöpfe folgen der Fläche: auf Weiß und Hellgrau dunkel, auf tiefen Flächen hell */
+.ruhig section:not(.tief, .hero, .statement--flow) .knopf--hell { --flaeche: var(--brand-primary-1); --hover-mix: var(--brand-white); color: var(--brand-white); }
+.ruhig section:not(.tief, .hero, .statement--flow) .knopf--hell .chip--dunkel { background: var(--brand-white); color: var(--brand-primary-1); }
+.ruhig .tief .knopf--dunkel { --flaeche: var(--brand-white); --hover-mix: var(--brand-secondary-2); color: var(--brand-primary-1); }
+
+/* ---------- Hero: Titel ohne Silhouette und Pillen; Desktop Text links, Bild rechts ---------- */
+.ruhig .hero__titel { background: none; }
+.ruhig .hero__titel .hero__zeile { display: block; padding-left: 0; }
+.ruhig .hero__pille { padding: 0; border-radius: 0; background: none; white-space: normal; }
+.ruhig .hero__text { margin-top: 32px; }
+.ruhig .hero__lead { max-width: 34em; margin: 20px 0 0; }
+.ruhig .hero__text .knopf { margin: 28px 0 0; }
+
+@media (min-width: 1280px) {
+  .ruhig .hero { padding: 168px 0 104px; }
+
+  .ruhig .hero__buehne {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: center;
+  }
+
+  .ruhig .hero__bild { position: relative; grid-area: 1 / 9 / 2 / -1; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .ruhig .hero__text { grid-area: 1 / 1 / 2 / 9; margin: 0; padding: 0 var(--grid-gutter) 0 0; }
+  .ruhig .hero__titel { width: auto; height: auto; padding: 0; font-size: 60px; line-height: 68px; letter-spacing: 0; }
+  .ruhig .hero__titel .hero__zeile + .hero__zeile { margin-top: 0; }
+  .ruhig .hero__lead { max-width: 600px; margin: 28px 0 0; }
+  .ruhig .hero__text .knopf { margin: 36px 0 0; }
+}
+
+/* Hero mit Produktansicht statt Video (Beispiel-Seitenaufbau 3): der nachgebaute Startbildschirm des RIS,
+   ruhig und eben, im weißen Rahmen wie Screenshots auf Farbflächen im Styleguide */
+.hero__produkt {
+  --ton-a: var(--brand-secondary-2);
+  --ton-b: color-mix(in srgb, var(--brand-secondary-2) 50%, var(--brand-secondary-1));
+  --ton-c: var(--brand-secondary-1);
+  --ton-d: var(--brand-primary-2);
+  --ton-e: color-mix(in srgb, var(--brand-primary-2) 72%, var(--brand-primary-1));
+  --ton-f: var(--brand-secondary-3);
+  --rahmen: 6px;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  background: var(--brand-white);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+}
+
+.hero__produkt svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.hero__produkt .schirm { border-radius: max(0px, calc(var(--radius-image) - var(--rahmen))); box-shadow: none; transform: none; }
+
+@media (min-width: 1280px) {
+  .ruhig .hero--produkt .hero__text { grid-area: 1 / 1 / 2 / 7; }
+  .ruhig .hero--produkt .hero__titel { font-size: 56px; line-height: 64px; }
+  .hero__produkt { grid-area: 1 / 7 / 2 / -1; width: calc(100% + var(--grid-gutter)); }
+}
+
+/* ---------- Karten: Rechteck statt Reiterform ---------- */
+.ruhig .karte {
+  --karte-grund: var(--brand-primary-1);
+  gap: 8px;
+  min-height: 0;
+  padding: 24px;
+  border-radius: var(--radius-karte);
+  background: var(--karte-grund);
+  transition: background-color 0.2s ease;
+}
+
+.ruhig .karte::before { content: none; }
+.ruhig .karte__titel { padding-right: 44px; font-size: var(--type-h4-size); line-height: var(--type-h4-lh); }
+.ruhig .karte__text { font-size: var(--type-body-size); line-height: var(--type-body-lh); }
+
+.ruhig .karte__chip {
+  top: 22px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.ruhig .karte__chip img { width: 16px; height: 16px; }
+.ruhig a.karte:hover { --karte-grund: var(--brand-secondary-1); }
+
+.ruhig .tief .karte { --karte-grund: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+.ruhig .tief a.karte:hover { --karte-grund: rgb(255 255 255 / 0.12); }
+
+/* Kartenraster mit Bild: Karten unter dem Bild statt darüber, Bild im Raster */
+.ruhig .umfeld__bild { width: 100%; border-radius: var(--radius-image); }
+.ruhig .umfeld__karten { margin-top: 24px; }
+
+@media (min-width: 1280px) {
+  .ruhig .karte { padding: 28px; }
+  .ruhig .umfeld__raster { align-items: center; }
+  .ruhig .umfeld__text { padding-top: 0; }
+  .ruhig .umfeld__bild { height: 400px; }
+  .ruhig .umfeld__karten { margin-top: 48px; }
+}
+
+/* ---------- Medien und Text: Bild ohne Form dahinter ---------- */
+.ruhig .ris__form { display: none; }
+.ruhig .ris__bild { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.ruhig section:not(.tief) .ris__bild { --rahmen: 0px; } /* Styleguide: Bilder auf Weiß ohne Rahmen */
+.ruhig .tief .ris__bild { --rahmen: 6px; }
+
+@media (min-width: 1280px) {
+  .ruhig .ris__raster { align-items: center; }
+  .ruhig .ris__medien { margin-left: 0; }
+  .ruhig .ris__text { padding-top: 0; padding-left: var(--grid-gutter); }
+}
+
+.ruhig .portfolio { border-top-color: var(--linie); }
+.ruhig .portfolio li { border-bottom-color: var(--linie); }
+.ruhig :is(.portfolio__name, .portfolio__pfeil) { color: var(--akzent); }
+
+/* ---------- Feature-Liste: Raster mit Linien statt Silhouette ---------- */
+.ruhig .gruende__unten::before { content: none; }
+.ruhig .gruende__liste { padding: 0; border-radius: 0; background: none; color: inherit; }
+.ruhig .gruende__liste .grund { padding: 24px 0; border-top: 1px solid var(--linie); }
+.ruhig .gruende__liste .grund + .grund { margin-top: 0; }
+.ruhig .gruende__liste .grund + .grund::before { content: none; }
+.ruhig .grund__text { color: var(--text-leise); font-size: var(--type-body-size); line-height: var(--type-body-lh); }
+.ruhig .gruende__hinweis { color: var(--text-leise); }
+.ruhig section:not(.tief) .gruende__liste .ikon { --ikon-farbe: url(#ikon-verlauf) var(--brand-primary-1); }
+
+/* Nummer als ruhige Marke: Kontur statt grüner Fläche */
+.ruhig :is(.grund__nr, .demo__nr) { background: none; box-shadow: inset 0 0 0 1.5px var(--akzent); color: inherit; font-weight: 500; }
+
+@media (min-width: 1280px) {
+  .ruhig .gruende__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; column-gap: var(--grid-gutter); }
+  .ruhig .gruende__liste::before { content: none; }
+  .ruhig .gruende__liste .grund { grid-area: auto; padding: 28px 0 36px; }
+  .ruhig .gruende__cta { margin-top: 40px; padding-left: 0; }
+}
+
+/* ---------- Tabs: ohne Form, ohne große Zahl, Einleitung unter der Überschrift, Textlink statt Knopf ---------- */
+.ruhig .schritt {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  margin-top: 32px;
+  padding: 20px;
+  border-radius: var(--radius-karte);
+  box-shadow: inset 0 0 0 1px var(--linie, rgb(255 255 255 / 0.18));
+}
+
+.ruhig .schritt[hidden] { display: none; }
+.ruhig .schritt::before,
+.ruhig .schritt__zahl { display: none; }
+.ruhig .schritt__bild { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 12px; --rahmen: 0px; }
+.ruhig .schritt__text { color: var(--text-leise); }
+
+.ruhig .schritt .knopf {
+  justify-self: start;
+  height: auto;
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.ruhig .schritt .knopf:hover { text-decoration-thickness: 2px; }
+.ruhig .schritt .knopf .chip { display: none; }
+
+@media (min-width: 1280px) {
+  .ruhig .datensatz__raster { grid-template-columns: 301px 48px minmax(0, 1fr); }
+  .ruhig .datensatz__titel { grid-area: 1 / 1 / 2 / -1; max-width: 760px; }
+  .ruhig .datensatz__lead { grid-area: 2 / 1 / 3 / -1; max-width: 760px; margin-top: 16px; }
+  .ruhig .schritte { grid-area: 3 / 1 / 4 / 2; margin-top: 56px; }
+
+  .ruhig .schritt {
+    grid-area: 3 / 3 / 4 / 4;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+    width: auto;
+    height: auto;
+    margin-top: 56px;
+    padding: 24px;
+    background: none;
+  }
+
+  .ruhig .schritt__bild { grid-area: 1 / 1 / 4 / 2; top: auto; left: auto; height: auto; margin: 0; }
+  .ruhig :is(.schritt__titel, .schritt__text) { position: static; width: auto; }
+  .ruhig .schritt__titel { grid-column: 2; align-self: end; margin-top: 8px; }
+  .ruhig .schritt__text { grid-column: 2; }
+  .ruhig .schritt .knopf { position: static; grid-column: 2; align-self: start; margin-top: 16px; }
+}
+
+/* ---------- Kundenstimmen: Rahmen als Rechteck, Hervorhebung als Farbe statt Textmarker ---------- */
+.ruhig .stimmen__slider { --stimmen-grund: var(--brand-primary-1); }
+.ruhig .tief .stimmen__slider { --stimmen-grund: rgb(255 255 255 / 0.06); }
+
+.ruhig .stimmen__slider::before {
+  border: 0;
+  border-image: none;
+  border-radius: var(--radius-karte);
+  background: var(--stimmen-grund);
+}
+
+.ruhig .tief .stimmen__slider::before { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+
+.ruhig .zitat__pille {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--brand-secondary-2);
+  white-space: normal;
+}
+
+@media (min-width: 1280px) {
+  .ruhig .stimmen__slider { --form-oben: 0px; }
+  .ruhig .stimmen__slider::before { transform: none; }
+  .ruhig .zitat__foto { top: 48px; }
+  .ruhig .zitat__marke { top: calc(var(--zitat-rand) - 30px); }
+}
+
+/* ---------- Abschluss mit Demo-Anfrage: Auswahl im Rechteck ---------- */
+.ruhig .demo__wahl { padding: 24px 20px; }
+
+.ruhig .demo__wahl::before {
+  border: 0;
+  border-image: none;
+  border-radius: var(--radius-karte);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px var(--linie);
+}
+
+.ruhig .demo__stufe { position: static; width: auto; height: auto; margin-bottom: 16px; padding: 0; background: none; color: var(--akzent); justify-content: start; }
+
+@media (min-width: 1280px) {
+  .ruhig .demo__wahl { padding: 40px; }
+}
+
+/* ---------- Abschluss mit Ansprechpartner: Kasten als Rechteck, ohne Sprechblase und Akzentform ----------
+   Die 9-Slice-Form (kontakt-form*.svg) und die hellblaue Form am Portrait (kontakt-akzent.svg) entfallen.
+   Portrait und Kasten stehen nebeneinander im Raster statt überlappt, das Anführungszeichen steht im Kasten über
+   dem Zitat. Auf Weiß Primär 1, auf den tiefen Flächen durchscheinend mit feiner Kontur wie die Kundenstimmen. */
+.ruhig .kontakt__bild { margin: 40px 0 0; }
+
+.ruhig .kontakt__bild::before,
+.ruhig .kontakt__kasten::before { content: none; }
+
+.ruhig .kontakt__kasten {
+  --linie: rgb(255 255 255 / 0.18);
+  --akzent: var(--brand-secondary-2);
+  --text-leise: color-mix(in srgb, var(--brand-white) 84%, var(--brand-primary-1));
+  margin: 24px 0 0;
+  padding: 28px 24px;
+  border-radius: var(--radius-karte);
+  background: var(--brand-primary-1);
+}
+
+.ruhig .tief .kontakt__kasten { background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+
+.ruhig .kontakt__marke {
+  position: static;
+  display: block;
+  height: 36px;
+  translate: none;
+  color: var(--akzent);
+  font-size: 72px;
+  line-height: 0.9;
+}
+
+.ruhig .kontakt__telefon { color: var(--text-leise); }
+
+/* schmale Telefone: weniger Innenabstand, damit „Demo-Termin vereinbaren“ in einer Zeile bleibt */
+@media (max-width: 359px) {
+  .ruhig .kontakt__kasten { padding-inline: 16px; }
+}
+
+/* Desktop: Portrait links bündig mit dem Raster, rechts oben Überschrift und Einleitung, unten der Kasten,
+   bündig mit der Unterkante des Portraits */
+@media (min-width: 1280px) {
+  .ruhig .kontakt__raster { grid-template-columns: 0 470px minmax(0, 1fr); }
+  .ruhig .kontakt__kopf { min-height: 0; padding: 0 0 40px 64px; }
+  .ruhig .kontakt__kasten { align-self: end; margin: 0 0 0 64px; padding: 48px; }
+}
+
+/* ---------- Linien und Akzente aus der Fläche ---------- */
+.ruhig :is(.fragen__liste, .zahlen__reihe, .aufbau__stationen) { border-top-color: var(--linie); }
+.ruhig :is(.frage, .aufbau__station) { border-bottom-color: var(--linie); }
+.ruhig .frage__rolle { color: var(--akzent); }
+.ruhig .frage__antwort { color: var(--text-leise); }
+.ruhig section:not(.tief) .frage__zeichen { background: var(--brand-primary-1); }
+.ruhig :is(.fuss__titel, .fuss__newsletter-titel) { color: var(--brand-white); }
+
+@media (min-width: 1280px) {
+  .ruhig .zahl + .zahl { border-left-color: var(--linie); }
+}
+
+/* ---------- Flow als Hintergrund, Band und Akzent ----------
+   Musterseite „Flow“ (Grundlagen). Der Flow ist eine Grafik aus dem Styleguide: darf gespiegelt, gedreht,
+   verzerrt und als Ausschnitt genutzt werden, Farben, Helligkeit und Kontrast bleiben. Bewegt nur im Hero;
+   überall sonst das Standbild. Text steht nur auf dem dunklen Bereich (Styleguide, Website). */
+.mit-flow { position: relative; isolation: isolate; overflow: clip; }
+
+.flow-grund {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flow-grund img { width: 100%; max-width: none; height: 100%; object-fit: cover; }
+.flow-grund--gedreht img { transform: rotate(180deg); }
+.flow-grund--gespiegelt img { transform: scaleX(-1); }
+/* Ohne Schleier: wenn kein Text auf dem Flow steht, etwa hinter einem Screenshot */
+.flow-grund--klar::after { content: none; }
+
+/* Schleier: Der Abschnitt bleibt links dunkel, wo der Text steht; rechts zeigt sich der Flow */
+.flow-grund::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--grund, var(--surface-tief-4)) 0, color-mix(in srgb, var(--grund, var(--surface-tief-4)) 88%, transparent) 38%, transparent 78%);
+}
+
+/* Mobil liegt der Text über die ganze Breite, darum dort ein Schleier von oben */
+@media (max-width: 1279.98px) {
+  .flow-grund::after {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--grund, var(--surface-tief-4)) 92%, transparent) 55%, color-mix(in srgb, var(--grund, var(--surface-tief-4)) 55%, transparent));
+  }
+}
+
+/* Band: ein flacher Ausschnitt als Kante zwischen zwei Bereichen, etwa über dem Footer */
+.flow-band { display: block; height: 72px; overflow: hidden; }
+.flow-band img { width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 62%; }
+
+@media (min-width: 1280px) {
+  .flow-band { height: 120px; }
+}
+
+/* Akzent: der Flow als schmale Kante an einem Element (Karte, Kennzahl) */
+.flow-kante { position: relative; overflow: hidden; }
+.flow-kante::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  /* Ein Streifen quer durch das ganze Bild, so wechselt die Kante von Grün über Hellblau nach Petrol */
+  background: url("../assets/hero-hintergrund-ruhig.svg") 50% 56% / 100% auto;
+}
+
+/* ---------- Abstände im ruhigen Seitenablauf (body.takt) ----------
+   Gleicher Takt für alle Abschnitte mit harter Kante zwischen Weiß, Hellgrau und Dunkel: oben und unten
+   --abschnitt (mobil 64 px, Desktop 120 px). Zahlen und Globus gehören zusammen und rücken enger. */
+.takt { --abschnitt: 64px; }
+
+.takt main > section:not(.hero, .statement--flow, .aufbau--an) { padding-block: var(--abschnitt); }
+.takt main > .zahlen { padding-bottom: calc(var(--abschnitt) / 2); }
+.takt main > .globus { padding-top: calc(var(--abschnitt) / 2); }
+
+@media (min-width: 1280px) {
+  .takt { --abschnitt: 120px; }
+  .takt main > .aufbau.aufbau--an { padding-block: 0; }
+}
+
+/* Taste für den Flow im Hero ohne Video: unten rechts wie beim Statement */
+.hero__halt { position: absolute; right: var(--bleed); bottom: 24px; z-index: 1; }
+
+@media (min-width: 1280px) {
+  .hero__halt { bottom: 40px; }
+}

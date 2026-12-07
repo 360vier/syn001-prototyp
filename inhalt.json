@@ -9,6 +9,43 @@
   },
   "seiten": [
     {
+      "id": "seitenaufbau-3",
+      "titel": "Beispiel-Seitenaufbau 3",
+      "status": "abstimmung",
+      "stand": "2026-12-07",
+      "ruhig": true,
+      "beschreibung": "Die ruhigere Richtung nach eurem Feedback vom 07.12., nur auf dieser Seite: Weiß, Hellgrau und Dunkel im Wechsel, Farbe nur als Akzent, größere Schrift, keine Formen aus dem Logo, deutlich weniger Bewegung. Der Flow steht im Hero, im Statement und im Abschluss. Statt Stockvideo zeigt der Hero den Startbildschirm des RIS.",
+      "klasse": "takt",
+      "template-teile": ["header", "footer"],
+      "bloecke": [
+        "hero/produktansicht",
+        "card-grid/einrichtungen",
+        "media-text/portfolio",
+        "statement/fortschritt",
+        "feature-list/wechselanlaesse",
+        "process-steps/umstieg",
+        "stats/referenzen",
+        "globe/referenzen",
+        "testimonial-carousel/betrieb",
+        "assemble/ris-start",
+        "faq/wechsel",
+        "cta/demo-flow"
+      ],
+      "flaechen": {
+        "card-grid/einrichtungen": "",
+        "media-text/portfolio": "hellgrau",
+        "statement/fortschritt": "tief tief--4",
+        "feature-list/wechselanlaesse": "",
+        "process-steps/umstieg": "hellgrau",
+        "stats/referenzen": "tief tief--4",
+        "globe/referenzen": "tief tief--4",
+        "testimonial-carousel/betrieb": "",
+        "assemble/ris-start": "tief tief--4",
+        "faq/wechsel": "",
+        "cta/demo-flow": "tief tief--4"
+      }
+    },
+    {
       "id": "startseite",
       "titel": "Beispiel-Seitenaufbau 1",
       "status": "abstimmung",
@@ -73,7 +110,8 @@
       "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
       "instanzen": [
         { "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "komplettanbieter", "titel": "RIS, PACS und Teleradiologie vom selben Hersteller", "seite": "Beispiel-Seitenaufbau 2" }
+        { "id": "komplettanbieter", "titel": "RIS, PACS und Teleradiologie vom selben Hersteller", "seite": "Beispiel-Seitenaufbau 2" },
+        { "id": "produktansicht", "titel": "Mit Produktansicht statt Video", "seite": "Beispiel-Seitenaufbau 3", "nur-auf-seite": "seitenaufbau-3" }
       ]
     },
     {
@@ -235,7 +273,8 @@
       "beschreibung": "Der Weg zur Demo. Variante Demo: letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“, mit drei Schritten, Auswahl von Einrichtung und Anlass, Button und einem Satz gegen Bedenken. Variante Ansprechpartner: Portrait und Einladung einer Person aus dem Vertrieb, Button zum Demo-Termin und Telefonnummer; im Beispiel-Seitenaufbau 2 direkt nach dem Ablauf des Wechsels.",
       "instanzen": [
         { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Beispiel-Seitenaufbau 2" },
-        { "id": "ansprechpartner", "titel": "Ihre Demo beginnt mit einem Gespräch", "seite": "Beispiel-Seitenaufbau 2", "flaeche": "tief tief--1" }
+        { "id": "ansprechpartner", "titel": "Ihre Demo beginnt mit einem Gespräch", "seite": "Beispiel-Seitenaufbau 2", "flaeche": "tief tief--1" },
+        { "id": "demo-flow", "titel": "Erst Ihre Abläufe, dann die Demo, mit Flow", "seite": "Beispiel-Seitenaufbau 3", "nur-auf-seite": "seitenaufbau-3" }
       ]
     },
     {
@@ -354,6 +393,18 @@
       "beschreibung": "Die Icons von medavis in einer Höhe, mit der Farbe je Fläche. Acht aus dem Bestand, vier neu in derselben Konstruktion gezeichnet. Kommen sie ins Bild, bauen sie sich so auf, wie sie konstruiert sind.",
       "einleitung": "Alle Icons auf dieser Seite sind dieselben Dateien wie in den Blöcken. Sie stehen in einer gemeinsamen Höhe und bekommen ihre Farbe von der Fläche, auf der sie stehen.",
       "merkmale": [".ikon"]
+    },
+    {
+      "id": "flow",
+      "titel": "Flow",
+      "block": "Bilder im Theme",
+      "basis": "Bildwelt Flow aus dem Styleguide von medavis, als Hintergrund, Band oder Akzent",
+      "status": "entwurf",
+      "stand": "2026-12-07",
+      "ruhig": true,
+      "beschreibung": "Nur für Beispiel-Seitenaufbau 3: der Flow aus dem Styleguide und was er auf der Website kann. Bewegt im Hero, als ruhiger Hintergrund hinter Statement und Abschluss, als Band zwischen zwei Bereichen, hinter einem Screenshot und als schmale Kante an kleinen Elementen.",
+      "einleitung": "Ihr habt euch den Flow prominenter gewünscht, nicht nur oben im Header. Hier siehst du, was er im ruhigen Design von Beispiel-Seitenaufbau 3 kann. Bewegt ist er nur im Hero, überall sonst steht er als Standbild. Text steht immer auf seinem dunklen Bereich.",
+      "merkmale": [".flow-grund", ".flow-band", ".flow-kante"]
     }
   ],
   "weiterleitungen": {

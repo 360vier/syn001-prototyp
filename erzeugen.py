@@ -137,14 +137,19 @@ def fassung(pfad):
     return f"{pfad}?v={hashlib.sha256((WURZEL / pfad).read_bytes()).hexdigest()[:8]}"
 
 
-def kopf(titel, basis, body_klasse="", mit_skript=True):
+def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False):
+    """ruhig: ruhiges Design von Beispiel-Seitenaufbau 3 (Feedback vom 07.12.), nur für Einträge mit "ruhig": true.
+    Setzt <html class="ruhig"> und lädt ruhig.css nach stil.css; alle anderen Seiten bleiben unberührt.
+    js/seite.js bewegt dort nur noch Flow im Hero, Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften."""
     skripte = (
         f'  <script src="{basis}{fassung("gemeinsam/js/seite.js")}" defer></script>\n'
         f'  <script src="{basis}{fassung("gemeinsam/js/prototyp.js")}" defer></script>\n'
     ) if mit_skript else ""
     klasse = f' class="{body_klasse}"' if body_klasse else ""
+    html_klasse = ' class="ruhig"' if ruhig else ""
+    ruhig_css = f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/ruhig.css")}">\n' if ruhig else ""
     return (
-        "<!doctype html>\n<html lang=\"de\">\n<head>\n"
+        f"<!doctype html>\n<html lang=\"de\"{html_klasse}>\n<head>\n"
         '  <meta charset="utf-8">\n'
         '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '  <meta name="robots" content="noindex, nofollow">\n'
@@ -154,6 +159,7 @@ def kopf(titel, basis, body_klasse="", mit_skript=True):
         '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">\n'
         f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/stil.css")}">\n'
+        f"{ruhig_css}"
         f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/prototyp.css")}">\n'
         "  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->\n"
         '  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung");'
@@ -307,6 +313,9 @@ def seite(eintrag):
         else:
             vorne += stueck
     haupt = ""
+    for ref in eintrag.get("flaechen", {}):
+        if ref not in eintrag["bloecke"]:
+            raise SystemExit(f"Seite „{eintrag['id']}“: Fläche für „{ref}“, der Block steht nicht auf der Seite")
     for ref in eintrag["bloecke"]:
         bid, _, iid = ref.partition("/")
         block = eintrag_von("bloecke", bid)
@@ -318,12 +327,21 @@ def seite(eintrag):
         flaeche = next(x for x in block["instanzen"] if x["id"] == iid).get("flaeche")
         if flaeche:
             stueck = re.sub(r'(<section class="[^"]*)"', lambda m: f'{m.group(1)} {flaeche}"', stueck, count=1)
-        haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
+        # flaechen an der Seite: dieselbe Instanz auf einer anderen Fläche, ohne sie zu kopieren (so setzt
+        # Beispiel-Seitenaufbau 3 die Abschnitte von Version 2 in den Wechsel aus Weiß, Hellgrau und Dunkel).
+        # Ersetzt die Flächenklassen (tief, tief--N, hellgrau) am ersten <section>; "" heißt Weiß.
+        ueber = eintrag.get("flaechen", {}).get(ref)
+        if ueber is not None:
+            def umfaerben(m, ueber=ueber):
+                klassen = [k for k in m.group(2).split() if not re.fullmatch(r"tief(--\d)?|hellgrau", k)]
+                return f'{m.group(1)}{" ".join(klassen + ueber.split())}"'
+            stueck = re.sub(r'(<section class=")([^"]*)"', umfaerben, stueck, count=1)
+        haupt +=f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
     rumpf = vorne + f"<main>{haupt}</main>\n" + hinten
     if eintrag.get("blindtext"):
         rumpf = blindtext(rumpf)
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
-    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", "")) + rumpf
+    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", ""), ruhig=eintrag.get("ruhig", False)) + rumpf
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
@@ -342,6 +360,13 @@ def blockseite(art, eintrag):
             raise SystemExit(f"Block „{eintrag['id']}“ hat keine Instanz")
         inhalt = ""
         for x in instanzen:
+            # nur-auf-seite: Instanz im ruhigen Design einer bestimmten Seite (ruhig.css). Die Blockseite lädt das
+            # nicht, darum steht dort nur ein Verweis auf die Seite.
+            if x.get("nur-auf-seite"):
+                ziel = eintrag_von("seiten", x["nur-auf-seite"])
+                inhalt += (f'<p class="pt-instanz">{e(x["seite"])}: {e(x["titel"])} · '
+                           f'<a href="{basis}seiten/{ziel["id"]}/">nur im {e(ziel["titel"])} zu sehen</a></p>\n')
+                continue
             if len(instanzen) > 1:
                 inhalt += f'<p class="pt-instanz">{e(x["seite"])}: {e(x["titel"])}</p>\n'
             inhalt += teil(f"bloecke/{eintrag['id']}/{x['id']}", basis)
@@ -451,7 +476,7 @@ def muster(art, eintrag):
     if "<!-- tokens -->" in inhalt:
         inhalt = inhalt.replace("<!-- tokens -->", tokens_html())
     return (
-        kopf(seitentitel(art, eintrag), basis)
+        kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False))
         + '<main class="pt-muster">\n'
         + detailkopf(art, eintrag)
         + inhalt

@@ -30,8 +30,10 @@ Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen la
 | `teile/komponenten/*.html`, `teile/elemente/*.html` | Musterseiten mit den Varianten und Zuständen | ja |
 | `teile/grundlagen/tokens.html` | Rahmen der Token-Seite; die Tabellen erzeugt `erzeugen.py` aus `stil.css` | selten |
 | `teile/grundlagen/icons.html` | Musterseite der Icons: Satz, Farbe je Fläche, Größen | bei neuem Icon |
+| `teile/grundlagen/flow.html` | Musterseite des Flows im ruhigen Design von Beispiel-Seitenaufbau 3 | bei neuer Verwendung |
 | `teile/ikonen/*.svg` | die Icons von medavis, in Bausteinen mit `{{ikon:name}}` eingesetzt; **erzeugt** von `werkzeuge/ikonen.py` | nicht von Hand |
 | `gemeinsam/css/stil.css`, `gemeinsam/js/seite.js` | Design und Verhalten der Website | ja |
+| `gemeinsam/css/ruhig.css` | ruhiges Design, nur auf Einträgen mit `"ruhig": true` (Beispiel-Seitenaufbau 3, Flow) | ja |
 | `gemeinsam/css/prototyp.css`, `gemeinsam/js/prototyp.js` | Übersicht, Prototyp-Leiste, Mobilansicht (nicht Teil des Designs, Klassen mit `pt-`) | ja |
 | `gemeinsam/assets/` | Bilder, Formen, Videos | ja |
 | `erzeugen.py` | baut alles zusammen, mit Schutzprüfung | selten |
@@ -60,7 +62,7 @@ Die Übersicht ist so geordnet wie das spätere Theme. Jede Ebene ist ein Ordner
 
 - **Block:** Instanz `teile/bloecke/<block>/<instanz>.html` anlegen und in `inhalt.json` unter `bloecke` eintragen, mit `instanzen` (`id`, `titel`, `seite`). Die Blockseite zeigt alle Instanzen untereinander, ab zwei mit Beschriftung.
 - **Weitere Instanz** eines vorhandenen Blocks: Datei daneben legen und unter `instanzen` ergänzen.
-- **Flächenwahl:** `"flaechen": true` an einem Block setzt in die Leiste der Blockseite eine Auswahl, auf welcher Fläche der Block steht (Weiß, Tief 1 bis 5, Primär 1, Sekundär 1, Sekundär 3, Primär 2; Liste `FLAECHEN` in `erzeugen.py`). Für Blöcke, deren Farben aus der Fläche kommen, etwa das Statement. Im Seitenablauf trägt die Instanz ihre Fläche selbst: `"flaeche": "tief tief--3"` an der Instanz, `erzeugen.py` hängt die Klassen dort an die `<section>`; die Blockseite bleibt davon frei.
+- **Flächenwahl:** `"flaechen": true` an einem Block setzt in die Leiste der Blockseite eine Auswahl, auf welcher Fläche der Block steht (Weiß, Tief 1 bis 5, Primär 1, Sekundär 1, Sekundär 3, Primär 2; Liste `FLAECHEN` in `erzeugen.py`). Für Blöcke, deren Farben aus der Fläche kommen, etwa das Statement. Im Seitenablauf trägt die Instanz ihre Fläche selbst: `"flaeche": "tief tief--3"` an der Instanz, `erzeugen.py` hängt die Klassen dort an die `<section>`; die Blockseite bleibt davon frei. Soll eine Instanz auf einer Seite anders liegen, setzt `"flaechen": {"<block>/<instanz>": "klassen"}` am Seiteneintrag ihre Flächenklassen (`tief`, `tief--n`, `hellgrau`) nur dort neu; `""` heißt Weiß. `erzeugen.py` bricht ab, wenn ein Schlüssel nicht unter den Blöcken der Seite steht.
 - **Seite:** unter `seiten` eintragen. `template-teile` stehen vor `<main>`, `bloecke` legt als `<block>/<instanz>` die Reihenfolge fest. `erzeugen.py` bricht ab, wenn eine Instanz fehlt.
 - **Fassung einer Seite:** `"vorlage": "<seiten-id>"` übernimmt Template-Teile, Blöcke und Klasse einer anderen Seite; eigene Angaben gehen vor. Mit `"blindtext": true` ersetzt `erzeugen.py` jedes Wort der Seite durch ein Wort aus Lorem ipsum ähnlicher Länge: im Text, in Alternativtexten, Beschriftungen (`aria-label`, `title`, `placeholder`) und strukturierten Daten (`meta content`). Zahlen, Satzzeichen, Großschreibung von Abkürzungen und Zeilenfall bleiben, Skripte, JSON, `data-`-Attribute und Kommentare ebenso. So zeigt `seitenaufbau-2-blindtext` Beispiel-Seitenaufbau 2 ohne Inhalt und zieht bei jeder Änderung mit. Texte, die ein Skript aus Daten setzt (Karten des Globus, Beschriftungen der Steuerung), bleiben echt.
 - **Template-Teil, Komponente, Element:** `teile/<ebene>/<id>.html` anlegen und unter der Ebene eintragen. Beim Template-Teil sagt `verwendung`, wo es vorkommt. Zwischen `<!-- zustaende -->` und `<!-- /zustaende -->` setzt `erzeugen.py` aus einem Button drei Fassungen nebeneinander: Ruhe (bedienbar), Zeiger und gedrückt, Tastaturfokus.
@@ -232,6 +234,32 @@ Die Abschnitte nach der Konzeptkarte der Startseite: Positionierung, Einstieg ü
 - **Strukturierte Daten:** Die Person steht als schema.org-`Person` mit `jobTitle`, `worksFor` (medavis GmbH) und `knowsAbout` (RIS, Teleradiologie) im HTML.
 - **Fläche:** Weiß oder tief. Auf den tiefen Flächen steht der Kasten in Sekundär 1 (`kontakt-form-tief.svg`, wie `ris-form-tief.svg`), in Primär 1 verschwände er dort im Grund. Im Beispiel-Seitenaufbau 2 steht der Block auf Tief 1 direkt nach dem Ablauf des Wechsels: Erst zeigt der Ablauf, wie der Wechsel läuft, dann bietet eine Person das Gespräch dazu an.
 
+### Beispiel-Seitenaufbau 3: ruhiges Design
+
+Antwort auf das Feedback vom 07.12.: weniger verspielt und bunt, ruhiger und technischer, der Eindruck eines etablierten Marktführers. Dazu größerer Fließtext, Logo und Navigation auf hellen Stellen lesbar, keine organischen Formen, weniger Bewegung, der Flow sichtbarer. **Das gilt nur für Beispiel-Seitenaufbau 3** (`seitenaufbau-3`) und die Musterseite Flow. Beispiel-Seitenaufbau 1 und 2, alle Blöcke, Komponenten, Elemente und Tokens bleiben, wie sie sind.
+
+- **Schalter je Eintrag:** `"ruhig": true` an einer Seite oder Musterseite in `inhalt.json`. `erzeugen.py` setzt dann `<html class="ruhig">` und lädt `gemeinsam/css/ruhig.css` nach `stil.css`. Alle Regeln des ruhigen Designs stehen in `ruhig.css`, `stil.css` ist dafür nicht geändert. `seite.js` fragt die Klasse ab (`ruhig`, `effekte`); ohne sie läuft alles wie bisher.
+- **Eigene Instanzen:** Fassung 3 nutzt die Instanzen von Fassung 2 und legt sie mit `flaechen` auf andere Flächen. Wo sie inhaltlich abweicht, bekommt sie eine eigene Instanz mit `"nur-auf-seite": "seitenaufbau-3"`: `hero/produktansicht` und `cta/demo-flow`. Die Blockseite zeigt solche Instanzen nicht (sie lädt `ruhig.css` nicht), sondern nur einen Verweis auf die Seite. Weitere Justierungen an Texten oder Markup von Fassung 3 ebenso als eigene Instanz anlegen, damit Fassung 2 unverändert bleibt.
+- **Reihenfolge:** Hero mit Produktansicht · Einrichtungen · Portfolio · Statement · Wechselanlässe · Ablauf des Wechsels · Zahlen · Globus · Kundenstimmen · RIS-Startbildschirm · Häufige Fragen · Demo-Abschluss mit Flow · Footer. Gegenüber Fassung 2 fehlen Laufband, Lösungs-Kacheln, Ansprechpartner, „Ein Vorgang“ und Aktuelles.
+- **Flächen:** Weiß, helles Grau (`hellgrau`, `--surface-hell`) und Tief 4 wechseln mit harter Kante wie in Fassung 1, ohne Farbfluss. Dunkel liegen Statement, Zahlen mit Globus, RIS-Startbildschirm und Abschluss. Linien und Akzente kommen aus der Fläche (`--linie`, `--akzent`, `--text-leise`): auf Weiß und Grau Primär 1 mit feinen Linien und Sekundär 1 als Akzent, auf dunklem Grund weiße Linien und Sekundär 2. Grün bleibt der Hauptaktion vorbehalten.
+- **Abstände:** `"klasse": "takt"` gibt jedem Abschnitt oben und unten `--abschnitt` (mobil 64, Desktop 120 px); Zahlen und Globus rücken zusammen.
+- **Schrift:** Fließtext mobil 17/26 px (Lead 18/28), Desktop 18/28 px (Lead 22/34), Kleintext 14/22 bzw. 15/24, als Tokens unter `.ruhig` in `ruhig.css`. Überschriften bleiben in gemischter Schreibung; die Versalien des Styleguides für H1 und H2 sind bewusst nicht übernommen (Entscheidung vom 07.12.).
+- **Formen:** Rechtecke mit runden Ecken statt Reiter, Versatz und Silhouetten: Karten `--radius-karte` (mobil 12, Desktop 16 px), Bilder `--radius-image` (mobil 12, Desktop 20 px wie im Styleguide). H1 ohne Hinterlegung, Nummern als Kontur. Auch der Abschluss mit Ansprechpartner hat in `ruhig.css` schon eine Fassung ohne Sprechblase und Akzentform, falls er auf die Seite kommt.
+- **Kopf:** fest oben. Auf dem Hero liegt ein Verlauf aus Primär 1 dahinter, beim Scrollen bekommt der Kopf eine dunkle Fläche mit Unschärfe (`kopf--fest`, `seite.js`); das Logo wird auf Desktop von 225 auf 180 px kleiner, die Mindestgröße digital laut Styleguide.
+- **Hero mit Produktansicht:** `hero/produktansicht` zeigt statt des Stock-Videos den nachgebauten Startbildschirm des RIS (aus `assemble/ris-start`, IDs mit `hero-ris-`) im weißen Rahmen, wie der Styleguide es für Bilder auf dem Flow vorsieht. Er skaliert über Container-Einheiten. Text steht auf dem dunklen Teil des Flows: Ein Schleier in Primär 1 liegt auf Desktop links hinter dem Text, mobil von oben. Die Taste unten rechts (`hero__halt`) hält den Flow an.
+- **Buttons:** ohne Scan, beim Zeiger mischt sich die Fläche leicht um. Auf hellen Abschnitten wird `knopf--hell` dunkel, auf dunklen `knopf--dunkel` hell.
+- **Ruhigere Blöcke:** Kundenstimmen im Rechteck, Wechselanlässe im Raster mit Linien, die Auswahl im Demo-Abschluss als Rechteck. Für die Reiter („Ein Vorgang“) liegt in `ruhig.css` eine ruhige Fassung bereit (Liste mit Linien, Feld mit feiner Kontur, Textlink), sie stehen aber nicht auf der Seite.
+- **Bewegung:** Es bewegen sich nur der Flow im Hero, der Aufbau des RIS-Startbildschirms, der Globus, der Scan der Headlines und der Aufbau der Icons. Aus sind Scan auf Buttons, Hochzählen der Zahlen, Zeilen-Scan im Statement, Strahl im Prozess, Parallax und Autoplay der Kundenstimmen. Der Flow hinter dem Statement steht als Standbild.
+
+### Flow
+
+Musterseite `grundlagen/flow` (`teile/grundlagen/flow.html`, `"ruhig": true`), Hilfsklassen in `ruhig.css`:
+
+- `mit-flow` am Abschnitt, darin `flow-grund` mit dem Standbild. Ein Schleier in der Farbe der Fläche (`--grund`) hält auf Desktop links, mobil oben den Bereich für Text ruhig. `flow-grund--gedreht` und `--gespiegelt` geben andere Ausschnitte, `--klar` lässt den Schleier weg, etwa hinter einem Screenshot.
+- `flow-band`: flacher Ausschnitt zwischen zwei Bereichen, 72 px hoch, Desktop 120 px.
+- `flow-kante`: 6 px hohe Kante oben an einer Karte oder Kennzahl, ein Streifen quer durch das ganze Bild.
+- Regeln aus dem Styleguide: spiegeln, drehen, zuschneiden und verzerren ja, Farbe, Helligkeit und Kontrast nicht ändern. Text nur auf dem dunklen Bereich, Bilder auf dem Flow mit weißem Rahmen. Bewegt nur im Hero.
+
 ## Offen
 
 - Hero-Video und weiteres Stock-Material sind Vorschauen mit Wasserzeichen. Vor dem Livegang der echten Website lizenzieren und mit denselben Werten neu schneiden.
@@ -248,3 +276,8 @@ Die Abschnitte nach der Konzeptkarte der Startseite: Positionierung, Einstieg ü
 - Globus: Namen, Orte und Arten der Referenzen stammen aus einer Recherche, die Referenzseiten von medavis ließen sich automatisch nicht abrufen. Vor dem Livegang mit den Referenzlisten von medavis abgleichen, englische Namen aus der Recherche (etwa „Radiological Centre North“) durch die deutschen ersetzen und den Firmensitz bestätigen.
 - Abschluss mit Ansprechpartner: Die Einladung in der Ich-Form ist ein Vorschlag und mit Herrn Thron abzustimmen, ebenso seine aktuelle Funktion und die Telefonnummer. Offen ist auch das Ziel des Buttons: die Demo-Anfrage wie im Prototyp oder direkt der Buchungskalender des Vertriebs.
 - Bildwelt nach dem Jour fixe vom 02.12.: Die Hero-Schleife enthält noch Einstellungen mit Stethoskop und mit Filmen am Leuchtkasten, das Platzhalterporträt der Kundenstimmen ebenfalls ein Stethoskop. Ersetzen, sobald der Bildfundus von medavis da ist.
+- Beispiel-Seitenaufbau 3: Echte Screenshots von medavis fehlen. Der Startbildschirm im Hero ist nachgebaut; mit Screenshots aus RIS, PACS und Portal lassen sich Hero und Produktansichten ersetzen.
+- Stock-Videos nur, wenn eigene Screenshots hineinpassen. Möglichkeiten zur Abstimmung: Produktansicht im weißen Rahmen neben oder über der Szene statt im Monitor; Bildschirm im Video ersetzen (Tracking) nur bei ruhiger Kamera; KI-Video mit einem Screenshot als Startbild.
+- Moodboard vor dem Treffen der Geschäftsführung im Dezember: offen, ob es vorab geschickt wird.
+- Icons bauen sich in Fassung 3 weiter auf; offen, ob das unter „weniger Bewegung“ bleibt.
+- Detailfeedback zum 07.12. folgt gesondert, Umsetzung nur in Fassung 3.
