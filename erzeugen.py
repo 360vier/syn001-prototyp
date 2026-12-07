@@ -375,7 +375,8 @@ def blockseite(art, eintrag):
         buehne = f' class="{klassen.strip()}"' if klassen else ""
         buehne += " data-pt-flaechen" if eintrag.get("flaechen") else ""
         rumpf = f"<main{buehne}>\n{inhalt}</main>\n"
-    return (kopf(seitentitel(art, eintrag), basis) + detailkopf(art, eintrag) + rumpf
+    # "ruhig": true an einem Template-Teil (header-3, footer-3): Die Detailseite lädt ruhig.css wie Seitenaufbau 3
+    return (kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False)) + detailkopf(art, eintrag) + rumpf
             + leiste(art, eintrag, basis) + "</body>\n</html>\n")
 
 

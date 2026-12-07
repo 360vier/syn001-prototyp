@@ -14,9 +14,9 @@
       "status": "abstimmung",
       "stand": "2026-12-07",
       "ruhig": true,
-      "beschreibung": "Die ruhigere Richtung nach eurem Feedback vom 07.12., nur auf dieser Seite: Weiß, Hellgrau und Dunkel im Wechsel, Farbe nur als Akzent, größere Schrift, keine Formen aus dem Logo, deutlich weniger Bewegung. Der Flow steht im Hero, im Statement und im Abschluss. Statt Stockvideo zeigt der Hero den Startbildschirm des RIS.",
+      "beschreibung": "Die ruhigere Richtung nach eurem Feedback vom 07.12., nur auf dieser Seite: Weiß, Hellgrau und Dunkel im Wechsel, Farbe nur als Akzent, größere Schrift, keine Formen aus dem Logo, deutlich weniger Bewegung. Der Flow steht im Hero, im Statement und im Abschluss. Statt Stockvideo zeigt der Hero den Startbildschirm des RIS. Header und Footer zeigen die Navigation, für die ihr euch am 02.12. entschieden habt (Variante A aus der Sitemap).",
       "klasse": "takt",
-      "template-teile": ["header", "footer"],
+      "template-teile": ["header-3", "footer-3"],
       "bloecke": [
         "hero/produktansicht",
         "card-grid/einrichtungen",
@@ -305,6 +305,30 @@
     }
   ],
   "template-teile": [
+    {
+      "id": "header-3",
+      "titel": "Header mit Navigation aus der Sitemap",
+      "block": "Template-Teil header",
+      "basis": "Navigation Variante A aus der Sitemap: Utility Bar, Hauptnavigation mit Untermenüs, Suche und Demo-Button",
+      "status": "abstimmung",
+      "stand": "2026-12-07",
+      "ruhig": true,
+      "beschreibung": "Nur für Beispiel-Seitenaufbau 3: die Navigation, für die ihr euch in der Worksession am 02.12. entschieden habt (Variante A). Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter Ihre Einrichtung, Lösungen, Customer Stories, Aktuelles und Wissen, rechts Suche und Demo-Button. Unter Lösungen stehen links die Hauptprodukte, rechts die weiteren Lösungen, jede mit Funktion und Produktname. Beim Herunterscrollen blendet sich die Utility Bar aus, beim Hochscrollen wieder ein. Mobil steht alles im Menü.",
+      "verwendung": "Beispiel-Seitenaufbau 3",
+      "buehne": "dunkel"
+    },
+    {
+      "id": "footer-3",
+      "titel": "Footer mit Navigation aus der Sitemap",
+      "block": "Template-Teil footer",
+      "basis": "Kurzbeschreibung mit Organization-Schema, Newsletter, Wissensthemen, Unternehmen, Service, Rechtliches, Social Media, Länderwahl",
+      "status": "abstimmung",
+      "stand": "2026-12-07",
+      "ruhig": true,
+      "beschreibung": "Nur für Beispiel-Seitenaufbau 3: Nach Variante A zeigt der Footer nur, was im Menü fehlt. Das sind die Wissensthemen, Unternehmen und Service, darunter Rechtliches, die Profile von medavis in sozialen Netzwerken und die Länderwahl.",
+      "verwendung": "Beispiel-Seitenaufbau 3",
+      "ort": "unten"
+    },
     {
       "id": "header",
       "titel": "Header",

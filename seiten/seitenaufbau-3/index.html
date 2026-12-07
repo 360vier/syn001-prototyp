@@ -10,17 +10,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
-  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=31192d00">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=ad242b9d">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=241ec5d0">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=39523c18" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=21849f20" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
 <body class="takt">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
 <span id="miniatur" hidden></span>
-<header class="kopf">
+<!-- Header für Beispiel-Seitenaufbau 3: Navigation Variante A aus der Sitemap (Worksession 02.12.2026).
+     Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter die Hauptnavigation:
+     Ihre Einrichtung, Lösungen (Einstiegsfeld, Spalte 1 Hauptprodukte, Spalte 2 weitere Lösungen, je Funktion mit
+     Produktname), Customer Stories, Aktuelles mit Events und Webinare, Wissen; rechts Suche und Demo-Button.
+     Untermenüs öffnen per Klick (data-tafel, js/seite.js). Beim Herunterscrollen blendet sich die Utility Bar aus,
+     beim Hochscrollen wieder ein. Mobil steht alles im Menü. Stile in ruhig.css, Abschnitt Navigation. -->
+<header class="kopf kopf--navi">
+  <div class="kopf__leiste">
+    <div class="container kopf__leiste-innen">
+      <div class="kopf__land">
+        <button class="kopf__land-knopf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-land">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span><span class="unsichtbar">Land und Sprache: </span>Deutschland · Deutsch</span>
+          <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <div class="kopf__tafel kopf__tafel--land" id="tafel-land" hidden>
+          <p class="kopf__tafel-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <nav class="kopf__service" aria-label="Unternehmen und Service">
+        <ul>
+          <li><a href="#">Unternehmen</a></li>
+          <li><a href="#">Karriere</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
   <div class="container kopf__innen">
     <a class="kopf__logo" href="#">
       <picture>
@@ -30,21 +67,69 @@
     </a>
 
     <nav class="kopf__nav" aria-label="Hauptnavigation">
-      <div class="kopf__haupt">
-        <ul class="kopf__links">
-          <li><a href="#">Kliniken</a></li>
-          <li><a href="#">Praxen</a></li>
-          <li><a href="#">Praxisverbünde</a></li>
-          <li><a href="#">MVZ</a></li>
-          <li><a href="#">Lösungen</a></li>
-          <li><a href="#">Wissen</a></li>
-        </ul>
-        <div class="kopf__aktionen">
-          <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
-            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <ul class="kopf__punkte">
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-einrichtung">
+            Ihre Einrichtung
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
           </button>
-          <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
-        </div>
+          <div class="kopf__tafel" id="tafel-einrichtung" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Kliniken</a></li>
+              <li><a href="#">Praxen</a></li>
+              <li><a href="#">Praxisverbünde</a></li>
+              <li><a href="#">MVZ</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Einrichtungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt kopf__punkt--breit">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-loesungen">
+            Lösungen
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel kopf__tafel--breit" id="tafel-loesungen" hidden>
+            <a class="kopf__einstieg" href="#">
+              <span class="kopf__einstieg-titel">Alles aus einer Hand</span>
+              <span class="kopf__einstieg-text">Jede Lösung auch einzeln integrierbar.</span>
+              <span class="kopf__zur">Zur Lösungsübersicht</span>
+            </a>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Hauptprodukte">
+              <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+              <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+              <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            </ul>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Weitere Lösungen">
+              <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+              <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+              <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+              <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#" lang="en">Customer Stories</a></li>
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-aktuelles">
+            Aktuelles
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-aktuelles" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Events und Webinare</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Meldungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#">Wissen</a></li>
+      </ul>
+
+      <div class="kopf__aktionen">
+        <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
       </div>
 
       <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
@@ -55,16 +140,68 @@
       </button>
     </nav>
 
-    <div class="menue" id="menue" hidden>
-      <ul>
-        <li><a href="#">Kliniken</a></li>
-        <li><a href="#">Praxen</a></li>
-        <li><a href="#">Praxisverbünde</a></li>
-        <li><a href="#">MVZ</a></li>
-        <li><a href="#">Lösungen</a></li>
+    <!-- Mobil: alle Punkte im Menü, Untermenüs zum Aufklappen -->
+    <div class="menue menue--navi" id="menue" hidden>
+      <ul class="menue__haupt">
+        <li>
+          <details>
+            <summary>Ihre Einrichtung</summary>
+            <ul>
+              <li><a href="#">Kliniken</a></li>
+              <li><a href="#">Praxen</a></li>
+              <li><a href="#">Praxisverbünde</a></li>
+              <li><a href="#">MVZ</a></li>
+              <li><a class="menue__zur" href="#">Zu allen Einrichtungen</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Lösungen</summary>
+            <ul>
+              <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+              <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+              <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+              <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+              <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+              <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+              <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+              <li><a class="menue__zur" href="#">Zur Lösungsübersicht</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#" lang="en">Customer Stories</a></li>
+        <li>
+          <details>
+            <summary>Aktuelles</summary>
+            <ul>
+              <li><a href="#">Events und Webinare</a></li>
+              <li><a class="menue__zur" href="#">Zu allen Meldungen</a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="#">Wissen</a></li>
-        <li><a href="#demo">Demo anfragen</a></li>
       </ul>
+      <ul class="menue__service" aria-label="Unternehmen und Service">
+        <li><a href="#">Unternehmen</a></li>
+        <li><a href="#">Karriere</a></li>
+        <li><a href="#">Kontakt</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+      <div class="menue__land">
+        <p class="menue__land-titel">Land und Sprache</p>
+        <dl class="kopf__laender">
+          <dt>Deutschland</dt>
+          <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+          <dt>Schweiz</dt>
+          <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+          <dt lang="en">International</dt>
+          <dd><a href="#" lang="en">English</a></dd>
+        </dl>
+      </div>
+      <a class="menue__demo" href="#demo">Demo anfragen</a>
     </div>
   </div>
 </header>
@@ -1213,9 +1350,11 @@
   </div>
 </section>
 </main>
-<!-- Footer: Kurzbeschreibung von medavis als schema.org-Organization (derselbe Satz wie in der Zahlenreihe und auf der Seite Unternehmen),
-     Newsletter, Seitenübersicht nach Sitemap, Rechtliches und Länderwahl. Kein Hinweis für Patienten (Abstimmung 02.12.). -->
-<footer class="fuss" itemscope itemtype="https://schema.org/Organization">
+<!-- Footer für Beispiel-Seitenaufbau 3: Navigation Variante A aus der Sitemap (Worksession 02.12.2026). Der Footer zeigt nur,
+     was im Menü fehlt: Wissensthemen, Unternehmen, Service, darunter Rechtliches, Social Media und die Länderwahl.
+     Oben wie im Footer der anderen Seiten die Kurzbeschreibung als schema.org-Organization und der Newsletter.
+     Kein Hinweis für Patienten (Abstimmung 02.12.). Stile in stil.css (.fuss) und ruhig.css, Abschnitt Navigation. -->
+<footer class="fuss fuss--navi" itemscope itemtype="https://schema.org/Organization">
   <meta itemprop="name" content="medavis GmbH">
   <link itemprop="url" href="https://www.medavis.com/">
   <div class="container">
@@ -1243,61 +1382,52 @@
 
     <nav class="fuss__nav" aria-label="Seitenübersicht">
       <div class="fuss__spalte">
-        <h2 class="fuss__titel">Einrichtungen</h2>
+        <h2 class="fuss__titel">Wissen</h2>
         <ul>
-          <li><a href="#">Kliniken</a></li>
-          <li><a href="#">Radiologische Praxen</a></li>
-          <li><a href="#">Praxisverbünde und Ketten</a></li>
-          <li><a href="#">MVZ mit Radiologie</a></li>
-        </ul>
-      </div>
-      <div class="fuss__spalte">
-        <h2 class="fuss__titel">Lösungen</h2>
-        <ul>
-          <li><a href="#">Radiologie-Informationssystem</a></li>
-          <li><a href="#">PACS und Viewer</a></li>
-          <li><a href="#">Teleradiologie</a></li>
-          <li><a href="#">Zuweiserportal</a></li>
-          <li><a href="#">Patientenportal</a></li>
-          <li><a href="#">Online-Terminbuchung</a></li>
-          <li><a href="#">Digitale Patientenaufklärung</a></li>
-          <li><a href="#">CD-Import</a></li>
-          <li><a href="#">Telematikinfrastruktur</a></li>
-        </ul>
-      </div>
-      <div class="fuss__spalte">
-        <h2 class="fuss__titel">Wissen und Aktuelles</h2>
-        <ul>
-          <li><a href="#">Customer Stories</a></li>
-          <li><a href="#">Events und Webinare</a></li>
+          <li><a href="#">KI in der Radiologie</a></li>
+          <li><a href="#">Cloud in der Radiologie</a></li>
+          <li><a href="#">Schnittstellen und Interoperabilität</a></li>
+          <li><a href="#">Gesetzliche Vorgaben</a></li>
+          <li><a href="#">Datensicherheit und Datenschutz</a></li>
           <li><a href="#">Fachartikel</a></li>
-          <li><a href="#">Downloads</a></li>
           <li><a href="#">Häufige Fragen</a></li>
-          <li><a href="#">Glossar</a></li>
         </ul>
       </div>
       <div class="fuss__spalte">
-        <h2 class="fuss__titel">medavis</h2>
+        <h2 class="fuss__titel">Unternehmen</h2>
         <ul>
           <li><a href="#">Unternehmen</a></li>
-          <li><a href="#">Partner</a></li>
-          <li><a href="#">Zertifikate</a></li>
           <li><a href="#">Karriere</a></li>
-          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Zertifikate</a></li>
+        </ul>
+      </div>
+      <div class="fuss__spalte">
+        <h2 class="fuss__titel">Service</h2>
+        <ul>
           <li><a href="#">Support</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Newsletter</a></li>
         </ul>
       </div>
     </nav>
 
     <div class="fuss__unten">
-      <p>© 2026 medavis GmbH</p>
       <ul class="fuss__links">
         <li><a href="#">Impressum</a></li>
         <li><a href="#">Datenschutz</a></li>
-        <li><a href="#">Barrierefreiheit</a></li>
         <li><button type="button">Cookie-Einstellungen</button></li>
-        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Barrierefreiheitserklärung</a></li>
+        <li><a href="#">AGB</a></li>
+        <li><a href="#">Hinweisgebersystem</a></li>
       </ul>
+      <ul class="fuss__sozial" aria-label="medavis in sozialen Netzwerken">
+        <li><a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="m9.75 15.02 5.75-3.27-5.75-3.27v6.54z"/></svg></a></li>
+        <li><a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+        <li><a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a></li>
+        <li><a class="fuss__sozial-text" href="#" aria-label="XING">XING</a></li>
+        <li><a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+      </ul>
+      <p>© 2026 medavis GmbH</p>
       <ul class="fuss__laender" aria-label="Land und Sprache">
         <li><a href="#" aria-current="page">Deutschland</a></li>
         <li><a href="#">Schweiz</a></li>

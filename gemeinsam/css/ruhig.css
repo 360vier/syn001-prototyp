@@ -506,3 +506,184 @@
 @media (min-width: 1280px) {
   .hero__halt { bottom: 40px; }
 }
+
+/* ---------- Navigation aus der Sitemap (Template-Teile header-3 und footer-3, Variante A) ----------
+   Nur Beispiel-Seitenaufbau 3. Desktop: Utility Bar über der Hauptnavigation, sie blendet sich beim Herunterscrollen
+   aus und beim Hochscrollen wieder ein (js/seite.js, .kopf--leiste-zu). Untermenüs öffnen per Klick (data-tafel).
+   Unter 1280 px stehen alle Punkte im Menü (.menue--navi). */
+.kopf__leiste,
+.kopf__punkte { display: none; }
+
+.kopf__tafel[hidden] { display: none; }
+.kopf__pfeil { flex: none; transition: transform 0.2s ease; }
+[aria-expanded="true"] > .kopf__pfeil { transform: rotate(180deg); }
+
+/* Auf der Detailseite des Template-Teils steht der Header in seiner Bühne, nicht fest am Fenster */
+.pt-buehne .kopf { position: absolute; }
+
+@media (min-width: 1280px) {
+  .kopf--navi { transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
+  .kopf--navi.kopf--leiste-zu { transform: translateY(calc(-1 * var(--leiste-hoehe, 0px))); }
+
+  .kopf__leiste {
+    display: block;
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-lh);
+  }
+
+  .kopf__leiste-innen { display: flex; justify-content: flex-end; align-items: center; gap: 24px; min-height: 44px; }
+  .kopf__service ul { display: flex; gap: 24px; }
+  .kopf__land { position: relative; padding-right: 24px; border-right: 1px solid rgb(255 255 255 / 0.24); }
+  .kopf__land-knopf { display: inline-flex; align-items: center; gap: 8px; }
+  :is(.kopf__service a, .kopf__land-knopf) { color: rgb(255 255 255 / 0.84); }
+  :is(.kopf__service a, .kopf__land-knopf):hover { color: var(--brand-white); text-decoration: underline; text-underline-offset: 4px; }
+
+  .kopf--navi .kopf__innen { --kopf-luft: 28px; padding-block: var(--kopf-luft); }
+  .kopf--navi.kopf--fest .kopf__innen { --kopf-luft: 16px; }
+  .kopf--navi .kopf__nav { flex: 1; gap: 24px; margin-left: 56px; }
+  .kopf--navi .menue-knopf,
+  .kopf--navi .menue { display: none; }
+
+  .kopf__punkte { display: flex; align-items: center; gap: 28px; margin-right: auto; font-weight: 600; white-space: nowrap; }
+  .kopf__punkt { position: relative; }
+  .kopf__punkt--breit { position: static; }
+  .kopf__auf { display: inline-flex; align-items: center; gap: 6px; }
+  :is(.kopf__punkt > a, .kopf__auf):hover,
+  .kopf__auf[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+  /* Untermenüs: weiße Tafel unter der Leiste */
+  .kopf__tafel {
+    position: absolute;
+    top: calc(100% + var(--kopf-luft, 16px) + 4px);
+    left: -16px;
+    z-index: 2;
+    min-width: 280px;
+    padding: 12px;
+    border-radius: var(--radius-karte);
+    background: var(--brand-white);
+    box-shadow: 0 16px 40px rgb(2 49 60 / 0.22);
+    color: var(--brand-primary-1);
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  /* Lösungen: über die ganze Breite, links das Einstiegsfeld, Spalte 1 Hauptprodukte, Spalte 2 weitere Lösungen */
+  .kopf__tafel--breit {
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: 320px repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    padding: 16px;
+  }
+
+  .kopf__tafel--land { top: calc(100% + 10px); left: auto; right: 24px; min-width: 380px; padding: 16px 20px; }
+}
+
+.kopf__tafel-titel { margin-bottom: 8px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.kopf__liste { display: grid; align-content: start; gap: 2px; }
+.kopf__liste a { display: block; padding: 10px 12px; border-radius: 8px; font-weight: 600; }
+.kopf__liste a:hover { background: var(--surface-hell); }
+.kopf__produkt { display: block; color: var(--text-leise); font-weight: 400; font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.kopf__zur { display: inline-block; margin: 8px 12px 4px; color: var(--brand-secondary-1); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.kopf__einstieg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--surface-hell);
+  transition: background-color 0.2s ease;
+}
+
+.kopf__einstieg:hover { background: color-mix(in srgb, var(--surface-hell) 88%, var(--brand-secondary-2)); }
+.kopf__einstieg-titel { font-weight: 600; font-size: 22px; line-height: 30px; }
+.kopf__einstieg-text { color: var(--text-leise); }
+.kopf__einstieg .kopf__zur { margin: auto 0 0; padding-top: 16px; }
+
+/* Land und Sprache: Länder links, Sprachen rechts (Schweiz ohne Englisch) */
+.kopf__laender { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; align-items: baseline; }
+.kopf__laender dt { padding: 6px 0; font-weight: 600; }
+.kopf__laender dd { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 0; }
+.kopf__laender a { display: inline-block; padding: 6px 0; text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.kopf__laender a:hover { text-decoration-color: currentColor; }
+.kopf__laender a[aria-current] { color: var(--brand-secondary-1); font-weight: 600; text-decoration-color: currentColor; }
+
+/* Mobil: das ganze Menü als Tafel unter dem Kopf, Untermenüs zum Aufklappen */
+.menue--navi {
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px 16px;
+}
+
+.menue__haupt > li { border-bottom: 1px solid var(--linie); }
+.menue--navi summary,
+.menue__haupt > li > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 12px;
+  font-weight: 600;
+}
+
+.menue--navi summary { list-style: none; cursor: pointer; border-radius: 8px; }
+.menue--navi summary::-webkit-details-marker { display: none; }
+.menue--navi summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.menue--navi details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.menue--navi details ul { padding: 0 0 12px 12px; }
+.menue--navi details a { font-weight: 600; }
+.menue--navi .menue__zur { color: var(--brand-secondary-1); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.menue__service { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+.menue__land { margin: 8px 12px 0; padding-top: 16px; border-top: 1px solid var(--linie); }
+.menue__land-titel { margin-bottom: 4px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
+.menue--navi .kopf__laender { grid-template-columns: 1fr; gap: 0; }
+.menue--navi .kopf__laender dt { padding: 8px 0 0; }
+.menue--navi .kopf__laender a { display: inline-block; padding: 4px 0 6px; border-radius: 0; font-weight: 500; }
+.menue--navi .kopf__laender a:hover { background: none; }
+
+.menue--navi .menue__demo {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  background: var(--brand-primary-1);
+  color: var(--brand-white);
+  font-weight: 600;
+}
+
+.menue--navi .menue__demo:hover { background: var(--brand-secondary-1); }
+
+/* Footer: drei Spalten (Wissen, Unternehmen, Service), unten Rechtliches und Social Media, darunter © und Länder */
+.fuss__sozial { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-inline: -10px; }
+.fuss__sozial a { display: grid; place-items: center; min-width: 40px; height: 40px; border-radius: var(--radius-full); color: var(--text-leise); }
+.fuss__sozial a:hover { background: rgb(255 255 255 / 0.1); color: var(--brand-white); text-decoration: none; }
+.fuss__sozial-text { padding-inline: 8px; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
+
+@media (min-width: 1280px) {
+  .fuss--navi .fuss__nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fuss--navi .fuss__unten { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .fuss--navi .fuss__unten > :nth-child(even) { justify-self: end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kopf--navi,
+  .kopf__pfeil,
+  .menue--navi summary::after { transition: none; }
+}

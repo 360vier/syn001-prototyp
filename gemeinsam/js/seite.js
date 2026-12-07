@@ -61,6 +61,58 @@ document.addEventListener("click", (e) => {
 });
 }
 
+// ---------- Navigation mit Untermenüs (Header von Beispiel-Seitenaufbau 3, Variante A der Sitemap) ----------
+// Knöpfe mit data-tafel öffnen per Klick ihre Tafel (aria-controls), es ist immer nur eine offen. Escape und ein
+// Klick daneben schließen sie. Die Utility Bar (.kopf__leiste) blendet sich beim Herunterscrollen aus und beim
+// Hochscrollen wieder ein; mit dem Tastaturfokus darin bleibt sie stehen. Andere Header haben keine data-tafel.
+const tafelKnoepfe = [...document.querySelectorAll(".kopf [data-tafel]")];
+const tafelVon = (knopf) => document.getElementById(knopf.getAttribute("aria-controls"));
+const tafelnZu = (ausser) => {
+  for (const knopf of tafelKnoepfe) {
+    if (knopf === ausser) continue;
+    knopf.setAttribute("aria-expanded", "false");
+    tafelVon(knopf).hidden = true;
+  }
+};
+
+for (const knopf of tafelKnoepfe) {
+  knopf.addEventListener("click", () => {
+    const offen = knopf.getAttribute("aria-expanded") !== "true";
+    tafelnZu(knopf);
+    knopf.setAttribute("aria-expanded", String(offen));
+    tafelVon(knopf).hidden = !offen;
+  });
+}
+
+if (tafelKnoepfe.length) {
+  document.addEventListener("keydown", (e) => {
+    const offen = tafelKnoepfe.find((knopf) => knopf.getAttribute("aria-expanded") === "true");
+    if (e.key === "Escape" && offen) {
+      tafelnZu();
+      offen.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-tafel], .kopf__tafel")) tafelnZu();
+  });
+}
+
+const kopfLeiste = document.querySelector(".kopf__leiste");
+if (seitenkopf && kopfLeiste && !seitenkopf.closest(".pt-buehne")) {
+  new ResizeObserver(() => seitenkopf.style.setProperty("--leiste-hoehe", `${kopfLeiste.offsetHeight}px`)).observe(kopfLeiste);
+  let zuletzt = window.scrollY;
+  const leisteSetzen = () => {
+    const y = window.scrollY;
+    if (Math.abs(y - zuletzt) < 8) return;
+    const zu = y > 24 && y > zuletzt && !kopfLeiste.contains(document.activeElement);
+    if (zu && !seitenkopf.classList.contains("kopf--leiste-zu")) tafelnZu();
+    seitenkopf.classList.toggle("kopf--leiste-zu", zu);
+    zuletzt = y;
+  };
+  window.addEventListener("scroll", leisteSetzen, { passive: true });
+  kopfLeiste.addEventListener("focusin", () => seitenkopf.classList.remove("kopf--leiste-zu"));
+}
+
 // ---------- Schritte (Reiter) ----------
 // Reiter, Kundenstimmen und Hero-Video laufen je Instanz: Eine Blockseite zeigt alle Instanzen
 // eines Blocks untereinander, jede steuert nur sich selbst.
