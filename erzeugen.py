@@ -15,6 +15,7 @@ Elementen, alles baut auf den Grundlagen (Design-Tokens) auf. Ordner = Ebene, Ke
 import datetime
 import hashlib
 import html
+import itertools
 import json
 import re
 import shutil
@@ -24,6 +25,16 @@ from urllib.parse import quote
 WURZEL = Path(__file__).resolve().parent
 I = json.loads((WURZEL / "inhalt.json").read_text(encoding="utf-8"))
 R = json.loads((WURZEL / "regeln.json").read_text(encoding="utf-8"))
+# "vorlage" an einer Seite: Template-Teile, Blöcke und Klasse kommen von einer anderen Seite, so bleibt etwa die
+# Fassung mit Blindtext immer im Aufbau des Originals. Eigene Angaben der Seite gehen vor.
+for _seite in I.get("seiten", []):
+    if _seite.get("vorlage"):
+        _vorlage = next((x for x in I["seiten"] if x["id"] == _seite["vorlage"]), None)
+        if not _vorlage or _vorlage.get("vorlage"):
+            raise SystemExit(f"Seite „{_seite['id']}“: Vorlage „{_seite['vorlage']}“ fehlt oder hat selbst eine Vorlage")
+        for _feld in ("template-teile", "bloecke", "klasse"):
+            if _feld in _vorlage:
+                _seite.setdefault(_feld, _vorlage[_feld])
 
 STATUS = {"entwurf": "In Arbeit", "abstimmung": "Zur Abstimmung", "freigegeben": "Freigegeben"}
 # Reihenfolge der Übersicht: vom Ganzen zum Kleinsten
@@ -194,6 +205,97 @@ def eintrag_von(art, eid):
     raise SystemExit(f"Unbekannter Eintrag „{art}/{eid}“")
 
 
+# ---------- Blindtext ----------
+# "blindtext": true an einer Seite: Jedes Wort wird durch ein Wort aus Lorem ipsum ähnlicher Länge ersetzt, in Text,
+# Alternativtexten, Beschriftungen und strukturierten Daten (meta content). So bleiben Zeilenfall und Gewichtung wie im
+# Original. Zahlen, Satzzeichen, Skripte, JSON, data-Attribute und Kommentare bleiben stehen.
+LOREM = list(dict.fromkeys((
+    "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna "
+    "aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute "
+    "irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non "
+    "proident sunt culpa qui officia deserunt mollit anim id est laborum perspiciatis unde omnis iste natus error "
+    "voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis quasi "
+    "architecto beatae vitae dicta explicabo nemo ipsam quia voluptas aspernatur aut odit fugit consequuntur magni "
+    "dolores eos ratione sequi nesciunt neque porro quisquam dolorem adipisci numquam eius modi tempora incidunt magnam "
+    "aliquam quaerat exercitationem ullam corporis suscipit laboriosam aliquid commodi autem vel eum iure quam nihil "
+    "molestiae illum quo at vero accusamus iusto odio dignissimos ducimus blanditiis praesentium voluptatum deleniti "
+    "atque corrupti quos quas molestias excepturi occaecati cupiditate provident similique mollitia animi dolorum fuga "
+    "harum quidem rerum facilis expedita distinctio libero tempore soluta nobis eligendi optio cumque impedit minus quod "
+    "maxime placeat facere possimus assumenda repellendus temporibus quibusdam officiis debitis necessitatibus saepe "
+    "eveniet voluptates repudiandae recusandae itaque earum hic tenetur sapiente delectus reiciendis voluptatibus "
+    "maiores alias perferendis doloribus asperiores repellat"
+).split()))
+_LOREM_NACH_LAENGE = {}
+for _w in LOREM:
+    _LOREM_NACH_LAENGE.setdefault(len(_w), []).append(_w)
+_WORT = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+_ENTITAET = re.compile(r"(&[#\w]+;)")
+# Nach diesen Tags beginnt ein neuer Satz (großer Anfangsbuchstabe); span, strong, a, br setzen den Satz fort
+_ABSATZ = re.compile(r"</?(?:h[1-6]|p|li|ul|ol|dl|dt|dd|div|section|header|footer|nav|main|figure|figcaption|blockquote"
+                     r"|table|tr|td|th|button|label|summary|details|select|option|form|legend|fieldset)\b")
+
+
+def blindtext(text_html):
+    zaehler = itertools.count()
+
+    def lorem(n):
+        laenge = max((l for l in _LOREM_NACH_LAENGE if l <= n), default=min(_LOREM_NACH_LAENGE))
+        auswahl = _LOREM_NACH_LAENGE[laenge]
+        wort = auswahl[next(zaehler) % len(auswahl)]
+        # Lange deutsche Wörter: zwei lateinische mit Leerzeichen, ungefähr gleich lang
+        return wort + " " + lorem(n - laenge - 1) if n - laenge - 1 >= 3 else wort
+
+    zustand = {"satzanfang": True}
+
+    def ersetzen(text, anfang=None):
+        teile_ = _ENTITAET.split(text)
+        satzanfang = zustand["satzanfang"] if anfang is None else anfang
+        for i in range(0, len(teile_), 2):  # gerade Stellen: Text, ungerade: Entitäten wie &nbsp; oder &shy;
+            stuecke = []
+            letztes = 0
+            for m in _WORT.finditer(teile_[i]):
+                davor = teile_[i][letztes:m.start()]
+                if re.search(r"[.!?:]\s*$", davor):
+                    satzanfang = True
+                alt = m.group()
+                neu = lorem(len(alt))
+                if len(alt) > 1 and alt.isupper():
+                    neu = neu.upper()
+                elif alt[0].isupper() and satzanfang:
+                    neu = neu[0].upper() + neu[1:]
+                stuecke += [davor, neu]
+                letztes = m.end()
+                satzanfang = False
+            teile_[i] = "".join(stuecke) + teile_[i][letztes:]
+            if re.search(r"[.!?:]\s*$", teile_[i]):
+                satzanfang = True
+        if anfang is None:
+            zustand["satzanfang"] = satzanfang
+        return "".join(teile_)
+
+    def attribut(m):
+        name, wert = m.group(1), m.group(2)
+        if "://" in wert or wert.startswith(("#", "/", "tel:", "mailto:")):
+            return m.group()
+        return f'{name}="{ersetzen(wert, anfang=True)}"'
+
+    def tag(t_):
+        t_ = re.sub(r'\b(alt|aria-label|title|placeholder)="([^"]*)"', attribut, t_)
+        if t_.startswith("<meta") and "itemprop=" in t_:
+            t_ = re.sub(r'\b(content)="([^"]*)"', attribut, t_)
+        return t_
+
+    stuecke = re.split(r"(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]+>)", text_html, flags=re.S)
+    for i, s in enumerate(stuecke):
+        if i % 2 == 0:
+            stuecke[i] = ersetzen(s)
+        elif not s.startswith(("<script", "<style", "<!--")):
+            stuecke[i] = tag(s)
+            if _ABSATZ.match(s):
+                zustand["satzanfang"] = True
+    return "".join(stuecke)
+
+
 def seite(eintrag):
     basis = "../../"
     # Template-Teile stehen vor <main>, mit "ort": "unten" danach (Footer)
@@ -217,9 +319,12 @@ def seite(eintrag):
         if flaeche:
             stueck = re.sub(r'(<section class="[^"]*)"', lambda m: f'{m.group(1)} {flaeche}"', stueck, count=1)
         haupt += f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
+    rumpf = vorne + f"<main>{haupt}</main>\n" + hinten
+    if eintrag.get("blindtext"):
+        rumpf = blindtext(rumpf)
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
-    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", "")) + vorne + f"<main>{haupt}</main>\n"
-            + hinten + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
+    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", "")) + rumpf
+            + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
 def blockseite(art, eintrag):
@@ -438,6 +543,7 @@ def karte(art, eintrag):
     if art == "seiten":
         links = [(f"template-teile/{t}/", eintrag_von("template-teile", t)["titel"]) for t in eintrag.get("template-teile", [])]
         links += [(f"bloecke/{r.split('/')[0]}/", eintrag_von("bloecke", r.split("/")[0])["titel"]) for r in eintrag["bloecke"]]
+        links = list(dict.fromkeys(links))  # ein Block, der mehrfach vorkommt, steht nur einmal da
         teile = '<div class="pt-teile">' + "".join(f'<a href="{h}">{e(t)}</a>' for h, t in links) + "</div>"
     fb = feedback_url(art, eintrag)
     fb_link = f'<a class="pt-aktion" href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>' if fb else ""

@@ -51,6 +51,15 @@
         "faq/wechsel",
         "cta/demo"
       ]
+    },
+    {
+      "id": "seitenaufbau-2-blindtext",
+      "titel": "Beispiel-Seitenaufbau 2, Blindtext",
+      "status": "abstimmung",
+      "stand": "2026-12-07",
+      "beschreibung": "Derselbe Aufbau wie Beispiel-Seitenaufbau 2, alle Texte als Blindtext in ähnlicher Länge. So siehst du Abschnitte, Rhythmus und Gewichtung, ohne die Inhalte zu lesen. Ändert sich Seitenaufbau 2, zieht diese Fassung beim nächsten Erzeugen mit.",
+      "vorlage": "startseite-v2",
+      "blindtext": true
     }
   ],
   "bloecke": [
