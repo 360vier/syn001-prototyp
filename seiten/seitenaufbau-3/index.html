@@ -12,10 +12,12 @@
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
   <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=ad242b9d">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=241ec5d0">
+  <link rel="stylesheet" href="../../gemeinsam/css/feedback.css?v=554e7e4a">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=21849f20" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+  <script src="../../gemeinsam/js/feedback.js?v=de5bca84" defer></script>
 </head>
 <body class="takt">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
@@ -1441,7 +1443,7 @@
   <span class="pt-leiste__titel">Seite: Beispiel-Seitenaufbau 3</span>
   <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
   <a class="pt-nur-breit" href="../../mobil/#seiten/seitenaufbau-3/">Mobil</a>
-  <label class="pt-leiste__flaeche">Fläche <select data-pt-flaeche><option value="">Weiß</option><option value="tief tief--1">Tief 1</option><option value="tief tief--2">Tief 2</option><option value="tief tief--3">Tief 3</option><option value="tief tief--4">Tief 4</option><option value="tief tief--5">Tief 5</option><option value="tief">Primär 1, Dunkel</option><option value="pt-probe--petrol">Sekundär 1, Petrol</option><option value="pt-probe--hellgruen">Sekundär 3, Hellgrün</option><option value="pt-probe--gruen">Primär 2, Grün</option></select></label>
+  <button class="pt-leiste__feedback" type="button" aria-pressed="false" aria-controls="pt-fb" hidden data-ziel="" data-projekt="SYN001 · medavis-Website" data-seite="Beispiel-Seitenaufbau 3">Feedback</button>
   <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
   <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
 </nav>

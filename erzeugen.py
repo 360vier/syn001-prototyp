@@ -137,14 +137,18 @@ def fassung(pfad):
     return f"{pfad}?v={hashlib.sha256((WURZEL / pfad).read_bytes()).hexdigest()[:8]}"
 
 
-def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False):
+def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, feedback=False):
     """ruhig: ruhiges Design von Beispiel-Seitenaufbau 3 (Feedback vom 07.12.), nur für Einträge mit "ruhig": true.
     Setzt <html class="ruhig"> und lädt ruhig.css nach stil.css; alle anderen Seiten bleiben unberührt.
-    js/seite.js bewegt dort nur noch Flow im Hero, Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften."""
+    js/seite.js bewegt dort nur noch Flow im Hero, Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften.
+    feedback: Feedback-Werkzeug im Prototyp-Rahmen (feedback.css, feedback.js), nur für "feedback-werkzeug": true."""
     skripte = (
         f'  <script src="{basis}{fassung("gemeinsam/js/seite.js")}" defer></script>\n'
         f'  <script src="{basis}{fassung("gemeinsam/js/prototyp.js")}" defer></script>\n'
     ) if mit_skript else ""
+    if mit_skript and feedback:
+        skripte += f'  <script src="{basis}{fassung("gemeinsam/js/feedback.js")}" defer></script>\n'
+    feedback_css = f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/feedback.css")}">\n' if feedback else ""
     klasse = f' class="{body_klasse}"' if body_klasse else ""
     html_klasse = ' class="ruhig"' if ruhig else ""
     ruhig_css = f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/ruhig.css")}">\n' if ruhig else ""
@@ -161,6 +165,7 @@ def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False):
         f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/stil.css")}">\n'
         f"{ruhig_css}"
         f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/prototyp.css")}">\n'
+        f"{feedback_css}"
         "  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->\n"
         '  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung");'
         ' if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>\n'
@@ -181,9 +186,18 @@ def flaechenwahl():
 
 def leiste(art, eintrag, basis):
     pfad = f"{art}/{eintrag['id']}/"
-    wahl = flaechenwahl() if eintrag.get("flaechen") else ""
+    # Flächenwahl nur bei "flaechen": true (Blockseiten); an Seiten ist "flaechen" die feste Zuordnung je Block
+    wahl = flaechenwahl() if eintrag.get("flaechen") is True else ""
     fb = feedback_url(art, eintrag)
     fb_link = f'  <a href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>\n' if fb else ""
+    # Feedback-Werkzeug (feedback.js): Stellen anklicken und kommentieren, absenden nach ClickUp oder als PDF.
+    # Weiterleitung aus inhalt.json, feedback.ziel (Adresse der Web-App); leer: nur PDF.
+    if eintrag.get("feedback-werkzeug"):
+        fb_link += (
+            f'  <button class="pt-leiste__feedback" type="button" aria-pressed="false" aria-controls="pt-fb" hidden'
+            f' data-ziel="{e(I.get("feedback", {}).get("ziel", ""))}" data-projekt="{e(I["projekt"])}"'
+            f' data-seite="{e(eintrag["titel"])}">Feedback</button>\n'
+        )
     return (
         '<nav class="pt-leiste" aria-label="Prototyp">\n'
         f'  <a href="{basis}">← Übersicht</a>\n'
@@ -341,7 +355,8 @@ def seite(eintrag):
     if eintrag.get("blindtext"):
         rumpf = blindtext(rumpf)
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
-    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", ""), ruhig=eintrag.get("ruhig", False)) + rumpf
+    return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", ""), ruhig=eintrag.get("ruhig", False),
+                 feedback=eintrag.get("feedback-werkzeug", False)) + rumpf
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 

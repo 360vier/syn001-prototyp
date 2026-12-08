@@ -5,7 +5,8 @@
   "hinweis": "Texte in eckigen Klammern sowie Bilder und Videos mit Wasserzeichen sind Platzhalter.",
   "feedback": {
     "formular": "",
-    "feld": ""
+    "feld": "",
+    "ziel": ""
   },
   "seiten": [
     {
@@ -14,6 +15,7 @@
       "status": "abstimmung",
       "stand": "2026-12-07",
       "ruhig": true,
+      "feedback-werkzeug": true,
       "beschreibung": "Die ruhigere Richtung nach eurem Feedback vom 07.12., nur auf dieser Seite: Weiß, Hellgrau und Dunkel im Wechsel, Farbe nur als Akzent, größere Schrift, keine Formen aus dem Logo, deutlich weniger Bewegung. Der Flow steht im Hero, im Statement und im Abschluss. Statt Stockvideo zeigt der Hero den Startbildschirm des RIS. Header und Footer zeigen die Navigation, für die ihr euch am 02.12. entschieden habt (Variante A aus der Sitemap).",
       "klasse": "takt",
       "template-teile": ["header-3", "footer-3"],
