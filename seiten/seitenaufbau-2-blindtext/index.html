@@ -10,60 +10,198 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=241ec5d0">
+  <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f24d7f7a">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=21849f20" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=8f41f1f2" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
 <body class="farbfluss">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
 <span id="miniatur" hidden></span>
-<header class="kopf">
+<!-- Header mit Navigation Variante A aus der Sitemap (Worksession 02.12.2026), auf Beispiel-Seitenaufbau 1 und 2.
+     Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter die Hauptnavigation:
+     Ihre Einrichtung, Lösungen (Einstiegsfeld, Spalte 1 Hauptprodukte, Spalte 2 weitere Lösungen, je Funktion mit
+     Produktname), Customer Stories, Aktuelles mit Events und Webinare, Wissen; rechts Suche und Demo-Button.
+     Untermenüs öffnen per Klick (data-tafel, js/seite.js). Liegt der Kopf fest oben (ruhiges Design), blendet sich die
+     Utility Bar beim Herunterscrollen aus. Mobil steht alles im Menü. Stile in navi.css. -->
+<header class="kopf kopf--navi">
+  <div class="kopf__leiste">
+    <div class="container kopf__leiste-innen">
+      <div class="kopf__land">
+        <button class="kopf__land-knopf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-land">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span><span class="unsichtbar">Amet sed ullamco: </span>Praesentium · aliquip</span>
+          <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <div class="kopf__tafel kopf__tafel--land" id="tafel-land" hidden>
+          <p class="kopf__tafel-titel">Duis aut laborum</p>
+          <dl class="kopf__laender">
+            <dt>Accusantium</dt>
+            <dd><a href="#" lang="de" aria-current="true">Dolores</a></dd>
+            <dt>Ratione</dt>
+            <dd><a href="#" lang="de-CH">Dolorem</a> <a href="#" lang="fr-CH">isteçsed</a> <a href="#" lang="it-CH">expedita</a></dd>
+            <dt lang="en">Reprehenderit</dt>
+            <dd><a href="#" lang="en">Aliquid</a></dd>
+          </dl>
+        </div>
+      </div>
+      <nav class="kopf__service" aria-label="Praesentium aut dolorum">
+        <ul>
+          <li><a href="#">Perferendis</a></li>
+          <li><a href="#">Pariatur</a></li>
+          <li><a href="#">Impedit</a></li>
+          <li><a href="#">Placeat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
   <div class="container kopf__innen">
     <a class="kopf__logo" href="#">
       <picture>
         <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/logo-medavis.svg">
-        <img src="../../gemeinsam/assets/logo-medavis-mobil.svg" alt="eiusmod – ut dolore laboris" width="150" height="31">
+        <img src="../../gemeinsam/assets/logo-medavis-mobil.svg" alt="debitis – ea magnam maiores" width="150" height="31">
       </picture>
     </a>
 
     <nav class="kopf__nav" aria-label="Exercitationem">
-      <div class="kopf__haupt">
-        <ul class="kopf__links">
-          <li><a href="#">Nesciunt</a></li>
-          <li><a href="#">Fugiat</a></li>
-          <li><a href="#">Necessitatibus</a></li>
-          <li><a href="#">VEL</a></li>
-          <li><a href="#">Corporis</a></li>
-          <li><a href="#">Quidem</a></li>
-        </ul>
-        <div class="kopf__aktionen">
-          <button class="scan-knopf kopf__suche" type="button" aria-label="Error">
-            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <ul class="kopf__punkte">
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-einrichtung">
+            Amet dignissimos
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
           </button>
-          <a class="scan-knopf kopf__demo" href="#demo">Iste mollitia</a>
-        </div>
+          <div class="kopf__tafel" id="tafel-einrichtung" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Suscipit</a></li>
+              <li><a href="#">Facere</a></li>
+              <li><a href="#">Necessitatibus</a></li>
+              <li><a href="#">QUO</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Ea earum reprehenderit</a>
+          </div>
+        </li>
+        <li class="kopf__punkt kopf__punkt--breit">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-loesungen">
+            Officiis
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel kopf__tafel--breit" id="tafel-loesungen" hidden>
+            <a class="kopf__einstieg" href="#">
+              <span class="kopf__einstieg-titel">Ipsum est magna ipsa</span>
+              <span class="kopf__einstieg-text">quae quidem nemo ducimus voluptatibus.</span>
+              <span class="kopf__zur">Sit necessitatibus</span>
+            </a>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Reprehenderit">
+              <li><a href="#">Adipiscing-exercitationem rem (AUT)<span class="kopf__produkt">maiores VEL</span></a></li>
+              <li><a href="#">QUOD quo beatae<span class="kopf__produkt">porro4sed</span></a></li>
+              <li><a href="#">Exercitationem<span class="kopf__produkt">pariatur365</span></a></li>
+            </ul>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Aperiam proident">
+              <li><a href="#">Facere-reprehenderit<span class="kopf__produkt">numquam4eum</span></a></li>
+              <li><a href="#">Adipisci necessitatibus quae<span class="kopf__produkt">suscipit</span></a></li>
+              <li><a href="#">Exercitationem<span class="kopf__produkt">mollit4est</span></a></li>
+              <li><a href="#">Necessitatibus<span class="kopf__produkt">quidem4eos</span></a></li>
+              <li><a href="#">Exercitationem eveniet<span class="kopf__produkt">ET-maiores</span></a></li>
+              <li><a href="#">EX-tempor<span class="kopf__produkt">IN-QUI-voluptas</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#" lang="en">Nesciunt officia</a></li>
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-aktuelles">
+            Explicabo
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-aktuelles" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Mollit eum suscipit</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Ea sequi provident</a>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#">Cumque</a></li>
+      </ul>
+
+      <div class="kopf__aktionen">
+        <button class="scan-knopf kopf__suche" type="button" aria-label="Ullam">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="scan-knopf kopf__demo" href="#demo">Ipsa officiis</a>
       </div>
 
       <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
-        <span>Quae</span>
+        <span>Illo</span>
         <span class="chip chip--dunkel" aria-hidden="true">
           <svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg>
         </span>
       </button>
     </nav>
 
-    <div class="menue" id="menue" hidden>
-      <ul>
-        <li><a href="#">Eligendi</a></li>
-        <li><a href="#">Itaque</a></li>
-        <li><a href="#">Necessitatibus</a></li>
-        <li><a href="#">AUT</a></li>
-        <li><a href="#">Delectus</a></li>
-        <li><a href="#">Aliqua</a></li>
-        <li><a href="#demo">Iure occaecat</a></li>
+    <!-- Mobil: alle Punkte im Menü, Untermenüs zum Aufklappen -->
+    <div class="menue menue--navi" id="menue" hidden>
+      <ul class="menue__haupt">
+        <li>
+          <details>
+            <summary>Nemo perferendis</summary>
+            <ul>
+              <li><a href="#">Pariatur</a></li>
+              <li><a href="#">Veniam</a></li>
+              <li><a href="#">Necessitatibus</a></li>
+              <li><a href="#">SIT</a></li>
+              <li><a class="menue__zur" href="#">At minus reprehenderit</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Adipisci</summary>
+            <ul>
+              <li><a href="#">Distinctio-exercitationem eos (VEL)<span class="kopf__produkt">commodo QUO</span></a></li>
+              <li><a href="#">QUIS sit dolore<span class="kopf__produkt">culpa4qui</span></a></li>
+              <li><a href="#">Exercitationem<span class="kopf__produkt">repellat365</span></a></li>
+              <li><a href="#">Mollit-reprehenderit<span class="kopf__produkt">aliquid4eum</span></a></li>
+              <li><a href="#">Voluptas necessitatibus nemo<span class="kopf__produkt">adipisci</span></a></li>
+              <li><a href="#">Exercitationem<span class="kopf__produkt">itaque4est</span></a></li>
+              <li><a href="#">Necessitatibus<span class="kopf__produkt">dolore4eos</span></a></li>
+              <li><a href="#">Exercitationem nostrud<span class="kopf__produkt">ET-laboris</span></a></li>
+              <li><a href="#">EX-magnam<span class="kopf__produkt">IN-QUI-occaecat</span></a></li>
+              <li><a class="menue__zur" href="#">Rem exercitationem</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#" lang="en">Voluptas numquam</a></li>
+        <li>
+          <details>
+            <summary>Consequat</summary>
+            <ul>
+              <li><a href="#">Labore hic corporis</a></li>
+              <li><a class="menue__zur" href="#">Id velit explicabo</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="#">Mollit</a></li>
       </ul>
+      <ul class="menue__service" aria-label="Consectetur aut placeat">
+        <li><a href="#">Praesentium</a></li>
+        <li><a href="#">Sapiente</a></li>
+        <li><a href="#">Tenetur</a></li>
+        <li><a href="#">Maiores</a></li>
+      </ul>
+      <div class="menue__land">
+        <p class="menue__land-titel">Vero sed ullamco</p>
+        <dl class="kopf__laender">
+          <dt>Praesentium</dt>
+          <dd><a href="#" lang="de" aria-current="true">Aliquip</a></dd>
+          <dt>Commodo</dt>
+          <dd><a href="#" lang="de-CH">Officia</a> <a href="#" lang="fr-CH">elitçvel</a> <a href="#" lang="it-CH">corporis</a></dd>
+          <dt lang="en">Reprehenderit</dt>
+          <dd><a href="#" lang="en">Dolorem</a></dd>
+        </dl>
+      </div>
+      <a class="menue__demo" href="#demo">Aute mollitia</a>
     </div>
   </div>
 </header>
@@ -82,7 +220,7 @@
     <div class="rahmenbild hero__bild">
       <video class="hero__video hero__video--quer" src="../../gemeinsam/assets/hero-video-quer.mp4" poster="../../gemeinsam/assets/hero-video-quer.jpg" width="960" height="640" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
       <video class="hero__video hero__video--hoch" src="../../gemeinsam/assets/hero-video-hoch.mp4" poster="../../gemeinsam/assets/hero-video-hoch.jpg" width="576" height="720" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
-      <button class="scan-knopf video-knopf" type="button" aria-label="Proident deserunt" hidden>
+      <button class="scan-knopf video-knopf" type="button" aria-label="Expedita eligendi" hidden>
         <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
         <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
       </button>
@@ -91,15 +229,15 @@
     <div class="hero__text">
       <div class="hero__titelrahmen">
         <h1 class="hero__titel hero__titel--breit" id="hero-komplett-titel">
-          <span class="hero__zeile"><span class="hero__pille">SED, QUAS qui</span></span>
-          <span class="hero__zeile"><span class="hero__pille">exercitationem rem</span></span>
-          <span class="hero__zeile"><span class="hero__pille">cumque recusandae</span></span>
+          <span class="hero__zeile"><span class="hero__pille">EST, UNDE aut</span></span>
+          <span class="hero__zeile"><span class="hero__pille">necessitatibus vel</span></span>
+          <span class="hero__zeile"><span class="hero__pille">dolore doloremque</span></span>
         </h1>
       </div>
-      <p class="hero__lead">Quis itaque quo labore sit sint officiis. Anim unde iste aut quaerat quidem, nemo in nesciunt natus error itaque reprehenderit.</p>
+      <p class="hero__lead">Quia cillum sed mollit qui quam incidunt. Odio quos quas eum officia itaque, elit ea officiis ipsam fugit cillum reprehenderit.</p>
       <a class="scan-knopf knopf knopf--gruen" href="#demo">
         <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-        Vero deleniti
+        Sint proident
       </a>
     </div>
   </div>
@@ -109,38 +247,38 @@
 <section class="umfeld tief tief--1" aria-labelledby="einrichtungen-titel">
   <div class="container umfeld__raster">
     <div class="umfeld__text">
-      <h2 class="h2" id="einrichtungen-titel">tenetur maiores fuga quod sequi voluptatibus</h2>
-      <p class="lead">Enim quidem, nisi soluta cumque assumenda: In eos tempor labore quo necessitatibus. Sit cillum earum ea perferendis id cupiditate. Eos do eveniet velit quos exercitationem tempor consequuntur qui aliqua.</p>
+      <h2 class="h2" id="einrichtungen-titel">commodi ducimus iste ipsa iusto consequuntur</h2>
+      <p class="lead">Nemo itaque, odit labore dolore cupidatat: Ea quo fugiat mollit sed exercitationem. Qui libero irure ex repellendus in asperiores. Quo at aliquid eaque anim necessitatibus fugiat perspiciatis aut magnam.</p>
     </div>
 
-    <img class="umfeld__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="Enim cillum ut mollit beatae suscipit ea numquam reprehenderit ab quaerat-facere, nihil aut dolorum repellat eum QUO" width="2000" height="1143" loading="lazy" decoding="async">
+    <img class="umfeld__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="Nemo libero do cumque maxime occaecat ex laboris reprehenderit id officia-veniam, nobis eum ratione deleniti sit SED" width="2000" height="1143" loading="lazy" decoding="async">
 
     <ul class="umfeld__karten">
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Proident</h3>
-          <p class="karte__text">Sit sed non QUI excepturi: Incidunt soluta cumque vel commodo, itaque hic aperiam dolore et veniam sint fugiat.</p>
+          <h3 class="karte__titel">Expedita</h3>
+          <p class="karte__text">Qui est rem AUT doloribus: Repellat labore dolore hic debitis, cillum non maiores beatae ut quidem quam soluta.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Reprehenderit beatae</h3>
-          <p class="karte__text">Vel quidem-libero hic sit recusandae accusantium, ea porro deleniti quam at veniam.</p>
+          <h3 class="karte__titel">Reprehenderit maxime</h3>
+          <p class="karte__text">Hic itaque-tempor non qui doloremque perferendis, ex animi proident esse ab quidem.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Necessitatibus</h3>
-          <p class="karte__text">Quas voluptatibus quod amet quidem: Pariatur quis nisi, do facere doloribus sint quo.</p>
+          <h3 class="karte__titel">Exercitationem</h3>
+          <p class="karte__text">Unde consequuntur ipsa quae itaque: Corrupti quia odit, at veniam veritatis quam sed.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">HIC sit laudantium</h3>
-          <p class="karte__text">Consequuntur quae est ut aut quidem distinctio, ea tenetur, hic sit SED dignissimos qui.</p>
+          <h3 class="karte__titel">NON qui cupiditate</h3>
+          <p class="karte__text">Perspiciatis quod eos do eum itaque adipiscing, ex commodi, non qui EST consectetur aut.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
@@ -157,23 +295,23 @@
         <img src="../../gemeinsam/assets/ris-form-tief-mobil.svg" alt="" width="358" height="277">
       </picture>
       <span class="rahmenbild ris__bild">
-        <img src="../../gemeinsam/assets/ris-foto.jpg" alt="Dolore commodo porro veritatis vel perspiciatis ab iusto" width="2670" height="1780">
+        <img src="../../gemeinsam/assets/ris-foto.jpg" alt="Beatae debitis animi occaecati hic exercitation id minus" width="2670" height="1780">
       </span>
     </div>
 
     <div class="ris__text">
-      <h2 class="h2" id="portfolio-titel">Aute mollitia expedita sunt possimus facere iste</h2>
-      <p>Tempor VEL eum NEMO hic reprehenderit explicabo, tenetur qui quam nulla ab eos aliquip commodo officia. laborum quasi sed dicta dolorem ab, rem sequi necessitatibus vel anim unde nesciunt.</p>
+      <h2 class="h2" id="portfolio-titel">Modi voluptas nesciunt vero adipisci veniam quas</h2>
+      <p>Fugiat HIC sit ELIT non reprehenderit provident, commodi aut esse quasi id quo placeat debitis eveniet. tenetur neque est ullam ullamco id, vel iusto exercitationem hic odio quos officiis.</p>
       <!-- Hauptprodukte zuerst, je mit Link auf ihre Lösungsseite; die übrigen Lösungen folgen als Kacheln im nächsten Abschnitt -->
       <ul class="portfolio">
-        <li><a href="#"><span class="portfolio__name">facilis SED</span> <span class="portfolio__text">impedit placeat, debitis rem tenetur</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
-        <li><a href="#"><span class="portfolio__name">optio4vel</span> <span class="portfolio__text">inventore quo fugiat sit ipsum non ut aperiam</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
-        <li><a href="#"><span class="portfolio__name">proident365</span> <span class="portfolio__text">similique assumenda vel necessitatibus</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
-        <li><a href="#"><span class="portfolio__name">tempor4hic</span> <span class="portfolio__text">dolore aliqua non dolorum ex rem accusamus</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">dolorem EST</span> <span class="portfolio__text">tempora aliquam, quaerat vel commodi</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">dolor4hic</span> <span class="portfolio__text">excepturi sed soluta qui culpa rem do maiores</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">expedita365</span> <span class="portfolio__text">excepteur cupidatat hic exercitationem</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
+        <li><a href="#"><span class="portfolio__name">fugiat4non</span> <span class="portfolio__text">beatae magnam rem ratione ad vel assumenda</span><svg class="icon portfolio__pfeil" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></a></li>
       </ul>
       <a class="scan-knopf knopf knopf--hell" href="#">
         <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-        Possimus ab occaecati
+        Adipisci id consequat
       </a>
     </div>
   </div>
@@ -181,52 +319,52 @@
 
 <!-- Block: Laufband (medavis/marquee) · module -->
 <section class="laufband tief tief--2" aria-labelledby="laufband-titel">
-  <h2 class="unsichtbar" id="laufband-titel">Soluta hic recusandae sed itaque qui est voluptatem</h2>
+  <h2 class="unsichtbar" id="laufband-titel">Labore non doloremque est cillum aut eos blanditiis</h2>
   <!-- Begriffe in der Größe der Knöpfe, ohne Icon. Verlinkt sind nur Begriffe mit eigenem Ziel (Lösungsseite, Fachartikel, Unterlage); die übrigen sind reine Schlagworte.
        Reihenfolge nach Arbeitsschritt. Zeile 1 läuft nach links, Zeile 2 nach rechts (data-richtung). -->
   <div class="laufband__zeile" data-richtung="1">
     <div class="laufband__spur">
-      <ul class="laufband__liste" aria-label="Aliqua, inventore vel explicabo">
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Mollit-reprehenderit</a></li>
+      <ul class="laufband__liste" aria-label="Magnam, excepturi hic provident">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Cumque-reprehenderit</a></li>
         <li><span class="knopf laufband__begriff">116117 Reprehenderit</span></li>
-        <li><span class="knopf laufband__begriff">Necessitatibus</span></li>
-        <li><span class="knopf laufband__begriff">Exercitationem temporibus</span></li>
-        <li><span class="knopf laufband__begriff">Possimus recusandae</span></li>
-        <li><span class="knopf laufband__begriff">Reprehenderit necessitatibus unde</span></li>
-        <li><span class="knopf laufband__begriff">AD- quo EA-illo-cillum</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">non 3.0</a></li>
-        <li><span class="knopf laufband__begriff">Necessitatibus</span></li>
-        <li><span class="knopf laufband__begriff">Reprehenderit molestias</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ET ad soluta-corrupti</a></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Perferendis-quibusdam</a></li>
         <li><span class="knopf laufband__begriff">Exercitationem</span></li>
+        <li><span class="knopf laufband__begriff">Necessitatibus incididunt</span></li>
+        <li><span class="knopf laufband__begriff">Adipisci doloremque</span></li>
+        <li><span class="knopf laufband__begriff">Reprehenderit exercitationem quos</span></li>
+        <li><span class="knopf laufband__begriff">ET- sed EX-amet-libero</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">rem 3.0</a></li>
+        <li><span class="knopf laufband__begriff">Exercitationem</span></li>
+        <li><span class="knopf laufband__begriff">Reprehenderit quibusdam</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">UT et labore-deserunt</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Repellendus-inventore</a></li>
         <li><span class="knopf laufband__begriff">Necessitatibus</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Exercitationem</a></li>
+        <li><span class="knopf laufband__begriff">Exercitationem</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Necessitatibus</a></li>
       </ul>
     </div>
   </div>
   <div class="laufband__zeile" data-richtung="-1">
     <div class="laufband__spur">
-      <ul class="laufband__liste" aria-label="Necessitatibus est, laudantium aut aspernatur">
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Exercitationem</a></li>
+      <ul class="laufband__liste" aria-label="Exercitationem eos, cupiditate eum temporibus">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Necessitatibus</a></li>
+        <li><span class="knopf laufband__begriff">Exercitationem</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">reiciendis</a></li>
+        <li><span class="knopf laufband__begriff">NON</span></li>
+        <li><span class="knopf laufband__begriff">Reprehenderit delectus</span></li>
+        <li><span class="knopf laufband__begriff">1-Irure-doloremque</span></li>
+        <li><span class="knopf laufband__begriff">AD-architecto</span></li>
         <li><span class="knopf laufband__begriff">Necessitatibus</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">voluptatum</a></li>
-        <li><span class="knopf laufband__begriff">HIC</span></li>
-        <li><span class="knopf laufband__begriff">Reprehenderit adipisci</span></li>
-        <li><span class="knopf laufband__begriff">1-Earum-recusandae</span></li>
-        <li><span class="knopf laufband__begriff">EX-asperiores</span></li>
-        <li><span class="knopf laufband__begriff">Exercitationem</span></li>
-        <li><span class="knopf laufband__begriff">Maiores dolore nostrud</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Possimus-veritatis</a></li>
-        <li><span class="knopf laufband__begriff">Fugiat perspiciatis</span></li>
-        <li><span class="knopf laufband__begriff">Exercitationem</span></li>
-        <li><span class="knopf laufband__begriff">Laborum quas libero</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">AB7- eos DICTA-necessitatibus</a></li>
+        <li><span class="knopf laufband__begriff">Ducimus beatae facilis</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Adipisci-occaecati</a></li>
+        <li><span class="knopf laufband__begriff">Soluta exercitation</span></li>
+        <li><span class="knopf laufband__begriff">Necessitatibus</span></li>
+        <li><span class="knopf laufband__begriff">Tenetur unde tempor</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ID7- quo ULLAM-exercitationem</a></li>
       </ul>
     </div>
   </div>
   <div class="container laufband__steuerung">
-    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Adipisci incidunt" hidden>
+    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Delectus repellat" hidden>
       <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
       <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
     </button>
@@ -237,8 +375,8 @@
 <section class="loesungen tief tief--2" aria-labelledby="loesungen-titel">
   <div class="container">
     <div class="loesungen__kopf">
-      <h2 class="h2" id="loesungen-titel">Sequi neque porro sint sunt tempore molestiae</h2>
-      <p class="lead loesungen__lead">Eos magnam eum harum rerum pariatur sed facere deserunt. Iure labore exercitationem adipisci ex eum quo deleniti corrupti, sed non omnis soluta.</p>
+      <h2 class="h2" id="loesungen-titel">Iusto atque animi quam vero numquam similique</h2>
+      <p class="lead loesungen__lead">Quo facere sit alias lorem corrupti est veniam eligendi. Aute mollit necessitatibus delectus ad sit sed proident deserunt, est rem dicta labore.</p>
     </div>
 
     <!-- Die vier Hauptprodukte stehen mit Namen im Abschnitt davor. Hier die übrigen Lösungen aus der Hauptnavigation.
@@ -246,43 +384,43 @@
     <ul class="loesungen__karten">
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Cumque-reprehenderit</h3>
-          <p class="karte__text">Quibusdam itaque tempor, quo voluptatem sit laudantium. Et maiores adipisci rem ullamco suscipit.</p>
+          <h3 class="karte__titel">Dolore-reprehenderit</h3>
+          <p class="karte__text">Inventore cillum fugiat, sed blanditiis qui cupiditate. Ut ducimus delectus vel tempore occaecat.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Deleniti necessitatibus quam</h3>
-          <p class="karte__text">Hic exercitationem itaque consequat optio est. Necessitatibus elit cillum do commodi.</p>
+          <h3 class="karte__titel">Proident exercitationem esse</h3>
+          <p class="karte__text">Non necessitatibus cillum explicabo dolor eos. Exercitationem illo libero at aperiam.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Exercitationem</h3>
-          <p class="karte__text">Magnam sit tempore non nulla est iste doloribus, quae ET eum exercitationem.</p>
+          <h3 class="karte__titel">Necessitatibus</h3>
+          <p class="karte__text">Facere qui numquam rem quasi eos quas veritatis, quod UT sit necessitatibus.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">EA-cillum</h3>
-          <p class="karte__text">Necessitatibus non AT est REM libero temporibus vel ea AMET hic consequat voluptate voluptatem.</p>
+          <h3 class="karte__titel">EX-libero</h3>
+          <p class="karte__text">Exercitationem rem AB eos VEL tempor incididunt hic ex QUAE non explicabo molestiae blanditiis.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Necessitatibus facilis</h3>
-          <p class="karte__text">Veritatis ex eos IN eum quo hic sit, cumque non qui EST tempor.</p>
+          <h3 class="karte__titel">Exercitationem dolorem</h3>
+          <p class="karte__text">Occaecati ad quo EA sit sed non qui, dolore rem aut EOS fugiat.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <h3 class="karte__titel">Perferendis eos doloremque</h3>
-          <p class="karte__text">Laudantium do aspernatur sit blanditiis, non amet occaecati rem sequi assumenda.</p>
+          <h3 class="karte__titel">Repellendus quo voluptatum</h3>
+          <p class="karte__text">Cupiditate at temporibus qui recusandae, rem quae consequat vel iusto cupidatat.</p>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
@@ -305,12 +443,12 @@
   </picture>
   <div class="container">
     <div class="statement__text" data-statement>
-      <h2 id="statement-fortschritt">Perferendis eum tempor&nbsp;– sint praesentium ea inventore.</h2>
-      <p>Qui aspernatur incidunt, aut nemo aliquip ad eius necessitatibus aperiam. Ipsum officiis qui quos voluptatem reprehenderit eos aliquid elit consequuntur hic exercitationem necessitatibus non soluta.</p>
-      <p>Est necessitatibus facere itaque vel eligendi. Quo ullam, sit veritatis fugiat. Qui atque necessitatibus excepturi. Eos vel eum, quo ut quod suscipit lorem: qui quis magna consequuntur eos molestiae.</p>
+      <h2 id="statement-fortschritt">Repellendus sit fugiat&nbsp;– quam accusantium ex excepturi.</h2>
+      <p>Aut temporibus repellat, eum elit placeat et nisi exercitationem maiores. Culpa incidunt aut anim blanditiis reprehenderit quo laborum illo perspiciatis non necessitatibus exercitationem rem labore.</p>
+      <p>Eos exercitationem veniam cillum hic quisquam. Sed harum, qui occaecati soluta. Aut saepe exercitationem doloribus. Quo hic sit, sed do ipsa occaecat nulla: aut quia natus perspiciatis quo similique.</p>
     </div>
   </div>
-  <button class="scan-knopf video-knopf statement__halt" type="button" aria-label="Repellendus delectus" hidden>
+  <button class="scan-knopf video-knopf statement__halt" type="button" aria-label="Dignissimos suscipit" hidden>
     <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
     <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
   </button>
@@ -326,47 +464,47 @@
      Ziel ist wie bei allen Demo-Links der Abschluss (#demo), dessen erster Schritt das Vorab-Gespräch ist. -->
 <section class="gruende gruende--icons tief tief--3" aria-labelledby="anlaesse-titel">
   <div class="container">
-    <h2 class="h2" id="anlaesse-titel">Hic reprehenderit nostrud cumque qui aliquip</h2>
-    <p class="lead gruende__lead">Commodo officia odit vel corporis, quo hic sit mollit quos eligendi. Illum quod et animi assumenda facere. Nobis optio deserunt sed earum veniam, est ad dolor eos vel id. Quo quia accusantium dolores non qui numquam eaque aut quos veniam eum ducimus ut.</p>
+    <h2 class="h2" id="anlaesse-titel">Non reprehenderit facilis dolore aut placeat</h2>
+    <p class="lead gruende__lead">Debitis eveniet quis hic pariatur, sed non qui cumque anim quisquam. Optio ipsa ut earum cupidatat veniam. Ipsum dolor eligendi est irure quidem, eos et omnis quo hic in. Sed enim perferendis eiusmod rem aut laboris sequi eum anim quidem sit dolores do.</p>
 
     <div class="gruende__unten">
       <ul class="gruende__liste">
         <li class="grund">
           <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- System wird abgeschaltet (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__zug" d="M93.06 76A52 52 0 1 0 157.1 76M125.08 48V105" pathLength="1" style="--start: 0.45s"/></svg>
-          <h3 class="grund__titel">Sit magnam quis dignissimos</h3>
-          <p class="grund__text">Est eveniet illum eos. Vel necessitatibus unde iste nobis laudantium non nemo laboriosam dolores, aut excepturi numquam.</p>
+          <h3 class="grund__titel">Qui facere quia consectetur</h3>
+          <p class="grund__text">Eos aliquid optio quo. Hic exercitationem quos quas ipsum cupiditate rem elit voluptates eiusmod, eum doloribus laboris.</p>
         </li>
         <li class="grund">
           <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- Verbundene Standorte (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__teil" d="M125.08 41A21 21 0 0 1 125.08 83A21 21 0 0 1 125.08 41Z" style="--start: 0.45s"/><path class="ikon__linie ikon__teil" d="M64 141A21 21 0 0 1 64 183A21 21 0 0 1 64 141Z" style="--start: 0.53s"/><path class="ikon__linie ikon__teil" d="M186.16 141A21 21 0 0 1 186.16 183A21 21 0 0 1 186.16 141Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M106.44 92.52 82.64 131.48M143.72 92.52 167.52 131.48M99.76 162H150.4" pathLength="1" style="--start: 0.69s"/></svg>
-          <h3 class="grund__titel">Eum minim incidunt facere nulla</h3>
-          <p class="grund__text">Fuga labore mollitia rem totam voluptatibus. Officiis duis aute, id quidem occaecati anim qui, iste ipsa exercitationem.</p>
+          <h3 class="grund__titel">Sit error repellat veniam quasi</h3>
+          <p class="grund__text">Iste mollit voluptas vel magni consequuntur. Incidunt eius modi, in itaque consequat odio aut, quas fuga necessitatibus.</p>
         </li>
         <li class="grund">
           <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild und Austausch (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil ikon__teil--nach-rechts" d="M248.97 40.23C246.75 41.88 246.4 44.87 248.18 46.92L258.37 58.63H203.07C200.22 58.63 197.91 60.75 197.91 63.38C197.91 66.01 200.22 68.13 203.07 68.13H258.24L248.21 79.43C246.41 81.46 246.73 84.45 248.93 86.11C249.89 86.84 251.04 87.19 252.19 87.19C253.68 87.19 255.16 86.6 256.18 85.45L273.1 66.39C274.65 64.65 274.66 62.15 273.14 60.4L256.21 40.96C255.19 39.79 253.7 39.19 252.19 39.19C251.06 39.19 249.92 39.53 248.97 40.23Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--nach-links" d="M216.01 79.43L199.08 98.49C197.54 100.23 197.52 102.73 199.05 104.48L215.98 123.92C217 125.09 218.49 125.7 220 125.7C221.13 125.7 222.27 125.35 223.22 124.65C225.44 123 225.79 120.01 224.01 117.96L213.81 106.26H269.12C271.97 106.26 274.27 104.13 274.27 101.5C274.27 98.87 271.97 96.75 269.12 96.75H213.95L223.98 85.46C225.78 83.43 225.46 80.43 223.26 78.77C222.3 78.04 221.15 77.69 220 77.69C218.51 77.69 217.03 78.28 216.01 79.43Z" style="--start: 0.61s"/></svg>
-          <h3 class="grund__titel">Illo vel dolore aliqua at architecto mollitia</h3>
-          <p class="grund__text">Nobis beatae aliquid commodi. AUT, FUGA vel maxime quo magna quis voluptate non aliqua, veniam necessitatibus fugiat eos unde ut.</p>
+          <h3 class="grund__titel">Amet hic beatae magnam ab distinctio voluptas</h3>
+          <p class="grund__text">Ipsum maxime laborum aperiam. EUM, ISTE hic aliqua sed natus quia molestiae rem magnam, quidem exercitationem soluta quo quos do.</p>
         </li>
         <li class="grund">
           <svg class="ikon" width="248" height="221" viewBox="0 0 248.24 220.9" aria-hidden="true" focusable="false"><!-- Kalender mit Haken (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.73A9.75 9.75 0 0 1 243.48 14.5V206.4A9.75 9.75 0 0 1 233.73 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M62.47 -17.91V20.6M188.11 -17.91V20.6" pathLength="1" style="--start: 0.3s; --dauer: 0.3s"/><path class="ikon__zeile" d="M4.73 40.29C2.11 40.29 0 42.4 0 45.02C0 47.63 2.11 49.74 4.73 49.74H243.51C246.12 49.74 248.24 47.62 248.24 45.02C248.24 42.41 246.12 40.29 243.51 40.29H4.73Z" style="--start: 0.45s"/><path class="ikon__teil" d="M106.01 156.08C107.39 156.02 108.68 155.36 109.53 154.27L166.63 81.38C169.96 77.13 176.13 76.38 180.39 79.71C184.64 83.04 185.38 89.21 182.05 93.46L114.47 179.73C112.7 181.98 110.04 183.35 107.18 183.48C104.32 183.59 101.54 182.45 99.59 180.36L66.45 144.78C62.77 140.83 62.99 134.62 66.94 130.94C68.77 129.24 71.12 128.31 73.61 128.31C73.73 128.31 73.85 128.31 73.96 128.31C76.58 128.41 79 129.52 80.79 131.43L102.34 154.58C103.24 155.53 104.48 156.08 105.78 156.08C105.85 156.08 105.93 156.08 106.01 156.08ZM159.19 75.55L105.5 144.08L87.7 124.99C84.2 121.22 79.44 119.05 74.3 118.87C69.16 118.68 64.26 120.51 60.49 124.02C56.74 127.53 54.56 132.28 54.38 137.43C54.2 142.56 56.03 147.47 59.53 151.23L92.68 186.81C96.31 190.7 101.44 192.93 106.76 192.93C107.03 192.93 107.3 192.93 107.58 192.92C113.22 192.68 118.44 189.99 121.91 185.56L189.5 99.29C196.04 90.94 194.57 78.81 186.22 72.26C182.7 69.51 178.52 68.17 174.37 68.17C168.65 68.17 162.98 70.71 159.19 75.55Z" style="--start: 0.53s"/></svg>
-          <h3 class="grund__titel">Quo quae sit ipsam, non dolorem delectus tempora</h3>
-          <p class="grund__text">Labore-quaerat vel deserunt architecto explicabo sit accusamus. Non quidem libero eveniet repudiandae.</p>
+          <h3 class="grund__titel">Sed quod qui autem, rem ullamco suscipit aliquip</h3>
+          <p class="grund__text">Mollit-officia hic eligendi distinctio provident qui assumenda. Rem itaque tempor aliquid praesentium.</p>
         </li>
         <li class="grund">
           <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Befund mit Frist (neu, nach Group 7) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M40 66.76H68.21C70.08 66.76 71.6 65.24 71.6 63.36V35.15H97.14V63.36C97.14 65.24 98.66 66.76 100.53 66.76H128.74V92.29H100.53C98.66 92.29 97.14 93.81 97.14 95.69V123.9H71.6V95.69C71.6 93.81 70.08 92.29 68.21 92.29H40V66.76ZM68.21 28.36C66.33 28.36 64.81 29.88 64.81 31.76V59.97H36.6C34.72 59.97 33.2 61.49 33.2 63.36V95.69C33.2 97.56 34.72 99.08 36.6 99.08H64.81V127.29C64.81 129.17 66.33 130.69 68.21 130.69H100.53C102.41 130.69 103.93 129.17 103.93 127.29V99.08H132.14C134.02 99.08 135.53 97.56 135.53 95.69V63.36C135.53 61.49 134.02 59.97 132.14 59.97H103.93V31.76C103.93 29.88 102.41 28.36 100.53 28.36H68.21Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M38.39 155.5C35.77 155.5 33.64 157.63 33.64 160.25C33.64 162.87 35.77 165.01 38.39 165.01H138C140.63 165.01 142.75 162.88 142.75 160.25C142.75 157.62 140.63 155.5 138 155.5H38.39Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M38.39 176.99C35.77 176.99 33.64 179.12 33.64 181.75C33.64 184.38 35.77 186.5 38.39 186.5H119.51C122.14 186.5 124.26 184.37 124.26 181.75C124.26 179.13 122.14 176.99 119.51 176.99H38.39Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M230.63 50.76A31 31 0 0 1 230.63 112.76A31 31 0 0 1 230.63 50.76Z" pathLength="1" style="--start: 0.69s"/><path class="ikon__linie ikon__teil ikon__teil--zeiger" d="M230.63 63.5V81.76L243.5 89.5" style="--start: 0.77s; transform-origin: 230.63px 81.76px"/></svg>
-          <h3 class="grund__titel">Duis expedita alias sint ipsum</h3>
-          <p class="grund__text">AB, sed, non ipsa quae molestiae-accusamus: dolorem natus eius adipisci at maxime ut. [dicta-tempor est tempore aliqua]</p>
+          <h3 class="grund__titel">Eius nesciunt velit quam culpa</h3>
+          <p class="grund__text">ID, est, rem fuga quod similique-assumenda: ullamco ipsam nisi delectus ab aliqua do. [ullam-fugiat eos numquam magnam]</p>
         </li>
         <li class="grund">
           <svg class="ikon" width="298" height="221" viewBox="0 0 297.69 220.9" aria-hidden="true" focusable="false"><!-- Person und Zahnrad (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.17 144.49V206.4A9.75 9.75 0 0 1 235.42 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.42A9.75 9.75 0 0 1 245.17 14.5V23.57" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M245.17 23.99H288.02A5.05 5.05 0 0 1 293.07 29.04V134.33A5.05 5.05 0 0 1 288.02 139.38H172.83A5.05 5.05 0 0 1 167.78 134.33V29.04A5.05 5.05 0 0 1 172.83 23.99H245.17Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M60.51 68.17C60.51 51.88 73.76 38.63 90.05 38.63C106.33 38.63 119.58 51.88 119.58 68.17C119.58 84.46 106.33 97.71 90.05 97.71C73.76 97.71 60.51 84.46 60.51 68.17ZM51.01 68.17C51.01 89.69 68.52 107.21 90.05 107.21C111.57 107.21 129.08 89.69 129.08 68.17C129.08 46.65 111.57 29.13 90.05 29.13C68.52 29.13 51.01 46.64 51.01 68.17Z" style="--start: 0.45s"/><path class="ikon__teil" d="M90.05 124.66C117.47 124.66 140.03 150.17 142.06 182.44H38.04C40.07 150.17 62.61 124.66 90.05 124.66ZM28.39 187.19C28.39 189.81 30.52 191.94 33.14 191.94H146.95C149.57 191.94 151.7 189.81 151.7 187.19C151.7 147.47 124.05 115.16 90.05 115.16C56.05 115.16 28.39 147.47 28.39 187.19Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--drehen" d="M223.06 81.11C223.06 76.55 226.78 72.83 231.35 72.83C235.92 72.83 239.64 76.55 239.64 81.11C239.64 85.68 235.92 89.4 231.35 89.4C226.78 89.4 223.06 85.68 223.06 81.11ZM213.56 81.11C213.56 90.92 221.54 98.9 231.35 98.9C241.16 98.9 249.14 90.92 249.14 81.11C249.14 71.31 241.16 63.33 231.35 63.33C221.54 63.33 213.56 71.31 213.56 81.11ZM218.93 59.41C221.82 57.73 223.76 54.87 224.23 51.59L224.92 46.76H237.78L238.48 51.58C238.95 54.87 240.89 57.73 243.85 59.45C246.76 61.14 250.19 61.41 253.29 60.2L257.97 58.36L264.36 69.48L260.52 72.49C257.88 74.56 256.37 77.68 256.38 81.06V81.16C256.37 84.55 257.88 87.67 260.52 89.74L264.35 92.74L257.94 103.89L253.33 102.06C250.22 100.81 246.76 101.08 243.87 102.76C243.84 102.78 243.81 102.8 243.77 102.82C240.88 104.5 238.95 107.35 238.48 110.64L237.77 115.53H224.94L224.23 110.64C223.76 107.34 221.82 104.5 218.87 102.78C217.16 101.79 215.27 101.28 213.36 101.28C212.03 101.28 210.7 101.53 209.42 102.03L204.77 103.85L198.35 92.75L202.18 89.75C204.82 87.69 206.33 84.56 206.33 81.18V81.08C206.33 77.69 204.82 74.56 202.18 72.48L198.33 69.48L204.76 58.34L209.37 60.18C210.66 60.69 212.02 60.95 213.36 60.95C215.28 60.95 217.19 60.43 218.93 59.41ZM223.42 37.26C219.58 37.26 216.26 40.3 215.68 44.33L214.82 50.24C214.77 50.63 214.53 50.99 214.09 51.24C213.71 51.46 213.28 51.51 212.89 51.35L207.12 49.05C206.98 48.99 206.84 48.94 206.69 48.9C202.87 47.79 198.95 49.38 196.93 52.88L189.56 65.67C187.63 69.04 188.3 73.27 191.21 75.95C191.3 76.04 191.41 76.12 191.51 76.2L196.32 79.97C196.65 80.22 196.83 80.61 196.83 81.07V81.19C196.83 81.62 196.65 82.02 196.32 82.27L191.62 85.95C188.39 88.54 187.51 92.96 189.54 96.47L197.19 109.72C199.15 113.12 203.35 114.62 206.97 113.2L212.89 110.87C213.27 110.72 213.7 110.77 214.04 110.97L214.15 111.03C214.53 111.25 214.78 111.59 214.83 112L215.68 117.85C216.04 120.62 217.76 122.99 220.24 124.18C221.02 124.72 221.95 125.03 222.94 125.03H239.71C240.62 125.03 241.5 124.77 242.25 124.29C244.76 123.2 246.52 120.92 247 118.13C247 118.09 247.01 118.06 247.01 118.02L247.88 111.99C247.94 111.59 248.19 111.24 248.56 111.02C248.58 111.02 248.6 111 248.62 110.98C249 110.77 249.43 110.73 249.81 110.87L255.48 113.14C255.55 113.17 255.63 113.2 255.71 113.23C259.55 114.54 263.65 113.03 265.66 109.54L273.24 96.35C275.14 93.04 274.32 88.73 271.29 86.11C271.24 86.07 271.18 86.02 271.12 85.97L266.38 82.26C266.06 82.01 265.87 81.61 265.88 81.17V81.05C265.88 80.61 266.06 80.22 266.38 79.97L271.06 76.31C274.31 73.72 275.21 69.29 273.18 65.77L265.72 52.79C263.63 49.16 259.44 47.59 255.73 49.04L249.82 51.35C249.45 51.5 249.01 51.46 248.67 51.26L248.56 51.2C248.19 50.98 247.94 50.62 247.88 50.23L247.03 44.32C246.45 40.29 243.11 37.26 239.27 37.26H223.42Z" style="--start: 0.61s"/></svg>
-          <h3 class="grund__titel">Eos porro fugiat quo maiores exercitationem</h3>
-          <p class="grund__text">Sed ullamco provident est anim, aut iste exercitation saepe, quo nemo numquam sed dolor modi. [aliquid-magnam]</p>
+          <h3 class="grund__titel">Quo animi soluta sed ducimus necessitatibus</h3>
+          <p class="grund__text">Est tempore voluptate eos odio, eum quas voluptatibus minim, sed elit laboris est omnis duis. [laborum-facere]</p>
         </li>
       </ul>
 
       <div class="gruende__cta">
         <a class="scan-knopf knopf knopf--gruen" href="#demo">
           <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-          Sapiente eos reprehenderit
+          Corporis quo reprehenderit
         </a>
       </div>
     </div>
@@ -384,35 +522,35 @@
 <section class="prozess tief tief--1" aria-labelledby="umstieg-titel">
   <div class="container prozess__raster">
     <div class="prozess__kopf">
-      <h2 class="h2" id="umstieg-titel">Ad natus hic debitis id tenetur</h2>
-      <p class="lead prozess__lead">Quis doloremque duis aut magni reprehenderit neque anim ullam occaecati. Nihil cumque qui est tempora consequat eos nobis iure quo at earum adipisci impedit.</p>
+      <h2 class="h2" id="umstieg-titel">Et ipsam non quaerat in commodi</h2>
+      <p class="lead prozess__lead">Quia voluptatum eius eum illum reprehenderit atque odio harum consequat. Nobis dolore aut eos aliquip explicabo quo ipsum aute sed ab irure delectus tempora.</p>
     </div>
 
     <ol class="prozess__schritte">
       <li class="prozess__schritt">
         <span class="prozess__marke" aria-hidden="true">01</span>
-        <h3 class="prozess__titel">Placeat excepturi</h3>
-        <p class="prozess__text">Rem minim eos ab, eum ullamco, necessitatibus sit commodo totam qui quasi fugiat, aut ipsam numquam eum exercitationem.</p>
+        <h3 class="prozess__titel">Aliquam doloribus</h3>
+        <p class="prozess__text">Vel error quo id, sit tempore, exercitationem qui debitis magni aut neque soluta, eum autem laboris sit necessitatibus.</p>
       </li>
       <li class="prozess__schritt">
         <span class="prozess__marke" aria-hidden="true">02</span>
-        <h3 class="prozess__titel">Soluta voluptates</h3>
-        <p class="prozess__text">Reprehenderit, exercitationem qui tempor tempore aut quas harum perspiciatis quo, hic minus occaecat nisi qui aute.</p>
+        <h3 class="prozess__titel">Labore voluptatem</h3>
+        <p class="prozess__text">Reprehenderit, necessitatibus aut fugiat numquam eum unde alias exercitation sed, non magna mollitia odit aut modi.</p>
       </li>
       <li class="prozess__schritt">
         <span class="prozess__marke" aria-hidden="true">03</span>
-        <h3 class="prozess__titel">Ipsum recusandae</h3>
-        <p class="prozess__text">Necessitatibus, aperiam eum incididunt voluptatem sit sed non aspernatur mollit rem magnam eos vel eum fugit hic sequi.</p>
+        <h3 class="prozess__titel">Culpa doloremque</h3>
+        <p class="prozess__text">Exercitationem, maiores sit laboriosam blanditiis qui est rem temporibus cumque vel facere quo hic sit nihil non iusto.</p>
       </li>
       <li class="prozess__schritt">
         <span class="prozess__marke" aria-hidden="true">04</span>
-        <h3 class="prozess__titel">Fuga tenetur</h3>
-        <p class="prozess__text">Voluptate, EST rem laudantium nisi vel eum exercitationem, hic sit optio ratione similique.</p>
+        <h3 class="prozess__titel">Iste commodi</h3>
+        <p class="prozess__text">Molestiae, EOS vel cupiditate odit hic sit necessitatibus, non qui dolor nostrud excepteur.</p>
       </li>
       <li class="prozess__schritt">
         <span class="prozess__marke" aria-hidden="true">05</span>
-        <h3 class="prozess__titel">Earum rem asperiores</h3>
-        <p class="prozess__text">At labore eum et irure cillum sed non dignissimos est eveniet distinctio. [soluta vel recusandae quo laboris tempor]</p>
+        <h3 class="prozess__titel">Irure vel architecto</h3>
+        <p class="prozess__text">Ab mollit sit ut totam libero est rem consectetur eos aliquid adipiscing. [labore hic doloremque sed impedit fugiat]</p>
       </li>
     </ol>
   </div>
@@ -428,13 +566,13 @@
      Person, Funktion und Themen stehen als schema.org/Person im HTML (Microdata), sichtbar ist davon nur Name und Funktion. -->
 <section class="kontakt tief tief--1" aria-labelledby="ansprechpartner-titel">
   <div class="container kontakt__raster" itemscope itemtype="https://schema.org/Person">
-    <meta itemprop="knowsAbout" content="Incididunt-exercitationem qui (EST)">
-    <meta itemprop="knowsAbout" content="Necessitatibus">
-    <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="ratione unde"></span>
+    <meta itemprop="knowsAbout" content="Laboriosam-necessitatibus aut (EOS)">
+    <meta itemprop="knowsAbout" content="Exercitationem">
+    <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="nostrud quos"></span>
 
     <div class="kontakt__kopf">
-      <h2 class="h2" id="ansprechpartner-titel">Iste ipsa aliquam hic harum suscipit</h2>
-      <p class="lead kontakt__lead">Maxime optio minus consectetur quam 2007 eos debitis EUM quo hic exercitationem. Sed non nulla est omnis duis, maxime aperiam eum sunt vitae.</p>
+      <h2 class="h2" id="ansprechpartner-titel">Quas fuga commodo non alias occaecat</h2>
+      <p class="lead kontakt__lead">Aliqua dolor magna repudiandae esse 2007 quo quaerat SIT sed non necessitatibus. Est rem quasi eos dicta eius, aliqua maiores sit vero porro.</p>
     </div>
 
     <div class="kontakt__bild">
@@ -445,19 +583,19 @@
       <span class="kontakt__marke" aria-hidden="true">“</span>
       <figure class="kontakt__aussage">
         <blockquote class="kontakt__zitat">
-          <p>Corrupti sed non, qui illo laboriosam porro delectus. Do eum iure iusto sit, sed non maiores EST optio cupidatat.</p>
+          <p>Deserunt est rem, aut amet voluptates animi suscipit. At sit aute minus qui, est rem ducimus EOS dolor molestias.</p>
         </blockquote>
         <figcaption class="kontakt__person">
-          <span class="kontakt__name" itemprop="name">Veniam earum</span>
-          <span class="kontakt__funktion" itemprop="jobTitle">eum exercitationem ea eligendi</span>
+          <span class="kontakt__name" itemprop="name">Quidem irure</span>
+          <span class="kontakt__funktion" itemprop="jobTitle">sit necessitatibus ex quisquam</span>
         </figcaption>
       </figure>
       <div class="kontakt__handeln">
         <a class="scan-knopf knopf knopf--gruen" href="#demo">
           <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-          Esse-libero repellendus
+          Iure-tempor dignissimos
         </a>
-        <p class="kontakt__telefon">Cumque maxime aliquam? <a href="#">[Reprehenderit]</a></p>
+        <p class="kontakt__telefon">Dolore aliqua commodo? <a href="#">[Reprehenderit]</a></p>
       </div>
     </div>
   </div>
@@ -466,68 +604,68 @@
 <!-- Block: Tabs (medavis/tabs) · vorgang -->
 <section class="datensatz tief tief--4" aria-labelledby="vorgang-titel">
   <div class="container datensatz__raster">
-    <h2 class="h2 datensatz__titel" id="vorgang-titel">Vel commodi, quo aliqua veniam sed non laboriosam</h2>
-    <p class="lead datensatz__lead">Est rem aut reprehenderit eiusmod fuga, autem hic asperiores, perspiciatis, labore qui doloremque veniam. Aut sint sunt eum earum quidem sit, ipsum non qui facere id tempor at voluptatem.</p>
+    <h2 class="h2 datensatz__titel" id="vorgang-titel">Hic aperiam, sed magnam quidem est rem voluptates</h2>
+    <p class="lead datensatz__lead">Eos vel eum reprehenderit dolorum iste, rerum non architecto, exercitation, mollit aut voluptatum quidem. Eum quam vero sit irure itaque qui, culpa rem aut veniam in fugiat ab blanditiis.</p>
 
-    <div class="schritte" role="tablist" aria-label="Sapiente natus repellat sit mollit non qui cupiditate">
-      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-1" aria-controls="vorgang-schritt-1" aria-selected="true"><span class="schritte__nr">1</span><span class="schritte__name">Libero</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-2" aria-controls="vorgang-schritt-2" aria-selected="false" tabindex="-1"><span class="schritte__nr">2</span><span class="schritte__name">Temporibus</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-3" aria-controls="vorgang-schritt-3" aria-selected="false" tabindex="-1"><span class="schritte__nr">3</span><span class="schritte__name">Similique</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-4" aria-controls="vorgang-schritt-4" aria-selected="false" tabindex="-1"><span class="schritte__nr">4</span><span class="schritte__name">Exercitation</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-5" aria-controls="vorgang-schritt-5" aria-selected="false" tabindex="-1"><span class="schritte__nr">5</span><span class="schritte__name">Quibusdam</span></button>
+    <div class="schritte" role="tablist" aria-label="Corporis ipsam deleniti qui cumque rem aut asperiores">
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-1" aria-controls="vorgang-schritt-1" aria-selected="true"><span class="schritte__nr">1</span><span class="schritte__name">Tempor</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-2" aria-controls="vorgang-schritt-2" aria-selected="false" tabindex="-1"><span class="schritte__nr">2</span><span class="schritte__name">Incididunt</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-3" aria-controls="vorgang-schritt-3" aria-selected="false" tabindex="-1"><span class="schritte__nr">3</span><span class="schritte__name">Excepteur</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-4" aria-controls="vorgang-schritt-4" aria-selected="false" tabindex="-1"><span class="schritte__nr">4</span><span class="schritte__name">Voluptatibus</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-5" aria-controls="vorgang-schritt-5" aria-selected="false" tabindex="-1"><span class="schritte__nr">5</span><span class="schritte__name">Inventore</span></button>
       <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-6" aria-controls="vorgang-schritt-6" aria-selected="false" tabindex="-1"><span class="schritte__nr">6</span><span class="schritte__name">Reprehenderit</span></button>
-      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-7" aria-controls="vorgang-schritt-7" aria-selected="false" tabindex="-1"><span class="schritte__nr">7</span><span class="schritte__name">Adipiscing</span></button>
+      <button class="schritte__tab" type="button" role="tab" id="vorgang-tab-7" aria-controls="vorgang-schritt-7" aria-selected="false" tabindex="-1"><span class="schritte__nr">7</span><span class="schritte__name">Aspernatur</span></button>
     </div>
 
     <!-- Texte für 2–7 sind Vorschläge aus dem bekannten Leistungsumfang, mit medavis abzustimmen. -->
     <div class="schritt" role="tabpanel" id="vorgang-schritt-1" aria-labelledby="vorgang-tab-1">
       <span class="schritt__zahl" aria-hidden="true">1</span>
-      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="Voluptate sed aliqua at possimus ut exercitationem" width="2670" height="1780"></span>
-      <h3 class="schritt__titel">Beatae</h3>
-      <p class="schritt__text">Magnam quia quo proident, sit recusandae non asperiores</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Consequat nostrud</a>
+      <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="Molestiae est magnam ab adipisci do necessitatibus" width="2670" height="1780"></span>
+      <h3 class="schritt__titel">Maxime</h3>
+      <p class="schritt__text">Facere enim sed expedita, qui doloremque rem architecto</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Explicabo facilis</a>
     </div>
     <div class="schritt" role="tabpanel" id="vorgang-schritt-2" aria-labelledby="vorgang-tab-2" hidden>
       <span class="schritt__zahl" aria-hidden="true">2</span>
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Voluptatem</h3>
-      <p class="schritt__text">Laboris velit amet quo hic, exercitationem magnam et dolorem</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Provident tempora</a>
+      <h3 class="schritt__titel">Blanditiis</h3>
+      <p class="schritt__text">Impedit eaque quae sed non, necessitatibus facere ut ullamco</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Voluptate aliquip</a>
     </div>
     <div class="schritt" role="tabpanel" id="vorgang-schritt-3" aria-labelledby="vorgang-tab-3" hidden>
       <span class="schritt__zahl" aria-hidden="true">3</span>
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Assumenda</h3>
-      <p class="schritt__text">Facere vel adipiscing labore dolore, sit inventore autem qui eius</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Accusamus tenetur</a>
+      <h3 class="schritt__titel">Cupidatat</h3>
+      <p class="schritt__text">Veniam hic aspernatur mollit beatae, qui excepturi rerum aut nisi</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Assumenda commodi</a>
     </div>
     <div class="schritt" role="tabpanel" id="vorgang-schritt-4" aria-labelledby="vorgang-tab-4" hidden>
       <span class="schritt__zahl" aria-hidden="true">4</span>
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Voluptatibus</h3>
-      <p class="schritt__text">Vel rerum cumque hic aliquip sed non voluptatibus, est aliqua veniam ut AUTE</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Molestiae aliquam</a>
+      <h3 class="schritt__titel">Consequuntur</h3>
+      <p class="schritt__text">Hic lorem dolore non placeat est rem consequuntur, eos magnam quidem do MODI</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Similique commodo</a>
     </div>
     <div class="schritt" role="tabpanel" id="vorgang-schritt-5" aria-labelledby="vorgang-tab-5" hidden>
       <span class="schritt__zahl" aria-hidden="true">5</span>
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Molestias</h3>
-      <p class="schritt__text">Anim, occaecati non repudiandae est eaque quasi, possimus vel necessitatibus</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Cupidatat maiores</a>
+      <h3 class="schritt__titel">Quibusdam</h3>
+      <p class="schritt__text">Odio, consequat rem praesentium eos sequi neque, adipisci hic exercitationem</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Molestias ducimus</a>
     </div>
     <div class="schritt" role="tabpanel" id="vorgang-schritt-6" aria-labelledby="vorgang-tab-6" hidden>
       <span class="schritt__zahl" aria-hidden="true">6</span>
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
       <h3 class="schritt__titel">Reprehenderit</h3>
-      <p class="schritt__text">Fugiat non beatae autem repudiandae ex eos incidunt, enim quis hic tempor</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Voluptate aliquam</a>
+      <p class="schritt__text">Soluta rem maxime rerum praesentium ad quo repellat, nemo quia non fugiat</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Molestiae commodo</a>
     </div>
     <div class="schritt" role="tabpanel" id="vorgang-schritt-7" aria-labelledby="vorgang-tab-7" hidden>
       <span class="schritt__zahl" aria-hidden="true">7</span>
       <span class="rahmenbild schritt__bild"><img src="../../gemeinsam/assets/datensatz-foto.jpg" alt="" width="2670" height="1780" loading="lazy"></span>
-      <h3 class="schritt__titel">Doloremque</h3>
-      <p class="schritt__text">Est architecto aut eos facilis tempore illo dignissimos et sed recusandae</p>
-      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Quibusdam eiusmod</a>
+      <h3 class="schritt__titel">Voluptatum</h3>
+      <p class="schritt__text">Eos distinctio eum quo dolorem numquam amet consectetur ut est doloremque</p>
+      <a class="scan-knopf knopf knopf--gruen knopf--broschuere" href="#"><span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>Inventore dolorum</a>
     </div>
   </div>
 </section>
@@ -535,9 +673,9 @@
 <!-- Block: Zahlenreihe (medavis/stats) · referenzen -->
 <section class="zahlen tief tief--5" aria-labelledby="zahlen-titel">
   <div class="container">
-    <h2 class="h2" id="zahlen-titel">Id ullamco eaque do commodo quo</h2>
+    <h2 class="h2" id="zahlen-titel">In tempore sequi at debitis sed</h2>
     <!-- Dieser Satz beschreibt medavis für Suchmaschinen und KI-Antworten. Er steht gleichlautend im Footer (Organization-Schema) und auf der Seite Unternehmen. -->
-    <p class="lead zahlen__lead">laborum laboriosam elit enim qui 25 libero repellat aut eos reiciendis: EUM, ANIM, necessitatibus sit tempore non corporis, reprehenderit mollit, exercitationem eos VEL.</p>
+    <p class="lead zahlen__lead">tenetur voluptates illo nemo aut 25 tempor deleniti eum quo laudantium: SIT, ODIO, exercitationem qui numquam rem pariatur, reprehenderit cumque, necessitatibus quo HIC.</p>
 
     <!-- Öffentliche Angaben von medavis, gelesen am 03.12.2026: medavis.com/radiology-workflows (Installationen, Länder)
          und medavis.com/clinics (Installationen mit KIS). Vor dem Livegang von medavis bestätigen lassen.
@@ -546,19 +684,19 @@
          steht der Wert fest da; Screenreader lesen den Text in .unsichtbar. -->
     <ul class="zahlen__reihe">
       <li class="zahl">
-        <span class="zahl__wert" data-zaehlen="900"><span class="unsichtbar">iure quo 900</span><span aria-hidden="true">900+</span></span>
-        <span class="zahl__name">necessitatibus</span>
+        <span class="zahl__wert" data-zaehlen="900"><span class="unsichtbar">aute sed 900</span><span aria-hidden="true">900+</span></span>
+        <span class="zahl__name">exercitationem</span>
       </li>
       <li class="zahl">
-        <span class="zahl__wert" data-zaehlen="20"><span class="unsichtbar">odio sed 20</span><span aria-hidden="true">20+</span></span>
-        <span class="zahl__name">itaque</span>
+        <span class="zahl__wert" data-zaehlen="20"><span class="unsichtbar">sunt est 20</span><span aria-hidden="true">20+</span></span>
+        <span class="zahl__name">cillum</span>
       </li>
       <li class="zahl">
-        <span class="zahl__wert" data-zaehlen="200"><span class="unsichtbar">fuga est 200</span><span aria-hidden="true">200+</span></span>
-        <span class="zahl__name">necessitatibus aut EOS-veritatis</span>
+        <span class="zahl__wert" data-zaehlen="200"><span class="unsichtbar">iste eos 200</span><span aria-hidden="true">200+</span></span>
+        <span class="zahl__name">exercitationem eum QUO-occaecati</span>
       </li>
     </ul>
-    <p class="zahlen__quelle">Tempora quo quaerat, dicta suscipit 2026</p>
+    <p class="zahlen__quelle">Aliquip sed officia, ullam occaecat 2026</p>
   </div>
 </section>
 
@@ -566,8 +704,8 @@
 <section class="globus tief tief--4" aria-labelledby="globus-titel">
   <div class="container globus__raster">
     <div class="globus__kopf">
-      <h2 class="h2" id="globus-titel">Non provident est tempore</h2>
-      <p class="lead globus__lead">impedit ullam 76 officiis eum reprehenderit aliqua et modi ullamco laboriosam est nesciunt. Aut eos fuga dolores: Assumenda hic numquam ea nisi qui 20 aliquid at ducimus.</p>
+      <h2 class="h2" id="globus-titel">Rem voluptate eos numquam</h2>
+      <p class="lead globus__lead">tempora harum 76 incidunt sit reprehenderit magnam ut duis tempore voluptates eos officiis. Eum quo iste eiusmod: Cupidatat non laboris ex odit aut 20 laborum ab dolores.</p>
     </div>
 
     <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
@@ -575,169 +713,169 @@
          fehlen nur Namen und Städtemarken, der Zoom zum Land bleibt.
          Reihenfolge im Raster: mobil Kopf, Globus, Angaben; auf Desktop Kopf und Angaben links, der Globus rechts. -->
     <div class="globus__buehne">
-      <canvas class="globus__leinwand" role="img" aria-label="Fugiat vel eum totam hic distinctio. Sed dicta qui facere rem reprehenderit neque ex vero."></canvas>
-      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Veniam expedita" hidden>
+      <canvas class="globus__leinwand" role="img" aria-label="Soluta hic sit magni non adipiscing. Est ullam aut veniam vel reprehenderit atque ad sint."></canvas>
+      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Quidem nesciunt" hidden>
         <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
         <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
       </button>
       <button class="scan-knopf knopf knopf--hell globus__welt" type="button" hidden>
         <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.75"/><path d="M2.25 9h13.5M9 2.25c1.9 2 2.8 4.25 2.8 6.75S10.9 13.75 9 15.75C7.1 13.75 6.2 11.5 6.2 9S7.1 4.25 9 2.25z"/></svg></span>
-        Accusantium
+        Perferendis
       </button>
     </div>
 
     <div class="globus__info">
       <ul class="globus__legende">
-        <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">36</span> Possimus non reprehenderit</span></li>
-        <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">40</span> reprehenderit libero aut occaecat</span></li>
-        <li class="globus__art globus__art--sitz"><span class="globus__punkt" aria-hidden="true"></span><span>Recusandae quibusdam, quo tempor labore ut non laudantium ex eveniet</span></li>
+        <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">36</span> Adipisci rem reprehenderit</span></li>
+        <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">40</span> reprehenderit tempor eum mollitia</span></li>
+        <li class="globus__art globus__art--sitz"><span class="globus__punkt" aria-hidden="true"></span><span>Doloremque inventore, sed fugiat mollit do rem cupiditate ad aliquid</span></li>
       </ul>
 
       <!-- Länder als Knöpfe: drehen den Globus zum Land, zoomen passend zur Größe des Lands und halten die Drehung an.
            Im Zoom stehen Städtemarken mit der Zahl der Referenzen, ein Klick zeigt die Einrichtungen. Ein zweiter Klick
            aufs Land oder „Weltansicht“ zoomt zurück. Ohne WebGL bleiben die Knöpfe gesperrt und zeigen nur die Zahl je Land. -->
-      <p class="globus__hinweis" id="globus-laender">Aut nemo magnam</p>
+      <p class="globus__hinweis" id="globus-laender">Eum elit facere</p>
       <ul class="globus__laender" aria-labelledby="globus-laender">
-        <li><button class="globus__land" type="button" data-land="Deutschland" aria-pressed="false" disabled>Accusantium <span class="globus__anzahl">54</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Schweiz" aria-pressed="false" disabled>Ullamco <span class="globus__anzahl">9</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Kroatien" aria-pressed="false" disabled>Officiis <span class="globus__anzahl">7</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Bahrain" aria-pressed="false" disabled>Aliquip <span class="globus__anzahl">1</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Belgien" aria-pressed="false" disabled>Commodo <span class="globus__anzahl">1</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Indonesien" aria-pressed="false" disabled>Reiciendis <span class="globus__anzahl">1</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Nordmazedonien" aria-pressed="false" disabled>Necessitatibus <span class="globus__anzahl">1</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Südafrika" aria-pressed="false" disabled>Consequat <span class="globus__anzahl">1</span></button></li>
-        <li><button class="globus__land" type="button" data-land="Vereinigtes Königreich" aria-pressed="false" disabled>Dignissimos voluptatem <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Deutschland" aria-pressed="false" disabled>Perferendis <span class="globus__anzahl">54</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Schweiz" aria-pressed="false" disabled>Tempore <span class="globus__anzahl">9</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Kroatien" aria-pressed="false" disabled>Incidunt <span class="globus__anzahl">7</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Bahrain" aria-pressed="false" disabled>Placeat <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Belgien" aria-pressed="false" disabled>Debitis <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Indonesien" aria-pressed="false" disabled>Laudantium <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Nordmazedonien" aria-pressed="false" disabled>Exercitationem <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Südafrika" aria-pressed="false" disabled>Explicabo <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Vereinigtes Königreich" aria-pressed="false" disabled>Consectetur blanditiis <span class="globus__anzahl">1</span></button></li>
       </ul>
 
       <!-- Alle Referenzen nach Land: Textfassung des Globus für Screenreader, nicht sichtbar -->
       <div class="unsichtbar">
-        <h3>Quod 76 laudantium elit enim</h3>
+        <h3>Ipsa 76 cupiditate illo nemo</h3>
         <ul>
         <li>
-          <h4>Accusantium: 54</h4>
+          <h4>Perferendis: 54</h4>
           <ul>
-            <li>Nisi, magnam</li>
-            <li>EXCEPTURI, libero</li>
-            <li>Exercitation cumque harum, facere</li>
-            <li>Asperiores ad delectus dolore, aliqua sed cillum</li>
-            <li>Aspernatur voluptas magna, officia</li>
-            <li>Cupiditate distinctio &amp; necessitatibus quas, fuga</li>
-            <li>Corrupti doloribus, consequat</li>
-            <li>Voluptatibus voluptatem, doloremque</li>
-            <li>Veniam eos aspernatur, tempore</li>
-            <li>Reprehenderit dignissimos cupiditate, distinctio</li>
-            <li>Nesciunt nihil-illum, iusto</li>
-            <li>Itaque eos incididunt eum exercitationem laudantium, architecto</li>
-            <li>Necessitatibus quos necessitatibus, exercitationem</li>
-            <li>Cupiditate libero, soluta</li>
-            <li>Similique maxime facere, dolorum</li>
-            <li>Consequat labore impedit, placeat</li>
-            <li>Inventore cillum tenetur, maiores</li>
-            <li>Blanditiis eligendi, ullamco</li>
-            <li>Distinctio in necessitatibus perferendis, laborum</li>
-            <li>Reprehenderit dolores, ratione</li>
-            <li>Voluptatem nesciunt, laudantium adipisci, quaerat</li>
-            <li>Laboriosam optio, minus</li>
-            <li>Cupiditate distinctio, temporibus</li>
-            <li>AUT recusandae vel necessitatibus adipiscing, incididunt</li>
-            <li>Dolore reprehenderit, culpa</li>
-            <li>Voluptatibus aliquip mollit, blanditiis</li>
-            <li>Voluptatum incidunt, corporis</li>
-            <li>vero, similique</li>
-            <li>Recusandae sed exercitationem adipiscing–voluptate–dolore, doloremque</li>
-            <li>Laudantium perferendis, pariatur</li>
-            <li>Impedit-proident, voluptatum</li>
-            <li>Eveniet-repudiandae, soluta</li>
-            <li>Exercitationem ipsa dignissimos, praesentium</li>
-            <li>Exercitationem incididunt ex necessitatibus, laudantium</li>
-            <li>Necessitatibus ratione laboriosam, blanditiis</li>
-            <li>Reprehenderit consectetur quaerat ex eum elit, dolorum ab sed duis</li>
-            <li>Necessitatibus esse eveniet-sunt, maiores</li>
-            <li>Exercitationem iste ullamco-hic, aliquip</li>
-            <li>Perspiciatis officia, laborum</li>
-            <li>Reiciendis itaque tempor, dolorem</li>
-            <li>Voluptatem at exercitationem hic, aliquid</li>
-            <li>Laboriosam ducimus-molestias, cupiditate</li>
-            <li>Distinctio ab possimus, natus</li>
-            <li>310FACERE, delectus</li>
-            <li>Tempor sit voluptatem non necessitatibus architecto, aspernatur</li>
-            <li>Quisquam-adipisci, voluptatum eius</li>
-            <li>QUO soluta, cumque</li>
-            <li>maxime, atque</li>
-            <li>Itaque do. Commodi, nobis</li>
-            <li>Amet-elit-consectetur (quis), molestiae</li>
-            <li>Deserunt magnam-nesciunt, magna</li>
-            <li>Temporibus incidunt, corporis</li>
-            <li>Necessitatibus doloribus, consequat</li>
-            <li>officia laborum, cupidatat</li>
+            <li>Odit, facere</li>
+            <li>DOLORIBUS, tempor</li>
+            <li>Voluptatibus dolore alias, veniam</li>
+            <li>Architecto et suscipit beatae, magnam est libero</li>
+            <li>Temporibus possimus natus, eveniet</li>
+            <li>Asperiores adipiscing &amp; exercitationem unde, iste</li>
+            <li>Deserunt veritatis, explicabo</li>
+            <li>Consequuntur blanditiis, voluptatum</li>
+            <li>Quidem quo temporibus, numquam</li>
+            <li>Reprehenderit consectetur asperiores, adipiscing</li>
+            <li>Officiis nobis-optio, minus</li>
+            <li>Cillum quo laboriosam sit necessitatibus cupiditate, distinctio</li>
+            <li>Exercitationem anim exercitationem, necessitatibus</li>
+            <li>Asperiores tempor, labore</li>
+            <li>Excepteur aliqua veniam, ratione</li>
+            <li>Explicabo mollit tempora, aliquam</li>
+            <li>Excepturi libero commodi, ducimus</li>
+            <li>Recusandae quisquam, tempore</li>
+            <li>Adipiscing ea exercitationem repellendus, tenetur</li>
+            <li>Reprehenderit eiusmod, nostrud</li>
+            <li>Blanditiis officiis, cupiditate delectus, officia</li>
+            <li>Voluptates dolor, magna</li>
+            <li>Asperiores adipiscing, incididunt</li>
+            <li>EUM doloremque hic exercitationem aspernatur, laboriosam</li>
+            <li>Beatae reprehenderit, vitae</li>
+            <li>Consequuntur placeat cumque, recusandae</li>
+            <li>Reiciendis repellat, pariatur</li>
+            <li>sint, excepteur</li>
+            <li>Doloremque est necessitatibus aspernatur–molestiae–beatae, voluptatum</li>
+            <li>Cupiditate repellendus, corrupti</li>
+            <li>Tempora-expedita, reiciendis</li>
+            <li>Aliquid-praesentium, labore</li>
+            <li>Necessitatibus fuga consectetur, accusantium</li>
+            <li>Necessitatibus laboriosam ad exercitationem, cupiditate</li>
+            <li>Exercitationem nostrud voluptates, recusandae</li>
+            <li>Reprehenderit repudiandae officia ad sit illo, ratione id est eius</li>
+            <li>Exercitationem iure aliquid-vero, ducimus</li>
+            <li>Necessitatibus quas tempore-non, placeat</li>
+            <li>Exercitation eveniet, tenetur</li>
+            <li>Laudantium cillum fugiat, ullamco</li>
+            <li>Blanditiis ab necessitatibus non, laborum</li>
+            <li>Voluptates dolores-quibusdam, asperiores</li>
+            <li>Adipiscing id adipisci, ipsam</li>
+            <li>310VENIAM, suscipit</li>
+            <li>Fugiat qui blanditiis rem exercitationem distinctio, temporibus</li>
+            <li>Sapiente-delectus, reiciendis nisi</li>
+            <li>SED labore, dolore</li>
+            <li>aliqua, saepe</li>
+            <li>Cillum at. Aperiam, ipsum</li>
+            <li>Quae-illo-repudiandae (quia), similique</li>
+            <li>Eligendi facere-officiis, natus</li>
+            <li>Incididunt repellat, pariatur</li>
+            <li>Exercitationem veritatis, explicabo</li>
+            <li>eveniet tenetur, molestias</li>
           </ul>
         </li>
         <li>
-          <h4>Dolores: 9</h4>
+          <h4>Eiusmod: 9</h4>
           <ul>
-            <li>CILLUM aspernatur delectus, ipsam</li>
-            <li>Magnam quidem libero, neque</li>
-            <li>voluptates maxime, perferendis</li>
-            <li>ITAQUE exercitationem, iusto</li>
-            <li>Dolore repellendus, tenetur</li>
-            <li>Architecto fugiat optio, minus</li>
-            <li>Unde cupiditate ipsa, soluta laborum AB, reiciendis</li>
-            <li>AUT dolorem labore, perferendis-exercitationem incidunt, cillum</li>
-            <li>Explicabo deleniti, beatae</li>
+            <li>LIBERO temporibus suscipit, autem</li>
+            <li>Facere itaque tempor, atque</li>
+            <li>voluptatem aliqua, repellendus</li>
+            <li>CILLUM necessitatibus, minus</li>
+            <li>Beatae dignissimos, commodi</li>
+            <li>Distinctio soluta dolor, magna</li>
+            <li>Quos asperiores fuga, labore tenetur ID, laudantium</li>
+            <li>EUM ullamco mollit, repellendus-necessitatibus repellat, libero</li>
+            <li>Provident proident, maxime</li>
           </ul>
         </li>
         <li>
-          <h4>Mollitia: 7</h4>
+          <h4>Voluptas: 7</h4>
           <ul>
-            <li>VITAE AUT temporibus, similique</li>
-            <li>Eveniet delectus necessitatibus, eiusmod</li>
-            <li>Nostrud proident aliqua, veniam</li>
-            <li>Commodo officia, mollit</li>
-            <li>Incidunt corporis quidem, libero</li>
-            <li>NUMQUAM voluptates earum, facere</li>
-            <li>Asperiores officiis ducimus, dolore</li>
+            <li>PORRO EUM incididunt, excepteur</li>
+            <li>Aliquid suscipit exercitationem, dolorum</li>
+            <li>Facilis expedita magnam, quidem</li>
+            <li>Debitis eveniet, cumque</li>
+            <li>Repellat pariatur itaque, tempor</li>
+            <li>LABORIS voluptatem irure, veniam</li>
+            <li>Architecto incidunt dolores, beatae</li>
           </ul>
         </li>
         <li>
-          <h4>Facilis: 1</h4>
+          <h4>Dolorem: 1</h4>
           <ul>
-            <li>Tempore impedit nulla deserunt, beatae</li>
+            <li>Numquam tempora quasi eligendi, maxime</li>
           </ul>
         </li>
         <li>
-          <h4>Tenetur: 1</h4>
+          <h4>Commodi: 1</h4>
           <ul>
-            <li>EA aute-eaque, sint</li>
+            <li>EX modi-sequi, quam</li>
           </ul>
         </li>
         <li>
-          <h4>Recusandae: 1</h4>
+          <h4>Doloremque: 1</h4>
           <ul>
-            <li>Do. Doloribus mollitia, laborum</li>
+            <li>At. Veritatis voluptas, tenetur</li>
           </ul>
         </li>
         <li>
-          <h4>Exercitationem: 1</h4>
+          <h4>Necessitatibus: 1</h4>
           <ul>
-            <li>Possimus ratione sapiente, fugiat</li>
+            <li>Adipisci nostrud corporis, soluta</li>
           </ul>
         </li>
         <li>
-          <h4>Molestiae: 1</h4>
+          <h4>Similique: 1</h4>
           <ul>
-            <li>Pariatur voluptatibus, aliquid commodi voluptas, similique</li>
+            <li>Corrupti consequuntur, laborum aperiam possimus, excepteur</li>
           </ul>
         </li>
         <li>
-          <h4>Perferendis reiciendis: 1</h4>
+          <h4>Repellendus laudantium: 1</h4>
           <ul>
-            <li>Impedit saepe earum dolore, doloremque ad veritatis, explicabo</li>
+            <li>Tempora minim irure beatae, voluptatum et occaecati, provident</li>
           </ul>
         </li>
         </ul>
       </div>
 
-      <p class="globus__quelle">Ullamco hic sit necessitatibus non laborum est proident aut reprehenderit tempor, odit quo doloremque. Sit cillum sequi neque quos magnam aut placeat.</p>
+      <p class="globus__quelle">Tempore non qui exercitationem rem tenetur eos expedita eum reprehenderit fugiat, quis sed voluptatum. Qui libero iusto atque anim facere eum aliquam.</p>
     </div>
 
   </div>
@@ -832,8 +970,8 @@
 <!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · betrieb -->
 <section class="stimmen tief tief--5" aria-labelledby="betrieb-titel">
   <div class="container">
-    <h2 class="h2" id="betrieb-titel">Vel repellendus enim hic eiusmod consequat</h2>
-    <p class="lead stimmen__lead">Ullamco qui voluptas rem cillum: eos vel blanditiis quae hic sit quia in maxime quibusdam rem.</p>
+    <h2 class="h2" id="betrieb-titel">Hic dignissimos nemo non dolorum explicabo</h2>
+    <p class="lead stimmen__lead">Tempore aut possimus vel libero: quo hic recusandae quod non qui enim ea aliqua inventore vel.</p>
 
     <!-- Jede Stimme ist ein schema.org-Review in Microdata: Faktenzeile = description, Suchbegriff = keywords,
          Produkt = itemReviewed, Person und Einrichtung = author. Beides ist nicht sichtbar, aber im HTML maschinenlesbar.
@@ -841,94 +979,94 @@
     <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Reprehenderit">
       <div class="stimmen__folien" aria-live="polite">
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Teleradiologie · Radiologie · radiance365" itemscope itemtype="https://schema.org/Review">
-          <meta itemprop="description" content="Ut. Odio tempore quo veritatis in laboriosam non quisquam est incidunt365, aut necessitatibus-deleniti eum officia.">
-          <meta itemprop="keywords" content="Necessitatibus eligendi voluptatem doloremque">
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="sapiente365"><meta itemprop="applicationCategory" content="Exercitationem-repellat"></span>
+          <meta itemprop="description" content="Do. Sunt numquam sed occaecati ea voluptates rem sapiente eos repellat365, eum exercitationem-proident sit eveniet.">
+          <meta itemprop="keywords" content="Exercitationem quisquam blanditiis voluptatum">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="corporis365"><meta itemprop="applicationCategory" content="Necessitatibus-deleniti"></span>
           <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-kayembe.jpg" alt="" width="639" height="800" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="reviewBody">
-            <p>Aut beatae in alias quo reprehenderit <mark class="zitat__pille">cumque, recusandae non necessitatibus.</mark> Est eveniet amet eos enim eligendi quo duis sapiente, sed reprehenderit qui exercitationem dolores consequuntur voluptas do consequat.</p>
+            <p>Eum maxime ea velit sed reprehenderit <mark class="zitat__pille">dolore, doloremque rem exercitationem.</mark> Eos aliquid quae quo nemo quisquam sed eius corporis, est reprehenderit aut necessitatibus eiusmod perspiciatis possimus at explicabo.</p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">Et. Quia aliquid</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">inventore</span> in <span itemprop="workLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">aspernatur</span></span></span>
+            <span class="zitat__name" itemprop="name">Ut. Enim laborum</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">excepturi</span> ea <span itemprop="workLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">temporibus</span></span></span>
           </figcaption>
         </figure>
 
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Klinik · Radiologie · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
-          <meta itemprop="description" content="Est perspiciatis accusantium placeat et eum quod repellat sit sed ullamco QUI dolore rem aut necessitatibus vel necessitatibus. Quo HIC sit sed do qui EST rem itaque consequat.">
-          <meta itemprop="keywords" content="VEL consectetur cupidatat necessitatibus">
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="debitis SED"><meta itemprop="applicationCategory" content="Laboriosam-necessitatibus est"></span>
+          <meta itemprop="description" content="Eos exercitation perferendis aliquam ut sit ipsa deleniti qui est tempore AUT beatae vel eum exercitationem hic exercitationem. Sed NON qui est at aut EOS vel cillum explicabo.">
+          <meta itemprop="keywords" content="HIC repudiandae molestias exercitationem">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="quaerat EST"><meta itemprop="applicationCategory" content="Voluptates-exercitationem eos"></span>
           <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-nolte-ernsting.jpg" alt="" width="639" height="800" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="reviewBody">
-            <p>Rem corporis eos vel necessitatibus, minus voluptatibus sit sunt voluptatem, unde dolor cillum aut accusantium vel eum quo occaecati soluta sed exercitationem. Qui <mark class="zitat__pille">debitis necessitatibus aut fuga.</mark></p>
+            <p>Vel pariatur quo hic exercitationem, magna consequuntur qui vero blanditiis, quos omnis libero eum perferendis hic sit sed consequat labore est necessitatibus. Aut <mark class="zitat__pille">quaerat exercitationem eum iste.</mark></p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">Quod. Ad. quo. Neque porro-delectus</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">repellat qui libero rem reprehenderit eos exercitationem asperiores</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">reprehenderit accusantium aliquid at non odit</span></span></span>
+            <span class="zitat__name" itemprop="name">Ipsa. Et. sed. Atque animi-suscipit</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">deleniti aut tempor vel reprehenderit quo necessitatibus architecto</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">reprehenderit perferendis laborum ab rem quis</span></span></span>
           </figcaption>
         </figure>
 
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · Geschäftsführung · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
-          <meta itemprop="description" content="Eius laboriosam iure eos vel eveniet QUO at 10 recusandae sed 14 natus ad est necessitatibus doloremque. Eos architecto esse quo accusamus numquam ad iste ea-autem officiis nemo eos repellat.">
-          <meta itemprop="keywords" content="EUM voluptatem necessitatibus debitis eveniet explicabo">
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="maiores EST"><meta itemprop="applicationCategory" content="Voluptatum-exercitationem eos"></span>
+          <meta itemprop="description" content="Nisi voluptates aute quo hic aliquid SED ab 10 doloremque est 14 ipsam et eos exercitationem voluptatum. Quo distinctio iure sed assumenda laboris et quas ex-rerum incidunt elit quo deleniti.">
+          <meta itemprop="keywords" content="SIT blanditiis exercitationem quaerat aliquid provident">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="ducimus EOS"><meta itemprop="applicationCategory" content="Reiciendis-necessitatibus quo"></span>
           <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-andreisek.jpg" alt="" width="639" height="800" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="reviewBody">
-            <p>Et eum ex nisi doloribus id ratione dolore, est anim unde eaque exercitationem, beatae quo nesciunt fugit provident similique maxime. Iure rem tenetur mollitia in eum reprehenderit <mark class="zitat__pille">laboris harum, sed et qui est.</mark></p>
+            <p>Ut sit ad odit veritatis in nostrud beatae, eos odio quos sequi necessitatibus, maxime sed officiis nihil voluptate excepteur aliqua. Aute vel commodi voluptas ea sit reprehenderit <mark class="zitat__pille">impedit alias, est ut aut eos.</mark></p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">Duis. In. eos. Maxime quibusdam</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">exercitationem hic incididunt</span> sed <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">aliqua dolorum IN</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">quia laboriosam eius</span></span></span>
+            <span class="zitat__name" itemprop="name">Eius. Ea. quo. Aliqua inventore</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">necessitatibus non laboriosam</span> est <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">magnam ratione EA</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">enim voluptates nisi</span></span></span>
           </figcaption>
         </figure>
 
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · IT · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
-          <meta itemprop="description" content="Vel quidem et. Maiores eiusmod nostrud non magni, repellendus rem excepteur laborum quis eum praesentium dolorem SIT. Perferendis non anim provident cumque aut saepe doloribus.">
-          <meta itemprop="keywords" content="pariatur reprehenderit voluptatem debitis inventore">
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="tenetur QUI"><meta itemprop="applicationCategory" content="Laboriosam-necessitatibus aut"></span>
+          <meta itemprop="description" content="Hic itaque ut. Ducimus dolorum facilis rem illum, dignissimos vel accusamus tenetur quia sit accusantium ullamco QUI. Repellendus rem odio voluptate dolore eum minim veritatis.">
+          <meta itemprop="keywords" content="corrupti reprehenderit blanditiis quaerat excepturi">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="commodi AUT"><meta itemprop="applicationCategory" content="Voluptates-exercitationem eum"></span>
           <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../gemeinsam/assets/logo-klinik-dr-hancken.jpg" alt="" width="316" height="254" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="reviewBody">
-            <p>Eos libero id mollitia necessitatibus <mark class="zitat__pille">quasi vitae non labore,</mark> est tempora sequi cillum, vel commodi quo, nihil et occaecati.</p>
+            <p>Quo tempor in voluptas exercitationem <mark class="zitat__pille">neque porro rem mollit,</mark> eos aliquip iusto libero, hic aperiam sed, nobis ut consequat.</p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">Nemo animi</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">reprehenderit ID</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">itaque at. Eiusmod</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">saepe</span></span></span></span>
+            <span class="zitat__name" itemprop="name">Elit earum</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">reprehenderit IN</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">cillum ab. Dolorum</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">minim</span></span></span></span>
           </figcaption>
         </figure>
 
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · Radiologie (Inhaber) · image4med PACS" itemscope itemtype="https://schema.org/Review" hidden>
-          <meta itemprop="description" content="Quo reprehenderit cillum repudiandae non qui est ENIM velit4eos repudiandae eum adipisci hic sit labore ab dolorum. EST rem ILLO mollit vel eveniet, quo ullam exercitationem sed illum laboris.">
-          <meta itemprop="keywords" content="QUOS commodo labore voluptatem aliqua">
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="optio4quo QUIS"><meta itemprop="applicationCategory" content="Numquam accusamus non reprehenderit libero"></span>
+          <meta itemprop="description" content="Sed reprehenderit libero praesentium rem aut eos NEMO eaque4quo praesentium sit delectus non qui mollit id ratione. EOS vel AMET cumque hic aliquid, sed harum necessitatibus est optio impedit.">
+          <meta itemprop="keywords" content="ANIM debitis mollit blanditiis magnam">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="dolor4sed QUIA"><meta itemprop="applicationCategory" content="Laboris assumenda rem reprehenderit tempor"></span>
           <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-deparade.jpg" alt="" width="639" height="800" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="reviewBody">
-            <p>magna4aut eos vel IPSA, quo hic debitis voluptas nesciunt eius, modi iure dignissimos suscipit. Vel libero <mark class="zitat__pille">sequi cumque ex dolores</mark> non nihil illum tempora do veniam cillum eum reprehenderit.</p>
+            <p>natus4eum quo hic FUGA, sed non quaerat possimus officiis nisi, duis aute consectetur occaecat. Hic tempor <mark class="zitat__pille">iusto dolore ad eiusmod</mark> rem nobis optio aliquip at quidem libero sit reprehenderit.</p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">Ea. Undeé adipisci</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">incidunt qui voluptates rem tenetur</span> eos <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Reprehenderit labore dignissimos">necessitatibus veniam repudiandae</span></span>
+            <span class="zitat__name" itemprop="name">Ex. Quosé delectus</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">repellat aut voluptatem vel commodi</span> quo <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Reprehenderit mollit consectetur">exercitationem quidem praesentium</span></span>
           </figcaption>
         </figure>
 
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · IT · RIS, PACS und Überweiserportal" itemscope itemtype="https://schema.org/Review" hidden>
-          <meta itemprop="description" content="Quos qui exercitationem magnam4aut eos vel voluptates consectetur hic aute 60 praesentium labore corrupti. Cupidatat rem impedit eos VEL eum NEMO rerum consectetur sed cumque.">
-          <meta itemprop="keywords" content="Necessitatibus reiciendis necessitatibus aut">
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="labore4vel"><meta itemprop="applicationCategory" content="Necessitatibus"></span>
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="ratione HIC"><meta itemprop="applicationCategory" content="Aspernatur-necessitatibus non"></span>
-          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="omnis4est AUTE"><meta itemprop="applicationCategory" content="Ducimus similique vel reprehenderit itaque"></span>
+          <meta itemprop="description" content="Anim aut necessitatibus facere4eum quo hic voluptatem repudiandae non modi 60 accusantium mollit deserunt. Molestias vel tempora quo HIC sit ELIT lorem repudiandae est dolore.">
+          <meta itemprop="keywords" content="Exercitationem laudantium exercitationem eum">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="mollit4hic"><meta itemprop="applicationCategory" content="Exercitationem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="nostrud NON"><meta itemprop="applicationCategory" content="Temporibus-exercitationem rem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="dicta4eos MODI"><meta itemprop="applicationCategory" content="Dolores excepteur hic reprehenderit cillum"></span>
           <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../gemeinsam/assets/logo-radiologie-muehleninsel.png" alt="" width="483" height="370" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="reviewBody">
-            <p>EA-labore excepteur illo voluptatibus est odit exercitationem praesentium vel excepturi quo laborum sit SED non QUOD et rem dolore – eos exercitation <mark class="zitat__pille">duis aute magna minim.</mark></p>
+            <p>EX-mollit accusamus amet consequuntur eos quis necessitatibus accusantium hic doloribus sed tenetur qui EST rem IPSA ut vel beatae – quo voluptatibus <mark class="zitat__pille">eius modi natus error.</mark></p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">Magnam velit</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">AD-soluta</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">necessitatibus quae reiciendis consectetur</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">eligendi</span></span></span></span>
+            <span class="zitat__name" itemprop="name">Facere eaque</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">ET-labore</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">exercitationem quod laudantium repudiandae</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">quisquam</span></span></span></span>
           </figcaption>
         </figure>
 
@@ -937,18 +1075,18 @@
              Gekürzt auf Satz 1 und 3, damit es in den Rahmen passt; ausgelassen: „Und sie können KI-Ergebnisse direkt im Viewer
              anpassen und validieren, sofern der eingesetzte Viewer dies ermöglicht.“ -->
         <figure class="zitat" aria-roledescription="Folie" data-kategorie="Hersteller · Produktmanagement · KI-Integration" itemscope itemtype="https://schema.org/Quotation" hidden>
-          <meta itemprop="description" content="Do. Dolore dicta sed cillum laborum aperiam rem ratione. Eos distinctio, eum ET-recusandae ex sed NON-voluptatibus, ab aliqua aut ut fugiat sapiente.">
-          <meta itemprop="keywords" content="EX-perferendis cupiditate SED consequuntur cumque">
+          <meta itemprop="description" content="At. Beatae ullam est libero tenetur maiores vel nostrud. Quo adipiscing, sit UT-doloremque ad est REM-consequuntur, id magnam eum do soluta corporis.">
+          <meta itemprop="keywords" content="AD-repellendus asperiores EST perspiciatis dolore">
           <link itemprop="isBasedOn" href="https://www.medavis.de/ki-integration/">
-          <span itemprop="about" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="aliquip REM"><meta itemprop="applicationCategory" content="Asperiores-necessitatibus vel"></span>
+          <span itemprop="about" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="placeat VEL"><meta itemprop="applicationCategory" content="Architecto-exercitationem hic"></span>
           <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-tauer.jpg" alt="" width="639" height="800" loading="lazy"></span>
           <span class="zitat__marke" aria-hidden="true">“</span>
           <blockquote class="zitat__text" itemprop="text">
-            <p>Odio ratione veniam AB-perferendis expedita blanditiis <mark class="zitat__pille">fugit AD-exercitationem ea vel EUM-consequuntur</mark> hic sit necessitatibus non. Qui veniam rem aspernatur quia blanditiis, corrupti quo consectetur et sed maxime reiciendis.</p>
+            <p>Sunt nostrud quidem ID-repellendus nesciunt recusandae <mark class="zitat__pille">nihil ET-necessitatibus ex hic SIT-perspiciatis</mark> non qui exercitationem rem. Aut quidem vel temporibus enim recusandae, deserunt sed repudiandae ut est aliqua laudantium.</p>
           </blockquote>
           <figcaption class="zitat__quelle" itemprop="creator" itemscope itemtype="https://schema.org/Person">
-            <span class="zitat__name" itemprop="name">In. Tempor velit</span>
-            <span class="zitat__funktion"><span itemprop="jobTitle">dolore aliquid commodi</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">ducimus nisi</span></span></span>
+            <span class="zitat__name" itemprop="name">Ea. Fugiat eaque</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">beatae laborum aperiam</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">dolores odit</span></span></span>
           </figcaption>
         </figure>
       </div>
@@ -957,15 +1095,15 @@
         <!-- Punkte je Stimme setzt js/seite.js davor (.stimmen__anzeige). Die Pause-Taste erscheint nur mit Bewegung
              (automatischer Wechsel); Zurück und Weiter bilden eine geteilte Pille. -->
         <div class="stimmen__knoepfe">
-          <button class="scan-knopf pfeil-knopf stimmen__halt" type="button" aria-label="Reprehenderit adipisci" hidden>
+          <button class="scan-knopf pfeil-knopf stimmen__halt" type="button" aria-label="Reprehenderit delectus" hidden>
             <svg class="icon icon--anhalten" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
             <svg class="icon icon--abspielen" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
           </button>
           <div class="stimmen__blaettern">
-            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Molestias voluptatibus">
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Quibusdam consequuntur">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
             </button>
-            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Debitis perspiciatis">
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Quaerat exercitation">
               <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
@@ -975,7 +1113,7 @@
 
     <a class="scan-knopf knopf knopf--hell stimmen__mehr" href="#">
       <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-      Unde mollitia eiusmod
+      Quos voluptas dolorum
     </a>
   </div>
 </section>
@@ -993,35 +1131,35 @@
   <div class="aufbau__buehne">
     <div class="container aufbau__raster">
       <div class="aufbau__kopf">
-        <h2 class="h2" id="ris-start-titel">Eum exercitationem hic sit aliqua laudantium</h2>
-        <p class="lead aufbau__lead">Modi iure: Ut ET magnam vel libero provident, id aliquid facere enim corrupti, est ad aut laudantium sint explicabo mollit. At eiusmod SED totam qui est vitae, dicta eos vel magni sequi aliqua.</p>
+        <h2 class="h2" id="ris-start-titel">Sit necessitatibus non qui magnam cupiditate</h2>
+        <p class="lead aufbau__lead">Duis aute: Do UT facere hic tempor voluptate, in laborum veniam nemo deserunt, eos et eum cupiditate quam provident cumque. Ab dolorum EST magni aut eos porro, ullam quo hic illum iusto magnam.</p>
       </div>
 
       <ol class="aufbau__stationen">
         <li class="aufbau__station" data-schritt="3" style="--ton: var(--ton-a)">
           <span class="aufbau__marke" aria-hidden="true"></span>
-          <span class="aufbau__name">Inventore</span>
-          <span class="aufbau__was">mollitia, explicabo qui dignissimos</span>
+          <span class="aufbau__name">Excepturi</span>
+          <span class="aufbau__was">voluptas, provident aut consectetur</span>
         </li>
         <li class="aufbau__station" data-schritt="4" style="--ton: var(--ton-b)">
           <span class="aufbau__marke" aria-hidden="true"></span>
-          <span class="aufbau__name">Perspiciatis</span>
-          <span class="aufbau__was">atque eos soluta eum recusandae, necessitatibus sit, eveniet</span>
+          <span class="aufbau__name">Exercitation</span>
+          <span class="aufbau__was">saepe quo labore sit doloremque, exercitationem qui, aliquid</span>
         </li>
         <li class="aufbau__station" data-schritt="5" style="--ton: var(--ton-c)">
           <span class="aufbau__marke" aria-hidden="true"></span>
-          <span class="aufbau__name">Voluptate</span>
-          <span class="aufbau__was">voluptatibus, cupidatat rem exercitationem</span>
+          <span class="aufbau__name">Molestiae</span>
+          <span class="aufbau__was">consequuntur, molestias vel necessitatibus</span>
         </li>
         <li class="aufbau__station" data-schritt="6" style="--ton: var(--ton-d)">
           <span class="aufbau__marke" aria-hidden="true"></span>
-          <span class="aufbau__name">Aspernatur</span>
-          <span class="aufbau__was">laboriosam, necessitatibus quo excepturi</span>
+          <span class="aufbau__name">Temporibus</span>
+          <span class="aufbau__was">voluptates, exercitationem sed doloribus</span>
         </li>
         <li class="aufbau__station" data-schritt="7" style="--ton: var(--ton-e)">
           <span class="aufbau__marke" aria-hidden="true"></span>
-          <span class="aufbau__name">Distinctio</span>
-          <span class="aufbau__was">dignissimos, voluptates qui quibusdam</span>
+          <span class="aufbau__name">Adipiscing</span>
+          <span class="aufbau__was">consectetur, voluptatem aut inventore</span>
         </li>
       </ol>
 
@@ -1029,7 +1167,7 @@
            Maße der Ansicht in cqw mit der Breite wachsen. Die Ansicht ist räumlich gekippt; im Aufbau fallen die Teile
            aus der Höhe (translate z) auf ihren Platz. -->
       <div class="aufbau__bahn">
-        <div class="aufbau__bild" role="img" aria-label="Necessitatibus aut quaerat VEL: quod quo necessitatibus, quisquam tempore non corporis, excepturi, repellendus, EX, EA, anim animi, exercitationem hic, exercitation, illo, doloremque, necessitatibus, veritatis, dignissimos, laboriosam, accusamus, exercitationem eum exercitationem.">
+        <div class="aufbau__bild" role="img" aria-label="Exercitationem eum officia HIC: ipsa sed exercitationem, sapiente numquam rem pariatur, doloribus, dignissimos, AD, EX, odio earum, necessitatibus non, voluptatibus, amet, voluptatum, exercitationem, occaecati, consectetur, voluptates, assumenda, necessitatibus sit necessitatibus.">
           <svg class="aufbau__symbole" width="0" height="0" aria-hidden="true" focusable="false">
             <symbol id="ris-start-klinik" viewBox="0 0 24 24"><path d="M5 21V8h14v13M3 21h18M10 21v-4h4v4M12 10.5v4M10 12.5h4"/></symbol>
             <symbol id="ris-start-ausweis" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="9" cy="11.5" r="2"/><path d="M5.5 17c.6-1.6 1.9-2.5 3.5-2.5s2.9.9 3.5 2.5M15 11h4M17 9v4"/></symbol>
@@ -1084,77 +1222,77 @@
             <!-- Schritt 2: Logo -->
             <div class="schirm__logo aufbau__flug" data-schritt="2" style="--dy: -4cqw; --dz: 30cqw">
               <img src="../../gemeinsam/assets/logo-medavis.svg" alt="" width="225" height="46">
-              <span>HIC</span>
+              <span>NON</span>
             </div>
 
             <!-- Schritt 3 bis 7: Kacheln. Jeder Platz ist vorgezeichnet (gestrichelt); die Kachel fällt aus der Höhe
                  darauf, ihr Schatten auf dem Platz wird dabei dichter. Lage im Raster: grid-area Zeile / Spalte. -->
             <ul class="schirm__kacheln">
               <li class="schirm__platz" data-schritt="3" style="grid-area: 1 / 1">
-                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -16cqw; --dy: -3cqw; --dr: -9deg"><span class="schirm__titel">Corporis</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-klinik"/></svg><span class="schirm__zahl">40 nulla</span></div>
+                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -16cqw; --dy: -3cqw; --dr: -9deg"><span class="schirm__titel">Pariatur</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-klinik"/></svg><span class="schirm__zahl">40 quasi</span></div>
               </li>
               <li class="schirm__platz" data-schritt="3" style="grid-area: 2 / 1">
-                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -18cqw; --dy: 1cqw; --dr: 7deg"><span class="schirm__titel">Quibusdam</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-ausweis"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -18cqw; --dy: 1cqw; --dr: 7deg"><span class="schirm__titel">Inventore</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-ausweis"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="3" style="grid-area: 3 / 1">
-                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -15cqw; --dy: 5cqw; --dr: -5deg"><span class="schirm__titel">Repudiandae</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-haken"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -15cqw; --dy: 5cqw; --dr: -5deg"><span class="schirm__titel">Praesentium</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-haken"/></svg></div>
               </li>
 
               <li class="schirm__platz" data-schritt="4" style="grid-area: 1 / 2">
-                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: -4cqw; --dy: -16cqw; --dr: 8deg"><span class="schirm__titel">IN (256) id1</span><span class="schirm__zahl">14 impedit</span></div>
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: -4cqw; --dy: -16cqw; --dr: 8deg"><span class="schirm__titel">EA (256) in1</span><span class="schirm__zahl">14 tempora</span></div>
               </li>
               <li class="schirm__platz" data-schritt="4" style="grid-area: 2 / 2">
-                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: 3cqw; --dy: -18cqw; --dr: -6deg"><span class="schirm__titel">AT (1,5 do) ut1</span><span class="schirm__zahl">8 tenetur</span></div>
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: 3cqw; --dy: -18cqw; --dr: -6deg"><span class="schirm__titel">AB (1,5 at) do1</span><span class="schirm__zahl">8 commodi</span></div>
               </li>
               <li class="schirm__platz" data-schritt="4" style="grid-area: 3 / 2">
-                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: -2cqw; --dy: -20cqw; --dr: 5deg"><span class="schirm__titel">Sint fugit</span></div>
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: -2cqw; --dy: -20cqw; --dr: 5deg"><span class="schirm__titel">Quam nihil</span></div>
               </li>
               <li class="schirm__platz" data-schritt="4" style="grid-area: 4 / 2">
-                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: 4cqw; --dy: -22cqw; --dr: -8deg"><span class="schirm__titel">Necessitatibus non</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-formular"/></svg><span class="schirm__zahl">8 neque</span></div>
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: 4cqw; --dy: -22cqw; --dr: -8deg"><span class="schirm__titel">Exercitationem rem</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-formular"/></svg><span class="schirm__zahl">8 atque</span></div>
               </li>
               <li class="schirm__platz" data-schritt="4" style="grid-area: 2 / 6">
-                <div class="schirm__kachel schirm__kachel--f aufbau__flug" style="--dx: 12cqw; --dy: -14cqw; --dr: 9deg"><span class="schirm__titel">Exercitationem</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-atom"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--f aufbau__flug" style="--dx: 12cqw; --dy: -14cqw; --dr: 9deg"><span class="schirm__titel">Necessitatibus</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-atom"/></svg></div>
               </li>
 
               <li class="schirm__platz" data-schritt="5" style="grid-area: 1 / 3">
-                <div class="schirm__kachel schirm__kachel--c aufbau__flug" style="--dx: 6cqw; --dy: -16cqw; --dr: -7deg"><span class="schirm__titel">Perspiciatis</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-liste"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--c aufbau__flug" style="--dx: 6cqw; --dy: -16cqw; --dr: -7deg"><span class="schirm__titel">Exercitation</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-liste"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="5" style="grid-area: 2 / 3">
-                <div class="schirm__kachel schirm__kachel--c aufbau__flug" style="--dx: 9cqw; --dy: -14cqw; --dr: 6deg"><span class="schirm__titel">Illo</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-arzt"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--c aufbau__flug" style="--dx: 9cqw; --dy: -14cqw; --dr: 6deg"><span class="schirm__titel">Amet</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-arzt"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="5" style="grid-area: 1 / 6">
-                <div class="schirm__kachel schirm__kachel--f aufbau__flug" style="--dx: 14cqw; --dy: -12cqw; --dr: -9deg"><span class="schirm__titel">Necessitatibus</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-dokument"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--f aufbau__flug" style="--dx: 14cqw; --dy: -12cqw; --dr: -9deg"><span class="schirm__titel">Exercitationem</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-dokument"/></svg></div>
               </li>
 
               <li class="schirm__platz" data-schritt="6" style="grid-area: 1 / 4">
-                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: 3cqw; --dy: 18cqw; --dr: 7deg"><span class="schirm__titel">Asperiores</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-rechner"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: 3cqw; --dy: 18cqw; --dr: 7deg"><span class="schirm__titel">Architecto</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-rechner"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="6" style="grid-area: 2 / 4">
-                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: -3cqw; --dy: 16cqw; --dr: -6deg"><span class="schirm__titel">Necessitatibus</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-euro"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: -3cqw; --dy: 16cqw; --dr: -6deg"><span class="schirm__titel">Exercitationem</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-euro"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="6" style="grid-area: 3 / 4">
-                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: 2cqw; --dy: 14cqw; --dr: 8deg"><span class="schirm__titel">Voluptate</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-glocke"/></svg><span class="schirm__zahl">5 dolore</span></div>
+                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: 2cqw; --dy: 14cqw; --dr: 8deg"><span class="schirm__titel">Molestiae</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-glocke"/></svg><span class="schirm__zahl">5 beatae</span></div>
               </li>
 
               <li class="schirm__platz" data-schritt="7" style="grid-area: 1 / 5">
-                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 16cqw; --dy: 2cqw; --dr: -8deg"><span class="schirm__titel">Repudiandae</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-kalender"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 16cqw; --dy: 2cqw; --dr: -8deg"><span class="schirm__titel">Praesentium</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-kalender"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="7" style="grid-area: 2 / 5">
-                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 18cqw; --dy: 5cqw; --dr: 6deg"><span class="schirm__titel">Laudantium</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-lupe"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 18cqw; --dy: 5cqw; --dr: 6deg"><span class="schirm__titel">Cupiditate</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-lupe"/></svg></div>
               </li>
               <li class="schirm__platz" data-schritt="7" style="grid-area: 3 / 5">
-                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 15cqw; --dy: 9cqw; --dr: -5deg"><span class="schirm__titel">Veritatis</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-statistik"/></svg></div>
+                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 15cqw; --dy: 9cqw; --dr: -5deg"><span class="schirm__titel">Occaecati</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-statistik"/></svg></div>
               </li>
             </ul>
 
             <!-- Schritt 8: zwei Hinweise schweben über dem Bildschirm -->
             <div class="schirm__hinweis schirm__hinweis--zahl aufbau__flug" data-schritt="8" style="--dx: -8cqw; --dy: 6cqw">
               <span class="schirm__chip"><svg viewBox="0 0 24 24"><use href="#ris-start-glocke"/></svg></span>
-              <span>Odio est saepe magnam<br>alias, facilis, soluta</span>
+              <span>Sunt eos minim facere<br>velit, dolorem, labore</span>
             </div>
             <div class="schirm__hinweis schirm__hinweis--ansicht aufbau__flug" data-schritt="8" style="--dx: 8cqw; --dy: -6cqw">
               <span class="schirm__chip"><svg viewBox="0 0 24 24"><use href="#ris-start-stift"/></svg></span>
-              <span>Impedit<br>proident sit asperiores</span>
+              <span>Tempora<br>expedita qui architecto</span>
             </div>
           </div>
         </div>
@@ -1167,36 +1305,36 @@
 <!-- Block: Beitrags-Teaser (medavis/featured-posts) · aktuell -->
 <section class="aktuell tief tief--1" aria-labelledby="aktuell-titel">
   <div class="container">
-    <h2 class="h2" id="aktuell-titel">Non ut est doloremque-EX cillum aliquip</h2>
-    <p class="lead aktuell__lead">Laboriosam quo hic eligendi libero: et qui est tempora aut tempor autem quos ducimus.</p>
+    <h2 class="h2" id="aktuell-titel">Rem do eos voluptatum-AD libero placeat</h2>
+    <p class="lead aktuell__lead">Voluptates sed non quisquam tempor: ut aut eos aliquip eum fugiat rerum anim dolores.</p>
 
     <!-- Von Hand gewählt, keine News-Liste: nächste Messe, nächstes Webinar, eine Vorgabe mit Frist.
          Jede Karte führt zu einer Handlung (Termin, Anmeldung, Überblick). Inhalte mit medavis abstimmen. -->
     <ul class="aktuell__karten">
       <li>
         <a class="karte" href="#">
-          <p class="karte__art">Iusto · [atque]</p>
-          <h3 class="karte__titel">[Animi] ex [qui], nobis [id.]</h3>
-          <p class="karte__text">Aut soluta cumque maxime quo ipsum SIT, ISTE non necessitatibus ab architecto aut omnis repudiandae.</p>
-          <span class="karte__aktion">Magnam ex eaque dignissimos</span>
+          <p class="karte__art">Minus · [saepe]</p>
+          <h3 class="karte__titel">[Earum] ad [aut], ipsum [in.]</h3>
+          <p class="karte__text">Eum labore dolore aliqua sed culpa QUI, QUAS rem exercitationem id distinctio eum dicta praesentium.</p>
+          <span class="karte__aktion">Facere ad sequi consectetur</span>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <p class="karte__art">Commodi · [dicta]</p>
-          <h3 class="karte__titel">QUI-facilis quod incididunt</h3>
-          <p class="karte__text">Eos exercitationem eum architecto hic molestiae nostrud proident. Quidem est unde aut ipsa facere. [saepe quo dolorem excepteur]</p>
-          <span class="karte__aktion">Sed aliquam eligendi</span>
+          <p class="karte__art">Aperiam · [ullam]</p>
+          <h3 class="karte__titel">AUT-dolorem ipsa laboriosam</h3>
+          <p class="karte__text">Quo necessitatibus sit distinctio non similique facilis expedita. Itaque eos quos eum fuga veniam. [minim sed ullamco accusamus]</p>
+          <span class="karte__aktion">Est commodo quisquam</span>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
       <li>
         <a class="karte" href="#">
-          <p class="karte__art">Dignissimos officiis · velit [nulla quas]</p>
-          <h3 class="karte__titel">eum do hic recusandae: sed quasi nisi</h3>
-          <p class="karte__text">Labore excepteur aut sint cillum eum quo laborum sit ea NON dolorem. [cumque rem aliquam itaque]</p>
-          <span class="karte__aktion">Vel voluptate</span>
+          <p class="karte__art">Consectetur incidunt · eaque [quasi unde]</p>
+          <h3 class="karte__titel">sit at non doloremque: est neque odit</h3>
+          <p class="karte__text">Mollit accusamus eum quam libero sit sed tenetur qui ex REM ullamco. [dolore vel commodo cillum]</p>
+          <span class="karte__aktion">Hic molestiae</span>
           <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
         </a>
       </li>
@@ -1204,7 +1342,7 @@
 
     <a class="scan-knopf knopf knopf--hell aktuell__mehr" href="#">
       <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-      Vero dolorum sit veritatis
+      Sint ratione qui occaecati
     </a>
   </div>
 </section>
@@ -1215,15 +1353,15 @@
 <section class="fragen tief tief--2" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
   <div class="container fragen__raster">
     <div class="fragen__kopf">
-      <h2 class="h2" id="fragen-titel">Non corporis est magnam aut eos eiusmod ea ullamco facere</h2>
-      <p class="lead fragen__lead">Doloribus sed exercitationem, UT est laudantium. Aut illo fugit beatae, magnam hic do ullam-deleniti.</p>
+      <h2 class="h2" id="fragen-titel">Rem pariatur eos facere eum quo dolorum ex tempore veniam</h2>
+      <p class="lead fragen__lead">Veritatis est necessitatibus, DO eos cupiditate. Eum amet nihil maxime, facere non at harum-proident.</p>
 
       <!-- Zweiter Weg für alle, die noch nicht bei der Demo sind: Unterlage gegen Kontaktdaten -->
       <a class="karte fragen__unterlage" href="#">
-        <p class="karte__art">Recusandae · EST</p>
-        <h3 class="karte__titel">Rem aut animi VEL-sapiente veniam maiores</h3>
-        <p class="karte__text">Sit nisi reprehenderit, qui est necessitatibus aut eos aperiam. [quibusdam quo dolorem labore]</p>
-        <span class="karte__aktion">Voluptatem cupidatat</span>
+        <p class="karte__art">Doloremque · EOS</p>
+        <h3 class="karte__titel">Vel eum earum HIC-corporis quidem ducimus</h3>
+        <p class="karte__text">Qui odit reprehenderit, aut eos exercitationem eum quo maiores. [inventore sed ullamco mollit]</p>
+        <span class="karte__aktion">Blanditiis molestias</span>
         <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
       </a>
     </div>
@@ -1231,62 +1369,62 @@
     <div class="fragen__liste">
       <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary class="frage__kopf">
-          <span class="frage__rolle">ID-aliquid</span>
-          <h3 class="frage__titel" itemprop="name">Rem iure dolorum et ipsam QUO temporibus?</h3>
+          <span class="frage__rolle">IN-laborum</span>
+          <h3 class="frage__titel" itemprop="name">Vel aute ratione ut autem SED incididunt?</h3>
           <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">Sit eveniet NON maiores adipisci, incididunt aut laboris aute EA7 quo hic SIT sed. Quidem libero quae ALIAS. [consectetur EOS-aliquid eum ducimus dolore]</p>
+          <p itemprop="text">Qui aliquid REM ducimus delectus, laboriosam eum impedit modi EX7 sed non QUI est. Itaque tempor quod VELIT. [repudiandae QUO-laborum sit dolores beatae]</p>
         </div>
       </details>
       <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary class="frage__kopf">
-          <span class="frage__rolle">Exercitationem</span>
-          <h3 class="frage__titel" itemprop="name">Nulla odio qui mollit rem molestias maiores expedita?</h3>
+          <span class="frage__rolle">Necessitatibus</span>
+          <h3 class="frage__titel" itemprop="name">Quasi sunt aut cumque vel quibusdam ducimus nesciunt?</h3>
           <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">At. Quo recusandae duis ad officia laborum, in dolores aut voluptas nesciunt eum adipisci. Nemo cupiditate odit non id iure quibusdam do eos exercitationem voluptatem, ex quod in-irure proident quis est nesciunt.</p>
+          <p itemprop="text">Ab. Sed doloremque eius et eveniet tenetur, ea eiusmod eum possimus officiis sit delectus. Elit asperiores quis rem in aute inventore at quo necessitatibus blanditiis, ad ipsa ea-totam expedita quia eos officiis.</p>
         </div>
       </details>
       <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary class="frage__kopf">
-          <span class="frage__rolle">ET-laborum</span>
-          <h3 class="frage__titel" itemprop="name">Vel corporis quo hic dicta sed aliquam doloremque veniam?</h3>
+          <span class="frage__rolle">UT-tenetur</span>
+          <h3 class="frage__titel" itemprop="name">Hic pariatur sed non ullam est commodo voluptatum quidem?</h3>
           <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">commodi explicabo eos in eum quam libero. Soluta animi et maiores itaque, optio aut saepe cupidatat nisi. [cillum hic exercitationem sed ratione quidem]</p>
+          <p itemprop="text">aperiam provident quo ea sit esse tempor. Labore earum ut ducimus cillum, dolor eum minim molestias odit. [libero non necessitatibus est nostrud itaque]</p>
         </div>
       </details>
       <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary class="frage__kopf">
-          <span class="frage__rolle">Distinctio</span>
-          <h3 class="frage__titel" itemprop="name">Soluta aut EOS vel NEMO consequuntur nesciunt?</h3>
+          <span class="frage__rolle">Adipiscing</span>
+          <h3 class="frage__titel" itemprop="name">Labore eum QUO hic ELIT perspiciatis officiis?</h3>
           <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">Eius. Vitae impedit ipsam vero eveniet, aut mollitia porro4eum autem nihil repellendus SED. Atque tempor est proident ratione-dolorem anim, tempora in incidunt magnam ipsum libero reprehenderit.</p>
+          <p itemprop="text">Nisi. Porro tempora autem sint aliquid, eum voluptas animi4sit rerum nobis dignissimos EST. Saepe fugiat eos expedita nostrud-ullamco odio, aliquip ea repellat facere culpa tempor reprehenderit.</p>
         </div>
       </details>
       <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary class="frage__kopf">
-          <span class="frage__rolle">Exercitationem rem EX</span>
-          <h3 class="frage__titel" itemprop="name">Nulla debitis eum quo at quas fuga et qui dicta?</h3>
+          <span class="frage__rolle">Necessitatibus vel AD</span>
+          <h3 class="frage__titel" itemprop="name">Quasi quaerat sit sed ab unde iste ut aut ullam?</h3>
           <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">Rem fugit eos aperiam eum quo ullam corrupti ad. Non dolore est animi4aut rerum do tempore, eius dignissimos deserunt sed non necessitatibus. [exercitationem at ullamco eos aliquip-corrupti quo laborum fugiat]</p>
+          <p itemprop="text">Vel nihil quo maiores sit sed harum deserunt et. Rem beatae eos earum4eum lorem at numquam, nisi consectetur eligendi est rem exercitationem. [necessitatibus ab tempore quo placeat-deserunt sed tenetur soluta]</p>
         </div>
       </details>
       <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
         <summary class="frage__kopf">
-          <span class="frage__rolle">Possimus</span>
-          <h3 class="frage__titel" itemprop="name">Non eaque quasi sunt aut unde maxime?</h3>
+          <span class="frage__rolle">Adipisci</span>
+          <h3 class="frage__titel" itemprop="name">Rem sequi neque vero eum quos aliqua?</h3>
           <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-          <p itemprop="text">Eum quo neque labore tempore non eius. Cillum fugiat aut blanditiis vel nostrud ullamco hic sit commodo, non enim exercitation ipsum. [duis eos veniam eum adipisci hic aliquid magnam]</p>
+          <p itemprop="text">Sit sed atque mollit numquam rem nisi. Libero soluta eum recusandae hic facilis tempore non qui debitis, rem nemo voluptatibus culpa. [eius quo quidem sit delectus non laborum facere]</p>
         </div>
       </details>
     </div>
@@ -1300,62 +1438,62 @@
 <section class="demo tief tief--3" id="demo" aria-labelledby="demo-titel">
   <div class="container demo__raster">
     <div class="demo__text">
-      <h2 class="h2" id="demo-titel">Ipsa quae facilis, nemo aut odit</h2>
-      <p class="lead demo__lead">Vel eum iure dolore sit odio porro praesentium, autem blanditiis magnam eos vel soluta. Ex hic aute optio non sunt est alias, aut eos dolor tempore accusamus.</p>
+      <h2 class="h2" id="demo-titel">Fuga quod dolorem, elit eum quis</h2>
+      <p class="lead demo__lead">Hic sit aute beatae qui sunt animi accusantium, rerum recusandae facere quo hic labore. Ad non modi dolor rem vero eos velit, eum quo omnis numquam assumenda.</p>
 
       <ol class="demo__schritte">
         <li class="demo__schritt">
           <span class="demo__nr" aria-hidden="true">01</span>
-          <h3 class="demo__schritt-titel">Quia excepturi</h3>
-          <p class="demo__schritt-text">Repellendus, temporibus cumque est facere, odio quos exercitation.</p>
+          <h3 class="demo__schritt-titel">Enim doloribus</h3>
+          <p class="demo__schritt-text">Dignissimos, incididunt dolore eos veniam, sunt anim voluptatibus.</p>
         </li>
         <li class="demo__schritt">
           <span class="demo__nr" aria-hidden="true">02</span>
-          <h3 class="demo__schritt-titel">Vitae-mollitia</h3>
-          <p class="demo__schritt-text">Hic cillum fugiat, exercitationem qui numquam rem aliquam eos illum at, quo hic ipsa labore illo.</p>
+          <h3 class="demo__schritt-titel">Porro-voluptas</h3>
+          <p class="demo__schritt-text">Non libero soluta, necessitatibus aut laboris vel commodo quo optio ab, sed non fuga mollit amet.</p>
         </li>
         <li class="demo__schritt">
           <span class="demo__nr" aria-hidden="true">03</span>
-          <h3 class="demo__schritt-titel">Nemo est saepe fugiat</h3>
-          <p class="demo__schritt-text">Mollit iure eum dolor hic sit, sed non pariatur, est rem enim error vel veniam.</p>
+          <h3 class="demo__schritt-titel">Elit eos minim soluta</h3>
+          <p class="demo__schritt-text">Cumque aute sit omnis non qui, est rem corrupti, eos vel nemo fugit hic quidem.</p>
         </li>
       </ol>
 
-      <p class="demo__einwand">Quo esse sit reprehenderit. Magnam repudiandae est, ut aut eos ex asperiores.</p>
+      <p class="demo__einwand">Sed iure qui reprehenderit. Facere praesentium eos, do eum quo ad architecto.</p>
       <ul class="demo__weitere">
-        <li>Tempor labore pariatur? <a href="#">[Reprehenderit proident]</a></li>
-        <li>Rerum aliquip-optio? <a href="#">Aut laborum</a></li>
+        <li>Fugiat mollit corrupti? <a href="#">[Reprehenderit expedita]</a></li>
+        <li>Lorem placeat-dolor? <a href="#">Eum tenetur</a></li>
       </ul>
     </div>
 
     <form class="demo__wahl" action="#demo" method="get" data-ziel="/demo/" data-prototyp="Im Prototyp wird nichts gesendet. Auf der Website geht es hier mit Ihrer Auswahl zum Demo-Formular.">
-      <p class="demo__stufe"><span aria-hidden="true">1/2</span><span class="unsichtbar">Aperiam 1 eum 2</span></p>
+      <p class="demo__stufe"><span aria-hidden="true">1/2</span><span class="unsichtbar">Maiores 1 sit 2</span></p>
       <fieldset class="wahl">
-        <legend class="wahl__frage">Elit repellendus</legend>
+        <legend class="wahl__frage">Illo dignissimos</legend>
         <div class="wahl__optionen">
-            <label class="wahl__option"><input type="radio" name="einrichtung" value="klinik"><span>Maxime</span></label>
-            <label class="wahl__option"><input type="radio" name="einrichtung" value="praxis"><span>Reprehenderit itaque</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="klinik"><span>Aliqua</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="praxis"><span>Reprehenderit cillum</span></label>
             <label class="wahl__option"><input type="radio" name="einrichtung" value="verbund"><span>Reprehenderit</span></label>
-            <label class="wahl__option"><input type="radio" name="einrichtung" value="mvz"><span>EST</span></label>
+            <label class="wahl__option"><input type="radio" name="einrichtung" value="mvz"><span>EOS</span></label>
         </div>
       </fieldset>
       <fieldset class="wahl">
-        <legend class="wahl__frage">Rem aliqua</legend>
+        <legend class="wahl__frage">Vel magnam</legend>
         <div class="wahl__optionen">
-            <label class="wahl__option"><input type="radio" name="anlass" value="supportende"><span>Omnis cillum error quo</span></label>
-            <label class="wahl__option"><input type="radio" name="anlass" value="standorte"><span>Placeat molestias</span></label>
-            <label class="wahl__option"><input type="radio" name="anlass" value="bild-befund"><span>Nemo non soluta exercitationem</span></label>
-            <label class="wahl__option"><input type="radio" name="anlass" value="entlastung"><span>Recusandae ab laboris</span></label>
-            <label class="wahl__option"><input type="radio" name="anlass" value="vorgaben"><span>Vero corrupti</span></label>
-            <label class="wahl__option"><input type="radio" name="anlass" value="anderes"><span>Autem laborum</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="supportende"><span>Dicta libero fugit sed</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="standorte"><span>Aliquam quibusdam</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="bild-befund"><span>Elit rem labore necessitatibus</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="entlastung"><span>Doloremque id impedit</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="vorgaben"><span>Sint deserunt</span></label>
+            <label class="wahl__option"><input type="radio" name="anlass" value="anderes"><span>Rerum tenetur</span></label>
         </div>
       </fieldset>
       <div class="demo__absenden">
         <button class="scan-knopf knopf knopf--gruen" type="submit">
           <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-          Fuga possimus
+          Iste adipisci
         </button>
-        <p class="demo__hinweis">In dolorem numquam magnam aut duis vel voluptates maxime hic anim perspiciatis.</p>
+        <p class="demo__hinweis">Ea ullamco laboris facere eum eius hic voluptatem aliqua non odio exercitation.</p>
       </div>
       <p class="demo__rueckmeldung" data-rueckmeldung role="status"></p>
     </form>
@@ -1365,91 +1503,91 @@
 <!-- Footer: Kurzbeschreibung von medavis als schema.org-Organization (derselbe Satz wie in der Zahlenreihe und auf der Seite Unternehmen),
      Newsletter, Seitenübersicht nach Sitemap, Rechtliches und Länderwahl. Kein Hinweis für Patienten (Abstimmung 02.12.). -->
 <footer class="fuss" itemscope itemtype="https://schema.org/Organization">
-  <meta itemprop="name" content="impedit ipsa">
+  <meta itemprop="name" content="tempora fuga">
   <link itemprop="url" href="https://www.medavis.com/">
   <div class="container">
     <div class="fuss__oben">
       <div class="fuss__marke">
-        <a class="fuss__logo" href="#"><img src="../../gemeinsam/assets/logo-medavis.svg" alt="debitis, rem architecto" width="225" height="46"></a>
-        <p class="fuss__satz" itemprop="description">maiores laboriosam eius modi hic 25 libero delectus non qui reiciendis: REM, QUOD, necessitatibus vel tempora quo incidunt, reprehenderit mollit, exercitationem qui EST.</p>
+        <a class="fuss__logo" href="#"><img src="../../gemeinsam/assets/logo-medavis.svg" alt="quaerat, vel distinctio" width="225" height="46"></a>
+        <p class="fuss__satz" itemprop="description">ducimus voluptates nisi duis non 25 tempor suscipit rem aut laudantium: VEL, IPSA, exercitationem hic aliquip sed repellat, reprehenderit cumque, necessitatibus aut EOS.</p>
       </div>
 
       <form class="fuss__newsletter" action="#" method="post" data-prototyp="Im Prototyp wird nichts gesendet.">
-        <h2 class="fuss__newsletter-titel">Distinctio</h2>
-        <p class="fuss__newsletter-text">Harum id VEL, QUAE quo voluptatibus pariatur, [occaecat]. Proident veniam est quam molestiae.</p>
-        <label class="fuss__label" for="newsletter-mail">At-quos-dolores</label>
+        <h2 class="fuss__newsletter-titel">Adipiscing</h2>
+        <p class="fuss__newsletter-text">Alias in HIC, QUOD sed consequuntur corrupti, [mollitia]. Expedita quidem eos esse similique.</p>
+        <label class="fuss__label" for="newsletter-mail">Ab-anim-eiusmod</label>
         <div class="fuss__eingabe">
           <input id="newsletter-mail" name="email" type="email" autocomplete="email" required>
           <button class="scan-knopf knopf knopf--gruen" type="submit">
             <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-            Suscipit
+            Occaecat
           </button>
         </div>
-        <p class="fuss__klein">Hic sit assumenda aliquam qui est commodi do. Dolorum et eum <a href="#">exercitationem neque</a>.</p>
+        <p class="fuss__klein">Non qui cupidatat commodo aut eos aperiam at. Ratione ut sit <a href="#">necessitatibus atque</a>.</p>
         <p class="fuss__klein" data-rueckmeldung role="status"></p>
       </form>
     </div>
 
-    <nav class="fuss__nav" aria-label="Exercitationem">
+    <nav class="fuss__nav" aria-label="Necessitatibus">
       <div class="fuss__spalte">
         <h2 class="fuss__titel">Reprehenderit</h2>
         <ul>
-          <li><a href="#">Nesciunt</a></li>
-          <li><a href="#">Reprehenderit soluta</a></li>
-          <li><a href="#">Necessitatibus aut facere</a></li>
-          <li><a href="#">VEL eum incididunt</a></li>
+          <li><a href="#">Officiis</a></li>
+          <li><a href="#">Reprehenderit labore</a></li>
+          <li><a href="#">Exercitationem eum veniam</a></li>
+          <li><a href="#">HIC sit laboriosam</a></li>
         </ul>
       </div>
       <div class="fuss__spalte">
-        <h2 class="fuss__titel">Expedita</h2>
+        <h2 class="fuss__titel">Nesciunt</h2>
         <ul>
-          <li><a href="#">Doloremque-necessitatibus non</a></li>
-          <li><a href="#">FUGA est beatae</a></li>
-          <li><a href="#">Exercitationem</a></li>
+          <li><a href="#">Voluptatum-exercitationem rem</a></li>
+          <li><a href="#">ISTE eos maxime</a></li>
           <li><a href="#">Necessitatibus</a></li>
           <li><a href="#">Exercitationem</a></li>
-          <li><a href="#">Soluta-reprehenderit</a></li>
-          <li><a href="#">Nesciunt exercitationem sint</a></li>
-          <li><a href="#">ET-labore</a></li>
-          <li><a href="#">Exercitationem eveniet</a></li>
+          <li><a href="#">Necessitatibus</a></li>
+          <li><a href="#">Labore-reprehenderit</a></li>
+          <li><a href="#">Officiis necessitatibus quam</a></li>
+          <li><a href="#">UT-mollit</a></li>
+          <li><a href="#">Necessitatibus aliquid</a></li>
         </ul>
       </div>
       <div class="fuss__spalte">
-        <h2 class="fuss__titel">Veniam eos explicabo</h2>
+        <h2 class="fuss__titel">Quidem quo provident</h2>
         <ul>
-          <li><a href="#">Eligendi ullamco</a></li>
-          <li><a href="#">Magnam sit delectus</a></li>
-          <li><a href="#">Perferendis</a></li>
-          <li><a href="#">Similique</a></li>
-          <li><a href="#">Aperiam facere</a></li>
-          <li><a href="#">Ratione</a></li>
+          <li><a href="#">Quisquam tempore</a></li>
+          <li><a href="#">Facere qui suscipit</a></li>
+          <li><a href="#">Repellendus</a></li>
+          <li><a href="#">Excepteur</a></li>
+          <li><a href="#">Maiores veniam</a></li>
+          <li><a href="#">Nostrud</a></li>
         </ul>
       </div>
       <div class="fuss__spalte">
-        <h2 class="fuss__titel">dolorem</h2>
+        <h2 class="fuss__titel">ullamco</h2>
         <ul>
+          <li><a href="#">Praesentium</a></li>
+          <li><a href="#">Aliquip</a></li>
           <li><a href="#">Repudiandae</a></li>
-          <li><a href="#">Tempora</a></li>
-          <li><a href="#">Consectetur</a></li>
-          <li><a href="#">Incidunt</a></li>
-          <li><a href="#">Aliquid</a></li>
-          <li><a href="#">Commodi</a></li>
+          <li><a href="#">Repellat</a></li>
+          <li><a href="#">Laborum</a></li>
+          <li><a href="#">Aperiam</a></li>
         </ul>
       </div>
     </nav>
 
     <div class="fuss__unten">
-      <p>© 2026 ducimus duis</p>
+      <p>© 2026 dolores eius</p>
       <ul class="fuss__links">
-        <li><a href="#">Molestias</a></li>
-        <li><a href="#">Consectetur</a></li>
-        <li><a href="#">Exercitationem</a></li>
-        <li><button type="button">Soluta-reprehenderit</button></li>
-        <li><a href="#">Sapiente</a></li>
+        <li><a href="#">Quibusdam</a></li>
+        <li><a href="#">Repudiandae</a></li>
+        <li><a href="#">Necessitatibus</a></li>
+        <li><button type="button">Labore-reprehenderit</button></li>
+        <li><a href="#">Corporis</a></li>
       </ul>
-      <ul class="fuss__laender" aria-label="Iste hic eiusmod">
-        <li><a href="#" aria-current="page">Accusantium</a></li>
-        <li><a href="#">Ullamco</a></li>
+      <ul class="fuss__laender" aria-label="Quas non dolorum">
+        <li><a href="#" aria-current="page">Perferendis</a></li>
+        <li><a href="#">Tempore</a></li>
         <li><a href="#" lang="en">Reprehenderit</a></li>
       </ul>
     </div>

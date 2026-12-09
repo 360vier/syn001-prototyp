@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" class="ruhig">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,11 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
-  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=ad242b9d">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=241ec5d0">
+  <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f24d7f7a">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=21849f20" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=8f41f1f2" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
 <body>
@@ -23,22 +23,22 @@
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Template-Teil</p>
   <h1>Header mit Navigation aus der Sitemap</h1>
-  <p>Nur für Beispiel-Seitenaufbau 3: die Navigation, für die ihr euch in der Worksession am 02.12. entschieden habt (Variante A). Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter Ihre Einrichtung, Lösungen, Customer Stories, Aktuelles und Wissen, rechts Suche und Demo-Button. Unter Lösungen stehen links die Hauptprodukte, rechts die weiteren Lösungen, jede mit Funktion und Produktname. Beim Herunterscrollen blendet sich die Utility Bar aus, beim Hochscrollen wieder ein. Mobil steht alles im Menü.</p>
+  <p>Die Navigation, für die ihr euch in der Worksession am 02.12. entschieden habt (Variante A). Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter Ihre Einrichtung, Lösungen, Customer Stories, Aktuelles und Wissen, rechts Suche und Demo-Button. Unter Lösungen stehen links die Hauptprodukte, rechts die weiteren Lösungen, jede mit Funktion und Produktname. Mobil steht alles im Menü.</p>
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd>Template-Teil header</dd></div>
     <div><dt>Aufbau</dt><dd>Navigation Variante A aus der Sitemap: Utility Bar, Hauptnavigation mit Untermenüs, Suche und Demo-Button</dd></div>
-    <div><dt>Verwendung</dt><dd>Beispiel-Seitenaufbau 3</dd></div>
+    <div><dt>Verwendung</dt><dd>Beispiel-Seitenaufbau 1 und 2, auch in der Fassung mit Blindtext</dd></div>
     <div><dt>Bausteine</dt><dd><a href="../../komponenten/icon-button/">Icon-Button</a></dd></div>
-    <div><dt>Stand</dt><dd>07.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
+    <div><dt>Stand</dt><dd>09.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
   </dl>
 </div></header>
 <div class="pt-buehne pt-buehne--dunkel">
-<!-- Header für Beispiel-Seitenaufbau 3: Navigation Variante A aus der Sitemap (Worksession 02.12.2026).
+<!-- Header mit Navigation Variante A aus der Sitemap (Worksession 02.12.2026), auf Beispiel-Seitenaufbau 1 und 2.
      Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter die Hauptnavigation:
      Ihre Einrichtung, Lösungen (Einstiegsfeld, Spalte 1 Hauptprodukte, Spalte 2 weitere Lösungen, je Funktion mit
      Produktname), Customer Stories, Aktuelles mit Events und Webinare, Wissen; rechts Suche und Demo-Button.
-     Untermenüs öffnen per Klick (data-tafel, js/seite.js). Beim Herunterscrollen blendet sich die Utility Bar aus,
-     beim Hochscrollen wieder ein. Mobil steht alles im Menü. Stile in ruhig.css, Abschnitt Navigation. -->
+     Untermenüs öffnen per Klick (data-tafel, js/seite.js). Liegt der Kopf fest oben (ruhiges Design), blendet sich die
+     Utility Bar beim Herunterscrollen aus. Mobil steht alles im Menü. Stile in navi.css. -->
 <header class="kopf kopf--navi">
   <div class="kopf__leiste">
     <div class="container kopf__leiste-innen">

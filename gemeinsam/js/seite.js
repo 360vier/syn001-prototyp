@@ -61,7 +61,7 @@ document.addEventListener("click", (e) => {
 });
 }
 
-// ---------- Navigation mit Untermenüs (Header von Beispiel-Seitenaufbau 3, Variante A der Sitemap) ----------
+// ---------- Navigation mit Untermenüs (Header aus der Sitemap, header-3, Variante A) ----------
 // Knöpfe mit data-tafel öffnen per Klick ihre Tafel (aria-controls), es ist immer nur eine offen. Escape und ein
 // Klick daneben schließen sie. Die Utility Bar (.kopf__leiste) blendet sich beim Herunterscrollen aus und beim
 // Hochscrollen wieder ein; mit dem Tastaturfokus darin bleibt sie stehen. Andere Header haben keine data-tafel.

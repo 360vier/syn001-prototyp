@@ -22,64 +22,59 @@
 .pt-einleitung { max-width: 680px; margin-top: 16px; font-size: 18px; line-height: 28px; }
 .pt-hinweis { max-width: 680px; margin-top: 12px; font-size: 14px; line-height: 22px; color: #cfe7ee; }
 
-.pt-legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: 14px; }
-.pt-legende li { display: flex; align-items: center; gap: 8px; }
-
-.pt-bereich { padding-top: 48px; }
+.pt-bereich { padding-top: 40px; }
 .pt-bereich h2 { font-size: 26px; line-height: 32px; font-weight: 500; }
-.pt-bereich > p { max-width: 680px; margin-top: 6px; color: var(--pt-text-leise); }
 
-.pt-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 20px; }
+/* Liste: je Eintrag eine Zeile mit Miniatur, Titel, Status, Stand und den Ansichten */
+.pt-karten { display: grid; gap: 8px; margin-top: 16px; }
 
 .pt-karte {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 20px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 10px 16px 10px 10px;
   border: 1px solid var(--pt-linie);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--brand-white);
 }
 
-.pt-karte__kopf { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
-.pt-karte h3 { font-size: 20px; line-height: 28px; font-weight: 500; }
+.pt-karte__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.pt-karte h3 { font-size: 18px; line-height: 26px; font-weight: 500; }
 .pt-karte h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.pt-karte p { font-size: 15px; line-height: 23px; }
-.pt-karte__stand { color: var(--pt-text-leise); font-size: 13px !important; }
-/* Beschreibung höchstens vier Zeilen, der Rest steht im Kopf der Detailseite */
-.pt-karte__text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.pt-karte__stand { color: var(--pt-text-leise); font-size: 13px; line-height: 22px; }
 .pt-tokens code { font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand-secondary-1); }
 
-/* Miniatur oben auf der Karte: die Detailseite in vierfacher Größe geladen und auf ein Viertel verkleinert,
-   Seiten und Blöcke also in Desktopbreite. Kleinere Bausteine (--nah) doppelt so groß. Klick führt zur Detailseite. */
+/* Miniatur vorn: die Detailseite zehnmal so groß geladen und auf ein Zehntel verkleinert, Seiten und Blöcke also in
+   Desktopbreite. Kleinere Bausteine (--nah) doppelt so nah. Klick führt zur Detailseite. */
 .pt-karte__miniatur {
   position: relative;
   display: block;
   overflow: hidden;
-  margin: -20px -20px 6px;
   aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--pt-linie);
-  border-radius: 15px 15px 0 0;
+  border: 1px solid var(--pt-linie);
+  border-radius: 8px;
   background: var(--pt-grund);
 }
 .pt-karte__miniatur iframe {
   position: absolute;
   top: 0;
   left: 0;
-  width: 400%;
-  height: 400%;
+  width: 1000%;
+  height: 1000%;
   border: 0;
-  transform: scale(0.25);
+  transform: scale(0.1);
   transform-origin: 0 0;
   pointer-events: none;
 }
-.pt-karte__miniatur--nah iframe { width: 200%; height: 200%; transform: scale(0.5); }
+.pt-karte__miniatur--nah iframe { width: 500%; height: 500%; transform: scale(0.2); }
 
-.pt-teile { display: flex; flex-wrap: wrap; gap: 6px; }
-.pt-teile a { padding: 2px 10px; border-radius: 999px; background: var(--pt-grund); font-size: 13px; line-height: 22px; }
-.pt-teile a:hover { background: #e2eef1; }
+.pt-karte__aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.pt-karte__aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+@media (max-width: 700px) {
+  .pt-karte { grid-template-columns: 112px minmax(0, 1fr); padding-right: 12px; }
+  .pt-karte__aktionen { grid-column: 2; }
+}
 
 .pt-aktion {
   display: inline-flex;

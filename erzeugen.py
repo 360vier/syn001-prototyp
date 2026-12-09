@@ -137,21 +137,20 @@ def fassung(pfad):
     return f"{pfad}?v={hashlib.sha256((WURZEL / pfad).read_bytes()).hexdigest()[:8]}"
 
 
-def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, feedback=False):
-    """ruhig: ruhiges Design von Beispiel-Seitenaufbau 3 (Feedback vom 07.12.), nur für Einträge mit "ruhig": true.
-    Setzt <html class="ruhig"> und lädt ruhig.css nach stil.css; alle anderen Seiten bleiben unberührt.
-    js/seite.js bewegt dort nur noch Flow im Hero, Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften.
-    feedback: Feedback-Werkzeug im Prototyp-Rahmen (feedback.css, feedback.js), nur für "feedback-werkzeug": true."""
+def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, navi=False):
+    """ruhig: ruhiges Design (Feedback vom 07.12.), nur für Einträge mit "ruhig": true. Setzt <html class="ruhig"> und
+    lädt ruhig.css nach stil.css; alle anderen Seiten bleiben unberührt. js/seite.js bewegt dort nur noch Flow im Hero,
+    Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften. Derzeit nutzt kein Eintrag das ruhige Design.
+    navi: Seite oder Template-Teil mit dem Header aus der Sitemap (header-3), lädt navi.css (nach ruhig.css)."""
     skripte = (
         f'  <script src="{basis}{fassung("gemeinsam/js/seite.js")}" defer></script>\n'
         f'  <script src="{basis}{fassung("gemeinsam/js/prototyp.js")}" defer></script>\n'
     ) if mit_skript else ""
-    if mit_skript and feedback:
-        skripte += f'  <script src="{basis}{fassung("gemeinsam/js/feedback.js")}" defer></script>\n'
-    feedback_css = f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/feedback.css")}">\n' if feedback else ""
     klasse = f' class="{body_klasse}"' if body_klasse else ""
     html_klasse = ' class="ruhig"' if ruhig else ""
     ruhig_css = f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/ruhig.css")}">\n' if ruhig else ""
+    if navi:
+        ruhig_css += f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/navi.css")}">\n'
     return (
         f"<!doctype html>\n<html lang=\"de\"{html_klasse}>\n<head>\n"
         '  <meta charset="utf-8">\n'
@@ -165,7 +164,6 @@ def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, feedback=Fa
         f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/stil.css")}">\n'
         f"{ruhig_css}"
         f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/prototyp.css")}">\n'
-        f"{feedback_css}"
         "  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->\n"
         '  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung");'
         ' if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>\n'
@@ -190,14 +188,6 @@ def leiste(art, eintrag, basis):
     wahl = flaechenwahl() if eintrag.get("flaechen") is True else ""
     fb = feedback_url(art, eintrag)
     fb_link = f'  <a href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>\n' if fb else ""
-    # Feedback-Werkzeug (feedback.js): Stellen anklicken und kommentieren, absenden nach ClickUp oder als PDF.
-    # Weiterleitung aus inhalt.json, feedback.ziel (Adresse der Web-App); leer: nur PDF.
-    if eintrag.get("feedback-werkzeug"):
-        fb_link += (
-            f'  <button class="pt-leiste__feedback" type="button" aria-pressed="false" aria-controls="pt-fb" hidden'
-            f' data-ziel="{e(I.get("feedback", {}).get("ziel", ""))}" data-projekt="{e(I["projekt"])}"'
-            f' data-seite="{e(eintrag["titel"])}">Feedback</button>\n'
-        )
     return (
         '<nav class="pt-leiste" aria-label="Prototyp">\n'
         f'  <a href="{basis}">← Übersicht</a>\n'
@@ -216,6 +206,14 @@ def leiste(art, eintrag, basis):
 
 def seitentitel(art, eintrag):
     return f"{eintrag['titel']} · {ARTEN[art][2]} · Prototyp {I['projekt'].split(' ')[0]}"
+
+
+# Template-Teile mit der Navigation aus der Sitemap: Wer sie nutzt, lädt navi.css
+NAVI_TEILE = {"header-3", "footer-3"}
+
+
+def mit_navi(eintrag):
+    return bool(NAVI_TEILE & set(eintrag.get("template-teile", [])))
 
 
 def eintrag_von(art, eid):
@@ -356,7 +354,7 @@ def seite(eintrag):
         rumpf = blindtext(rumpf)
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
     return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", ""), ruhig=eintrag.get("ruhig", False),
-                 feedback=eintrag.get("feedback-werkzeug", False)) + rumpf
+                 navi=mit_navi(eintrag)) + rumpf
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
@@ -390,8 +388,10 @@ def blockseite(art, eintrag):
         buehne = f' class="{klassen.strip()}"' if klassen else ""
         buehne += " data-pt-flaechen" if eintrag.get("flaechen") else ""
         rumpf = f"<main{buehne}>\n{inhalt}</main>\n"
-    # "ruhig": true an einem Template-Teil (header-3, footer-3): Die Detailseite lädt ruhig.css wie Seitenaufbau 3
-    return (kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False)) + detailkopf(art, eintrag) + rumpf
+    # "ruhig": true an einem Template-Teil: Die Detailseite lädt ruhig.css wie die Seiten, auf denen er steht
+    navi = art == "template-teile" and eintrag["id"] in NAVI_TEILE
+    return (kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False), navi=navi)
+            + detailkopf(art, eintrag) + rumpf
             + leiste(art, eintrag, basis) + "</body>\n</html>\n")
 
 
@@ -579,13 +579,10 @@ def tokens_html():
 
 
 def karte(art, eintrag):
+    """Zeile der Übersicht: Miniatur, Titel, Status, Stand und die Ansichten. Beschreibung und Bausteine stehen auf der
+    Detailseite."""
     pfad = f"{art}/{eintrag['id']}/"
-    teile = ""
-    if art == "seiten":
-        links = [(f"template-teile/{t}/", eintrag_von("template-teile", t)["titel"]) for t in eintrag.get("template-teile", [])]
-        links += [(f"bloecke/{r.split('/')[0]}/", eintrag_von("bloecke", r.split("/")[0])["titel"]) for r in eintrag["bloecke"]]
-        links = list(dict.fromkeys(links))  # ein Block, der mehrfach vorkommt, steht nur einmal da
-        teile = '<div class="pt-teile">' + "".join(f'<a href="{h}">{e(t)}</a>' for h, t in links) + "</div>"
+    titel = e(eintrag["titel"])
     fb = feedback_url(art, eintrag)
     fb_link = f'<a class="pt-aktion" href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>' if fb else ""
     # Miniatur: die Detailseite selbst, verkleinert, ohne Skripte (fertiger Zustand) und ohne Prototyp-Rahmen (#miniatur).
@@ -598,12 +595,11 @@ def karte(art, eintrag):
     )
     return (
         f'<li class="pt-karte">{miniatur}'
-        f'<div class="pt-karte__kopf"><h3><a href="{pfad}">{e(eintrag["titel"])}</a></h3>{status_chip(eintrag["status"])}</div>'
-        f'<p class="pt-karte__text">{e(eintrag["beschreibung"])}</p>{teile}'
-        f'<p class="pt-karte__stand">Stand {datum(eintrag["stand"])}</p>'
+        f'<div class="pt-karte__kopf"><h3><a href="{pfad}">{titel}</a></h3>{status_chip(eintrag["status"])}'
+        f'<p class="pt-karte__stand">Stand {datum(eintrag["stand"])}</p></div>'
         '<div class="pt-karte__aktionen">'
-        f'<a class="pt-aktion pt-aktion--haupt" href="{pfad}">Ansehen<span class="pt-unsichtbar">: {e(eintrag["titel"])}</span></a>'
-        f'<a class="pt-aktion pt-nur-breit" href="mobil/#{pfad}">Mobil<span class="pt-unsichtbar">: {e(eintrag["titel"])}</span></a>'
+        f'<a class="pt-aktion pt-aktion--haupt" href="{pfad}">Desktop<span class="pt-unsichtbar">: {titel}</span></a>'
+        f'<a class="pt-aktion pt-nur-breit" href="mobil/#{pfad}">Mobil<span class="pt-unsichtbar">: {titel}</span></a>'
         f"{fb_link}</div></li>"
     )
 
@@ -628,14 +624,13 @@ def weiterleitung(alt, neu):
 
 def uebersicht():
     stand = max(x["stand"] for art in ARTEN for x in I.get(art, []))
-    legende = "".join(f"<li>{status_chip(s)}</li>" for s in STATUS)
     bereiche = ""
-    for art, (titel, text, _) in ARTEN.items():
+    for art, (titel, _, _) in ARTEN.items():
         if not I.get(art):
             continue
         bereiche += (
             f'<section class="pt-bereich" aria-labelledby="pt-{art}">'
-            f'<h2 id="pt-{art}">{titel}</h2><p>{text}</p>'
+            f'<h2 id="pt-{art}">{titel}</h2>'
             f'<ul class="pt-karten">{"".join(karte(art, x) for x in I[art])}</ul></section>\n'
         )
     hinweis = f'<p class="pt-hinweis">{e(I["hinweis"])}</p>' if I.get("hinweis") else ""
@@ -644,7 +639,6 @@ def uebersicht():
         + '<header class="pt-kopf"><div class="pt-breite">'
         f'<p class="pt-kennung">{e(I["projekt"])}</p><h1>{e(I["titel"])}</h1>'
         f'<p class="pt-einleitung">{e(I["einleitung"])}</p>{hinweis}'
-        f'<ul class="pt-legende" aria-label="Status">{legende}</ul>'
         "</div></header>\n"
         f'<main class="pt-breite">\n{bereiche}</main>\n'
         f'<footer class="pt-fuss pt-breite">Letzte Änderung {datum(stand)} · Prototyp, nicht öffentlich verlinkt</footer>\n'
