@@ -8,4 +8,6 @@ Ordnung nach Gutenberg: Titel deutsch wie im WP-Backend, Name/Ordner als englisc
 
 Stock-Material mit Wasserzeichen (iStock-Vorschauen) wird direkt eingebunden, ohne Rückfrage und ohne Ersatzbild. Das Wasserzeichen nie entfernen oder gezielt wegschneiden.
 
+Bildregel: Jedes Bild muss vor Radiologie-Fachleuten bestehen. Keine analogen Röntgenfilme (auch nicht am Leuchtkasten oder gegen das Licht gehalten), keine Stethoskope und keine ähnlich fachfremden Motive. Clips Einstellung für Einstellung prüfen, nicht nur das Standbild.
+
 Übersicht und Prototyp-Rahmen in Kundensprache per du; die Website-Texte siezen. Nichts an synava senden.
