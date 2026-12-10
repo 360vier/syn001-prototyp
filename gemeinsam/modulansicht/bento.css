@@ -8,8 +8,9 @@
    (Bild links) 8 × 1. Die Blockseite zeigt vier Konstellationen auf vier Flächen. 600 bis 1023 px zwei Spalten,
    Karten mit Icon je eine, Karten mit Bild über die ganze Breite, Bild links. Mobil alles untereinander, Bild oben.
    Karten: Sekundär 1 als zarte Fläche (auf Weiß 16 %, auf tiefen Flächen 20 % wie in Figma), Ecken 16 px.
-   Karten mit Bild sind ganz klickbar. „Mehr erfahren“ steht auf Weiß in Primär 1: Sekundär 1 erreicht auf der
-   Karte keine 4,5 : 1. Auf tiefen Flächen in Primär 2 wie in Figma.
+   Karten mit Bild sind ganz klickbar und heben sich beim Überfahren mit grünem Rand und Schein ab.
+   „Mehr erfahren“ steht auf Weiß in Primär 1: Sekundär 1 erreicht auf der Karte keine 4,5 : 1. Auf tiefen Flächen
+   in Primär 2 wie in Figma.
    Kopf blendet im Farbfluss ein (fluss.css, .bento__kopf), das Raster hat Parallax (parallax.js, .bento),
    die Icons bauen sich auf wie überall (module-bewegt.js).
    ========================================================================== */
@@ -18,12 +19,14 @@
   --bento-grund: color-mix(in srgb, var(--brand-secondary-1) 16%, var(--brand-white));
   --bento-schrift: var(--brand-primary-1);
   --bento-link: var(--brand-primary-1);
+  --bento-glow: color-mix(in srgb, var(--brand-primary-2) 42%, transparent);
 }
 .bento-grid.tief,
 .tief .bento-grid {
   --bento-grund: color-mix(in srgb, var(--brand-secondary-1) 20%, transparent);
   --bento-schrift: var(--brand-white);
   --bento-link: var(--brand-primary-2);
+  --bento-glow: color-mix(in srgb, var(--brand-primary-2) 38%, transparent);
 }
 
 /* ---------- Kopf: mittig wie in Figma ---------- */
@@ -111,9 +114,28 @@
 .bento__mehr:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .bento__karte--bild:hover .bento__mehr svg,
 .bento__mehr:focus-visible svg { translate: 4px 0; }
-.bento__mehr:focus-visible { outline: none; }
-.bento__mehr:focus-visible::after { outline: 2px solid var(--bento-schrift); outline-offset: 3px; }
+.bento__mehr:focus-visible { outline: none; box-shadow: none; }
 .bewegung .bento__mehr svg { transition: translate 0.25s ease; }
+
+/* ---------- Karten mit Link heben sich ab (abgestimmt am 10.12.) ----------
+   Die Karte steigt 4 px, ein feiner Rand und ein leichter Schein in Primär 2 legen sich um sie: Grün heißt
+   klickbar. Mit der Maus beim Überfahren. Mit der Tastatur trägt die ganze Karte den Fokusrahmen aus stil.css
+   (hellblaues Band, dunkler Ring), dazu Anheben und Schein; am Link selbst würde overflow: hidden ihn abschneiden. */
+.bento__karte:has(.bento__mehr:focus-visible) {
+  translate: 0 -4px;
+  outline: 3px solid var(--fokus-aussen);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--fokus-innen), 0 0 36px 2px var(--bento-glow);
+}
+@media (hover: hover) {
+  .bento__karte:has(.bento__mehr):hover {
+    translate: 0 -4px;
+    box-shadow: 0 0 0 1.5px var(--brand-primary-2), 0 0 36px 2px var(--bento-glow);
+  }
+}
+.bewegung .bento__karte:has(.bento__mehr) {
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
 
 /* ---------- 600 bis 1023 px: zwei Spalten, Karten mit Bild quer ---------- */
 @media (min-width: 600px) {
