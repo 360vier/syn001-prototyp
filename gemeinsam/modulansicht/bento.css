@@ -2,9 +2,11 @@
    Bento-Grid-Element (Seitenaufbau Modulansicht), seit 10.12.2026. Vorlage: Figma, Workfile Web-Relaunch,
    Seite „04 Look and Feel“, Rahmen „Bento-Grid“. Dort auf Primär 1 entworfen, hier auf Weiß; auf tiefen Flächen
    gelten die Farben aus Figma.
-   Aufbau ab 1024 px auf zwölf Spalten: oben zwei Karten mit Icon (je vier Spalten), rechts eine hohe Karte mit
-   Bild über zwei Reihen, unten eine breite Karte mit Bild links (acht Spalten). 600 bis 1023 px zwei Spalten, die
-   Karten mit Bild über die ganze Breite, Bild links. Mobil alles untereinander, Bild oben.
+   Aufbau ab 1024 px auf zwölf Spalten. Jede Karte sagt, wie viele Spalten (--spalten: 4, 6, 8 oder 12) und Reihen
+   (--reihen: 1 oder 2) sie belegt; das Raster füllt Lücken von selbst (dense), die Reihenfolge im Markup legt die
+   Konstellation fest. Vorgaben: Karte mit Icon 4 × 1, hohe Karte mit Bild (Bild oben) 4 × 2, breite Karte mit Bild
+   (Bild links) 8 × 1. Die Blockseite zeigt vier Konstellationen auf vier Flächen. 600 bis 1023 px zwei Spalten,
+   Karten mit Icon je eine, Karten mit Bild über die ganze Breite, Bild links. Mobil alles untereinander, Bild oben.
    Karten: Sekundär 1 als zarte Fläche (auf Weiß 16 %, auf tiefen Flächen 20 % wie in Figma), Ecken 16 px.
    Karten mit Bild sind ganz klickbar. „Mehr erfahren“ steht auf Weiß in Primär 1: Sekundär 1 erreicht auf der
    Karte keine 4,5 : 1. Auf tiefen Flächen in Primär 2 wie in Figma.
@@ -17,7 +19,8 @@
   --bento-schrift: var(--brand-primary-1);
   --bento-link: var(--brand-primary-1);
 }
-.bento-grid.tief {
+.bento-grid.tief,
+.tief .bento-grid {
   --bento-grund: color-mix(in srgb, var(--brand-secondary-1) 20%, transparent);
   --bento-schrift: var(--brand-white);
   --bento-link: var(--brand-primary-2);
@@ -114,7 +117,7 @@
 
 /* ---------- 600 bis 1023 px: zwei Spalten, Karten mit Bild quer ---------- */
 @media (min-width: 600px) {
-  .bento { grid-template-columns: repeat(2, 1fr); gap: var(--grid-gutter); }
+  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-flow: row dense; gap: var(--grid-gutter); }
   .bento__karte--bild {
     display: grid;
     grid-column: 1 / -1;
@@ -124,20 +127,21 @@
   .bento__karte--bild .bento__bild { height: 100%; }
 }
 
-/* ---------- ab 1024 px: zwölf Spalten wie in Figma ---------- */
+/* ---------- ab 1024 px: zwölf Spalten, Größe je Karte ---------- */
+.bento__karte--hoch { --reihen: 2; }
+.bento__karte--breit { --spalten: 8; }
+
 @media (min-width: 1024px) {
   .bento {
     grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: minmax(240px, auto) minmax(225px, auto);
+    grid-auto-rows: minmax(225px, auto);
   }
-  .bento__karte--icon { grid-column: span 4; grid-row: 1; padding: 28px 28px 24px 36px; }
-  .bento__karte--hoch {
-    display: flex;
-    grid-column: 9 / -1;
-    grid-row: 1 / span 2;
-  }
+  .bento__karte,
+  .bento__karte--bild { grid-column: span var(--spalten, 4); grid-row: span var(--reihen, 1); }
+  .bento__karte--icon { min-height: 240px; padding: 28px 28px 24px 36px; }
+  .bento__karte--hoch { display: flex; }
   .bento__karte--hoch .bento__bild { height: 253px; }
-  .bento__karte--breit { grid-column: 1 / 9; grid-row: 2; grid-template-columns: 36% 1fr; }
+  .bento__karte--breit { grid-template-columns: var(--bild-anteil, 36%) 1fr; } /* auf 6 Spalten 44 % */
 }
 
 @media (min-width: 1280px) {

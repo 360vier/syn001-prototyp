@@ -555,14 +555,29 @@
       "basis": "eigener Block, Karten mit Icon oder Bild in verschiedenen Größen",
       "status": "entwurf",
       "stand": "2026-12-10",
-      "beschreibung": "Vier Karten unterschiedlicher Größe in einem Raster: zwei mit Icon, Titel und Text, eine hohe und eine breite mit Bild und „Mehr erfahren“. Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt, Karten mit Bild sind ganz klickbar. Auf Weiß und auf den tiefen Flächen.",
+      "beschreibung": "Karten unterschiedlicher Größe in einem Raster aus zwölf Spalten: mit Icon, Titel und Text, oder mit Bild und „Mehr erfahren“, dann ganz klickbar. Jede Karte belegt 4, 6, 8 oder 12 Spalten und eine oder zwei Reihen; das Raster schließt Lücken von selbst, die Reihenfolge legt die Konstellation fest. Die Karte mit Bild steht hoch (Bild oben, zwei Reihen) oder breit (Bild links). Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt, auf Weiß und auf den tiefen Flächen. Unten vier Konstellationen auf vier Flächen; beim Scrollen gehen die Flächen ineinander über wie in der Seitenaufbau Modulansicht.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
         {
           "id": "modulansicht",
-          "titel": "Bento-Grid-Element",
-          "seite": "Seitenaufbau Modulansicht"
+          "titel": "Bento-Grid-Element, 4 + 4 und hoch rechts, darunter 8",
+          "seite": "Seitenaufbau Modulansicht, auf Weiß"
+        },
+        {
+          "id": "drei-oben",
+          "titel": "4 + 4 + 4, darunter 8 + 4",
+          "seite": "Variante auf Tief 1"
+        },
+        {
+          "id": "hoch-links",
+          "titel": "hoch links, daneben 4 + 4, darunter 8 (Figma gespiegelt)",
+          "seite": "Variante auf Primär 1"
+        },
+        {
+          "id": "zwei-breit",
+          "titel": "6 + 6, darunter 4 + 4 + 4",
+          "seite": "Variante auf Weiß"
         }
       ]
     },

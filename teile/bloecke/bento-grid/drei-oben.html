@@ -1,0 +1,39 @@
+<!-- Bento-Raster, Variante: drei Karten mit Icon oben (4 + 4 + 4), darunter eine breite Karte mit Bild (8) und rechts eine vierte (4). Auf Tief 1. Stile in bento.css. -->
+<section class="bento-grid abschnitt tief tief--1" data-ton="#064b5a" aria-labelledby="bento-titel-drei">
+  <div class="container">
+    <div class="bento__kopf">
+      <h2 class="h2" id="bento-titel-drei">Drei oben, darunter breit und eins rechts</h2>
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <ul class="bento" role="list">
+      <li class="bento__karte bento__karte--icon">
+        {{ikon:ausschalten}}
+        <h3 class="bento__titel">Ihr System wird abgekündigt</h3>
+        <p class="bento__text">Der Support läuft aus. Das Nachfolgesystem muss Ihre Daten übernehmen und ohne Stillstand starten, bei laufendem Betrieb.</p>
+      </li>
+      <li class="bento__karte bento__karte--icon">
+        {{ikon:standorte}}
+        <h3 class="bento__titel">Aus einem Standort werden viele</h3>
+        <p class="bento__text">Alle Häuser arbeiten mit einer Arbeitsliste. Befundet wird dort, wo gerade Kapazität frei ist, auch über Teleradiologie.</p>
+      </li>
+      <li class="bento__karte bento__karte--icon">
+        {{ikon:roentgen-austausch}}
+        <h3 class="bento__titel">Bild und Befund liegen in getrennten Systemen</h3>
+        <p class="bento__text">Daten werden doppelt erfasst. RIS, PACS und Portal aus einer Hand schließen die Lücken, offene Schnittstellen binden den Rest an.</p>
+      </li>
+      <li class="bento__karte bento__karte--bild bento__karte--breit">
+        <img class="bento__bild" src="{{gemeinsam}}modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--fokus: 60% 50%">
+        <div class="bento__inhalt">
+          <h3 class="bento__titel">Das Team ist knapp, das Telefon klingelt ständig</h3>
+          <p class="bento__text">Online-Termine und digitale Aufklärung entlasten die Anmeldung. Die teuren Geräte bleiben ausgelastet.</p>
+          <a class="bento__mehr" href="#">Mehr erfahren<span class="unsichtbar">: Das Team ist knapp, das Telefon klingelt ständig</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="bento__karte bento__karte--icon">
+        {{ikon:dokument-frist}}
+        <h3 class="bento__titel">Neue Vorgaben haben eine Frist</h3>
+        <p class="bento__text">TI, ePA, eAU oder neue Screening-Programme: medavis setzt neue Vorgaben im System um.</p>
+      </li>
+    </ul>
+  </div>
+</section>
