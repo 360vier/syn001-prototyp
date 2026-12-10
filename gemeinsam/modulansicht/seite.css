@@ -1,0 +1,165 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Seitenaufbau Modulansicht (09.12.2026). Lädt als letzte Datei des Pakets. Aufbau und Folge der
+   Abschnitte: inhalt.json. Verhalten: seite.js, Farbfluss: fluss.js.
+   ========================================================================== */
+
+/* ---------- Takt: viel Luft zwischen den Abschnitten ----------
+   Im Farbfluss trennt keine Kante die Abschnitte, nur der Abstand. Der Wechsel zwischen Dunkel und Hell braucht
+   ihn: oben und unten je --abschnitt (mobil 88 px, ab 1280 px 160 px), zwischen zwei Modulen das Doppelte. */
+.takt.seitenaufbau { --abschnitt: 88px; }
+
+@media (min-width: 1280px) {
+  .takt.seitenaufbau { --abschnitt: 160px; }
+}
+
+.seitenaufbau main > section.abschnitt { padding-block: var(--abschnitt); }
+.seitenaufbau main > section.abschnitt--schluss { padding-bottom: calc(var(--abschnitt) * 1.5); }
+
+/* Einrichtungen gehören noch zum Hero (gleicher Ton), darum oben eng. Danach wechselt es von Dunkel zu Weiß: Dort
+   liegt mehr Luft (je anderthalb Takte, seit 10.12.), damit der Farbfluss mehr Weg hat und der Wechsel leiser wirkt. */
+.ruhig .seitenaufbau .faecher-abschnitt.tief { padding-bottom: calc(var(--abschnitt) * 1.5); }
+.seitenaufbau main > section.ris.abschnitt { padding-top: calc(var(--abschnitt) * 1.5); }
+
+/* ---------- Umblenden beim Wechsel zwischen Dunkel und Hell ----------
+   Was direkt auf dem Grund steht, blendet mit (fluss.js setzt --einblenden am neuen und --ausblenden am alten
+   Abschnitt). Bilder und Karten auf eigener Fläche bleiben stehen. */
+.farbwechsel main > section :is(.ris__text, .prozess__raster, .fragen__raster, .stimmen > .container, .stimmen__flow,
+  .stimmen__flow-halt, .loesungen__kopf, .laufband__zeile, .laufband__steuerung) {
+  opacity: calc(var(--einblenden, 1) * var(--ausblenden, 1));
+}
+
+/* ---------- H1 auf der Fläche des Bildzeichens ----------
+   Wie die Silhouette unter der H1 im Prototyp (hero-silhouette.svg): je Zeile eine Kapsel, versetzt, mit Hohlkehlen
+   verbunden. seite.js misst die Zeilen, setzt sie treppenartig wie im Bildzeichen und rechnet den Umriss. */
+.hero--form .hero__titel { position: relative; isolation: isolate; }
+
+.hero--form .hero__titel .hero__zeile {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding-inline: 0.5em;
+}
+
+.titel-form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--brand-secondary-1);
+}
+
+/* Zeilenhöhe = Kapselhöhe; etwas mehr als im Kachelring, damit die Schrift Luft in der Fläche hat */
+.hero--form .hero__titel { line-height: 1.4; }
+.hero--form .hero__lead { margin-top: 24px; }
+
+@media (min-width: 1280px) {
+  .ruhig .hero--ring.hero--form .hero__titel { font-size: 56px; line-height: 76px; }
+}
+
+@media (min-width: 1280px) and (max-height: 880px) {
+  .ruhig .hero--ring.hero--form .hero__titel { font-size: 48px; line-height: 66px; }
+}
+
+/* ---------- Kundenstimmen mit Flow ----------
+   Der Flow läuft oben und unten weich aus, damit er im Farbfluss ohne Kante steht. Ein Schleier hinter Zitat und
+   Kopf nimmt die hellen Falten dort zurück; rechts und an den Rändern zeigt sich der Flow. */
+.stimmen__flow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+}
+
+.stimmen__flow img { width: 100%; max-width: none; height: 100%; object-fit: cover; }
+
+.stimmen__flow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 58% at 38% 50%, color-mix(in srgb, var(--grund) 70%, transparent),
+    color-mix(in srgb, var(--grund) 25%, transparent) 70%, transparent);
+}
+
+.stimmen__flow-halt { position: absolute; right: var(--bleed, 16px); bottom: 24px; z-index: 1; }
+
+@media (min-width: 1280px) {
+  .stimmen__flow-halt { bottom: 40px; }
+}
+
+
+/* ---------- Kundenstimmen: Glas in der Form der Blockseite (10.12.) ----------
+   Verhalten und Steuerung wie auf der Blockseite des Prototyps (module-bewegt.js): Automatik mit Lesezeit, Anhalten-
+   Taste, Überblendung „neu belichten“. Der Rahmen hat die Form von dort (Fläche mit Lasche oben links, mobil die
+   9-Slice-Form), als Glas: dunkle Fläche der Blockseite (Primary 1) mit 75 % und Unschärfe wie der Balken im Fächer
+   (8 px), dazu eine feine Kontur. Form als Maske und Kontur als Bild aus bilder/zitat-glas*.svg.
+   Ohne Masken (mobil in Firefox) bleibt das Rechteck mit Kontur aus ruhig.css. */
+.ruhig .seitenaufbau .tief .stimmen__slider { --stimmen-grund: rgb(4 68 84 / 0.75); }
+
+.seitenaufbau .stimmen__slider::before {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@supports (-webkit-mask-box-image: none) or (mask-border-source: none) {
+  .ruhig .seitenaufbau .tief .stimmen__slider::before {
+    border-style: solid;
+    border-width: 66px 24px 26px 144px;
+    border-radius: 0;
+    border-image: url("bilder/zitat-glas-mobil-kontur.svg") 66 24 26 144 fill;
+    box-shadow: none;
+    -webkit-mask-box-image: url("bilder/zitat-glas-mobil.svg") 66 24 26 144 / 66px 24px 26px 144px;
+    mask-border: url("bilder/zitat-glas-mobil.svg") 66 24 26 144 fill / 66px 24px 26px 144px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ruhig .seitenaufbau .stimmen__slider { --form-oben: 48px; }
+  .ruhig .seitenaufbau .zitat__foto { top: 64px; }
+  .ruhig .seitenaufbau .zitat__marke { top: calc(var(--form-oben) + var(--zitat-rand) - 26px); }
+
+  .ruhig .seitenaufbau .tief .stimmen__slider::before {
+    border: 0;
+    border-image: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: url("bilder/zitat-glas-kontur.svg") no-repeat 0 0 / 100% 100%, var(--stimmen-grund);
+    -webkit-mask: url("bilder/zitat-glas.svg") no-repeat 0 0 / 100% 100%;
+    mask: url("bilder/zitat-glas.svg") no-repeat 0 0 / 100% 100%;
+    -webkit-mask-box-image: none;
+    mask-border: none;
+  }
+}
+
+/* ---------- Häufige Fragen: Hover über die Trennlinie (10.12.) ----------
+   Statt der Unterstreichung zieht sich beim Überfahren die Trennlinie unter der Frage in Akzentfarbe von links nach
+   rechts, und das Plus macht eine Vierteldrehung (es bleibt ein Plus; 45° wäre schon das Kreuz für „schließen“).
+   Offen bleibt die Linie stehen, und das Plus wird zum Minus: Der senkrechte Strich klappt weg (das Icon besteht dafür
+   aus zwei Strichen). Die Rolle über der Frage steht in der hellen Akzentfarbe (Secondary 3). */
+.seitenaufbau .frage__kopf:hover .frage__titel { text-decoration: none; }
+.ruhig .seitenaufbau .tief .frage__rolle { color: var(--brand-secondary-3); }
+
+.seitenaufbau .frage {
+  background: linear-gradient(var(--akzent), var(--akzent)) no-repeat 0 100% / 0 1px border-box;
+}
+
+.seitenaufbau .frage:is([open], :has(> .frage__kopf:focus-visible)) { background-size: 100% 1px; }
+
+.seitenaufbau .frage__zeichen { transition: none; }
+.seitenaufbau .frage__senkrecht { transform-origin: 9px 9px; }
+.seitenaufbau .frage[open] .frage__zeichen { rotate: none; }
+.seitenaufbau .frage[open] .frage__senkrecht { transform: scaleY(0); }
+
+@media (hover: hover) {
+  .seitenaufbau .frage:hover { background-size: 100% 1px; }
+  .seitenaufbau .frage:not([open]) > .frage__kopf:hover .frage__zeichen { rotate: 90deg; }
+}
+
+.bewegung .seitenaufbau .frage { transition: background-size 0.5s cubic-bezier(0.35, 0, 0.15, 1); }
+.bewegung .seitenaufbau .frage__zeichen { transition: rotate 0.4s cubic-bezier(0.35, 0, 0.15, 1); }
+.bewegung .seitenaufbau .frage__senkrecht { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }

@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="de" class="ruhig">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Seitenaufbau Modulansicht · Seite · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=97c50c51">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=b052092c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=5abf8f3c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=3b59cf0f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=d2cccb07">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=f6e2111e">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f24d7f7a">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=889abdb6" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0955c7f4" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=7680cd3f" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=f0306840" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body class="takt seitenaufbau">
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<!-- Header mit Ton-Umschalter (übernommen aus der Seitenaufbau Modulansicht, 10.12.2026): Navigation Variante A
+     aus der Sitemap wie header-3, filigraner (kopf.css): kleinere Schrift, Linie wächst beim Überfahren, Land nur
+     als Kürzel. Beim Scrollen hell oder dunkel, ◐ in der Utility Bar schaltet um (navi-ton.js). Untermenüs als
+     Tafeln, die vom Knopf aus aufgehen (kopf.js). Mobil ein Menü über den ganzen Bildschirm mit Ebenen
+     (menue-ebenen.js). Stile und Skripte im Paket gemeinsam/modulansicht/. -->
+<header class="kopf kopf--navi">
+  <div class="kopf__leiste">
+    <div class="container kopf__leiste-innen">
+      <!-- Nur zur Abstimmung: schaltet die Navigation beim Scrollen zwischen hell und dunkel (navi-ton.js) -->
+      <button class="kopf__ton" type="button" role="switch" aria-checked="true" data-tipp="Navigation beim Scrollen: hell"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><span class="unsichtbar">Helle Navigation beim Scrollen</span></button>
+      <div class="kopf__land">
+        <button class="kopf__land-knopf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-land">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span><span class="unsichtbar">Land und Sprache: Deutschland, Deutsch</span><span class="kopf__land-kuerzel" aria-hidden="true">DE</span></span>
+          <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <div class="kopf__tafel kopf__tafel--land" id="tafel-land" hidden>
+          <p class="kopf__tafel-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <nav class="kopf__service" aria-label="Unternehmen und Service">
+        <ul>
+          <li><a href="#">Unternehmen</a></li>
+          <li><a href="#">Karriere</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container kopf__innen">
+    <a class="kopf__logo" href="#">
+      <picture>
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/logo-medavis.svg">
+        <img src="../../gemeinsam/assets/logo-medavis-mobil.svg" alt="medavis – a synava company" width="150" height="31">
+      </picture>
+      <!-- Logo in Originalfarben (Styleguide: nur auf Weiß oder Hellgrau), sichtbar in der hellen Navigation -->
+      <picture class="kopf__logo-farbig">
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/modulansicht/bilder/logo-medavis-farbig.svg">
+        <img src="../../gemeinsam/modulansicht/bilder/logo-medavis-mobil-farbig.svg" alt="" width="150" height="31">
+      </picture>
+    </a>
+
+    <nav class="kopf__nav" aria-label="Hauptnavigation">
+      <ul class="kopf__punkte">
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-einrichtung">
+            Ihre Einrichtung
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-einrichtung" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Kliniken</a></li>
+              <li><a href="#">Praxen</a></li>
+              <li><a href="#">Praxisverbünde</a></li>
+              <li><a href="#">MVZ</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Einrichtungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt kopf__punkt--breit">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-loesungen">
+            Lösungen
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel kopf__tafel--breit" id="tafel-loesungen" hidden>
+            <a class="kopf__einstieg" href="#">
+              <span class="kopf__einstieg-titel">Alles aus einer Hand</span>
+              <span class="kopf__einstieg-text">Jede Lösung auch einzeln integrierbar.</span>
+              <span class="kopf__zur">Zur Lösungsübersicht</span>
+            </a>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Hauptprodukte">
+              <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+              <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+              <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            </ul>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Weitere Lösungen">
+              <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+              <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+              <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+              <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#" lang="en">Customer Stories</a></li>
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-aktuelles">
+            Aktuelles
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-aktuelles" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Events und Webinare</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Meldungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#">Wissen</a></li>
+      </ul>
+      <button class="kopf__ton kopf__ton--mobil" type="button" role="switch" aria-checked="true" data-tipp="Navigation beim Scrollen: hell"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><span class="unsichtbar">Helle Navigation beim Scrollen</span></button>
+
+      <div class="kopf__aktionen">
+        <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
+      </div>
+
+      <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
+        <span>Menü</span>
+        <span class="chip chip--dunkel" aria-hidden="true">
+          <svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg>
+        </span>
+      </button>
+    </nav>
+
+    <!-- Mobil: Menü über den ganzen Bildschirm. Untermenüs gehen als eigene Ebene nach rechts
+         auf, Zurück führt eine Ebene hoch. Land und Sprache und der Demo-Knopf stehen im festen Fuß. -->
+    <div class="menue menue--ebenen" id="menue" hidden>
+      <div class="menue__buehne">
+        <div class="menue__ebene" id="menue-start" data-lage="mitte">
+          <ul class="menue__haupt">
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-ihre-einrichtung">Ihre Einrichtung<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-loesungen">Lösungen<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><a href="#" lang="en">Customer Stories</a></li>
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-aktuelles">Aktuelles<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><a href="#">Wissen</a></li>
+          </ul>
+          <ul class="menue__service" aria-label="Unternehmen und Service">
+            <li><a href="#">Unternehmen</a></li>
+            <li><a href="#">Karriere</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-ihre-einrichtung" role="group" aria-labelledby="menue-ihre-einrichtung-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-ihre-einrichtung-titel">Ihre Einrichtung</p>
+          <ul class="menue__liste">
+            <li><a href="#">Kliniken</a></li>
+            <li><a href="#">Praxen</a></li>
+            <li><a href="#">Praxisverbünde</a></li>
+            <li><a href="#">MVZ</a></li>
+            <li><a class="menue__zur" href="#">Zu allen Einrichtungen</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-loesungen" role="group" aria-labelledby="menue-loesungen-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-loesungen-titel">Lösungen</p>
+          <ul class="menue__liste">
+            <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+            <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+            <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+            <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+            <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+            <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+            <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+            <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            <li><a class="menue__zur" href="#">Zur Lösungsübersicht</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-aktuelles" role="group" aria-labelledby="menue-aktuelles-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-aktuelles-titel">Aktuelles</p>
+          <ul class="menue__liste">
+            <li><a href="#">Events und Webinare</a></li>
+            <li><a class="menue__zur" href="#">Zu allen Meldungen</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-land" role="group" aria-labelledby="menue-land-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-land-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="menue__fuss">
+        <button class="menue__sprache" type="button" aria-expanded="false" aria-controls="menue-land">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="unsichtbar">Land und Sprache: Deutschland, Deutsch</span><span aria-hidden="true">DE</span>
+        </button>
+        <a class="menue__demo" href="#demo">Demo anfragen</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<!-- Block: Hero mit Kachelring (medavis/hero-ring) · modulansicht -->
+<!-- Hero mit Kachelring (08.12.2026): Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln
+     auf einem Ring in einer 3D-Bühne, leicht von oben gesehen. Die Reihenfolge folgt grob dem Ablauf in der
+     Radiologie, vom Auftrag bis zur Abrechnung. Der Ring dreht sich langsam von selbst.
+     Steuerung (ring.js): Zeiger über dem Ring links oder rechts dreht in diese Richtung, je weiter außen, desto
+     schneller; in der Mitte hält der Ring an und holt die nächste Kachel nach vorn. Ziehen mit Maus oder Finger dreht
+     direkt und läuft mit Schwung aus. Ein Klick auf eine Kachel holt sie nach vorn, mit Fokus auf dem Ring drehen
+     die Pfeiltasten. Eine Taste unten rechts hält Ring und Flow an (WCAG 2.2.2). Über dem Ring statt eines Knopfs ein Fragefeld wie ein Chat mit getippten Leitfragen (frage.js); im Gespräch
+     öffnet sich der Ring in der Mitte und rahmt die Gesprächsfläche. Zehn Kacheln, je zwei verwandte
+     Aufgaben zusammengefasst. Der Ring reicht etwa über die Containerbreite und blendet zu den Seiten aus. Bei „Bewegung reduzieren“ steht der Ring still, die Knöpfe wechseln ohne Animation.
+     Die Kacheln sind nachgebaut, Inhalte vorläufig und mit medavis abzustimmen. -->
+<section class="hero hero--ring hero--form" aria-labelledby="hero-ring-titel" data-ton="#02313c">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/hero-hintergrund-ruhig.svg">
+    <!-- Flow fünfmal langsamer als in den anderen Heroes (30-s-Schleife statt 6 s), damit sich vorn nur der Ring bewegt -->
+    <img class="hero__hintergrund" src="../../gemeinsam/assets/hero-hintergrund-langsam.svg" alt="" width="1920" height="1080">
+  </picture>
+
+  <div class="container hero-ring">
+    <div class="hero__text">
+      <!-- Titel und Lead stehen in einer Hülle, die sich im Gespräch zusammenschiebt (Grid 1fr → 0fr) -->
+      <div class="hero__einleitung">
+        <div class="hero__einleitung-innen">
+          <h1 class="hero__titel" id="hero-ring-titel">
+            <svg class="titel-form" aria-hidden="true" focusable="false"><path/></svg>
+            <span class="hero__zeile">Hero-Stage-Modul</span>
+            <span class="hero__zeile">mit H1</span>
+          </h1>
+          <p class="hero__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+
+      <!-- Frage statt Demo-Knopf (der steht schon in der Navigation): Das Feld ist durchsichtig und tippt im Platzhalter
+           nacheinander die vier wichtigsten Fragen. Beim Fokus wird es weiß und schlägt Fragen vor, beim Tippen nur
+           passende (Combobox). Der Senden-Knopf zeigt funkelnde Sterne als Hinweis auf einen Assistenten; leer
+           abgeschickt stellt er die Frage, die gerade im Feld steht.
+           Gespräch im Hero statt im Dialog: Nach der ersten Frage schieben sich Titel und Lead zusammen, das Feld wird
+           zur Gesprächsfläche (Kopfzeile, Verlauf, Feld unten), und der Ring öffnet sich in der Mitte. Die Kachel zum
+           Thema der Frage steht links neben der Öffnung. Schließen (X oder Escape im leeren Feld) fügt alles wieder
+           zusammen; der Verlauf bleibt für die nächste Frage erhalten.
+           Antworten sind im Entwurf vorbereitet und kommen aus Aussagen, die schon im Prototyp stehen (Wechsel, FAQ,
+           Einrichtungen). Ob und wie ein echter Assistent antwortet, ist mit medavis zu klären.
+           Ohne Skript führt das Formular zur Demo-Anfrage. Verhalten: frage.js, Ring: ring.js -->
+      <div class="fragefeld">
+        <div class="fragefeld__kopf">
+          <span class="fragefeld__avatar" aria-hidden="true"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" focusable="false" fill="currentColor"><use href="#frage-funken"/></svg></span>
+          <p class="fragefeld__titel">Fragen an medavis <span class="fragefeld__hinweis">Entwurf: vorbereitete Antworten</span></p>
+          <button class="fragefeld__zu" type="button" aria-label="Gespräch schließen">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#frage-zu"/></svg>
+          </button>
+        </div>
+        <div class="fragefeld__verlauf" role="log" aria-live="polite" aria-relevant="additions" aria-label="Gespräch mit medavis"></div>
+        <form class="fragefeld__form" action="#demo" autocomplete="off">
+          <label class="unsichtbar" for="frage-eingabe">Ihre Frage zum medavis RIS</label>
+          <div class="fragefeld__feld">
+            <input class="fragefeld__eingabe" id="frage-eingabe" name="frage" type="text" enterkeyhint="send" placeholder="Passt das RIS zu unserer Einrichtung?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="frage-vorschlaege">
+            <button class="fragefeld__senden fragefeld__senden--funken" type="submit">
+              <span class="unsichtbar">Frage stellen</span>
+  <svg class="funken" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+              <path class="funken__gross" d="M10 7C10.6 11.2 12.8 13.4 17 14 12.8 14.6 10.6 16.8 10 21 9.4 16.8 7.2 14.6 3 14 7.2 13.4 9.4 11.2 10 7Z"/>
+              <path class="funken__klein" d="M18 2.6C18.27 4.55 19.25 5.53 21.2 5.8 19.25 6.07 18.27 7.05 18 9 17.73 7.05 16.75 6.07 14.8 5.8 16.75 5.53 17.73 4.55 18 2.6Z"/>
+              <path class="funken__winzig" d="M19.6 16C19.77 17.2 20.4 17.83 21.6 18 20.4 18.17 19.77 18.8 19.6 20 19.43 18.8 18.8 18.17 17.6 18 18.8 17.83 19.43 17.2 19.6 16Z"/>
+            </svg>
+            </button>
+            <ul class="fragefeld__vorschlaege" id="frage-vorschlaege" role="listbox" aria-label="Vorgeschlagene Fragen" hidden></ul>
+          </div>
+        </form>
+        <p class="fragefeld__fuss">Verbindlich für Ihre Einrichtung ist das Gespräch mit unserem Team.</p>
+      </div>
+
+      <svg class="fragefeld__symbole" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="frage-funken" viewBox="0 0 24 24"><path d="M10 7C10.6 11.2 12.8 13.4 17 14 12.8 14.6 10.6 16.8 10 21 9.4 16.8 7.2 14.6 3 14 7.2 13.4 9.4 11.2 10 7Z"/><path d="M18 2.6C18.27 4.55 19.25 5.53 21.2 5.8 19.25 6.07 18.27 7.05 18 9 17.73 7.05 16.75 6.07 14.8 5.8 16.75 5.53 17.73 4.55 18 2.6Z"/><path d="M19.6 16C19.77 17.2 20.4 17.83 21.6 18 20.4 18.17 19.77 18.8 19.6 20 19.43 18.8 18.8 18.17 17.6 18 18.8 17.83 19.43 17.2 19.6 16Z"/></symbol>
+        <symbol id="frage-senden" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+        <symbol id="frage-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="frage-pfeil" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+      </svg>
+    </div>
+
+    <!-- Der Ring. ring.js setzt Radius (--r), Drehung (--phi) und je Kachel die Nähe zur Vorderseite (--naehe).
+         Der Ring ist gewölbt wie bei aeline: die vordere Kachel steht oben, zu den Seiten fallen die Kacheln ab. -->
+    <div class="ring" role="group" tabindex="0" aria-roledescription="Karussell" aria-label="Was das medavis RIS abdeckt, mit den Pfeiltasten drehbar">
+      <ul class="ring__rad">
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Auftrag und Anmeldung</span>
+          <span class="ring__zahl" aria-hidden="true"><b>40</b><span class="ring__status">offen</span></span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Termine und Tageslisten</span>
+          <span class="ring__kalender" aria-hidden="true"><i></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Arbeitsliste und Leistungs­erfassung</span>
+          <span class="ring__liste" aria-hidden="true">
+            <span><i>CT</i><s style="--l: .82"></s><b>14</b></span>
+            <span><i>MR</i><s style="--l: .55"></s><b>8</b></span>
+            <span><i>RÖ</i><s style="--l: .36"></s><b>5</b></span>
+          </span>
+        </li>
+        <li class="ring__kachel ring__kachel--dunkel">
+          <span class="ring__titel">Befundung und Spracherkennung</span>
+          <span class="ring__welle" aria-hidden="true"><i style="--h: .3"></i><i style="--h: .6"></i><i style="--h: .9"></i><i style="--h: .5"></i><i style="--h: .75"></i><i style="--h: 1"></i><i style="--h: .55"></i><i style="--h: .35"></i><i style="--h: .7"></i><i style="--h: .45"></i><i style="--h: .85"></i><i style="--h: .4"></i><i style="--h: .25"></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Bilder im PACS</span>
+          <span class="ring__bild" aria-hidden="true">
+            <svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ring-schnitt" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fb3b8"/><stop offset=".7" stop-color="#4d6a72"/><stop offset="1" stop-color="#1d3138"/></radialGradient></defs><rect width="120" height="64" fill="#071c22"/><g transform="translate(30 32)"><ellipse rx="22" ry="17" fill="url(#ring-schnitt)"/><ellipse rx="15" ry="11" fill="none" stroke="#c9d6d9" stroke-opacity=".5"/><circle cx="-6" r="4" fill="#dfe8ea" fill-opacity=".7"/><circle cx="7" cy="2" r="3" fill="#dfe8ea" fill-opacity=".5"/></g><g transform="translate(90 32)"><ellipse rx="22" ry="17" fill="url(#ring-schnitt)"/><path d="M-12 -4c6-6 18-6 24 0M-10 6c6 4 14 4 20 0" stroke="#dfe8ea" stroke-opacity=".55" fill="none"/></g><path class="ring__mess" d="M60 0v64"/></svg>
+          </span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Tele­radiologie</span>
+          <span class="ring__netz" aria-hidden="true"><svg viewBox="0 0 120 56"><path d="M14 12 60 40M106 12 60 40M60 8v32" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3" fill="none"/><circle cx="14" cy="12" r="6"/><circle cx="106" cy="12" r="6"/><circle cx="60" cy="8" r="6"/><circle cx="60" cy="42" r="9" class="mitte"/></svg></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Zuweiser­portal</span>
+          <span class="ring__portal" aria-hidden="true"><span><b></b><s style="--l: .8"></s></span><span><b></b><s style="--l: .6"></s></span><span class="neu"><b></b><s style="--l: .7"></s></span></span>
+        </li>
+        <li class="ring__kachel ring__kachel--hell">
+          <span class="ring__titel">KIS-Anbindung</span>
+          <span class="ring__kis" aria-hidden="true"><b>KIS</b><svg viewBox="0 0 24 12"><path d="M2 4h19l-3-3M22 8H3l3 3" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RIS</b></span>
+        </li>
+        <li class="ring__kachel ring__kachel--dunkel">
+          <span class="ring__titel">Abrechnung und Mahnwesen</span>
+          <span class="ring__dokument" aria-hidden="true"><i style="--l: .9"></i><i style="--l: .7"></i><i style="--l: .8"></i><i class="summe" style="--l: .45"></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Statistik und Nachweise</span>
+          <span class="ring__balken" aria-hidden="true"><i style="--h: .45"></i><i style="--h: .7"></i><i style="--h: .55"></i><i style="--h: .9"></i><i style="--h: .65"></i><i style="--h: .8"></i><i style="--h: .5"></i></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unten weicher Auslauf in den Ton des Seitengrunds, der beim Scrollen in den nächsten Abschnitt übergeht (fluss.js) -->
+  <div class="hero__auslauf" aria-hidden="true"></div>
+
+  <!-- Anhalten für alles, was sich im Hero von selbst bewegt: Flow und Ring (WCAG 2.2.2). Unten rechts an der Containerkante. -->
+  <button class="scan-knopf video-knopf ring__halt" type="button" aria-label="Bewegung anhalten">
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</section>
+
+<!-- Block: Teaser-Fächer (medavis/teaser-fan) · einrichtungen -->
+<!-- Block: Einrichtungen als Fächer-Karten, Fassung nach Figma (10.12.2026). Verhalten in faecher.js, Stile in faecher.css (Paket gemeinsam/modulansicht/). In Ruhe
+     Glasbalken mit Titel und Pfeil-Knopf in einer Kerbe unten links; die offene Karte wird breit, leuchtet am Rand,
+     klappt einen Satz auf, der Knopf fährt zu „Mehr erfahren“ auf. Die ganze Karte ist der Link.
+     Bildregel: keine analogen Röntgenfilme, keine Stethoskope, keine Geräte außerhalb der Radiologie. -->
+<section class="umfeld faecher-abschnitt tief tief--4" data-ton="#02313c" aria-labelledby="einrichtungen-titel">
+  <div class="container">
+    <div class="faecher__kopf">
+      <h2 class="h2" id="einrichtungen-titel">Einrichtungs-Teaser-Element</h2>
+      <p class="lead">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+    </div>
+
+    <ul class="faecher" role="list">
+      <li class="faecher__karte" style="--fokus: 64% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Kliniken</h3>
+          <div class="faecher__auf"><p class="faecher__text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Kliniken</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 50% 45%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-praxen.jpg" alt="" width="1800" height="1199" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Radiologische Praxen</h3>
+          <div class="faecher__auf"><p class="faecher__text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Radiologische Praxen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 70% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">MVZ mit Radiologie</h3>
+          <div class="faecher__auf"><p class="faecher__text">Ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: MVZ mit Radiologie</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 16% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Praxisverbünde</h3>
+          <div class="faecher__auf"><p class="faecher__text">Sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Praxisverbünde</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Medien und Text (medavis/media-text) · modulansicht -->
+<!-- Wie der Block media-text (Instanz mit #ris-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="ris abschnitt" data-ton="#ffffff" aria-labelledby="ris-titel">
+  <div class="container ris__raster">
+    <div class="ris__medien">
+      <picture class="ris__form">
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/ris-form.svg" width="636" height="493">
+        <img src="../../gemeinsam/assets/ris-form-mobil.svg" alt="" width="358" height="277">
+      </picture>
+      <span class="rahmenbild ris__bild">
+        <img src="../../gemeinsam/assets/befundung-foto.jpg" alt="Radiologe am Befundungsplatz mit zwei Monitoren" width="2000" height="1143" loading="lazy">
+      </span>
+    </div>
+
+    <div class="ris__text">
+      <h2 class="h2" id="ris-titel">Bild-Text-Element</h2>
+      <p>Aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+      <a class="scan-knopf knopf knopf--dunkel" href="#demo">
+        <span class="chip chip--hell" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Demo anfragen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Prozess in Schritten (medavis/process-steps) · modulansicht-icons -->
+<!-- Wie der Block process-steps (Instanz mit #untersuchungstag-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="prozess prozess--icons abschnitt" data-ton="#ffffff" aria-labelledby="untersuchungstag-titel">
+  <div class="container prozess__raster">
+    <div class="prozess__kopf">
+      <h2 class="h2" id="untersuchungstag-titel">Prozessschritte-Element mit Icons</h2>
+      <p class="lead prozess__lead">Incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <a class="scan-knopf knopf knopf--gruen" href="#demo">
+        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Demo anfragen
+      </a>
+    </div>
+
+    <ol class="prozess__schritte">
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true"><svg class="ikon" width="248" height="221" viewBox="0 0 248.24 220.9" aria-hidden="true" focusable="false"><!-- Kalender mit Haken (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.73A9.75 9.75 0 0 1 243.48 14.5V206.4A9.75 9.75 0 0 1 233.73 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M62.47 -17.91V20.6M188.11 -17.91V20.6" pathLength="1" style="--start: 0.3s; --dauer: 0.3s"/><path class="ikon__zeile" d="M4.73 40.29C2.11 40.29 0 42.4 0 45.02C0 47.63 2.11 49.74 4.73 49.74H243.51C246.12 49.74 248.24 47.62 248.24 45.02C248.24 42.41 246.12 40.29 243.51 40.29H4.73Z" style="--start: 0.45s"/><path class="ikon__teil" d="M106.01 156.08C107.39 156.02 108.68 155.36 109.53 154.27L166.63 81.38C169.96 77.13 176.13 76.38 180.39 79.71C184.64 83.04 185.38 89.21 182.05 93.46L114.47 179.73C112.7 181.98 110.04 183.35 107.18 183.48C104.32 183.59 101.54 182.45 99.59 180.36L66.45 144.78C62.77 140.83 62.99 134.62 66.94 130.94C68.77 129.24 71.12 128.31 73.61 128.31C73.73 128.31 73.85 128.31 73.96 128.31C76.58 128.41 79 129.52 80.79 131.43L102.34 154.58C103.24 155.53 104.48 156.08 105.78 156.08C105.85 156.08 105.93 156.08 106.01 156.08ZM159.19 75.55L105.5 144.08L87.7 124.99C84.2 121.22 79.44 119.05 74.3 118.87C69.16 118.68 64.26 120.51 60.49 124.02C56.74 127.53 54.56 132.28 54.38 137.43C54.2 142.56 56.03 147.47 59.53 151.23L92.68 186.81C96.31 190.7 101.44 192.93 106.76 192.93C107.03 192.93 107.3 192.93 107.58 192.92C113.22 192.68 118.44 189.99 121.91 185.56L189.5 99.29C196.04 90.94 194.57 78.81 186.22 72.26C182.7 69.51 178.52 68.17 174.37 68.17C168.65 68.17 162.98 70.71 159.19 75.55Z" style="--start: 0.53s"/></svg></span>
+        <h3 class="prozess__titel">Termin vereinbaren</h3>
+        <p class="prozess__text">Ob online, am Telefon oder per Auftrag vom Zuweiser: Der Termin landet direkt im Kalender des passenden Geräts.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true"><svg class="ikon" width="309" height="221" viewBox="0 0 308.73 220.9" aria-hidden="true" focusable="false"><!-- Formular mit Stift (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.35 120.48V206.4A9.75 9.75 0 0 1 235.6 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.6A9.75 9.75 0 0 1 245.35 14.5V45.65" pathLength="1"/><path class="ikon__zeile" d="M32.32 41.35C29.72 41.35 27.6 43.46 27.6 46.08C27.6 48.69 29.72 50.8 32.32 50.8H98.89C101.5 50.8 103.61 48.69 103.61 46.08C103.61 43.46 101.5 41.35 98.89 41.35H32.32Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M32.32 78.58C29.72 78.58 27.6 80.69 27.6 83.29C27.6 85.89 29.72 88.01 32.32 88.01H134.52C137.13 88.01 139.24 85.9 139.24 83.29C139.24 80.68 137.13 78.58 134.52 78.58H32.32Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M32.32 115.75C29.72 115.75 27.6 117.87 27.6 120.48C27.6 123.09 29.72 125.19 32.32 125.19H115.55C118.15 125.19 120.27 123.08 120.27 120.48C120.27 117.88 118.15 115.75 115.55 115.75H32.32Z" style="--start: 0.61s"/><path class="ikon__teil ikon__teil--stift" d="M169.85 131.6L196.79 158.72L157.72 170.83L169.85 131.6ZM175.05 123.46L252.51 45.65L282.88 76.04L205.12 153.72L175.05 123.46ZM259.18 38.96L266.35 31.75C268.03 30.06 270.26 29.13 272.65 29.13H272.66C275.04 29.13 277.27 30.06 278.96 31.74L296.78 49.56C298.46 51.25 299.39 53.49 299.39 55.86C299.39 58.24 298.46 60.48 296.78 62.16L289.56 69.37L259.18 38.96ZM272.64 19.69C267.72 19.69 263.12 21.62 259.66 25.1L167.09 118.08C164.3 120.89 162.21 124.36 161.04 128.14L147.2 172.94C147.04 173.44 146.95 173.95 146.91 174.45V175.41C147.03 177.01 147.71 178.52 148.87 179.69C150.16 180.97 151.87 181.66 153.63 181.66C154.29 181.66 154.97 181.56 155.63 181.36L200.84 167.35C204.62 166.17 208.1 164.08 210.9 161.28L303.44 68.84C306.44 65.85 308.28 62 308.73 57.85V53.88C308.28 49.73 306.44 45.89 303.45 42.9L285.62 25.07C282.16 21.6 277.56 19.69 272.66 19.69H272.64Z" style="--start: 0.69s"/></svg></span>
+        <h3 class="prozess__titel">Anmelden und aufklären</h3>
+        <p class="prozess__text">Stammdaten und Aufklärungsbogen füllen Patienten vorab online oder vor Ort am Tablet aus. [Produktaussage prüfen]</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true"><svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild mit Arbeitsliste (neu, nach Group 4) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__zeile" d="M200.75 51.24H261.25A4.75 4.75 0 0 1 261.25 60.76H200.75A4.75 4.75 0 0 1 200.75 51.24Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M200.75 77.01H261.25A4.75 4.75 0 0 1 261.25 86.52H200.75A4.75 4.75 0 0 1 200.75 77.01Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M200.75 102.75H237.25A4.75 4.75 0 0 1 237.25 112.25H200.75A4.75 4.75 0 0 1 200.75 102.75Z" style="--start: 0.69s"/></svg></span>
+        <h3 class="prozess__titel">Untersuchen</h3>
+        <p class="prozess__text">Die Arbeitsliste am Gerät zeigt, wer als Nächstes dran ist, mit Auftrag und Vorbefunden.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true"><svg class="ikon" width="297" height="221" viewBox="0 0 297.19 220.9" aria-hidden="true" focusable="false"><!-- Befund und Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M244.83 144.49V206.4A9.75 9.75 0 0 1 235.08 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.08A9.75 9.75 0 0 1 244.83 14.5V23.58" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M244.83 23.99H287.67A5.05 5.05 0 0 1 292.72 29.04V134.33A5.05 5.05 0 0 1 287.67 139.38H172.48A5.05 5.05 0 0 1 167.43 134.33V29.04A5.05 5.05 0 0 1 172.48 23.99H244.83Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M36.29 62.51H64.47C66.34 62.51 67.86 60.99 67.86 59.11V30.93H93.37V59.11C93.37 60.99 94.89 62.51 96.76 62.51H124.95V88.02H96.76C94.89 88.02 93.37 89.53 93.37 91.41V119.59H67.86V91.41C67.86 89.53 66.34 88.02 64.47 88.02H36.29V62.51ZM64.47 24.14C62.59 24.14 61.07 25.66 61.07 27.54V55.72H32.89C31.01 55.72 29.5 57.24 29.5 59.11V91.41C29.5 93.28 31.01 94.8 32.89 94.8H61.07V122.99C61.07 124.86 62.59 126.38 64.47 126.38H96.76C98.64 126.38 100.16 124.86 100.16 122.99V94.8H128.34C130.22 94.8 131.74 93.28 131.74 91.41V59.11C131.74 57.24 130.22 55.72 128.34 55.72H100.16V27.54C100.16 25.66 98.64 24.14 96.76 24.14H64.47Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M34.67 151.16C32.06 151.16 29.93 153.29 29.93 155.92C29.93 158.54 32.06 160.67 34.67 160.67H134.2C136.82 160.67 138.95 158.54 138.95 155.92C138.95 153.29 136.82 151.16 134.2 151.16H34.67Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M34.67 172.64C32.06 172.64 29.93 174.77 29.93 177.4C29.93 180.02 32.06 182.14 34.67 182.14H115.73C118.35 182.14 120.48 180.01 120.48 177.4C120.48 174.78 118.35 172.64 115.73 172.64H34.67Z" style="--start: 0.61s"/><path class="ikon__teil" d="M239.02 89.73C237.17 91.59 237.18 94.6 239.04 96.46L267.27 124.51C268.19 125.43 269.4 125.89 270.61 125.89C271.82 125.89 273.05 125.42 273.98 124.49C275.83 122.63 275.82 119.62 273.96 117.77L245.74 89.72C244.81 88.79 243.61 88.33 242.39 88.33C241.17 88.33 239.95 88.8 239.02 89.73Z" style="--start: 0.77s"/><path class="ikon__teil" d="M199.24 73.15C199.24 60.27 209.71 49.8 222.58 49.8C235.46 49.8 245.93 60.27 245.93 73.15C245.93 86.03 235.46 96.5 222.58 96.5C209.71 96.5 199.24 86.02 199.24 73.15ZM189.73 73.15C189.73 91.26 204.47 106 222.58 106C240.7 106 255.44 91.26 255.44 73.15C255.44 55.04 240.7 40.3 222.58 40.3C204.47 40.3 189.73 55.03 189.73 73.15Z" style="--start: 0.69s"/></svg></span>
+        <h3 class="prozess__titel">Befunden</h3>
+        <p class="prozess__text">Bilder, Vorbefunde und Befundvorlage stehen in einer Ansicht, diktiert wird direkt in den Befund.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true"><svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild und Austausch (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil ikon__teil--nach-rechts" d="M248.97 40.23C246.75 41.88 246.4 44.87 248.18 46.92L258.37 58.63H203.07C200.22 58.63 197.91 60.75 197.91 63.38C197.91 66.01 200.22 68.13 203.07 68.13H258.24L248.21 79.43C246.41 81.46 246.73 84.45 248.93 86.11C249.89 86.84 251.04 87.19 252.19 87.19C253.68 87.19 255.16 86.6 256.18 85.45L273.1 66.39C274.65 64.65 274.66 62.15 273.14 60.4L256.21 40.96C255.19 39.79 253.7 39.19 252.19 39.19C251.06 39.19 249.92 39.53 248.97 40.23Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--nach-links" d="M216.01 79.43L199.08 98.49C197.54 100.23 197.52 102.73 199.05 104.48L215.98 123.92C217 125.09 218.49 125.7 220 125.7C221.13 125.7 222.27 125.35 223.22 124.65C225.44 123 225.79 120.01 224.01 117.96L213.81 106.26H269.12C271.97 106.26 274.27 104.13 274.27 101.5C274.27 98.87 271.97 96.75 269.12 96.75H213.95L223.98 85.46C225.78 83.43 225.46 80.43 223.26 78.77C222.3 78.04 221.15 77.69 220 77.69C218.51 77.69 217.03 78.28 216.01 79.43Z" style="--start: 0.61s"/></svg></span>
+        <h3 class="prozess__titel">Befund versenden</h3>
+        <p class="prozess__text">Zuweiser erhalten Befund und Bilder über das Portal, sobald der Befund freigegeben ist.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true"><svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Befund und Euro (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M40 66.76H68.21C70.08 66.76 71.6 65.24 71.6 63.36V35.15H97.14V63.36C97.14 65.24 98.66 66.76 100.53 66.76H128.74V92.29H100.53C98.66 92.29 97.14 93.81 97.14 95.69V123.9H71.6V95.69C71.6 93.81 70.08 92.29 68.21 92.29H40V66.76ZM68.21 28.36C66.33 28.36 64.81 29.88 64.81 31.76V59.97H36.6C34.72 59.97 33.2 61.49 33.2 63.36V95.69C33.2 97.56 34.72 99.08 36.6 99.08H64.81V127.29C64.81 129.17 66.33 130.69 68.21 130.69H100.53C102.41 130.69 103.93 129.17 103.93 127.29V99.08H132.14C134.02 99.08 135.53 97.56 135.53 95.69V63.36C135.53 61.49 134.02 59.97 132.14 59.97H103.93V31.76C103.93 29.88 102.41 28.36 100.53 28.36H68.21Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M38.39 155.5C35.77 155.5 33.64 157.63 33.64 160.25C33.64 162.87 35.77 165.01 38.39 165.01H138C140.63 165.01 142.75 162.88 142.75 160.25C142.75 157.62 140.63 155.5 138 155.5H38.39Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M38.39 176.99C35.77 176.99 33.64 179.12 33.64 181.75C33.64 184.38 35.77 186.5 38.39 186.5H119.51C122.14 186.5 124.26 184.37 124.26 181.75C124.26 179.13 122.14 176.99 119.51 176.99H38.39Z" style="--start: 0.61s"/><path class="ikon__teil" d="M226.77 45.78C231.07 44.29 235.41 43.57 239.66 43.57H239.67C247.39 43.57 254.82 45.94 261.27 50.32C263.63 51.93 264.04 54.9 262.6 57.04C261.08 59.31 258.03 59.74 255.83 58.21C242.05 48.69 223.15 53.02 214.81 67.43H239.33C242.11 67.43 244.24 69.36 244.34 72.06C244.44 74.66 242.39 76.99 239.56 76.99H211.34C210.81 80.21 210.82 83.32 211.34 86.53L239.78 86.56C242.44 86.57 244.34 88.87 244.34 91.28C244.35 93.74 242.46 96.05 239.78 96.05L214.83 96.11C223.2 110.61 242.3 114.85 256.11 105.15C258.25 103.64 261.36 104.46 262.68 106.59C264.09 108.86 263.52 111.7 261.14 113.3C251.16 120.01 238.85 121.94 226.77 117.74C217.07 114.37 208.28 106.43 204.18 96.08L191.69 96.06C189.09 96.05 187.17 93.92 187.07 91.49C186.98 89.02 188.83 86.6 191.48 86.58L201.67 86.51C201.29 83.3 201.29 80.23 201.67 77.01L191.47 76.96C188.84 76.94 186.97 74.47 187.07 72.03C187.18 69.46 189.23 67.45 191.92 67.45H204.18C208.28 57.1 217.07 49.15 226.77 45.78Z" style="--start: 0.69s"/></svg></span>
+        <h3 class="prozess__titel">Abrechnen</h3>
+        <p class="prozess__text">Die erbrachten Leistungen gehen ohne neue Eingabe in die Abrechnung, privat wie gesetzlich.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Block: Prozess in Schritten (medavis/process-steps) · modulansicht-ziffern -->
+<!-- Wie der Block process-steps (Instanz mit #umstieg-titel) (Variante Ziffern), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="prozess abschnitt tief tief--1" data-ton="#064b5a" aria-labelledby="umstieg-titel">
+  <div class="container prozess__raster">
+    <div class="prozess__kopf">
+      <h2 class="h2" id="umstieg-titel">Prozessschritte-Element mit Ziffern</h2>
+      <p class="lead prozess__lead">Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+
+    <ol class="prozess__schritte">
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">01</span>
+        <h3 class="prozess__titel">Abläufe aufnehmen</h3>
+        <p class="prozess__text">Wir sehen uns an, wie Termine, Untersuchungen und Befunde heute bei Ihnen laufen, mit allen Geräten und Schnittstellen.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">02</span>
+        <h3 class="prozess__titel">System einrichten</h3>
+        <p class="prozess__text">Arbeitslisten, Befundvorlagen und Rechte richten wir nach Ihrer Organisation ein, für einen Standort oder für alle.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">03</span>
+        <h3 class="prozess__titel">Daten übernehmen</h3>
+        <p class="prozess__text">Patientenstamm, Termine und Vorbefunde übernehmen wir aus dem bisherigen System und prüfen sie vor dem Start mit Ihnen.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">04</span>
+        <h3 class="prozess__titel">Team schulen</h3>
+        <p class="prozess__text">Anmeldung, MTR und Radiologen üben mit den Untersuchungen, die bei Ihnen täglich vorkommen.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">05</span>
+        <h3 class="prozess__titel">Start mit Begleitung</h3>
+        <p class="prozess__text">Am ersten Tag im neuen System ist Ihr Projektteam von medavis erreichbar. [Umfang der Begleitung mit medavis klären]</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Block: Häufige Fragen (medavis/faq) · modulansicht -->
+<!-- Wie der Block faq (Instanz mit #fragen-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="fragen abschnitt tief tief--1" data-ton="#064b5a" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
+  <div class="container fragen__raster">
+    <div class="fragen__kopf">
+      <h2 class="h2" id="fragen-titel">FAQ-Element</h2>
+      <p class="lead fragen__lead">In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.</p>
+    </div>
+
+    <div class="fragen__liste">
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">IT-Leitung</span>
+          <h3 class="frage__titel" itemprop="name">Wie wird medavis an unser KIS angebunden?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Das medavis RIS tauscht Aufträge, Leistungen und Befunde über HL7 mit dem KIS aus. Bilder laufen über DICOM. [Angebundene KIS-Systeme mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Geschäftsführung</span>
+          <h3 class="frage__titel" itemprop="name">Lässt sich das System bei laufendem Betrieb wechseln?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Ja. Die Umstellung wird in Etappen geplant, im Verbund zum Beispiel Standort für Standort. Team Radiologie Plus hat so zehn Standorte in der Nordostschweiz umgestellt, in drei Go-lives zwischen Juli und November.</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">IT-Leitung</span>
+          <h3 class="frage__titel" itemprop="name">Was passiert mit den Daten aus unserem bisherigen System?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">medavis übernimmt sie in das neue System. Welche Daten in welchem Umfang, legen wir vorab gemeinsam fest. [Umfang der Datenübernahme mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Radiologie</span>
+          <h3 class="frage__titel" itemprop="name">Müssen wir RIS und PACS gleichzeitig tauschen?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Nein. Jedes Produkt läuft auch einzeln, zum Beispiel image4med neben Ihrem vorhandenen RIS. Kommt später ein weiteres medavis-Produkt dazu, braucht es zwischen beiden keine fremde Schnittstelle.</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Geschäftsführung und IT</span>
+          <h3 class="frage__titel" itemprop="name">Läuft medavis bei uns im Haus oder in der Cloud?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Das hängt vom Produkt und von Ihren Vorgaben ab. Der Viewer von image4med läuft im Browser, ohne zusätzliche Software auf den Arbeitsplätzen. [Betriebsmodelle je Produkt und Hosting-Standort mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Anwender</span>
+          <h3 class="frage__titel" itemprop="name">Wie lernt unser Team das neue System?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Vor dem Start schult medavis Ihr Team. Danach helfen die Lernvideos der medavis Academy und ein Support, der Ihre Installation kennt. [Form und Umfang der Schulung mit medavis klären]</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · modulansicht -->
+<!-- Wie der Block testimonial-carousel (Instanz mit #betrieb-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="stimmen abschnitt mit-flow tief tief--4" data-ton="#02313c" aria-labelledby="betrieb-titel">
+  <!-- Flow ein zweites Mal, hier langsam (32-s-Schleife); oben und unten läuft er weich aus, über dem Text liegt ein
+       Schleier. Die Taste unten rechts tauscht ihn gegen das Standbild (seite.js). -->
+  <picture class="stimmen__flow" aria-hidden="true">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/statement-hintergrund-ruhig.svg">
+    <img src="../../gemeinsam/modulansicht/bilder/stimmen-flow.svg" data-ruhig="../../gemeinsam/assets/statement-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+  </picture>
+  <div class="container">
+    <h2 class="h2" id="betrieb-titel">Testimonial-Element</h2>
+    <p class="lead stimmen__lead">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+    <!-- Jede Stimme ist ein schema.org-Review in Microdata: Faktenzeile = description, Suchbegriff = keywords,
+         Produkt = itemReviewed, Person und Einrichtung = author. Beides ist nicht sichtbar, aber im HTML maschinenlesbar.
+         data-kategorie: Einrichtung · Rolle · Produkt, für spätere Filter. -->
+    <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen">
+      <div class="stimmen__folien" aria-live="polite">
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Teleradiologie · Radiologie · radiance365" itemscope itemtype="https://schema.org/Review">
+          <meta itemprop="description" content="Dr. Axel Kayembe ist Radiologe in Frankreich und arbeitet mit radiance365, dem Teleradiologie-Netzwerk von medavis.">
+          <meta itemprop="keywords" content="Teleradiologie Netzwerk Radiologie Frankreich">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="radiance365"><meta itemprop="applicationCategory" content="Teleradiologie-Netzwerk"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-kayembe.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Von Anfang an waren die Interaktionen <mark class="zitat__pille">direkt, persönlich und reaktionsschnell.</mark> Das medavis Team hat sich wirklich die Zeit genommen, die Anforderungen und Einschränkungen unserer spezifischen Umgebung zu verstehen.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. Axel Kayembe</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Radiologe</span> in <span itemprop="workLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Frankreich</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Klinik · Radiologie · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Das Evangelische Krankenhaus Mülheim an der Ruhr befundet mit dem medavis RIS direkt aus der Patientenliste per Spracherkennung. Das RIS ist eng an das KIS des Hauses gekoppelt.">
+          <meta itemprop="keywords" content="RIS Krankenhaus Befundung Spracherkennung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-nolte-ernsting.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir arbeiten mit der Patientenliste, haben gleichzeitig das Bild aufgerufen, dazu poppt sofort die Befundmaske auf und wir diktieren direkt via Spracherkennung. Das <mark class="zitat__pille">erspart Zwischenschritte via Maus.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Claus Nolte-Ernsting</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Chefarzt der Klinik für Diagnostische und Interventionelle Radiologie</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Evangelisches Krankenhaus Mülheim an der Ruhr</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · Geschäftsführung · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Team Radiologie Plus hat das medavis RIS an 10 Standorten mit 14 Sites in der Nordostschweiz eingeführt. Die Einführung lief bei laufendem Betrieb in drei Go-lives zwischen Juli und November.">
+          <meta itemprop="keywords" content="RIS Einführung radiologischer Verbund mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-andreisek.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Es war ja eine Operation am offenen Herzen, und wäre dort etwas schiefgegangen, hätten wir tagelang keine Patienten behandeln können. Auch die medavis Experten in der Projektgruppe <mark class="zitat__pille">wussten genau, was zu tun ist.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Gustav Andreisek</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Institutsdirektor der Radiologie</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Spital Thurgau AG</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Team Radiologie Plus</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · IT · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Klinik Dr. Hancken vergibt Termine für Stade, Bremervörde und Buxtehude zentral über ein gemeinsames medavis RIS. Statistiken für alle Standorte kommen aus einer Datenbank.">
+          <meta itemprop="keywords" content="zentrale Terminvergabe Radiologie mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../gemeinsam/assets/logo-klinik-dr-hancken.jpg" alt="" width="316" height="254" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir hatten im gesamten Projektverlauf <mark class="zitat__pille">nicht einen Tag Verzug,</mark> wir konnten jeden Termin, der geplant war, genau so einhalten.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Herr Brenk</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Projektleiter IT</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Klinik Dr. Hancken</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Stade</span></span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · Radiologie (Inhaber) · image4med PACS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Radiologische Praxis Senftenberg ist auf das PACS image4med umgestiegen und arbeitet mit dem Viewer im Browser. RIS und PACS kommen von medavis, mit einem Ansprechpartner für beide Systeme.">
+          <meta itemprop="keywords" content="PACS Browser Viewer Radiologie Praxis">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-deparade.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>image4med ist ein PACS, das man einfach intuitiv bedienen kann, ganz ohne zusätzliche Software. Der Viewer <mark class="zitat__pille">läuft direkt im Browser</mark> und passt damit perfekt in meinen Alltag als Praxisinhaber.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. André Deparade</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Facharzt für Radiologie und Inhaber</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Radiologische Praxis Senftenberg">Radiologischen Praxis Senftenberg</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · IT · RIS, PACS und Überweiserportal" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Über das Überweiserportal portal4med ist die Radiologie Mühleninsel mit etwa 60 zuweisenden Ärzten vernetzt. Aufnahmen und Befunde aus RIS und PACS gehen automatisch ins Portal.">
+          <meta itemprop="keywords" content="Überweiserportal Radiologie Befundübermittlung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="portal4med"><meta itemprop="applicationCategory" content="Überweiserportal"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../gemeinsam/assets/logo-radiologie-muehleninsel.png" alt="" width="483" height="370" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>IT-seitig überzeugt mich insbesondere die voll automatisierte Übertragung der Aufnahmen und Befunde von RIS und PACS in das Portal – das funktioniert <mark class="zitat__pille">ganz ohne unser Zutun.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Manuel Hanke</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">IT-Leiter</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">Gemeinschaftspraxis Radiologie Mühleninsel</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Landshut</span></span></span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stimmen__steuerung">
+        <!-- Punkte je Stimme setzt js/seite.js davor (.stimmen__anzeige). Die Pause-Taste erscheint nur mit Bewegung
+             (automatischer Wechsel); Zurück und Weiter bilden eine geteilte Pille. -->
+        <div class="stimmen__knoepfe">
+          <button class="scan-knopf pfeil-knopf stimmen__halt" type="button" aria-label="Kundenstimmen anhalten" hidden>
+            <svg class="icon icon--anhalten" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+            <svg class="icon icon--abspielen" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <div class="stimmen__blaettern">
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Vorherige Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+            </button>
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scan-knopf knopf knopf--hell stimmen__mehr" href="#">
+      <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+      Alle Customer Stories
+    </a>
+  </div>
+  <button class="scan-knopf video-knopf stimmen__flow-halt" type="button" aria-label="Hintergrund anhalten" hidden>
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</section>
+
+<!-- Block: Kachelraster (medavis/tile-grid) · modulansicht -->
+<!-- Wie der Block tile-grid (Instanz mit #loesungen-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="loesungen abschnitt tief tief--4" data-ton="#02313c" aria-labelledby="loesungen-titel">
+  <div class="container">
+    <div class="loesungen__kopf">
+      <h2 class="h2" id="loesungen-titel">Teaser-Kachel-Element</h2>
+    </div>
+
+    <!-- Die vier Hauptprodukte stehen mit Namen im Abschnitt davor. Hier die übrigen Lösungen aus der Hauptnavigation.
+         Produktnamen fehlen, wo es keinen eigenen gibt oder er noch nicht bestätigt ist.
+         Seit 10.12. als Teaser-Kacheln nach dem Teaser-System (teaser.css): Icon und Titel, der Text im Hover. -->
+    <ul class="loesungen__karten teaser-raster teaser-raster--3" role="list">
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="248" height="221" viewBox="0 0 248.24 220.9" aria-hidden="true" focusable="false"><!-- Kalender mit Haken (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.73A9.75 9.75 0 0 1 243.48 14.5V206.4A9.75 9.75 0 0 1 233.73 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M62.47 -17.91V20.6M188.11 -17.91V20.6" pathLength="1" style="--start: 0.3s; --dauer: 0.3s"/><path class="ikon__zeile" d="M4.73 40.29C2.11 40.29 0 42.4 0 45.02C0 47.63 2.11 49.74 4.73 49.74H243.51C246.12 49.74 248.24 47.62 248.24 45.02C248.24 42.41 246.12 40.29 243.51 40.29H4.73Z" style="--start: 0.45s"/><path class="ikon__teil" d="M106.01 156.08C107.39 156.02 108.68 155.36 109.53 154.27L166.63 81.38C169.96 77.13 176.13 76.38 180.39 79.71C184.64 83.04 185.38 89.21 182.05 93.46L114.47 179.73C112.7 181.98 110.04 183.35 107.18 183.48C104.32 183.59 101.54 182.45 99.59 180.36L66.45 144.78C62.77 140.83 62.99 134.62 66.94 130.94C68.77 129.24 71.12 128.31 73.61 128.31C73.73 128.31 73.85 128.31 73.96 128.31C76.58 128.41 79 129.52 80.79 131.43L102.34 154.58C103.24 155.53 104.48 156.08 105.78 156.08C105.85 156.08 105.93 156.08 106.01 156.08ZM159.19 75.55L105.5 144.08L87.7 124.99C84.2 121.22 79.44 119.05 74.3 118.87C69.16 118.68 64.26 120.51 60.49 124.02C56.74 127.53 54.56 132.28 54.38 137.43C54.2 142.56 56.03 147.47 59.53 151.23L92.68 186.81C96.31 190.7 101.44 192.93 106.76 192.93C107.03 192.93 107.3 192.93 107.58 192.92C113.22 192.68 118.44 189.99 121.91 185.56L189.5 99.29C196.04 90.94 194.57 78.81 186.22 72.26C182.7 69.51 178.52 68.17 174.37 68.17C168.65 68.17 162.98 70.71 159.19 75.55Z" style="--start: 0.53s"/></svg>
+          <h3 class="teaser__titel">Online-Terminbuchung</h3>
+          <div class="teaser__auf"><p class="teaser__text">Patienten buchen selbst, mit Erinnerung und Warteliste. Am Empfang klingelt das Telefon seltener.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Online-Terminbuchung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="309" height="221" viewBox="0 0 308.73 220.9" aria-hidden="true" focusable="false"><!-- Formular mit Stift (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.35 120.48V206.4A9.75 9.75 0 0 1 235.6 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.6A9.75 9.75 0 0 1 245.35 14.5V45.65" pathLength="1"/><path class="ikon__zeile" d="M32.32 41.35C29.72 41.35 27.6 43.46 27.6 46.08C27.6 48.69 29.72 50.8 32.32 50.8H98.89C101.5 50.8 103.61 48.69 103.61 46.08C103.61 43.46 101.5 41.35 98.89 41.35H32.32Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M32.32 78.58C29.72 78.58 27.6 80.69 27.6 83.29C27.6 85.89 29.72 88.01 32.32 88.01H134.52C137.13 88.01 139.24 85.9 139.24 83.29C139.24 80.68 137.13 78.58 134.52 78.58H32.32Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M32.32 115.75C29.72 115.75 27.6 117.87 27.6 120.48C27.6 123.09 29.72 125.19 32.32 125.19H115.55C118.15 125.19 120.27 123.08 120.27 120.48C120.27 117.88 118.15 115.75 115.55 115.75H32.32Z" style="--start: 0.61s"/><path class="ikon__teil ikon__teil--stift" d="M169.85 131.6L196.79 158.72L157.72 170.83L169.85 131.6ZM175.05 123.46L252.51 45.65L282.88 76.04L205.12 153.72L175.05 123.46ZM259.18 38.96L266.35 31.75C268.03 30.06 270.26 29.13 272.65 29.13H272.66C275.04 29.13 277.27 30.06 278.96 31.74L296.78 49.56C298.46 51.25 299.39 53.49 299.39 55.86C299.39 58.24 298.46 60.48 296.78 62.16L289.56 69.37L259.18 38.96ZM272.64 19.69C267.72 19.69 263.12 21.62 259.66 25.1L167.09 118.08C164.3 120.89 162.21 124.36 161.04 128.14L147.2 172.94C147.04 173.44 146.95 173.95 146.91 174.45V175.41C147.03 177.01 147.71 178.52 148.87 179.69C150.16 180.97 151.87 181.66 153.63 181.66C154.29 181.66 154.97 181.56 155.63 181.36L200.84 167.35C204.62 166.17 208.1 164.08 210.9 161.28L303.44 68.84C306.44 65.85 308.28 62 308.73 57.85V53.88C308.28 49.73 306.44 45.89 303.45 42.9L285.62 25.07C282.16 21.6 277.56 19.69 272.66 19.69H272.64Z" style="--start: 0.69s"/></svg>
+          <h3 class="teaser__titel">Digitale Patientenaufklärung</h3>
+          <div class="teaser__auf"><p class="teaser__text">Den Aufklärungsbogen füllen Patienten vorab aus. Unterschrieben wird direkt im Vorgang.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Digitale Patientenaufklärung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="297" height="221" viewBox="0 0 297.19 220.9" aria-hidden="true" focusable="false"><!-- Befund und Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M244.83 144.49V206.4A9.75 9.75 0 0 1 235.08 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.08A9.75 9.75 0 0 1 244.83 14.5V23.58" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M244.83 23.99H287.67A5.05 5.05 0 0 1 292.72 29.04V134.33A5.05 5.05 0 0 1 287.67 139.38H172.48A5.05 5.05 0 0 1 167.43 134.33V29.04A5.05 5.05 0 0 1 172.48 23.99H244.83Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M36.29 62.51H64.47C66.34 62.51 67.86 60.99 67.86 59.11V30.93H93.37V59.11C93.37 60.99 94.89 62.51 96.76 62.51H124.95V88.02H96.76C94.89 88.02 93.37 89.53 93.37 91.41V119.59H67.86V91.41C67.86 89.53 66.34 88.02 64.47 88.02H36.29V62.51ZM64.47 24.14C62.59 24.14 61.07 25.66 61.07 27.54V55.72H32.89C31.01 55.72 29.5 57.24 29.5 59.11V91.41C29.5 93.28 31.01 94.8 32.89 94.8H61.07V122.99C61.07 124.86 62.59 126.38 64.47 126.38H96.76C98.64 126.38 100.16 124.86 100.16 122.99V94.8H128.34C130.22 94.8 131.74 93.28 131.74 91.41V59.11C131.74 57.24 130.22 55.72 128.34 55.72H100.16V27.54C100.16 25.66 98.64 24.14 96.76 24.14H64.47Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M34.67 151.16C32.06 151.16 29.93 153.29 29.93 155.92C29.93 158.54 32.06 160.67 34.67 160.67H134.2C136.82 160.67 138.95 158.54 138.95 155.92C138.95 153.29 136.82 151.16 134.2 151.16H34.67Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M34.67 172.64C32.06 172.64 29.93 174.77 29.93 177.4C29.93 180.02 32.06 182.14 34.67 182.14H115.73C118.35 182.14 120.48 180.01 120.48 177.4C120.48 174.78 118.35 172.64 115.73 172.64H34.67Z" style="--start: 0.61s"/><path class="ikon__teil" d="M239.02 89.73C237.17 91.59 237.18 94.6 239.04 96.46L267.27 124.51C268.19 125.43 269.4 125.89 270.61 125.89C271.82 125.89 273.05 125.42 273.98 124.49C275.83 122.63 275.82 119.62 273.96 117.77L245.74 89.72C244.81 88.79 243.61 88.33 242.39 88.33C241.17 88.33 239.95 88.8 239.02 89.73Z" style="--start: 0.77s"/><path class="ikon__teil" d="M199.24 73.15C199.24 60.27 209.71 49.8 222.58 49.8C235.46 49.8 245.93 60.27 245.93 73.15C245.93 86.03 235.46 96.5 222.58 96.5C209.71 96.5 199.24 86.02 199.24 73.15ZM189.73 73.15C189.73 91.26 204.47 106 222.58 106C240.7 106 255.44 91.26 255.44 73.15C255.44 55.04 240.7 40.3 222.58 40.3C204.47 40.3 189.73 55.03 189.73 73.15Z" style="--start: 0.69s"/></svg>
+          <h3 class="teaser__titel">Patientenportal</h3>
+          <div class="teaser__auf"><p class="teaser__text">Bilder und Befunde zum Abruf für Ihre Patienten, ohne CD und Papierausdruck.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Patientenportal</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild und Austausch (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil ikon__teil--nach-rechts" d="M248.97 40.23C246.75 41.88 246.4 44.87 248.18 46.92L258.37 58.63H203.07C200.22 58.63 197.91 60.75 197.91 63.38C197.91 66.01 200.22 68.13 203.07 68.13H258.24L248.21 79.43C246.41 81.46 246.73 84.45 248.93 86.11C249.89 86.84 251.04 87.19 252.19 87.19C253.68 87.19 255.16 86.6 256.18 85.45L273.1 66.39C274.65 64.65 274.66 62.15 273.14 60.4L256.21 40.96C255.19 39.79 253.7 39.19 252.19 39.19C251.06 39.19 249.92 39.53 248.97 40.23Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--nach-links" d="M216.01 79.43L199.08 98.49C197.54 100.23 197.52 102.73 199.05 104.48L215.98 123.92C217 125.09 218.49 125.7 220 125.7C221.13 125.7 222.27 125.35 223.22 124.65C225.44 123 225.79 120.01 224.01 117.96L213.81 106.26H269.12C271.97 106.26 274.27 104.13 274.27 101.5C274.27 98.87 271.97 96.75 269.12 96.75H213.95L223.98 85.46C225.78 83.43 225.46 80.43 223.26 78.77C222.3 78.04 221.15 77.69 220 77.69C218.51 77.69 217.03 78.28 216.01 79.43Z" style="--start: 0.61s"/></svg>
+          <h3 class="teaser__titel">CD-Import</h3>
+          <div class="teaser__auf"><p class="teaser__text">Fremdaufnahmen von CD und DVD werden eingelesen und im PACS dem richtigen Patienten zugeordnet.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: CD-Import</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- Verbundene Standorte (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__teil" d="M125.08 41A21 21 0 0 1 125.08 83A21 21 0 0 1 125.08 41Z" style="--start: 0.45s"/><path class="ikon__linie ikon__teil" d="M64 141A21 21 0 0 1 64 183A21 21 0 0 1 64 141Z" style="--start: 0.53s"/><path class="ikon__linie ikon__teil" d="M186.16 141A21 21 0 0 1 186.16 183A21 21 0 0 1 186.16 141Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M106.44 92.52 82.64 131.48M143.72 92.52 167.52 131.48M99.76 162H150.4" pathLength="1" style="--start: 0.69s"/></svg>
+          <h3 class="teaser__titel">Telematikinfrastruktur</h3>
+          <div class="teaser__auf"><p class="teaser__text">Anbindung an die TI mit ePA und eAU, direkt aus dem RIS heraus.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Telematikinfrastruktur</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="248" height="221" viewBox="0 0 248.14 220.9" aria-hidden="true" focusable="false"><!-- Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.76A9.75 9.75 0 0 1 243.51 14.5V206.4A9.75 9.75 0 0 1 233.76 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__teil" d="M140.36 127.2C138.52 129.05 138.53 132.04 140.38 133.88L196.51 189.69C197.43 190.6 198.64 191.06 199.84 191.06C201.05 191.06 202.27 190.59 203.19 189.67C205.02 187.82 205.02 184.83 203.17 182.99L147.04 127.18C146.11 126.27 144.9 125.81 143.71 125.81C142.51 125.81 141.28 126.27 140.36 127.2Z" style="--start: 0.53s"/><path class="ikon__teil" d="M53.14 90.88C53.14 62.67 76.1 39.72 104.32 39.72C132.53 39.72 155.48 62.67 155.48 90.88C155.48 119.09 132.53 142.05 104.32 142.05C76.1 142.05 53.14 119.09 53.14 90.88ZM43.7 90.88C43.7 124.31 70.89 151.5 104.32 151.5C137.74 151.5 164.93 124.31 164.93 90.88C164.93 57.45 137.74 30.27 104.32 30.27C70.89 30.27 43.7 57.46 43.7 90.88Z" style="--start: 0.45s"/></svg>
+          <h3 class="teaser__titel">Controlling und Auswertung</h3>
+          <div class="teaser__auf"><p class="teaser__text">Kennzahlen zu Auslastung und Leistungen, für alle Standorte aus einer Datenbank.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Controlling und Auswertung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Teaser-Karten (medavis/teaser-cards) · artikel -->
+<!-- Teaser-Karten-Element mit Bild: Artikel-Grid für Fachartikel, Referenzen und News. Lesezeit nur beim Fachartikel und erst im Hover, News mit Datum als zweitem Chip (abgestimmt 10.12.). Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt" data-ton="#ffffff" aria-labelledby="artikel-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="artikel-titel">Teaser-Karten-Element mit Bild</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--3" role="list">
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 70% 50%"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Fachartikel</span></p>
+          <h3 class="teaser__titel">Befunde schneller freigeben: fünf Hebel im RIS</h3>
+          <p class="teaser__text">Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Befunde schneller freigeben: fünf Hebel im RIS</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta teaser__meta--hover">6 Min. Lesezeit</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async" style="--fokus: 16% 50%"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Referenz</span></p>
+          <h3 class="teaser__titel">Ein Verbund, drei Standorte, ein System</h3>
+          <p class="teaser__text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Ein Verbund, drei Standorte, ein System</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--fokus: 64% 50%"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">News</span><time class="teaser__kategorie teaser__erschienen" datetime="2026-12-03">03.12.2026</time></p>
+          <h3 class="teaser__titel">Neues Release: Online-Termine für Zuweiser</h3>
+          <p class="teaser__text">Ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Neues Release: Online-Termine für Zuweiser</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Teaser-Karten (medavis/teaser-cards) · termine -->
+<!-- Teaser-Karten-Element mit Datum: Events und Webinare in derselben Karte, statt des Reiters oben ein Datum. Ort wird „Online“, der Button „Zur Anmeldung“. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt" data-ton="#ffffff" aria-labelledby="termine-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="termine-titel">Teaser-Karten-Element mit Datum</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--4" role="list">
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-05">05–06</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Karlsruhe</span></span></p>
+          <h3 class="teaser__titel">VSRN Frühjahrskurse</h3>
+          <p class="teaser__text">Incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: VSRN Frühjahrskurse</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-17">17</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Münster</span></span></p>
+          <h3 class="teaser__titel">MünsterRAD</h3>
+          <p class="teaser__text">Ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: MünsterRAD</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Webinar</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-17">17</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 14 Uhr</span></span></p>
+          <h3 class="teaser__titel">Teleradiologie: von der Genehmigung bis zum Betrieb</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Teleradiologie: von der Genehmigung bis zum Betrieb</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">45 Min.</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Online-Vortrag</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-24">24</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 11 Uhr</span></span></p>
+          <h3 class="teaser__titel">Qualitätsmanagement gegen den Personalmangel</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Qualitätsmanagement gegen den Personalmangel</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">30 Min.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Teaser-Fächer (medavis/teaser-fan) · rollen -->
+<!-- Teaser-Fächer-Element einfarbig: Fächer mit Farbfläche und Icon statt Bild, gleiche Höhe und gleiches Verhalten wie der Fächer mit Bild (faecher.js). Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt tief tief--1" data-ton="#064b5a" aria-labelledby="rollen-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="rollen-titel">Teaser-Fächer-Element einfarbig</h2>
+    </div>
+    <ul class="faecher faecher--farbe" role="list">
+      <li class="faecher__karte">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"></div></div>
+        <div class="faecher__inhalt">
+          <svg class="ikon" width="298" height="221" viewBox="0 0 297.69 220.9" aria-hidden="true" focusable="false"><!-- Person und Zahnrad (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.17 144.49V206.4A9.75 9.75 0 0 1 235.42 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.42A9.75 9.75 0 0 1 245.17 14.5V23.57" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M245.17 23.99H288.02A5.05 5.05 0 0 1 293.07 29.04V134.33A5.05 5.05 0 0 1 288.02 139.38H172.83A5.05 5.05 0 0 1 167.78 134.33V29.04A5.05 5.05 0 0 1 172.83 23.99H245.17Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M60.51 68.17C60.51 51.88 73.76 38.63 90.05 38.63C106.33 38.63 119.58 51.88 119.58 68.17C119.58 84.46 106.33 97.71 90.05 97.71C73.76 97.71 60.51 84.46 60.51 68.17ZM51.01 68.17C51.01 89.69 68.52 107.21 90.05 107.21C111.57 107.21 129.08 89.69 129.08 68.17C129.08 46.65 111.57 29.13 90.05 29.13C68.52 29.13 51.01 46.64 51.01 68.17Z" style="--start: 0.45s"/><path class="ikon__teil" d="M90.05 124.66C117.47 124.66 140.03 150.17 142.06 182.44H38.04C40.07 150.17 62.61 124.66 90.05 124.66ZM28.39 187.19C28.39 189.81 30.52 191.94 33.14 191.94H146.95C149.57 191.94 151.7 189.81 151.7 187.19C151.7 147.47 124.05 115.16 90.05 115.16C56.05 115.16 28.39 147.47 28.39 187.19Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--drehen" d="M223.06 81.11C223.06 76.55 226.78 72.83 231.35 72.83C235.92 72.83 239.64 76.55 239.64 81.11C239.64 85.68 235.92 89.4 231.35 89.4C226.78 89.4 223.06 85.68 223.06 81.11ZM213.56 81.11C213.56 90.92 221.54 98.9 231.35 98.9C241.16 98.9 249.14 90.92 249.14 81.11C249.14 71.31 241.16 63.33 231.35 63.33C221.54 63.33 213.56 71.31 213.56 81.11ZM218.93 59.41C221.82 57.73 223.76 54.87 224.23 51.59L224.92 46.76H237.78L238.48 51.58C238.95 54.87 240.89 57.73 243.85 59.45C246.76 61.14 250.19 61.41 253.29 60.2L257.97 58.36L264.36 69.48L260.52 72.49C257.88 74.56 256.37 77.68 256.38 81.06V81.16C256.37 84.55 257.88 87.67 260.52 89.74L264.35 92.74L257.94 103.89L253.33 102.06C250.22 100.81 246.76 101.08 243.87 102.76C243.84 102.78 243.81 102.8 243.77 102.82C240.88 104.5 238.95 107.35 238.48 110.64L237.77 115.53H224.94L224.23 110.64C223.76 107.34 221.82 104.5 218.87 102.78C217.16 101.79 215.27 101.28 213.36 101.28C212.03 101.28 210.7 101.53 209.42 102.03L204.77 103.85L198.35 92.75L202.18 89.75C204.82 87.69 206.33 84.56 206.33 81.18V81.08C206.33 77.69 204.82 74.56 202.18 72.48L198.33 69.48L204.76 58.34L209.37 60.18C210.66 60.69 212.02 60.95 213.36 60.95C215.28 60.95 217.19 60.43 218.93 59.41ZM223.42 37.26C219.58 37.26 216.26 40.3 215.68 44.33L214.82 50.24C214.77 50.63 214.53 50.99 214.09 51.24C213.71 51.46 213.28 51.51 212.89 51.35L207.12 49.05C206.98 48.99 206.84 48.94 206.69 48.9C202.87 47.79 198.95 49.38 196.93 52.88L189.56 65.67C187.63 69.04 188.3 73.27 191.21 75.95C191.3 76.04 191.41 76.12 191.51 76.2L196.32 79.97C196.65 80.22 196.83 80.61 196.83 81.07V81.19C196.83 81.62 196.65 82.02 196.32 82.27L191.62 85.95C188.39 88.54 187.51 92.96 189.54 96.47L197.19 109.72C199.15 113.12 203.35 114.62 206.97 113.2L212.89 110.87C213.27 110.72 213.7 110.77 214.04 110.97L214.15 111.03C214.53 111.25 214.78 111.59 214.83 112L215.68 117.85C216.04 120.62 217.76 122.99 220.24 124.18C221.02 124.72 221.95 125.03 222.94 125.03H239.71C240.62 125.03 241.5 124.77 242.25 124.29C244.76 123.2 246.52 120.92 247 118.13C247 118.09 247.01 118.06 247.01 118.02L247.88 111.99C247.94 111.59 248.19 111.24 248.56 111.02C248.58 111.02 248.6 111 248.62 110.98C249 110.77 249.43 110.73 249.81 110.87L255.48 113.14C255.55 113.17 255.63 113.2 255.71 113.23C259.55 114.54 263.65 113.03 265.66 109.54L273.24 96.35C275.14 93.04 274.32 88.73 271.29 86.11C271.24 86.07 271.18 86.02 271.12 85.97L266.38 82.26C266.06 82.01 265.87 81.61 265.88 81.17V81.05C265.88 80.61 266.06 80.22 266.38 79.97L271.06 76.31C274.31 73.72 275.21 69.29 273.18 65.77L265.72 52.79C263.63 49.16 259.44 47.59 255.73 49.04L249.82 51.35C249.45 51.5 249.01 51.46 248.67 51.26L248.56 51.2C248.19 50.98 247.94 50.62 247.88 50.23L247.03 44.32C246.45 40.29 243.11 37.26 239.27 37.26H223.42Z" style="--start: 0.61s"/></svg>
+          <h3 class="faecher__titel">Ärztliche Leitung</h3>
+          <div class="faecher__auf"><p class="faecher__text">Elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Ärztliche Leitung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"></div></div>
+        <div class="faecher__inhalt">
+          <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild mit Arbeitsliste (neu, nach Group 4) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__zeile" d="M200.75 51.24H261.25A4.75 4.75 0 0 1 261.25 60.76H200.75A4.75 4.75 0 0 1 200.75 51.24Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M200.75 77.01H261.25A4.75 4.75 0 0 1 261.25 86.52H200.75A4.75 4.75 0 0 1 200.75 77.01Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M200.75 102.75H237.25A4.75 4.75 0 0 1 237.25 112.25H200.75A4.75 4.75 0 0 1 200.75 102.75Z" style="--start: 0.69s"/></svg>
+          <h3 class="faecher__titel">MTR</h3>
+          <div class="faecher__auf"><p class="faecher__text">Aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: MTR</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"></div></div>
+        <div class="faecher__inhalt">
+          <svg class="ikon" width="248" height="221" viewBox="0 0 248.24 220.9" aria-hidden="true" focusable="false"><!-- Kalender mit Haken (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.73A9.75 9.75 0 0 1 243.48 14.5V206.4A9.75 9.75 0 0 1 233.73 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M62.47 -17.91V20.6M188.11 -17.91V20.6" pathLength="1" style="--start: 0.3s; --dauer: 0.3s"/><path class="ikon__zeile" d="M4.73 40.29C2.11 40.29 0 42.4 0 45.02C0 47.63 2.11 49.74 4.73 49.74H243.51C246.12 49.74 248.24 47.62 248.24 45.02C248.24 42.41 246.12 40.29 243.51 40.29H4.73Z" style="--start: 0.45s"/><path class="ikon__teil" d="M106.01 156.08C107.39 156.02 108.68 155.36 109.53 154.27L166.63 81.38C169.96 77.13 176.13 76.38 180.39 79.71C184.64 83.04 185.38 89.21 182.05 93.46L114.47 179.73C112.7 181.98 110.04 183.35 107.18 183.48C104.32 183.59 101.54 182.45 99.59 180.36L66.45 144.78C62.77 140.83 62.99 134.62 66.94 130.94C68.77 129.24 71.12 128.31 73.61 128.31C73.73 128.31 73.85 128.31 73.96 128.31C76.58 128.41 79 129.52 80.79 131.43L102.34 154.58C103.24 155.53 104.48 156.08 105.78 156.08C105.85 156.08 105.93 156.08 106.01 156.08ZM159.19 75.55L105.5 144.08L87.7 124.99C84.2 121.22 79.44 119.05 74.3 118.87C69.16 118.68 64.26 120.51 60.49 124.02C56.74 127.53 54.56 132.28 54.38 137.43C54.2 142.56 56.03 147.47 59.53 151.23L92.68 186.81C96.31 190.7 101.44 192.93 106.76 192.93C107.03 192.93 107.3 192.93 107.58 192.92C113.22 192.68 118.44 189.99 121.91 185.56L189.5 99.29C196.04 90.94 194.57 78.81 186.22 72.26C182.7 69.51 178.52 68.17 174.37 68.17C168.65 68.17 162.98 70.71 159.19 75.55Z" style="--start: 0.53s"/></svg>
+          <h3 class="faecher__titel">Empfang und Anmeldung</h3>
+          <div class="faecher__auf"><p class="faecher__text">Nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Empfang und Anmeldung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"></div></div>
+        <div class="faecher__inhalt">
+          <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Befund und Euro (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M40 66.76H68.21C70.08 66.76 71.6 65.24 71.6 63.36V35.15H97.14V63.36C97.14 65.24 98.66 66.76 100.53 66.76H128.74V92.29H100.53C98.66 92.29 97.14 93.81 97.14 95.69V123.9H71.6V95.69C71.6 93.81 70.08 92.29 68.21 92.29H40V66.76ZM68.21 28.36C66.33 28.36 64.81 29.88 64.81 31.76V59.97H36.6C34.72 59.97 33.2 61.49 33.2 63.36V95.69C33.2 97.56 34.72 99.08 36.6 99.08H64.81V127.29C64.81 129.17 66.33 130.69 68.21 130.69H100.53C102.41 130.69 103.93 129.17 103.93 127.29V99.08H132.14C134.02 99.08 135.53 97.56 135.53 95.69V63.36C135.53 61.49 134.02 59.97 132.14 59.97H103.93V31.76C103.93 29.88 102.41 28.36 100.53 28.36H68.21Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M38.39 155.5C35.77 155.5 33.64 157.63 33.64 160.25C33.64 162.87 35.77 165.01 38.39 165.01H138C140.63 165.01 142.75 162.88 142.75 160.25C142.75 157.62 140.63 155.5 138 155.5H38.39Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M38.39 176.99C35.77 176.99 33.64 179.12 33.64 181.75C33.64 184.38 35.77 186.5 38.39 186.5H119.51C122.14 186.5 124.26 184.37 124.26 181.75C124.26 179.13 122.14 176.99 119.51 176.99H38.39Z" style="--start: 0.61s"/><path class="ikon__teil" d="M226.77 45.78C231.07 44.29 235.41 43.57 239.66 43.57H239.67C247.39 43.57 254.82 45.94 261.27 50.32C263.63 51.93 264.04 54.9 262.6 57.04C261.08 59.31 258.03 59.74 255.83 58.21C242.05 48.69 223.15 53.02 214.81 67.43H239.33C242.11 67.43 244.24 69.36 244.34 72.06C244.44 74.66 242.39 76.99 239.56 76.99H211.34C210.81 80.21 210.82 83.32 211.34 86.53L239.78 86.56C242.44 86.57 244.34 88.87 244.34 91.28C244.35 93.74 242.46 96.05 239.78 96.05L214.83 96.11C223.2 110.61 242.3 114.85 256.11 105.15C258.25 103.64 261.36 104.46 262.68 106.59C264.09 108.86 263.52 111.7 261.14 113.3C251.16 120.01 238.85 121.94 226.77 117.74C217.07 114.37 208.28 106.43 204.18 96.08L191.69 96.06C189.09 96.05 187.17 93.92 187.07 91.49C186.98 89.02 188.83 86.6 191.48 86.58L201.67 86.51C201.29 83.3 201.29 80.23 201.67 77.01L191.47 76.96C188.84 76.94 186.97 74.47 187.07 72.03C187.18 69.46 189.23 67.45 191.92 67.45H204.18C208.28 57.1 217.07 49.15 226.77 45.78Z" style="--start: 0.69s"/></svg>
+          <h3 class="faecher__titel">Praxisleitung</h3>
+          <div class="faecher__auf"><p class="faecher__text">In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Praxisleitung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"></div></div>
+        <div class="faecher__inhalt">
+          <svg class="ikon" width="280" height="221" viewBox="0 0 280.48 220.9" aria-hidden="true" focusable="false"><!-- Module (Bestand) --><path class="ikon__linie ikon__rahmen" d="M20.66 84.25V14.5A9.75 9.75 0 0 1 30.41 4.75H253.47A9.75 9.75 0 0 1 263.22 14.5V82.06M263.22 137.3V206.4A9.75 9.75 0 0 1 253.47 216.15H30.41A9.75 9.75 0 0 1 20.66 206.4V143.21" pathLength="1"/><path class="ikon__teil" d="M109.7 183.11V147.17L137.47 162.38V198.41L109.7 183.11ZM143.62 162.37L171.34 147.07V183.1L143.62 198.2V162.37ZM113.02 141.99L118.09 139.19L138.95 150.68C139.42 150.94 139.92 151.07 140.44 151.07C140.48 151.07 140.53 151.07 140.57 151.06C140.6 151.06 140.63 151.06 140.65 151.06C141.45 151.06 142.18 150.75 142.73 150.25L162.94 139.24L167.94 141.92L140.54 157.05L113.02 141.99ZM97.38 137.89L106.53 132.84L111.72 135.69L105.15 139.3C105.09 139.33 105.04 139.37 104.99 139.4C104.94 139.43 104.9 139.46 104.86 139.48C104.72 139.58 104.59 139.69 104.46 139.82C104.45 139.83 104.44 139.85 104.41 139.87C104.31 139.98 104.21 140.09 104.13 140.22C104.09 140.26 104.07 140.3 104.04 140.34C103.95 140.48 103.87 140.63 103.81 140.79C103.8 140.8 103.79 140.81 103.78 140.84C103.72 140.98 103.67 141.15 103.64 141.3C103.63 141.35 103.62 141.4 103.61 141.45C103.57 141.62 103.56 141.8 103.56 141.99V170.35L97.38 173.72V137.89ZM177.49 170.25V141.88C177.49 140.59 176.68 139.49 175.55 139.04L169.38 135.73L174.81 132.77L183.87 137.74V173.76L177.49 170.25ZM63.45 158.63V122.7L91.23 137.89V173.93L63.45 158.63ZM189.02 125.26L208.96 114.39L214.34 117.28L186.94 132.41L177.59 127.29V121.48L185.25 125.7C185.71 125.95 186.22 126.08 186.74 126.08C186.78 126.08 186.82 126.08 186.86 126.08C186.89 126.08 186.92 126.08 186.94 126.08C187.75 126.08 188.47 125.76 189.02 125.26ZM66.77 117.51L72.48 114.38L92.45 125.38C92.91 125.63 93.42 125.76 93.93 125.76C93.97 125.76 94.02 125.76 94.06 125.76C94.09 125.76 94.12 125.76 94.15 125.76C94.95 125.76 95.68 125.44 96.22 124.94L103.66 120.89V127.4L94.3 132.57L66.77 117.51ZM109.81 127.62V91.68L137.58 106.88V142.91L109.81 127.62ZM143.73 106.87L171.44 91.57V127.61L161.74 132.9C161.53 132.98 161.33 133.09 161.13 133.22L143.73 142.7V106.87ZM113.13 86.5L129.03 77.76C129.34 77.65 129.63 77.49 129.89 77.28L140.35 71.54L168.04 86.43L140.64 101.56L113.13 86.5ZM177.59 114.47V86.39C177.59 85.1 176.79 84 175.65 83.54L156.1 73.03V66.69L183.87 81.89V117.93L177.59 114.47ZM190.02 81.89L217.74 66.58V102.62L190.02 117.72V81.89ZM63.29 102.31V66.38L91.07 81.58V117.61L63.29 102.31ZM97.21 81.57L124.94 66.26V73L105.26 83.81C105.19 83.84 105.15 83.87 105.09 83.91C105.05 83.94 105.01 83.96 104.97 83.99C104.82 84.09 104.7 84.2 104.57 84.31C104.55 84.33 104.54 84.36 104.52 84.38C104.42 84.48 104.32 84.6 104.23 84.72C104.2 84.76 104.18 84.8 104.15 84.84C104.06 84.99 103.98 85.13 103.91 85.29C103.91 85.3 103.9 85.32 103.89 85.34C103.82 85.49 103.78 85.65 103.74 85.81C103.73 85.85 103.73 85.91 103.72 85.95C103.68 86.13 103.66 86.31 103.66 86.5V113.89L97.21 117.4V81.57ZM159.42 61.51L186.65 46.55L214.34 61.44L186.94 76.57L159.42 61.51ZM66.61 61.19L93.84 46.24L121.54 61.12L94.14 76.24L66.61 61.19ZM131.08 61.09C131.08 59.79 130.28 58.69 129.15 58.24L110.01 47.95V42.38L137.79 57.57V65.94L131.08 69.62V61.09ZM143.94 66.49V57.57L171.66 42.26V47.77L151.55 58.82C151.49 58.85 151.44 58.89 151.38 58.92C151.35 58.95 151.3 58.97 151.27 59C151.12 59.1 150.99 59.21 150.86 59.33C150.84 59.35 150.83 59.37 150.82 59.39C150.71 59.5 150.61 59.61 150.53 59.74C150.53 59.74 150.48 59.82 150.45 59.86C150.35 60 150.27 60.14 150.21 60.31C150.2 60.31 150.19 60.33 150.18 60.35C150.12 60.5 150.07 60.66 150.03 60.82C150.03 60.87 150.02 60.92 150.01 60.97C149.98 61.14 149.95 61.32 149.95 61.51V69.73L143.94 66.49ZM113.33 37.19L140.56 22.24L168.26 37.12L140.86 52.25L113.33 37.19ZM139.07 16.05L105.46 34.5C105.41 34.53 105.36 34.57 105.31 34.61C105.26 34.62 105.23 34.65 105.18 34.68C105.04 34.78 104.9 34.88 104.79 35.01C104.77 35.03 104.75 35.05 104.73 35.06C104.63 35.17 104.54 35.29 104.45 35.41C104.42 35.45 104.39 35.5 104.36 35.53C104.27 35.68 104.18 35.83 104.12 35.98C104.12 36 104.11 36.02 104.1 36.04C104.04 36.18 104 36.34 103.96 36.5C103.94 36.55 103.93 36.6 103.92 36.65C103.9 36.83 103.87 37.01 103.87 37.19V44.65L95.28 40.03C94.36 39.54 93.26 39.54 92.35 40.05L58.74 58.5C58.69 58.53 58.64 58.57 58.59 58.6C58.54 58.63 58.51 58.65 58.46 58.68C58.32 58.78 58.18 58.89 58.07 59.01C58.05 59.03 58.03 59.05 58.01 59.06C57.91 59.17 57.81 59.29 57.72 59.41C57.72 59.41 57.67 59.5 57.64 59.54C57.55 59.68 57.47 59.83 57.4 59.98C57.4 60 57.39 60.02 57.38 60.04C57.32 60.19 57.27 60.34 57.24 60.5C57.23 60.55 57.22 60.6 57.21 60.65C57.17 60.83 57.15 61.01 57.15 61.19V104.13C57.15 105.25 57.76 106.28 58.74 106.82L66.1 110.87L58.9 114.82C58.85 114.85 58.8 114.89 58.75 114.93C58.7 114.95 58.66 114.98 58.62 115.01C58.48 115.11 58.34 115.21 58.23 115.33C58.2 115.35 58.19 115.37 58.17 115.38C58.07 115.49 57.98 115.61 57.89 115.73C57.86 115.78 57.83 115.82 57.8 115.86C57.71 116 57.62 116.15 57.56 116.3C57.56 116.32 57.55 116.34 57.54 116.36C57.48 116.51 57.44 116.66 57.39 116.82C57.39 116.87 57.37 116.92 57.36 116.97C57.34 117.15 57.31 117.33 57.31 117.51V160.45C57.31 161.57 57.92 162.6 58.9 163.14L92.61 181.7C93.07 181.95 93.58 182.08 94.09 182.08C94.14 182.08 94.18 182.08 94.23 182.08C94.25 182.08 94.27 182.08 94.31 182.08C95.11 182.08 95.84 181.77 96.38 181.26L103.56 177.35V184.93C103.56 186.05 104.16 187.08 105.14 187.62L138.85 206.18C139.31 206.44 139.82 206.56 140.33 206.56C140.37 206.56 140.42 206.56 140.46 206.56C140.49 206.56 140.52 206.56 140.54 206.56C141.35 206.56 142.07 206.25 142.62 205.74L175.88 187.63C176.87 187.09 177.49 186.05 177.49 184.93V177.26L185.25 181.55C185.71 181.8 186.22 181.92 186.74 181.92C186.78 181.92 186.82 181.92 186.86 181.91C186.89 181.91 186.92 181.91 186.94 181.91C187.75 181.91 188.47 181.61 189.02 181.1L205.63 172.05C207.11 171.25 207.67 169.38 206.85 167.89C206.04 166.41 204.18 165.86 202.68 166.67L190.02 173.56V137.73L217.74 122.43V149.13C217.74 150.82 219.12 152.19 220.81 152.19C222.5 152.19 223.89 150.82 223.89 149.13V117.25C223.89 115.95 223.09 114.85 221.94 114.39L215.41 110.89L222.29 107.14C223.27 106.6 223.89 105.57 223.89 104.45V61.4C223.89 60.11 223.09 59.01 221.94 58.56L188.08 40.35C187.16 39.86 186.06 39.87 185.14 40.36L177.8 44.4V37.09C177.8 35.79 177 34.69 175.87 34.24L142 16.03C141.54 15.79 141.05 15.67 140.54 15.67C140.04 15.67 139.53 15.8 139.07 16.05Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M237.61 19.63C235.92 19.63 234.55 21 234.55 22.7C234.55 24.39 235.92 25.77 237.61 25.77H246.73C248.42 25.77 249.79 24.4 249.79 22.7C249.79 21 248.42 19.63 246.73 19.63H237.61Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M237.61 36.46C235.92 36.46 234.55 37.83 234.55 39.54C234.55 41.24 235.92 42.61 237.61 42.61H246.73C248.42 42.61 249.79 41.24 249.79 39.54C249.79 37.83 248.42 36.46 246.73 36.46H237.61Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M237.61 53.12C235.92 53.12 234.55 54.49 234.55 56.19C234.55 57.88 235.92 59.26 237.61 59.26H246.73C248.42 59.26 249.79 57.89 249.79 56.19C249.79 54.49 248.42 53.12 246.73 53.12H237.61Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M39.48 179.23C37.78 179.23 36.4 180.61 36.4 182.3C36.4 183.99 37.78 185.38 39.48 185.38H61.53C63.23 185.38 64.6 184 64.6 182.3C64.6 180.6 63.23 179.23 61.53 179.23H39.48Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M39.48 187.23C37.78 187.23 36.4 188.61 36.4 190.3C36.4 191.99 37.78 193.37 39.48 193.37H54.96C56.66 193.37 58.04 192 58.04 190.3C58.04 188.6 56.66 187.23 54.96 187.23H39.48Z" style="--start: 0.61s"/><path class="ikon__zeile" d="M39.48 195.23C37.78 195.23 36.4 196.6 36.4 198.29C36.4 199.99 37.78 201.37 39.48 201.37H72.68C74.38 201.37 75.76 199.99 75.76 198.29C75.76 196.59 74.38 195.23 72.68 195.23H39.48Z" style="--start: 0.61s"/><path class="ikon__teil" d="M35.07 75.98C35.07 78.91 37.45 81.29 40.38 81.29C43.31 81.29 45.68 78.91 45.68 75.98C45.68 73.06 43.3 70.68 40.38 70.68C37.46 70.68 35.07 73.05 35.07 75.98Z" style="--start: 0.53s"/><path class="ikon__teil" d="M35.07 58.22C35.07 61.15 37.45 63.53 40.38 63.53C43.31 63.53 45.68 61.15 45.68 58.22C45.68 55.29 43.3 52.91 40.38 52.91C37.46 52.91 35.07 55.29 35.07 58.22Z" style="--start: 0.53s"/><path class="ikon__teil" d="M35.07 40.46C35.07 43.39 37.45 45.77 40.38 45.77C43.31 45.77 45.68 43.39 45.68 40.46C45.68 37.53 43.3 35.15 40.38 35.15C37.46 35.15 35.07 37.53 35.07 40.46Z" style="--start: 0.53s"/><path class="ikon__teil" d="M34.67 22.7C34.67 25.63 37.05 28 39.98 28C42.9 28 45.28 25.63 45.28 22.7C45.28 19.76 42.91 17.4 39.98 17.4C37.04 17.4 34.67 19.77 34.67 22.7Z" style="--start: 0.53s"/><path class="ikon__teil" d="M232.21 124.96V101.03L250.5 111.03V135.03L232.21 124.96ZM256.65 111.02L274.9 100.95V124.95L256.65 134.89V111.02ZM235.53 95.84L253.36 86.04L271.52 95.8L253.56 105.7L235.53 95.84ZM252.55 79.57C252.31 79.64 252.09 79.73 251.86 79.85L227.66 93.15C227.6 93.17 227.55 93.22 227.49 93.25C227.46 93.27 227.41 93.3 227.37 93.33C227.23 93.43 227.1 93.53 226.97 93.66C226.95 93.68 226.94 93.7 226.93 93.71C226.82 93.82 226.72 93.94 226.63 94.06C226.6 94.1 226.58 94.15 226.55 94.18C226.46 94.33 226.38 94.47 226.31 94.63C226.31 94.65 226.3 94.66 226.29 94.68C226.23 94.83 226.18 94.99 226.14 95.14C226.14 95.2 226.13 95.24 226.12 95.3C226.08 95.47 226.06 95.65 226.06 95.84V126.77C226.06 127.9 226.67 128.92 227.65 129.46L251.93 142.84C252.39 143.09 252.91 143.22 253.42 143.22C253.45 143.22 253.48 143.22 253.51 143.22C253.54 143.22 253.55 143.22 253.57 143.22C254.33 143.22 255 142.94 255.53 142.5L279.44 129.47C279.86 129.25 280.21 128.93 280.48 128.55V93.98C280.14 93.52 279.68 93.15 279.15 92.92L254.79 79.83C254.59 79.73 254.36 79.64 254.14 79.57H252.55Z" style="--start: 0.77s"/><path class="ikon__teil" d="M207.51 187.37V163.44L225.81 173.45V197.45L207.51 187.37ZM231.96 173.44L250.21 163.37V187.37L231.96 197.31V173.44ZM210.83 158.25L228.66 148.46L246.82 158.21L228.87 168.12L210.83 158.25ZM227.17 142.27L202.96 155.57C202.91 155.59 202.86 155.63 202.8 155.67C202.77 155.69 202.72 155.72 202.68 155.75C202.54 155.85 202.41 155.95 202.28 156.07C202.26 156.09 202.25 156.12 202.23 156.13C202.13 156.24 202.03 156.36 201.95 156.47C201.95 156.47 201.88 156.56 201.87 156.6C201.77 156.74 201.69 156.89 201.62 157.04C201.61 157.06 201.6 157.08 201.6 157.1C201.54 157.25 201.49 157.4 201.45 157.56C201.45 157.62 201.43 157.66 201.42 157.71C201.39 157.89 201.37 158.07 201.37 158.25V189.19C201.37 190.31 201.98 191.34 202.96 191.88L227.24 205.26C227.71 205.51 228.21 205.63 228.73 205.63C228.76 205.63 228.79 205.63 228.82 205.63C228.84 205.63 228.86 205.63 228.88 205.63C229.63 205.63 230.31 205.36 230.84 204.91L254.75 191.89C255.74 191.35 256.36 190.32 256.36 189.19V158.18C256.36 156.9 255.57 155.8 254.45 155.34L230.1 142.25C229.65 142.01 229.15 141.88 228.65 141.88C228.16 141.88 227.63 142.02 227.17 142.27Z" style="--start: 0.85s"/><path class="ikon__teil" d="M6.14 129.23V105.29L24.43 115.3V139.3L6.14 129.23ZM30.58 115.29L48.84 105.22V129.22L30.58 139.16V115.29ZM9.46 100.11L27.29 90.31L45.45 100.07L27.5 109.98L9.46 100.11ZM25.8 84.13L1.59 97.42C1.53 97.45 1.48 97.48 1.43 97.52C1.39 97.55 1.35 97.57 1.3 97.6C1.17 97.7 1.03 97.81 0.91 97.92C0.89 97.94 0.87 97.97 0.85 97.99C0.76 98.09 0.66 98.21 0.58 98.33C0.54 98.37 0.51 98.41 0.49 98.45C0.4 98.6 0.31 98.74 0.24 98.9C0.24 98.91 0.23 98.93 0.22 98.95C0.16 99.1 0.12 99.26 0.08 99.42C0.07 99.47 0.06 99.52 0.05 99.57C0.02 99.74 0 99.92 0 100.11V131.04C0 132.16 0.6 133.19 1.58 133.73L25.87 147.11C26.33 147.36 26.84 147.49 27.35 147.49C27.38 147.49 27.42 147.49 27.45 147.49C27.47 147.49 27.49 147.49 27.51 147.49C28.25 147.49 28.94 147.21 29.47 146.76L53.38 133.74C54.37 133.2 54.98 132.17 54.98 131.04V100.04C54.98 98.75 54.2 97.65 53.08 97.2L28.73 84.11C28.27 83.86 27.78 83.75 27.27 83.75C26.77 83.75 26.26 83.87 25.8 84.13Z" style="--start: 0.69s"/></svg>
+          <h3 class="faecher__titel">IT und Technik</h3>
+          <div class="faecher__auf"><p class="faecher__text">Pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: IT und Technik</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Teaser-Karten (medavis/teaser-cards) · wissen -->
+<!-- Teaser-Karten-Element ohne Bild: Wissensartikel und Downloads mit Format, die letzte Karte reduziert auf Titel und Pfeil. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt tief tief--1" data-ton="#064b5a" aria-labelledby="wissen-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="wissen-titel">Teaser-Karten-Element ohne Bild</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--4" role="list">
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Checkliste PDF</span></p>
+          <h3 class="teaser__titel">Was Sie jeden RIS-Anbieter fragen sollten</h3>
+          <p class="teaser__text">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: Was Sie jeden RIS-Anbieter fragen sollten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 4 Seiten</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Leitfaden</span></p>
+          <h3 class="teaser__titel">In fünf Schritten zur Teleradiologie</h3>
+          <p class="teaser__text">Minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: In fünf Schritten zur Teleradiologie</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 12 Seiten</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Whitepaper</span></p>
+          <h3 class="teaser__titel">PACS in der Cloud: was Praxen wissen müssen</h3>
+          <p class="teaser__text">Reprehenderit in voluptate velit esse cillum dolore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: PACS in der Cloud: was Praxen wissen müssen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 8 Seiten</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <h3 class="teaser__titel">Alle Wissensartikel</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Übersicht</span><span class="unsichtbar">: Alle Wissensartikel</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Laufband (medavis/marquee) · modulansicht -->
+<!-- Wie der Block marquee (Instanz mit #laufband-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="laufband abschnitt tief" data-ton="#044454" aria-labelledby="laufband-titel">
+  <h2 class="unsichtbar" id="laufband-titel">Laufband-Element</h2>
+  <!-- Begriffe in der Größe der Knöpfe, ohne Icon. Verlinkt sind nur Begriffe mit eigenem Ziel (Lösungsseite, Fachartikel, Unterlage); die übrigen sind reine Schlagworte.
+       Reihenfolge nach Arbeitsschritt. Zeile 1 läuft nach links, Zeile 2 nach rechts (data-richtung). -->
+  <div class="laufband__zeile" data-richtung="1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
+        <li><span class="knopf laufband__begriff">116117 Terminservice</span></li>
+        <li><span class="knopf laufband__begriff">Anrufererkennung</span></li>
+        <li><span class="knopf laufband__begriff">Patientenbenachrichtigung</span></li>
+        <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
+        <li><span class="knopf laufband__begriff">Elektronische Ersatzbescheinigung</span></li>
+        <li><span class="knopf laufband__begriff">CD- und QR-Code-Import</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
+        <li><span class="knopf laufband__begriff">Strukturierte Befundung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund-Workflow</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
+        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
+        <li><span class="knopf laufband__begriff">Laboranbindung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="laufband__zeile" data-richtung="-1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Auswertung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
+        <li><span class="knopf laufband__begriff">Überweiserportal</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
+        <li><span class="knopf laufband__begriff">KIM</span></li>
+        <li><span class="knopf laufband__begriff">Qualifizierte Signatur</span></li>
+        <li><span class="knopf laufband__begriff">1-Click-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">Privatliquidation</span></li>
+        <li><span class="knopf laufband__begriff">Billing Export Schweiz</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Echtzeit-Dashboard</a></li>
+        <li><span class="knopf laufband__begriff">Eigene Auswertungen</span></li>
+        <li><span class="knopf laufband__begriff">Nuklidverwaltung</span></li>
+        <li><span class="knopf laufband__begriff">Patient Data Access</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7- und DICOM-Schnittstellen</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container laufband__steuerung">
+    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Laufband anhalten" hidden>
+      <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Block: Gruppe mit Hintergrundform (core/group mit Block-Stil) · form-1 -->
+<!-- Group mit Form im Anschnitt, Fassung 1. Form: gruppe.css (Paket gemeinsam/modulansicht/). -->
+<section class="gruppe abschnitt tief" data-ton="#044454" aria-labelledby="gruppe-1-titel">
+  <svg class="gruppe__form" viewBox="0 0 1440 948" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><defs><linearGradient id="gruppe-1-verlauf" x1="0" y1="81.5" x2="0" y2="979" gradientUnits="userSpaceOnUse"><stop stop-color="#0d7893" stop-opacity="0"/><stop offset="0.15" stop-color="#0d7893"/><stop offset="0.85" stop-color="#0d7893"/><stop offset="1" stop-color="#0d7893" stop-opacity="0"/></linearGradient></defs><g transform="translate(-165 -59)"><path d="M613.57 1408.54C704.885 1462.27 686.462 1563.53 555.898 1563.53H189.838C85.7074 1563.53 0 1651.98 0 1759.85C0 1867.73 85.7074 1957 189.838 1957H721.707C826.639 1957 911.946 1868.97 911.946 1759.85C911.946 1719.35 899.931 1682.15 879.505 1650.74C820.231 1574.28 840.656 1435 1013.27 1435H1353.7C1458.63 1435 1543.14 1347.38 1543.14 1238.26C1543.14 1198.17 1529.92 1158.91 1510.3 1127.5C1458.63 1046.49 1474.25 914.231 1645.27 914.231H2037.36C2142.29 914.231 2228 826.197 2228 717.085C2228 607.972 2142.29 520.351 2037.36 520.351H1632.05C1501.49 520.351 1426.99 391.4 1497.88 322.791C1529.92 290.967 1543.14 244.263 1543.14 195.907C1543.14 88.4473 1458.63 0 1353.7 0H855.475C750.142 0 664.435 88.4473 664.435 195.907C664.435 303.366 750.142 393.053 855.475 393.053H1087.77C1260.79 393.053 1286.82 522.831 1227.14 599.293C1202.31 631.53 1188.69 672.861 1188.69 717.085C1188.69 790.24 1227.54 847.276 1282.41 886.953C1367.72 952.668 1256.78 1041.53 1126.62 1041.53H709.692C604.76 1041.53 519.052 1129.56 519.052 1238.26C519.052 1311.42 555.898 1374.65 613.57 1408.54Z" fill="url(#gruppe-1-verlauf)" fill-opacity="0.2"/></g></svg>
+  <div class="container">
+    <h2 class="h2 gruppe__titel" id="gruppe-1-titel"><span class="gruppe__marke">Group</span> Background Element 1</h2>
+    <p class="lead gruppe__lead">Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+  </div>
+</section>
+
+<!-- Block: Gruppe mit Hintergrundform (core/group mit Block-Stil) · form-2 -->
+<!-- Group mit Form im Anschnitt, Fassung 2. Form: gruppe.css (Paket gemeinsam/modulansicht/). -->
+<section class="gruppe abschnitt tief" data-ton="#044454" aria-labelledby="gruppe-2-titel">
+  <svg class="gruppe__form" viewBox="0 0 1440 948" preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false"><defs><linearGradient id="gruppe-2-verlauf" x1="0" y1="1282" x2="0" y2="2066.5" gradientUnits="userSpaceOnUse"><stop stop-color="#0d7893" stop-opacity="0"/><stop offset="0.2" stop-color="#0d7893"/><stop offset="0.65" stop-color="#0d7893"/><stop offset="1" stop-color="#0d7893" stop-opacity="0"/></linearGradient></defs><g transform="translate(-680.5 -1194.5)"><path d="M613.57 1408.54C704.885 1462.27 686.462 1563.53 555.898 1563.53H189.838C85.7074 1563.53 0 1651.98 0 1759.85C0 1867.73 85.7074 1957 189.838 1957H721.707C826.639 1957 911.946 1868.97 911.946 1759.85C911.946 1719.35 899.931 1682.15 879.505 1650.74C820.231 1574.28 840.656 1435 1013.27 1435H1353.7C1458.63 1435 1543.14 1347.38 1543.14 1238.26C1543.14 1198.17 1529.92 1158.91 1510.3 1127.5C1458.63 1046.49 1474.25 914.231 1645.27 914.231H2037.36C2142.29 914.231 2228 826.197 2228 717.085C2228 607.972 2142.29 520.351 2037.36 520.351H1632.05C1501.49 520.351 1426.99 391.4 1497.88 322.791C1529.92 290.967 1543.14 244.263 1543.14 195.907C1543.14 88.4473 1458.63 0 1353.7 0H855.475C750.142 0 664.435 88.4473 664.435 195.907C664.435 303.366 750.142 393.053 855.475 393.053H1087.77C1260.79 393.053 1286.82 522.831 1227.14 599.293C1202.31 631.53 1188.69 672.861 1188.69 717.085C1188.69 790.24 1227.54 847.276 1282.41 886.953C1367.72 952.668 1256.78 1041.53 1126.62 1041.53H709.692C604.76 1041.53 519.052 1129.56 519.052 1238.26C519.052 1311.42 555.898 1374.65 613.57 1408.54Z" fill="url(#gruppe-2-verlauf)" fill-opacity="0.2"/></g></svg>
+  <div class="container">
+    <h2 class="h2 gruppe__titel" id="gruppe-2-titel"><span class="gruppe__marke">Group</span> Background Element 2</h2>
+    <p class="lead gruppe__lead">Magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+  </div>
+</section>
+
+<!-- Block: Gruppe mit Hintergrundform (core/group mit Block-Stil) · form-3 -->
+<!-- Group mit Form im Anschnitt, Fassung 3. Form: gruppe.css (Paket gemeinsam/modulansicht/). -->
+<section class="gruppe abschnitt tief" data-ton="#044454" aria-labelledby="gruppe-3-titel">
+  <svg class="gruppe__form" viewBox="0 0 1440 948" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false"><defs><filter id="gruppe-3-schein" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="8.7" flood-color="#fff" flood-opacity="0.2"/></filter></defs><g transform="translate(508.4 472.6) scale(-1 1)"><path d="M667.367 17.4H262.853C192.07 17.4 134.474 76.2249 134.474 149.135C134.474 198.017 147.393 233.091 186.149 255.738C247.512 292.469 246.705 366.483 159.235 366.483H145.24C74.9954 366.483 17.4 425.584 17.4 497.665C17.4 569.747 74.9954 629.4 145.24 629.4H242.668C312.913 629.4 370.239 570.023 370.239 497.665C370.239 470.6 362.165 445.469 348.439 424.479C308.337 373.387 322.063 280.593 438.331 280.593H667.367C737.612 280.593 794.4 221.768 794.4 149.135C794.4 76.5011 737.612 17.4 667.367 17.4Z" fill="none" stroke="#0d7893" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#gruppe-3-schein)"/></g></svg>
+  <div class="container">
+    <h2 class="h2 gruppe__titel" id="gruppe-3-titel"><span class="gruppe__marke">Group</span> Background Element 3</h2>
+    <p class="lead gruppe__lead">Nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+  </div>
+</section>
+
+<!-- Block: Gruppe mit Hintergrundform (core/group mit Block-Stil) · form-4 -->
+<!-- Group mit Form im Anschnitt, Fassung 4. Form: gruppe.css (Paket gemeinsam/modulansicht/). -->
+<section class="gruppe abschnitt abschnitt--schluss tief" data-ton="#044454" aria-labelledby="gruppe-4-titel">
+  <svg class="gruppe__form" viewBox="0 0 1440 948" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><defs><filter id="gruppe-4-schein" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="8.7" flood-color="#fff" flood-opacity="0.2"/></filter></defs><g transform="translate(979.6 461.4) scale(1 -1)"><path d="M667.367 17.4H262.853C192.07 17.4 134.474 76.2249 134.474 149.135C134.474 198.017 147.393 233.091 186.149 255.738C247.512 292.469 246.705 366.483 159.235 366.483H145.24C74.9954 366.483 17.4 425.584 17.4 497.665C17.4 569.747 74.9954 629.4 145.24 629.4H242.668C312.913 629.4 370.239 570.023 370.239 497.665C370.239 470.6 362.165 445.469 348.439 424.479C308.337 373.387 322.063 280.593 438.331 280.593H667.367C737.612 280.593 794.4 221.768 794.4 149.135C794.4 76.5011 737.612 17.4 667.367 17.4Z" fill="none" stroke="#0d7893" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#gruppe-4-schein)"/></g></svg>
+  <div class="container">
+    <h2 class="h2 gruppe__titel" id="gruppe-4-titel"><span class="gruppe__marke">Group</span> Background Element 4</h2>
+    <p class="lead gruppe__lead">Velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est.</p>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Seite: Seitenaufbau Modulansicht</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#seiten/seitenaufbau-modulansicht/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

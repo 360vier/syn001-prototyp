@@ -1,0 +1,207 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Navigation filigraner (Entwurf, 08.12.2026). Lädt nach ruhig.css und überschreibt nur den Desktop-Kopf
+   (ab 1280 px, darunter steht alles im Menü). Gemeinsame Dateien bleiben unberührt.
+   - Hauptnavigation: kleinere Schrift (15 statt 18 px) im Regular-Schnitt, rechtsbündig vor Suche und Demo-Knopf;
+     beide etwas kleiner.
+   - Dunkle Fläche schon beim Überfahren des Kopfs; Fläche, Höhe und Leiste wechseln weich (Ease-in-out).
+   - Hover: Statt der sofortigen Unterstreichung wächst eine dünne Linie von links unter dem Wort und zieht sich beim
+     Verlassen nach rechts zurück. Die Pfeile nicken kurz nach unten, der Globus dreht sich ein Stück.
+   - Leiste oben: Land nur als Kürzel (DE), Links kleiner, Leiste niedriger.
+   - Tafeln gehen nachvollziehbar vom Knopf aus auf: leicht aus seiner Mitte heraus (--ursprung-x, kopf.js),
+     von der Oberkante nach unten ausgerollt, die Einträge folgen kurz nacheinander. Schließen ist kürzer.
+   Ohne Bewegung (prefers-reduced-motion) erscheinen Linie und Zustände sofort.
+   ========================================================================== */
+
+@media (min-width: 1280px) {
+  /* ---------- Hauptnavigation ---------- */
+  /* Regular und rechtsbündig: der Block steht direkt vor Suche und Demo-Knopf */
+  .kopf__punkte {
+    gap: 32px;
+    margin-right: 0;
+    margin-left: auto;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0.01em;
+  }
+
+  .kopf--navi .kopf__nav { gap: 40px; }
+
+  .kopf__auf { gap: 5px; }
+
+  /* Linie statt Unterstreichung: wächst von links, geht nach rechts weg */
+  :is(.kopf__punkt > a, .kopf__auf, .kopf__service a) { position: relative; }
+
+  :is(.kopf__punkt > a, .kopf__auf):hover,
+  .kopf__auf[aria-expanded="true"],
+  .kopf__service a:hover { text-decoration: none; }
+
+  :is(.kopf__punkt > a, .kopf__auf)::after,
+  .kopf__service a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .kopf__auf::after { right: 17px; } /* nur unter dem Wort, nicht unter dem Pfeil */
+  .kopf__service a::after { bottom: -3px; height: 1px; }
+
+  :is(.kopf__punkt > a, .kopf__auf):hover::after,
+  .kopf__auf[aria-expanded="true"]::after,
+  .kopf__service a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Pfeile nicken beim Überfahren kurz nach unten (translate, damit die Drehung beim Öffnen bleibt) */
+  .bewegung :is(.kopf__auf, .kopf__land-knopf):hover .kopf__pfeil { animation: pfeil-nicken 0.45s ease-out; }
+
+  @keyframes pfeil-nicken {
+    40% { translate: 0 2.5px; }
+  }
+
+  .kopf__pfeil { width: 10px; height: 10px; }
+
+  /* Suche und Demo etwas zurücknehmen */
+  .kopf__suche .icon { width: 20px; height: 20px; }
+  .bewegung .kopf__suche .icon { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .kopf__suche:hover .icon { transform: scale(1.1) rotate(-8deg); }
+
+  .ruhig .kopf__demo {
+    height: 42px;
+    padding: 0 20px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  /* ---------- Leiste oben ---------- */
+  .kopf__leiste { font-size: 13px; line-height: 20px; letter-spacing: 0.02em; }
+  .kopf__leiste-innen { gap: 20px; min-height: 36px; }
+  .kopf__service ul { gap: 20px; }
+  .kopf__land { padding-right: 20px; }
+  .kopf__land-knopf { gap: 6px; }
+  .kopf__land-knopf .icon { width: 14px; height: 14px; }
+  .bewegung .kopf__land-knopf .icon { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .kopf__land-knopf:hover .icon,
+  .kopf__land-knopf[aria-expanded="true"] .icon { transform: rotate(-30deg); }
+  .kopf__land-kuerzel { font-weight: 500; letter-spacing: 0.06em; }
+
+  :is(.kopf__service a, .kopf__land-knopf) { color: rgb(255 255 255 / 0.78); transition: color 0.2s; }
+  :is(.kopf__service a, .kopf__land-knopf):hover { color: var(--brand-white); text-decoration: none; }
+
+  /* ---------- Fläche und Übergänge ----------
+     Die dunkle Fläche des festen Kopfs kommt schon, wenn die Maus über den Kopf fährt, ein Untermenü offen ist oder
+     der Fokus im Kopf steht. Fläche, Unschärfe, Höhe, Logo und das Aus- und Einfahren der Leiste laufen gemeinsam mit
+     Ease-in-out. In ruhig.css überschreibt `.ruhig .kopf` die Transition von `.kopf--navi`, darum sprang die Leiste. */
+  /* Ausgangswert für die Unschärfe, damit sie mit überblendet (niedrige Spezifität, .kopf--fest gewinnt) */
+  .kopf--navi { -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+
+  .ruhig .kopf--navi {
+    --kopf-weich: cubic-bezier(0.65, 0, 0.35, 1);
+    transition:
+      transform 0.55s var(--kopf-weich),
+      background-color 0.45s var(--kopf-weich),
+      box-shadow 0.45s var(--kopf-weich),
+      -webkit-backdrop-filter 0.45s var(--kopf-weich),
+      backdrop-filter 0.45s var(--kopf-weich);
+  }
+
+  .ruhig .kopf--navi:is(:hover, :focus-within, :has([aria-expanded="true"])) {
+    background: color-mix(in srgb, var(--surface-tief-4) 94%, transparent);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .ruhig .kopf--navi .kopf__innen { transition: padding 0.45s var(--kopf-weich); }
+  .ruhig .kopf--navi .kopf__logo img { transition: width 0.45s var(--kopf-weich); }
+
+  /* Leiste blendet beim Ausfahren mit aus und beim Einfahren wieder ein */
+  .kopf--navi .kopf__leiste { transition: opacity 0.45s var(--kopf-weich); }
+  .kopf--navi.kopf--leiste-zu .kopf__leiste { opacity: 0; }
+
+  /* ---------- Tafeln: nachvollziehbar öffnen ----------
+     Öffnen (0,42 s): Die Tafel wächst leicht aus der Mitte ihres Knopfs (transform-origin) und rollt sich dabei von
+     der Oberkante nach unten aus (clip-path); gleichzeitig wächst die Linie unter dem Wort und der Pfeil dreht mit
+     kleinem Nachfedern. Danach folgen die Einträge von oben nach unten, je Spalte etwas später. Schließen (0,16 s)
+     blendet nur kurz nach oben aus. Beim Wechsel zwischen zwei Tafeln geht die alte so, während die neue kommt.
+     Technik: @starting-style für den Anfangszustand, display mit allow-discrete, damit hidden erst nach dem Ausblenden
+     greift. Ältere Browser zeigen die Tafel ohne Animation. */
+  .bewegung .kopf__tafel {
+    --tafel-auf: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --tafel-rollen: cubic-bezier(0.33, 1, 0.68, 1); /* gleichmäßiger auslaufend, damit das Ausrollen zu sehen ist */
+    transform-origin: var(--ursprung-x, 48px) 0;
+    clip-path: inset(-24px -60px -80px -60px); /* großzügig, damit der Schatten nicht abgeschnitten wird */
+    transition:
+      opacity 0.16s ease-in,
+      transform 0.16s ease-in,
+      display 0.16s allow-discrete;
+  }
+
+  .bewegung .kopf__tafel[hidden] { opacity: 0; transform: translateY(-4px) scale(0.985); }
+
+  .bewegung .kopf__tafel:not([hidden]) {
+    transition:
+      opacity 0.1s linear, /* schnell deckend, damit man das Ausrollen sieht und nicht nur ein Einblenden */
+      transform 0.42s var(--tafel-rollen),
+      clip-path 0.42s var(--tafel-rollen),
+      display 0s allow-discrete;
+  }
+
+  @starting-style {
+    .bewegung .kopf__tafel:not([hidden]) {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      clip-path: inset(-24px -60px 100% -60px);
+    }
+  }
+
+  /* Einträge kurz nacheinander: erst Titel und Einstiegsfeld, dann die Listen, zuletzt der Link „Zu allen …“ */
+  .bewegung .kopf__tafel :is(.kopf__tafel-titel, .kopf__einstieg, .kopf__liste > li, .kopf__laender, .kopf__tafel > .kopf__zur) {
+    transition: opacity 0.26s ease-out var(--verz, 0s), translate 0.34s var(--tafel-auf) var(--verz, 0s);
+  }
+
+  @starting-style {
+    .bewegung .kopf__tafel:not([hidden]) :is(.kopf__tafel-titel, .kopf__einstieg, .kopf__liste > li, .kopf__laender, .kopf__tafel > .kopf__zur) {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  .kopf__tafel-titel,
+  .kopf__einstieg { --verz: 50ms; }
+  .kopf__laender { --verz: 90ms; }
+  .kopf__liste > li { --verz: calc(70ms + var(--n, 0) * 30ms + var(--spalte, 0ms)); }
+  .kopf__liste + .kopf__liste { --spalte: 60ms; }
+  .kopf__liste > li:nth-child(2) { --n: 1; }
+  .kopf__liste > li:nth-child(3) { --n: 2; }
+  .kopf__liste > li:nth-child(4) { --n: 3; }
+  .kopf__liste > li:nth-child(5) { --n: 4; }
+  .kopf__liste > li:nth-child(6) { --n: 5; }
+  .kopf__tafel > .kopf__zur { --verz: 200ms; }
+
+  /* Pfeil dreht beim Öffnen mit leichtem Nachfedern */
+  .bewegung .kopf__pfeil { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+}
+
+@media (min-width: 1280px) and (prefers-reduced-motion: reduce) {
+  .ruhig .kopf--navi,
+  .ruhig .kopf--navi .kopf__innen,
+  .ruhig .kopf--navi .kopf__logo img,
+  .kopf--navi .kopf__leiste { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kopf__punkt > a, .kopf__auf)::after,
+  .kopf__service a::after { transition: none; }
+}

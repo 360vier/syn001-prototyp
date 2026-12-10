@@ -1,0 +1,251 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Einrichtungs-Teaser als Fächer, Fassung nach Figma (10.12.2026). Das Verhalten (welche Karte offen
+   ist) steht in faecher.js.
+
+   Ab 1024 px stehen vier hohe Bildkarten nebeneinander. In Ruhe oben ein Glasbalken mit dem Titel, unten links ein
+   runder Pfeil-Knopf in einer Kerbe der Karte. Fährt die Maus über eine Karte (oder steht der Fokus darin), wird sie
+   breit und leuchtet am Rand, die anderen werden schmal und zeigen nur noch Bild und Pfeil. In der breiten Karte wird
+   der Balken dichter und klappt einen Satz auf, der Knopf fährt zu „Mehr erfahren“ auf, die Kerbe wächst mit.
+   Darunter stehen die Karten offen untereinander oder zu zweit (Grundstil = offener Zustand).
+
+   Kerbe: clip-path mit shape(), gerechnet aus der Knopfbreite (--knopf-b). Ohne shape() steht der Knopf auf dem Bild.
+   Ecken mit --radius-karte wie alle Karten (Figma: 16 px).
+   ========================================================================== */
+
+/* Knopfbreite als Länge registriert, damit sie (und mit ihr die Kerbe) weich wachsen kann */
+@property --knopf-b {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 46px;
+}
+
+.faecher-abschnitt {
+  --faecher-weich: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --faecher-schwung: cubic-bezier(0.22, 1, 0.36, 1); /* schnell los, weich aus */
+}
+
+.faecher__kopf { display: grid; gap: 16px; max-width: 760px; }
+.faecher__kopf .h2,
+.faecher__kopf .lead { margin: 0; }
+
+.faecher {
+  display: grid;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faecher__karte {
+  /* Knopf: in Ruhe nur der Pfeil (46 × 36), offen mit „Mehr erfahren“ (138 × 36). Kerbe 8 px um den Knopf. */
+  --knopf-b: 138px;
+  --kerbe-luft: 8px;
+  --ecke: var(--radius-karte, 12px);
+  position: relative;
+  isolation: isolate;
+  display: grid; /* der Knopf steht im Raster unten links, so bleibt die Karte Bezugsrahmen seines Links */
+  height: 360px;
+  color: var(--brand-white);
+}
+
+/* Die Fein-Kante der Modulansicht (fluss.css) liefe hier quer durch die Kerbe */
+.faecher-abschnitt.tief .faecher__karte::after { content: none; }
+
+/* Rahmen trägt das Leuchten (Schatten folgt der Kerbe), Fläche trägt Bild und Form */
+.faecher__rahmen { position: absolute; inset: 0; z-index: -1; }
+
+.faecher__flaeche {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--ecke);
+  background: var(--surface-tief-4);
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .faecher__flaeche {
+    --r: var(--ecke);          /* Außenecken und die beiden Ecken an der Kerbe */
+    --q: 18px;                 /* Innenecke der Kerbe, folgt dem runden Knopf */
+    --k: calc(36px + var(--kerbe-luft));
+    --n: calc(var(--knopf-b) + var(--kerbe-luft));
+    border-radius: 0;
+    clip-path: shape(
+      from 0 var(--r),
+      arc to var(--r) 0 of var(--r) cw,
+      hline to calc(100% - var(--r)),
+      arc to 100% var(--r) of var(--r) cw,
+      vline to calc(100% - var(--r)),
+      arc to calc(100% - var(--r)) 100% of var(--r) cw,
+      hline to calc(var(--n) + var(--r)),
+      arc to var(--n) calc(100% - var(--r)) of var(--r) cw,
+      vline to calc(100% - var(--k) + var(--q)),
+      arc to calc(var(--n) - var(--q)) calc(100% - var(--k)) of var(--q) ccw,
+      hline to var(--r),
+      arc to 0 calc(100% - var(--k) - var(--r)) of var(--r) cw,
+      close
+    );
+  }
+}
+
+.faecher__bild {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--fokus, 50% 50%);
+}
+
+/* Abdunklung im dunkelsten Türkis (Tief 4) mit 35 % (am 10.12. festgelegt), nur in Ruhe und an
+   den schmalen Karten; offen ist das Foto klar. Unter 1024 px stehen die Karten offen, dort ohne. */
+.faecher__flaeche::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--surface-tief-4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Glasbalken oben: Titel, darunter der Satz Kontext */
+.faecher__inhalt {
+  position: absolute;
+  inset: 12px 10px auto;
+  display: grid;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: rgb(6 75 90 / 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.faecher__titel { margin: 0; font-weight: 500; font-size: 20px; line-height: 20px; }
+
+/* Text klappt über die Zeilenhöhe auf (0fr zu 1fr) */
+.faecher__auf { display: grid; grid-template-rows: 1fr; }
+.faecher__text {
+  min-height: 0;
+  margin: 0;
+  padding-top: 5px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Knopf unten links in der Kerbe. Inhalt rechtsbündig: bei 46 px Breite bleibt nur der Pfeil (die Beschriftung
+   läuft links aus dem Knopf und ist abgeschnitten), bei 138 px passt „Mehr erfahren“ davor (Figma: 16 links,
+   6 Abstand, 12 rechts). */
+.faecher__mehr {
+  align-self: end;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: var(--knopf-b);
+  height: 36px;
+  padding: 0 12px 0 16px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--brand-white);
+  color: var(--brand-primary-1);
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.faecher__mehr svg,
+.faecher__mehr-text { flex: none; }
+
+/* Kein eigener Hover-Ton: die ganze Karte ist der Link, der Knopf zeigt den Zustand der Karte */
+.faecher__mehr:hover { text-decoration: none; }
+.faecher__mehr:focus-visible { outline: 3px solid var(--fokus-aussen, var(--brand-white)); outline-offset: 3px; }
+
+/* Die ganze Karte ist der Link (der Knopf selbst ist nicht positioniert, Bezugsrahmen ist die Karte) */
+.faecher__mehr::after { content: ""; position: absolute; inset: 0; }
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .faecher { grid-template-columns: 1fr 1fr; }
+  .faecher__karte { height: 400px; }
+}
+
+/* ---------- Fächer ab 1024 px ---------- */
+@media (min-width: 1024px) {
+  .faecher__kopf { gap: 20px; }
+
+  .faecher {
+    container-type: inline-size;
+    display: flex;
+    gap: var(--grid-gutter, 24px);
+    height: 452px;
+    margin-top: 48px;
+  }
+
+  /* Offen: 628 zu 193 px bei 1280 px Breite (Figma) */
+  .faecher__karte { flex: 1 1 0; min-width: 0; height: auto; --knopf-b: 46px; }
+  .faecher__karte[data-offen] { flex-grow: 3.25; --knopf-b: 138px; }
+
+  /* Ruhe: Balken als heller Glasverlauf, nur der Titel. Titel und Text mit festen Breiten, damit nichts umbricht. */
+  .faecher__inhalt {
+    background-color: transparent;
+    background-image: linear-gradient(to right, rgb(6 75 90 / 0.26), rgb(6 75 90 / 0));
+  }
+  /* Titel und Text mit festen Breiten (Viertelkarte bzw. offene Karte minus Balkenrand), damit beim Aufziehen
+     nichts umbricht. Unter 1280 px sind die Karten schmal: kleinerer Rand, kleinere Schrift, Silbentrennung. */
+  .faecher { --balken-rand: 16px; }
+  .faecher__inhalt { padding: var(--balken-rand); }
+  .faecher__titel {
+    width: calc((100cqw - 3 * var(--grid-gutter, 24px)) / 4 - 20px - 2 * var(--balken-rand));
+    font-size: 17px;
+    hyphens: auto;
+  }
+  .faecher__auf { grid-template-rows: 0fr; }
+  .faecher__text { width: calc((100cqw - 3 * var(--grid-gutter, 24px)) * 3.25 / 6.25 - 20px - 2 * var(--balken-rand)); opacity: 0; }
+
+  .faecher__mehr { background: var(--brand-secondary-1); color: var(--brand-white); }
+  .faecher__mehr-text { opacity: 0; }
+
+  .faecher__flaeche::after { opacity: 0.35; }
+  .faecher__karte[data-offen] .faecher__flaeche::after { opacity: 0; }
+
+  .faecher__karte[data-offen] .faecher__inhalt { background-color: rgb(6 75 90 / 0.75); }
+  .faecher__karte[data-offen] .faecher__auf { grid-template-rows: 1fr; }
+  .faecher__karte[data-offen] .faecher__text { opacity: 1; }
+  .faecher__karte[data-offen] .faecher__mehr { background: var(--brand-white); color: var(--brand-primary-1); }
+  .faecher__karte[data-offen] .faecher__mehr-text { opacity: 1; }
+  .faecher__karte[data-offen] .faecher__rahmen { filter: drop-shadow(0 0 8px rgb(66 191 224 / 0.45)); }
+
+  /* Schmal neben einer offenen Karte: nur Bild und Pfeil */
+  .faecher[data-offen] .faecher__karte:not([data-offen]) .faecher__inhalt { opacity: 0; }
+
+  /* Bewegung. Zu: kurz und ohne Verzögerung. Auf: Breite und Knopf sofort, der Text kommt nach. */
+  .bewegung .faecher__karte { transition: flex-grow 0.5s var(--faecher-weich), --knopf-b 0.3s var(--faecher-weich); }
+  .bewegung .faecher__inhalt { transition: background-color 0.3s, opacity 0.15s; }
+  .bewegung .faecher__auf { transition: grid-template-rows 0.35s var(--faecher-weich); }
+  .bewegung .faecher__text { transition: opacity 0.12s; }
+  .bewegung .faecher__mehr { transition: background-color 0.25s, color 0.25s; }
+  .bewegung .faecher__mehr-text { transition: opacity 0.1s; }
+  .bewegung .faecher__rahmen { transition: filter 0.4s var(--faecher-weich); }
+  .bewegung .faecher__flaeche::after { transition: opacity 0.4s var(--faecher-weich); }
+
+  .bewegung .faecher__karte[data-offen] {
+    transition: flex-grow 0.5s var(--faecher-weich), --knopf-b 0.45s var(--faecher-schwung) 0.12s;
+  }
+  .bewegung .faecher__karte[data-offen] .faecher__inhalt { transition: background-color 0.4s 0.05s, opacity 0.2s 0.2s; }
+  .bewegung .faecher__karte[data-offen] .faecher__auf { transition: grid-template-rows 0.55s var(--faecher-schwung) 0.05s; }
+  .bewegung .faecher__karte[data-offen] .faecher__text { transition: opacity 0.35s 0.3s; }
+  .bewegung .faecher__karte[data-offen] .faecher__mehr { transition: background-color 0.3s 0.12s, color 0.3s 0.12s; }
+  .bewegung .faecher__karte[data-offen] .faecher__mehr-text { transition: opacity 0.25s 0.28s; }
+  .bewegung .faecher[data-offen] .faecher__karte:not([data-offen]) .faecher__inhalt { transition: opacity 0.12s; }
+
+  /* Bild zieht beim Öffnen leicht heran, ruhig und langsam */
+  .bewegung .faecher__bild { transition: scale 0.9s var(--faecher-weich); }
+  .faecher__karte[data-offen] .faecher__bild { scale: 1.03; }
+}
+
+/* Ab 1280 px Maße wie in Figma: Balkenrand 24 px, Titel 20 px */
+@media (min-width: 1280px) {
+  .faecher { --balken-rand: 24px; }
+  .faecher__titel { font-size: 20px; }
+}

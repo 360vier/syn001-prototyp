@@ -47,6 +47,11 @@ ARTEN = {
     "grundlagen": ("Grundlagen", "Farben, Schrift, Abstände, Radien und Icons, auf denen alles aufbaut.", "Grundlage"),
 }
 WEITER = I.get("weiterleitungen", {})
+# Pakete ("pakete" in inhalt.json): eigene Stile und Skripte einer Seite, die nur dort und auf den Detailseiten ihrer
+# Bausteine laden. "paket": "<name>" an einer Seite, einem Block oder Template-Teil hängt sie an: "frueh" (Skripte ohne
+# defer, vor dem ersten Zeichnen), "css" (nach stil.css, ruhig.css und navi.css), "seite-js" (statt
+# gemeinsam/js/seite.js), "js" (danach), "klasse" (am <body>). Einträge ohne Paket bleiben, wie sie sind.
+PAKETE = I.get("pakete", {})
 # Flächen für die Vorschau eines Blocks ("flaechen": true in inhalt.json): Auf der Blockseite wählt man in der
 # Leiste, auf welcher Fläche der Block steht. Klassen aus stil.css (tief) oder prototyp.css (pt-probe--…).
 FLAECHEN = [
@@ -85,6 +90,8 @@ def teil(name, basis):
     if not pfad.exists():
         raise SystemExit(f"Baustein fehlt: teile/{name}.html")
     text = zustaende(pfad.read_text(encoding="utf-8")).replace("{{assets}}", f"{basis}gemeinsam/assets/")
+    # {{gemeinsam}}: Ordner gemeinsam/, etwa für Bilder eines Pakets (gemeinsam/<paket>/bilder/)
+    text = text.replace("{{gemeinsam}}", f"{basis}gemeinsam/")
     # {{ikon:name}}: Icon aus teile/ikonen/<name>.svg, inline, damit die Farbe aus der Fläche kommt (stil.css)
     text = re.sub(r"\{\{ikon:([\w-]+)\}\}", ikon, text)
     # {{js:datei.js}}: eigenes Skript eines Bausteins aus gemeinsam/js, mit Prüfsumme wie seite.js
@@ -137,20 +144,27 @@ def fassung(pfad):
     return f"{pfad}?v={hashlib.sha256((WURZEL / pfad).read_bytes()).hexdigest()[:8]}"
 
 
-def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, navi=False):
+def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, navi=False, paket=None):
     """ruhig: ruhiges Design (Feedback vom 07.12.), nur für Einträge mit "ruhig": true. Setzt <html class="ruhig"> und
     lädt ruhig.css nach stil.css; alle anderen Seiten bleiben unberührt. js/seite.js bewegt dort nur noch Flow im Hero,
-    Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften. Derzeit nutzt kein Eintrag das ruhige Design.
-    navi: Seite oder Template-Teil mit dem Header aus der Sitemap (header-3), lädt navi.css (nach ruhig.css)."""
+    Aufbau des RIS-Startbildschirms, Globus und Scan der Überschriften. Derzeit nutzt nur die Seitenaufbau
+    Modulansicht mit ihren Bausteinen das ruhige Design.
+    navi: Seite oder Template-Teil mit dem Header aus der Sitemap (header-3), lädt navi.css (nach ruhig.css).
+    paket: Stile und Skripte aus "pakete" (siehe PAKETE), nur für Einträge mit "paket"."""
+    paket = paket or {}
     skripte = (
-        f'  <script src="{basis}{fassung("gemeinsam/js/seite.js")}" defer></script>\n'
-        f'  <script src="{basis}{fassung("gemeinsam/js/prototyp.js")}" defer></script>\n'
+        f'  <script src="{basis}{fassung(paket.get("seite-js", "gemeinsam/js/seite.js"))}" defer></script>\n'
+        + "".join(f'  <script src="{basis}{fassung(p)}" defer></script>\n' for p in paket.get("js", []))
+        + f'  <script src="{basis}{fassung("gemeinsam/js/prototyp.js")}" defer></script>\n'
     ) if mit_skript else ""
+    body_klasse = " ".join(k for k in (body_klasse, paket.get("klasse", "")) if k)
     klasse = f' class="{body_klasse}"' if body_klasse else ""
     html_klasse = ' class="ruhig"' if ruhig else ""
     ruhig_css = f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/ruhig.css")}">\n' if ruhig else ""
     if navi:
         ruhig_css += f'  <link rel="stylesheet" href="{basis}{fassung("gemeinsam/css/navi.css")}">\n'
+    ruhig_css += "".join(f'  <link rel="stylesheet" href="{basis}{fassung(p)}">\n' for p in paket.get("css", []))
+    frueh = "".join(f'  <script src="{basis}{fassung(p)}"></script>\n' for p in paket.get("frueh", []))
     return (
         f"<!doctype html>\n<html lang=\"de\"{html_klasse}>\n<head>\n"
         '  <meta charset="utf-8">\n'
@@ -167,7 +181,7 @@ def kopf(titel, basis, body_klasse="", mit_skript=True, ruhig=False, navi=False)
         "  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->\n"
         '  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung");'
         ' if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>\n'
-        f"{skripte}</head>\n<body{klasse}>\n"
+        f"{frueh}{skripte}</head>\n<body{klasse}>\n"
         # Verlauf der Icons auf Weiß, einmal je Seite (stil.css, Abschnitt Icons)
         '<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf">'
         '<stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/>'
@@ -209,7 +223,16 @@ def seitentitel(art, eintrag):
 
 
 # Template-Teile mit der Navigation aus der Sitemap: Wer sie nutzt, lädt navi.css
-NAVI_TEILE = {"header-3", "footer-3"}
+NAVI_TEILE = {"header-3", "header-4", "footer-3"}
+
+
+def paket_von(eintrag):
+    name = eintrag.get("paket")
+    if not name:
+        return None
+    if name not in PAKETE:
+        raise SystemExit(f"„{eintrag['id']}“: unbekanntes Paket „{name}“")
+    return PAKETE[name]
 
 
 def mit_navi(eintrag):
@@ -354,7 +377,7 @@ def seite(eintrag):
         rumpf = blindtext(rumpf)
     # klasse: optionale Klasse am <body> für Verhalten, das nur auf der ganzen Seite gilt (z. B. farbfluss)
     return (kopf(seitentitel("seiten", eintrag), basis, eintrag.get("klasse", ""), ruhig=eintrag.get("ruhig", False),
-                 navi=mit_navi(eintrag)) + rumpf
+                 navi=mit_navi(eintrag), paket=paket_von(eintrag)) + rumpf
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
@@ -390,7 +413,8 @@ def blockseite(art, eintrag):
         rumpf = f"<main{buehne}>\n{inhalt}</main>\n"
     # "ruhig": true an einem Template-Teil: Die Detailseite lädt ruhig.css wie die Seiten, auf denen er steht
     navi = art == "template-teile" and eintrag["id"] in NAVI_TEILE
-    return (kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False), navi=navi)
+    return (kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False), navi=navi,
+                 paket=paket_von(eintrag))
             + detailkopf(art, eintrag) + rumpf
             + leiste(art, eintrag, basis) + "</body>\n</html>\n")
 

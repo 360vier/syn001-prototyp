@@ -1,0 +1,453 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Fragefeld im Hero und Gespräch im Hero (08.12.2026). Lädt nach ring.css, Verhalten in frage.js.
+   Das Feld steht statt des Demo-Knopfs über dem Ring. Ruhend ist es durchsichtig mit hellem Rand, im Platzhalter
+   tippt frage.js nacheinander die vier wichtigsten Fragen. Mit Fokus oder Text wird es deckend weiß. Der grüne Knopf
+   (einzige Hauptaktion im Hero) zeigt funkelnde Sterne als Hinweis auf einen Assistenten. Vorschläge klappen unter
+   dem Feld über den Ring. Mit der ersten Frage (.hero--gespraech) schieben sich Titel und Lead zusammen, das Feld
+   wird zur Gesprächsfläche aus dunklem Glas und reicht bis kurz vor den unteren Rand; der Ring öffnet sich darunter
+   in der Mitte und rahmt sie (ring.js).
+   ========================================================================== */
+
+.fragefeld__symbole { position: absolute; }
+
+/* ---------- Feld im Hero ---------- */
+.fragefeld {
+  --leise-auf-weiss: color-mix(in srgb, var(--brand-primary-1) 72%, var(--brand-white)); /* 4,8:1 auf Weiß */
+  position: relative;
+  z-index: 3;
+  width: min(100%, 600px);
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+.fragefeld__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--brand-secondary-1);
+  color: var(--brand-white);
+}
+
+.fragefeld__feld,
+.gespraech__eingabe {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 4px 4px 4px 22px;
+  border-radius: 28px;
+  background: var(--brand-white);
+}
+
+.fragefeld__eingabe {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-primary-1);
+  font: inherit;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.fragefeld__eingabe:focus,
+.fragefeld__eingabe:focus-visible { outline: none; box-shadow: none; } /* Fokus zeigt der Rahmen um das ganze Feld */
+.fragefeld__eingabe::placeholder { color: var(--leise-auf-weiss, #4a7884); opacity: 1; }
+
+/* Ruhend durchsichtig mit hellem Rand; mit Fokus oder Text (data-befuellt aus frage.js) deckend weiß */
+.fragefeld__feld {
+  padding-left: 20.5px;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.fragefeld__feld:hover { border-color: rgb(255 255 255 / 0.85); }
+.fragefeld__feld .fragefeld__eingabe { color: var(--brand-white); }
+.fragefeld__feld .fragefeld__eingabe::placeholder { color: rgb(255 255 255 / 0.86); }
+
+.fragefeld__feld:focus-within,
+.fragefeld[data-befuellt] .fragefeld__feld {
+  border-color: var(--brand-white);
+  background: var(--brand-white);
+  box-shadow: 0 12px 32px rgb(2 49 60 / 0.3);
+  /* Deckend weiß braucht keine Unschärfe; ohne sie sieht die Vorschlagsliste darin den Ring und kann ihn weichzeichnen */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.fragefeld__feld:focus-within .fragefeld__eingabe,
+.fragefeld[data-befuellt] .fragefeld__eingabe { color: var(--brand-primary-1); }
+.fragefeld__feld:focus-within .fragefeld__eingabe::placeholder,
+.fragefeld[data-befuellt] .fragefeld__eingabe::placeholder { color: var(--leise-auf-weiss); }
+.fragefeld__feld:focus-within { outline: 3px solid var(--fokus-innen); outline-offset: 3px; }
+
+.fragefeld__senden {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: rgb(255 255 255 / 0.14);
+  color: var(--brand-white);
+  cursor: default;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* Grün heißt aktiv: Erst wenn eine Frage im Feld steht, wird der Sterne-Knopf grün und schickt ab. Leer ist er
+   zurückgenommen (aria-disabled aus frage.js); ein Klick setzt dann nur den Fokus ins Feld und zeigt die Vorschläge. */
+.fragefeld__feld:focus-within .fragefeld__senden {
+  background: color-mix(in srgb, var(--brand-primary-1) 7%, var(--brand-white));
+  color: var(--leise-auf-weiss);
+}
+
+.fragefeld[data-befuellt] .fragefeld__senden { background: var(--brand-primary-2); color: var(--brand-primary-1); cursor: pointer; }
+.fragefeld[data-befuellt] .fragefeld__senden:hover { background: color-mix(in srgb, var(--brand-primary-2) 82%, var(--brand-white)); }
+.fragefeld__senden:focus-visible { outline: 3px solid var(--fokus-aussen); outline-offset: 2px; box-shadow: none; }
+
+/* Funkelnde Sterne: der große dreht sich langsam um eine Vierteldrehung und atmet dabei, die kleinen glimmen
+   abwechselnd auf. Nur mit Bewegung; die Anhalten-Taste des Heros hält sie mit an (WCAG 2.2.2). */
+.funken { display: block; width: 26px; height: 26px; overflow: visible; }
+.funken path { transform-box: fill-box; transform-origin: center; }
+.bewegung .funken__gross { animation: funkeln-gross 4s ease-in-out infinite; }
+.bewegung .funken__klein { animation: funkeln 2.6s ease-in-out infinite; }
+.bewegung .funken__winzig { animation: funkeln 2.6s ease-in-out -1.3s infinite; }
+.hero--ring:has(.ring__halt[data-angehalten]) .funken path { animation: none; }
+
+@keyframes funkeln-gross {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(45deg) scale(0.8); }
+  100% { transform: rotate(90deg) scale(1); }
+}
+
+@keyframes funkeln {
+  0%, 100% { opacity: 0.3; transform: scale(0.55); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Vorschläge: klappen unter dem Feld auf und liegen über dem Ring, im dunklen Glas der Gesprächsfläche */
+.fragefeld__vorschlaege {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 24px;
+  background: rgb(2 49 60 / 0.68);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 30px 80px rgb(0 0 0 / 0.32);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.fragefeld__vorschlaege[hidden] { display: none; }
+
+.fragefeld__vorschlag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  color: var(--brand-white);
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.fragefeld__vorschlag .icon { flex: none; color: var(--brand-secondary-2); }
+.fragefeld__vorschlag:hover { background: rgb(255 255 255 / 0.08); }
+.fragefeld__vorschlag[aria-selected="true"] { background: rgb(255 255 255 / 0.12); box-shadow: inset 3px 0 0 var(--brand-secondary-2); }
+
+@media (min-width: 1280px) {
+  .fragefeld__feld { height: 60px; padding-left: 24.5px; border-radius: 30px; }
+  .fragefeld__senden { width: 52px; height: 52px; }
+  .funken { width: 28px; height: 28px; }
+}
+
+/* ---------- Gespräch im Hero ----------
+   Zu: Kopfzeile, Verlauf und Fuß sind 0 hoch und unsichtbar, die Fläche ohne Glas. Offen (.hero--gespraech am Hero):
+   Fläche aus dunklem Glas, Höhe aus --gespraech-hoehe (frage.js misst den Platz bis kurz vor den unteren Rand). */
+.fragefeld {
+  --feld-h: 56px;
+  --kopf-h: 52px;  /* Kopfzeile mit Abstand darunter */
+  --fuss-h: 34px;
+  --rand: 12px;
+  --weich: cubic-bezier(0.65, 0, 0.35, 1);
+  border-radius: 30px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0);
+}
+
+@media (min-width: 1280px) { .fragefeld { --feld-h: 60px; } }
+
+.hero--gespraech .fragefeld,
+.ruhig .hero--ring.hero--gespraech .fragefeld {
+  width: min(100%, 720px);
+  margin-top: 0;
+  padding: var(--rand);
+  border-radius: 30px;
+  background: rgb(2 49 60 / 0.68);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 30px 80px rgb(0 0 0 / 0.32);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+/* Eingabe im Gespräch: etwas niedriger und links wie rechts eingerückt, damit sie nicht die ganze Fläche einnimmt.
+   Der Verlauf steht in derselben Spalte wie die Eingabe. */
+.hero--gespraech .fragefeld { --feld-h: 52px; --innen: 20px; }
+.hero--gespraech .fragefeld__form { margin-inline: var(--innen); }
+.hero--gespraech .fragefeld__feld { height: 52px; padding-left: 18.5px; border-radius: 26px; }
+.hero--gespraech .fragefeld__senden { width: 44px; height: 44px; }
+.hero--gespraech .funken { width: 24px; height: 24px; }
+
+/* Teile, die nur im Gespräch zu sehen sind: auf- und zuschieben, unsichtbar erst nach dem Zuschieben */
+.fragefeld__kopf,
+.fragefeld__verlauf,
+.fragefeld__fuss { height: 0; overflow: hidden; visibility: hidden; }
+
+.hero--gespraech :is(.fragefeld__kopf, .fragefeld__verlauf, .fragefeld__fuss) { visibility: visible; }
+
+.fragefeld__kopf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 6px;
+  color: var(--brand-white);
+}
+
+.hero--gespraech .fragefeld__kopf { height: var(--kopf-h); padding-bottom: 4px; }
+
+.fragefeld__kopf .fragefeld__avatar { width: 32px; height: 32px; }
+.fragefeld__titel { flex: 1; min-width: 0; margin: 0; font-weight: 600; font-size: 16px; line-height: 22px; }
+.fragefeld__hinweis { display: block; color: rgb(255 255 255 / 0.72); font-weight: 400; font-size: 13px; line-height: 18px; }
+
+.fragefeld__zu {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  color: var(--brand-white);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.fragefeld__zu:hover { background: rgb(255 255 255 / 0.12); }
+
+.fragefeld__verlauf {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+.hero--gespraech .fragefeld__verlauf {
+  height: calc(var(--gespraech-hoehe, 520px) - 2 * var(--rand) - var(--kopf-h) - var(--feld-h) - var(--fuss-h));
+  padding: 16px var(--innen);
+  /* Ältere Nachrichten laufen unter der Kopfzeile weich aus, statt an einer Kante abzubrechen */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 12px), transparent 100%);
+}
+
+.fragefeld__fuss {
+  margin: 0;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.hero--gespraech .fragefeld__fuss { height: var(--fuss-h); padding-top: 12px; }
+
+/* Nachrichten wie in heutigen Chat-Assistenten: Nur Ihre Frage steht als Sprechblase rechts im Akzent.
+   Die Antwort von medavis fließt als Text ohne Fläche über die ganze Breite. */
+.nachricht {
+  max-width: 88%;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.nachricht--medavis { align-self: stretch; max-width: none; color: var(--brand-white); }
+.nachricht--sie {
+  align-self: flex-end;
+  max-width: 80%;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border-bottom-right-radius: 6px;
+  background: var(--brand-secondary-1);
+  color: var(--brand-white);
+}
+.nachricht--sie:not(:first-child) { margin-top: 12px; } /* neue Frage setzt sich von der vorigen Antwort ab */
+
+.nachricht p { margin: 0; }
+.nachricht p + p,
+.nachricht p + ol,
+.nachricht ol + p { margin-top: 8px; }
+.nachricht ol { margin: 0; padding-left: 1.4em; list-style: decimal; }
+.nachricht li + li { margin-top: 2px; }
+
+.nachricht__handeln { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.nachricht__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 20px;
+  color: var(--brand-white);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nachricht__link:hover { border-color: var(--brand-white); text-decoration: none; }
+.nachricht__link--gruen { border-color: var(--brand-primary-2); background: var(--brand-primary-2); color: var(--brand-primary-1); }
+.nachricht__link--gruen:hover { border-color: var(--brand-white); background: color-mix(in srgb, var(--brand-primary-2) 82%, var(--brand-white)); }
+
+.fragefeld__weiter { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; max-width: 88%; }
+
+.fragefeld__nachfrage {
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 0.36);
+  border-radius: 18px;
+  background: none;
+  color: var(--brand-white);
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.fragefeld__nachfrage:hover { border-color: var(--brand-secondary-2); background: rgb(255 255 255 / 0.08); }
+
+/* Tippt gerade: drei Punkte (nur mit Bewegung, sonst kommt die Antwort sofort) */
+.nachricht--tippt { display: flex; gap: 5px; padding: 8px 4px; }
+.nachricht--tippt span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.35; animation: tippen 1s infinite; }
+.nachricht--tippt span:nth-child(2) { animation-delay: 0.15s; }
+.nachricht--tippt span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes tippen { 30% { opacity: 0.9; transform: translateY(-2px); } }
+
+/* ---------- Bewegung: Aufziehen und Zusammenschieben (nur mit Bewegung) ---------- */
+.bewegung .fragefeld {
+  transition:
+    width 0.6s var(--weich),
+    margin-top 0.6s var(--weich),
+    padding 0.6s var(--weich),
+    background-color 0.5s,
+    box-shadow 0.5s,
+    -webkit-backdrop-filter 0.5s,
+    backdrop-filter 0.5s;
+}
+
+.bewegung .fragefeld__form { transition: margin 0.6s var(--weich); }
+.bewegung .fragefeld__feld {
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s,
+    height 0.6s var(--weich),
+    padding 0.6s var(--weich),
+    border-radius 0.6s var(--weich);
+}
+.bewegung .fragefeld__senden { transition: background-color 0.25s, color 0.25s, width 0.6s var(--weich), height 0.6s var(--weich); }
+
+.bewegung :is(.fragefeld__kopf, .fragefeld__verlauf, .fragefeld__fuss) {
+  transition: height 0.6s var(--weich), padding 0.6s var(--weich), visibility 0s linear 0.6s;
+}
+
+.bewegung .hero--gespraech :is(.fragefeld__kopf, .fragefeld__verlauf, .fragefeld__fuss) {
+  transition: height 0.6s var(--weich), padding 0.6s var(--weich), visibility 0s;
+}
+
+.bewegung :is(.nachricht, .fragefeld__weiter) { animation: nachricht-auf 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.bewegung .nachricht--tippt { animation-duration: 0.2s; }
+@keyframes nachricht-auf { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 599px) {
+  .fragefeld { --rand: 8px; --fuss-h: 54px; } /* Fußzeile bricht hier in zwei Zeilen um */
+  .hero--gespraech .fragefeld,
+  .ruhig .hero--ring.hero--gespraech .fragefeld { border-radius: 24px; }
+  .hero--gespraech .fragefeld { --innen: 6px; }
+  .nachricht--sie, .fragefeld__weiter { max-width: 90%; }
+}
+
+/* ---------- Beim Runterscrollen: Feld wandert an den rechten Rand und wird zur Bubble ----------
+   Erreicht das Feld den Kopf, bleibt es in dieser Höhe stehen (fixed) und wandert gekoppelt an den Scrollweg nach
+   rechts an den Bildschirmrand; dabei zieht es sich zum Sterne-Knopf zusammen und bekommt das dunkle Glas der
+   Gesprächsfläche. frage.js setzt Lage und Fortschritt als Variablen (--s-*) und data-schwebt am Panel: "gleitet"
+   unterwegs, "zu" als Bubble, "auf" aufgeklappt zum Tippen. Der Platz im Hero bleibt frei, damit nichts springt.
+   Der Hero bekommt dabei einen z-index, sonst lägen die Karten des nächsten Abschnitts über der Bubble. */
+.hero--ring:has(.fragefeld[data-schwebt]) { z-index: 5; }
+.fragefeld[data-schwebt] .fragefeld__form { height: var(--feld-h); }
+
+.fragefeld[data-schwebt] .fragefeld__feld {
+  position: fixed;
+  top: var(--s-oben);
+  right: var(--s-rechts);
+  z-index: 20;
+  width: var(--s-breite);
+  height: var(--s-hoehe);
+  gap: var(--s-luecke);
+  padding: var(--s-innen) var(--s-innen) var(--s-innen) var(--s-pad);
+  border-radius: 30px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / calc(var(--s-glas) * 0.28));
+}
+
+/* Ohne Fokus und ohne Text: wird unterwegs zum dunklen Glas, damit die Bubble auf jedem Abschnitt steht */
+.fragefeld[data-schwebt]:not([data-befuellt]) .fragefeld__feld:not(:focus-within),
+.fragefeld[data-schwebt="zu"] .fragefeld__feld {
+  border-color: rgb(255 255 255 / calc(0.5 - var(--s-glas) * 0.28));
+  background: rgb(2 49 60 / calc(var(--s-glas) * 0.8));
+  -webkit-backdrop-filter: blur(calc(6px + var(--s-glas) * 12px));
+  backdrop-filter: blur(calc(6px + var(--s-glas) * 12px));
+}
+
+.fragefeld[data-schwebt]:not([data-befuellt]) .fragefeld__feld:not(:focus-within) .fragefeld__senden {
+  background: rgb(255 255 255 / calc(0.14 - var(--s-glas) * 0.14));
+}
+
+.fragefeld[data-schwebt] .fragefeld__senden { width: var(--s-knopf); height: var(--s-knopf); }
+.fragefeld[data-schwebt] .funken { width: 26px; height: 26px; }
+.fragefeld[data-schwebt="gleitet"] .fragefeld__eingabe { opacity: var(--s-ein); }
+
+/* Zu: nur der Sterne-Knopf. Er ist hier aktiv (öffnet das Feld), bleibt aber ohne Frage im Feld nicht grün. */
+.fragefeld[data-schwebt="zu"] .fragefeld__feld { cursor: pointer; }
+.fragefeld[data-schwebt="zu"] .fragefeld__eingabe { visibility: hidden; opacity: 0; }
+.fragefeld[data-schwebt="zu"] .fragefeld__senden { background: none; color: var(--brand-white); cursor: pointer; }
+.fragefeld[data-schwebt="zu"] .fragefeld__feld:hover { border-color: rgb(255 255 255 / 0.6); }
+.fragefeld[data-schwebt="zu"] .fragefeld__feld:hover .fragefeld__senden { background: rgb(255 255 255 / 0.1); }
+.fragefeld[data-schwebt="zu"] .fragefeld__feld:focus-within { outline: none; } /* den Fokus zeigt der Knopf selbst */
+
+/* Unterwegs folgt alles direkt dem Scrollen; nur Auf- und Zuklappen der Bubble läuft als kurze Transition */
+.bewegung .fragefeld[data-schwebt] .fragefeld__feld { transition: background-color 0.25s, border-color 0.25s; }
+.bewegung .fragefeld[data-schwebt] .fragefeld__feld.fragefeld__feld--klappt {
+  transition:
+    width 0.45s var(--weich),
+    padding 0.45s var(--weich),
+    gap 0.45s var(--weich),
+    background-color 0.25s,
+    border-color 0.25s;
+}
+.bewegung .fragefeld[data-schwebt] .fragefeld__senden { transition: background-color 0.25s, color 0.25s; }
+.bewegung .fragefeld[data-schwebt="auf"] .fragefeld__eingabe { transition: opacity 0.25s 0.15s; }

@@ -1,0 +1,39 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Group mit Form im Anschnitt (10.12.2026), nach Figma „Group Background“. Die vier Fassungen stehen in
+   teile/bloecke/group-background/.
+   Hinter dem Inhalt liegt eine Form im Umriss des Bildzeichens, nur angeschnitten: als Fläche (Secondary 1 mit 20 %,
+   in sich oben und unten auslaufend) oder als Linie (2 px). Das SVG hat den Rahmen aus Figma (1440 × 948) und füllt
+   den Abschnitt; beim Zuschneiden bleibt die Ecke stehen, an der die Form sitzt.
+   ========================================================================== */
+
+.gruppe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Luft wie der Rahmen in Figma (948 px bei 1440 px), mobil so, dass die Form noch Raum hat */
+  min-height: max(560px, min(948px, 66vw));
+}
+
+/* Oben und unten läuft die Form zusätzlich aus: Im Farbfluss gibt es keine Kante zwischen den Abschnitten, eine
+   angeschnittene Linie endete sonst mitten auf der Fläche. Links und rechts schneidet der Fensterrand. */
+.gruppe__form {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+}
+
+/* Überschrift wie in Figma: erste Zeile leicht, zweite kräftig */
+.gruppe__marke { display: block; font-weight: 400; }
+
+.gruppe__lead { max-width: 640px; margin-top: 16px; }
+
+@media (min-width: 1280px) {
+  .gruppe__lead { margin-top: 24px; }
+}

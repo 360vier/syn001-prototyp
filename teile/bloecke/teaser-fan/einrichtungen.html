@@ -1,0 +1,47 @@
+<!-- Block: Einrichtungen als Fächer-Karten, Fassung nach Figma (10.12.2026). Verhalten in faecher.js, Stile in faecher.css (Paket gemeinsam/modulansicht/). In Ruhe
+     Glasbalken mit Titel und Pfeil-Knopf in einer Kerbe unten links; die offene Karte wird breit, leuchtet am Rand,
+     klappt einen Satz auf, der Knopf fährt zu „Mehr erfahren“ auf. Die ganze Karte ist der Link.
+     Bildregel: keine analogen Röntgenfilme, keine Stethoskope, keine Geräte außerhalb der Radiologie. -->
+<section class="umfeld faecher-abschnitt tief tief--4" data-ton="#02313c" aria-labelledby="einrichtungen-titel">
+  <div class="container">
+    <div class="faecher__kopf">
+      <h2 class="h2" id="einrichtungen-titel">Einrichtungs-Teaser-Element</h2>
+      <p class="lead">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+    </div>
+
+    <ul class="faecher" role="list">
+      <li class="faecher__karte" style="--fokus: 64% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="{{gemeinsam}}modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Kliniken</h3>
+          <div class="faecher__auf"><p class="faecher__text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Kliniken</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 50% 45%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="{{gemeinsam}}modulansicht/bilder/einrichtung-praxen.jpg" alt="" width="1800" height="1199" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Radiologische Praxen</h3>
+          <div class="faecher__auf"><p class="faecher__text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Radiologische Praxen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 70% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="{{gemeinsam}}modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">MVZ mit Radiologie</h3>
+          <div class="faecher__auf"><p class="faecher__text">Ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: MVZ mit Radiologie</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 16% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="{{assets}}befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Praxisverbünde</h3>
+          <div class="faecher__auf"><p class="faecher__text">Sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Praxisverbünde</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de" class="ruhig">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hero mit Kachelring · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=97c50c51">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=b052092c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=5abf8f3c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=3b59cf0f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=d2cccb07">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=f6e2111e">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f24d7f7a">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=889abdb6" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0955c7f4" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=7680cd3f" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=f0306840" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body class="takt seitenaufbau">
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block</p>
+  <h1>Hero mit Kachelring</h1>
+  <p>Die Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält Ring und Flow an. Über dem Ring statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Unter der H1 liegt eine Fläche in der Form des Bildzeichens.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/hero-ring</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block: H1, Lead, Fragefeld und ein Ring aus Kacheln in einer 3D-Bühne</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Hero-Stage-Modul mit H1</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../komponenten/icon-button/">Icon-Button</a> · <a href="../../elemente/heading/">Überschrift</a></dd></div>
+    <div><dt>Stand</dt><dd>10.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+  </dl>
+</div></header>
+<main>
+<!-- Hero mit Kachelring (08.12.2026): Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln
+     auf einem Ring in einer 3D-Bühne, leicht von oben gesehen. Die Reihenfolge folgt grob dem Ablauf in der
+     Radiologie, vom Auftrag bis zur Abrechnung. Der Ring dreht sich langsam von selbst.
+     Steuerung (ring.js): Zeiger über dem Ring links oder rechts dreht in diese Richtung, je weiter außen, desto
+     schneller; in der Mitte hält der Ring an und holt die nächste Kachel nach vorn. Ziehen mit Maus oder Finger dreht
+     direkt und läuft mit Schwung aus. Ein Klick auf eine Kachel holt sie nach vorn, mit Fokus auf dem Ring drehen
+     die Pfeiltasten. Eine Taste unten rechts hält Ring und Flow an (WCAG 2.2.2). Über dem Ring statt eines Knopfs ein Fragefeld wie ein Chat mit getippten Leitfragen (frage.js); im Gespräch
+     öffnet sich der Ring in der Mitte und rahmt die Gesprächsfläche. Zehn Kacheln, je zwei verwandte
+     Aufgaben zusammengefasst. Der Ring reicht etwa über die Containerbreite und blendet zu den Seiten aus. Bei „Bewegung reduzieren“ steht der Ring still, die Knöpfe wechseln ohne Animation.
+     Die Kacheln sind nachgebaut, Inhalte vorläufig und mit medavis abzustimmen. -->
+<section class="hero hero--ring hero--form" aria-labelledby="hero-ring-titel" data-ton="#02313c">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/hero-hintergrund-ruhig.svg">
+    <!-- Flow fünfmal langsamer als in den anderen Heroes (30-s-Schleife statt 6 s), damit sich vorn nur der Ring bewegt -->
+    <img class="hero__hintergrund" src="../../gemeinsam/assets/hero-hintergrund-langsam.svg" alt="" width="1920" height="1080">
+  </picture>
+
+  <div class="container hero-ring">
+    <div class="hero__text">
+      <!-- Titel und Lead stehen in einer Hülle, die sich im Gespräch zusammenschiebt (Grid 1fr → 0fr) -->
+      <div class="hero__einleitung">
+        <div class="hero__einleitung-innen">
+          <h1 class="hero__titel" id="hero-ring-titel">
+            <svg class="titel-form" aria-hidden="true" focusable="false"><path/></svg>
+            <span class="hero__zeile">Hero-Stage-Modul</span>
+            <span class="hero__zeile">mit H1</span>
+          </h1>
+          <p class="hero__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+
+      <!-- Frage statt Demo-Knopf (der steht schon in der Navigation): Das Feld ist durchsichtig und tippt im Platzhalter
+           nacheinander die vier wichtigsten Fragen. Beim Fokus wird es weiß und schlägt Fragen vor, beim Tippen nur
+           passende (Combobox). Der Senden-Knopf zeigt funkelnde Sterne als Hinweis auf einen Assistenten; leer
+           abgeschickt stellt er die Frage, die gerade im Feld steht.
+           Gespräch im Hero statt im Dialog: Nach der ersten Frage schieben sich Titel und Lead zusammen, das Feld wird
+           zur Gesprächsfläche (Kopfzeile, Verlauf, Feld unten), und der Ring öffnet sich in der Mitte. Die Kachel zum
+           Thema der Frage steht links neben der Öffnung. Schließen (X oder Escape im leeren Feld) fügt alles wieder
+           zusammen; der Verlauf bleibt für die nächste Frage erhalten.
+           Antworten sind im Entwurf vorbereitet und kommen aus Aussagen, die schon im Prototyp stehen (Wechsel, FAQ,
+           Einrichtungen). Ob und wie ein echter Assistent antwortet, ist mit medavis zu klären.
+           Ohne Skript führt das Formular zur Demo-Anfrage. Verhalten: frage.js, Ring: ring.js -->
+      <div class="fragefeld">
+        <div class="fragefeld__kopf">
+          <span class="fragefeld__avatar" aria-hidden="true"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" focusable="false" fill="currentColor"><use href="#frage-funken"/></svg></span>
+          <p class="fragefeld__titel">Fragen an medavis <span class="fragefeld__hinweis">Entwurf: vorbereitete Antworten</span></p>
+          <button class="fragefeld__zu" type="button" aria-label="Gespräch schließen">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#frage-zu"/></svg>
+          </button>
+        </div>
+        <div class="fragefeld__verlauf" role="log" aria-live="polite" aria-relevant="additions" aria-label="Gespräch mit medavis"></div>
+        <form class="fragefeld__form" action="#demo" autocomplete="off">
+          <label class="unsichtbar" for="frage-eingabe">Ihre Frage zum medavis RIS</label>
+          <div class="fragefeld__feld">
+            <input class="fragefeld__eingabe" id="frage-eingabe" name="frage" type="text" enterkeyhint="send" placeholder="Passt das RIS zu unserer Einrichtung?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="frage-vorschlaege">
+            <button class="fragefeld__senden fragefeld__senden--funken" type="submit">
+              <span class="unsichtbar">Frage stellen</span>
+  <svg class="funken" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+              <path class="funken__gross" d="M10 7C10.6 11.2 12.8 13.4 17 14 12.8 14.6 10.6 16.8 10 21 9.4 16.8 7.2 14.6 3 14 7.2 13.4 9.4 11.2 10 7Z"/>
+              <path class="funken__klein" d="M18 2.6C18.27 4.55 19.25 5.53 21.2 5.8 19.25 6.07 18.27 7.05 18 9 17.73 7.05 16.75 6.07 14.8 5.8 16.75 5.53 17.73 4.55 18 2.6Z"/>
+              <path class="funken__winzig" d="M19.6 16C19.77 17.2 20.4 17.83 21.6 18 20.4 18.17 19.77 18.8 19.6 20 19.43 18.8 18.8 18.17 17.6 18 18.8 17.83 19.43 17.2 19.6 16Z"/>
+            </svg>
+            </button>
+            <ul class="fragefeld__vorschlaege" id="frage-vorschlaege" role="listbox" aria-label="Vorgeschlagene Fragen" hidden></ul>
+          </div>
+        </form>
+        <p class="fragefeld__fuss">Verbindlich für Ihre Einrichtung ist das Gespräch mit unserem Team.</p>
+      </div>
+
+      <svg class="fragefeld__symbole" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="frage-funken" viewBox="0 0 24 24"><path d="M10 7C10.6 11.2 12.8 13.4 17 14 12.8 14.6 10.6 16.8 10 21 9.4 16.8 7.2 14.6 3 14 7.2 13.4 9.4 11.2 10 7Z"/><path d="M18 2.6C18.27 4.55 19.25 5.53 21.2 5.8 19.25 6.07 18.27 7.05 18 9 17.73 7.05 16.75 6.07 14.8 5.8 16.75 5.53 17.73 4.55 18 2.6Z"/><path d="M19.6 16C19.77 17.2 20.4 17.83 21.6 18 20.4 18.17 19.77 18.8 19.6 20 19.43 18.8 18.8 18.17 17.6 18 18.8 17.83 19.43 17.2 19.6 16Z"/></symbol>
+        <symbol id="frage-senden" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+        <symbol id="frage-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="frage-pfeil" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+      </svg>
+    </div>
+
+    <!-- Der Ring. ring.js setzt Radius (--r), Drehung (--phi) und je Kachel die Nähe zur Vorderseite (--naehe).
+         Der Ring ist gewölbt wie bei aeline: die vordere Kachel steht oben, zu den Seiten fallen die Kacheln ab. -->
+    <div class="ring" role="group" tabindex="0" aria-roledescription="Karussell" aria-label="Was das medavis RIS abdeckt, mit den Pfeiltasten drehbar">
+      <ul class="ring__rad">
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Auftrag und Anmeldung</span>
+          <span class="ring__zahl" aria-hidden="true"><b>40</b><span class="ring__status">offen</span></span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Termine und Tageslisten</span>
+          <span class="ring__kalender" aria-hidden="true"><i></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Arbeitsliste und Leistungs­erfassung</span>
+          <span class="ring__liste" aria-hidden="true">
+            <span><i>CT</i><s style="--l: .82"></s><b>14</b></span>
+            <span><i>MR</i><s style="--l: .55"></s><b>8</b></span>
+            <span><i>RÖ</i><s style="--l: .36"></s><b>5</b></span>
+          </span>
+        </li>
+        <li class="ring__kachel ring__kachel--dunkel">
+          <span class="ring__titel">Befundung und Spracherkennung</span>
+          <span class="ring__welle" aria-hidden="true"><i style="--h: .3"></i><i style="--h: .6"></i><i style="--h: .9"></i><i style="--h: .5"></i><i style="--h: .75"></i><i style="--h: 1"></i><i style="--h: .55"></i><i style="--h: .35"></i><i style="--h: .7"></i><i style="--h: .45"></i><i style="--h: .85"></i><i style="--h: .4"></i><i style="--h: .25"></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Bilder im PACS</span>
+          <span class="ring__bild" aria-hidden="true">
+            <svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ring-schnitt" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fb3b8"/><stop offset=".7" stop-color="#4d6a72"/><stop offset="1" stop-color="#1d3138"/></radialGradient></defs><rect width="120" height="64" fill="#071c22"/><g transform="translate(30 32)"><ellipse rx="22" ry="17" fill="url(#ring-schnitt)"/><ellipse rx="15" ry="11" fill="none" stroke="#c9d6d9" stroke-opacity=".5"/><circle cx="-6" r="4" fill="#dfe8ea" fill-opacity=".7"/><circle cx="7" cy="2" r="3" fill="#dfe8ea" fill-opacity=".5"/></g><g transform="translate(90 32)"><ellipse rx="22" ry="17" fill="url(#ring-schnitt)"/><path d="M-12 -4c6-6 18-6 24 0M-10 6c6 4 14 4 20 0" stroke="#dfe8ea" stroke-opacity=".55" fill="none"/></g><path class="ring__mess" d="M60 0v64"/></svg>
+          </span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Tele­radiologie</span>
+          <span class="ring__netz" aria-hidden="true"><svg viewBox="0 0 120 56"><path d="M14 12 60 40M106 12 60 40M60 8v32" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3" fill="none"/><circle cx="14" cy="12" r="6"/><circle cx="106" cy="12" r="6"/><circle cx="60" cy="8" r="6"/><circle cx="60" cy="42" r="9" class="mitte"/></svg></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Zuweiser­portal</span>
+          <span class="ring__portal" aria-hidden="true"><span><b></b><s style="--l: .8"></s></span><span><b></b><s style="--l: .6"></s></span><span class="neu"><b></b><s style="--l: .7"></s></span></span>
+        </li>
+        <li class="ring__kachel ring__kachel--hell">
+          <span class="ring__titel">KIS-Anbindung</span>
+          <span class="ring__kis" aria-hidden="true"><b>KIS</b><svg viewBox="0 0 24 12"><path d="M2 4h19l-3-3M22 8H3l3 3" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RIS</b></span>
+        </li>
+        <li class="ring__kachel ring__kachel--dunkel">
+          <span class="ring__titel">Abrechnung und Mahnwesen</span>
+          <span class="ring__dokument" aria-hidden="true"><i style="--l: .9"></i><i style="--l: .7"></i><i style="--l: .8"></i><i class="summe" style="--l: .45"></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Statistik und Nachweise</span>
+          <span class="ring__balken" aria-hidden="true"><i style="--h: .45"></i><i style="--h: .7"></i><i style="--h: .55"></i><i style="--h: .9"></i><i style="--h: .65"></i><i style="--h: .8"></i><i style="--h: .5"></i></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unten weicher Auslauf in den Ton des Seitengrunds, der beim Scrollen in den nächsten Abschnitt übergeht (fluss.js) -->
+  <div class="hero__auslauf" aria-hidden="true"></div>
+
+  <!-- Anhalten für alles, was sich im Hero von selbst bewegt: Flow und Ring (WCAG 2.2.2). Unten rechts an der Containerkante. -->
+  <button class="scan-knopf video-knopf ring__halt" type="button" aria-label="Bewegung anhalten">
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Hero mit Kachelring</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/hero-ring/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

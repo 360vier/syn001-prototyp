@@ -1,0 +1,203 @@
+<!-- Header mit Ton-Umschalter (übernommen aus der Seitenaufbau Modulansicht, 10.12.2026): Navigation Variante A
+     aus der Sitemap wie header-3, filigraner (kopf.css): kleinere Schrift, Linie wächst beim Überfahren, Land nur
+     als Kürzel. Beim Scrollen hell oder dunkel, ◐ in der Utility Bar schaltet um (navi-ton.js). Untermenüs als
+     Tafeln, die vom Knopf aus aufgehen (kopf.js). Mobil ein Menü über den ganzen Bildschirm mit Ebenen
+     (menue-ebenen.js). Stile und Skripte im Paket gemeinsam/modulansicht/. -->
+<header class="kopf kopf--navi">
+  <div class="kopf__leiste">
+    <div class="container kopf__leiste-innen">
+      <!-- Nur zur Abstimmung: schaltet die Navigation beim Scrollen zwischen hell und dunkel (navi-ton.js) -->
+      <button class="kopf__ton" type="button" role="switch" aria-checked="true" data-tipp="Navigation beim Scrollen: hell"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><span class="unsichtbar">Helle Navigation beim Scrollen</span></button>
+      <div class="kopf__land">
+        <button class="kopf__land-knopf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-land">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span><span class="unsichtbar">Land und Sprache: Deutschland, Deutsch</span><span class="kopf__land-kuerzel" aria-hidden="true">DE</span></span>
+          <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <div class="kopf__tafel kopf__tafel--land" id="tafel-land" hidden>
+          <p class="kopf__tafel-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <nav class="kopf__service" aria-label="Unternehmen und Service">
+        <ul>
+          <li><a href="#">Unternehmen</a></li>
+          <li><a href="#">Karriere</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container kopf__innen">
+    <a class="kopf__logo" href="#">
+      <picture>
+        <source media="(min-width: 1280px)" srcset="{{assets}}logo-medavis.svg">
+        <img src="{{assets}}logo-medavis-mobil.svg" alt="medavis – a synava company" width="150" height="31">
+      </picture>
+      <!-- Logo in Originalfarben (Styleguide: nur auf Weiß oder Hellgrau), sichtbar in der hellen Navigation -->
+      <picture class="kopf__logo-farbig">
+        <source media="(min-width: 1280px)" srcset="{{gemeinsam}}modulansicht/bilder/logo-medavis-farbig.svg">
+        <img src="{{gemeinsam}}modulansicht/bilder/logo-medavis-mobil-farbig.svg" alt="" width="150" height="31">
+      </picture>
+    </a>
+
+    <nav class="kopf__nav" aria-label="Hauptnavigation">
+      <ul class="kopf__punkte">
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-einrichtung">
+            Ihre Einrichtung
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-einrichtung" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Kliniken</a></li>
+              <li><a href="#">Praxen</a></li>
+              <li><a href="#">Praxisverbünde</a></li>
+              <li><a href="#">MVZ</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Einrichtungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt kopf__punkt--breit">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-loesungen">
+            Lösungen
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel kopf__tafel--breit" id="tafel-loesungen" hidden>
+            <a class="kopf__einstieg" href="#">
+              <span class="kopf__einstieg-titel">Alles aus einer Hand</span>
+              <span class="kopf__einstieg-text">Jede Lösung auch einzeln integrierbar.</span>
+              <span class="kopf__zur">Zur Lösungsübersicht</span>
+            </a>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Hauptprodukte">
+              <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+              <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+              <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            </ul>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Weitere Lösungen">
+              <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+              <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+              <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+              <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#" lang="en">Customer Stories</a></li>
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-aktuelles">
+            Aktuelles
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-aktuelles" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Events und Webinare</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Meldungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#">Wissen</a></li>
+      </ul>
+      <button class="kopf__ton kopf__ton--mobil" type="button" role="switch" aria-checked="true" data-tipp="Navigation beim Scrollen: hell"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><span class="unsichtbar">Helle Navigation beim Scrollen</span></button>
+
+      <div class="kopf__aktionen">
+        <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
+      </div>
+
+      <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
+        <span>Menü</span>
+        <span class="chip chip--dunkel" aria-hidden="true">
+          <svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg>
+        </span>
+      </button>
+    </nav>
+
+    <!-- Mobil: Menü über den ganzen Bildschirm. Untermenüs gehen als eigene Ebene nach rechts
+         auf, Zurück führt eine Ebene hoch. Land und Sprache und der Demo-Knopf stehen im festen Fuß. -->
+    <div class="menue menue--ebenen" id="menue" hidden>
+      <div class="menue__buehne">
+        <div class="menue__ebene" id="menue-start" data-lage="mitte">
+          <ul class="menue__haupt">
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-ihre-einrichtung">Ihre Einrichtung<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-loesungen">Lösungen<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><a href="#" lang="en">Customer Stories</a></li>
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-aktuelles">Aktuelles<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><a href="#">Wissen</a></li>
+          </ul>
+          <ul class="menue__service" aria-label="Unternehmen und Service">
+            <li><a href="#">Unternehmen</a></li>
+            <li><a href="#">Karriere</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-ihre-einrichtung" role="group" aria-labelledby="menue-ihre-einrichtung-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-ihre-einrichtung-titel">Ihre Einrichtung</p>
+          <ul class="menue__liste">
+            <li><a href="#">Kliniken</a></li>
+            <li><a href="#">Praxen</a></li>
+            <li><a href="#">Praxisverbünde</a></li>
+            <li><a href="#">MVZ</a></li>
+            <li><a class="menue__zur" href="#">Zu allen Einrichtungen</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-loesungen" role="group" aria-labelledby="menue-loesungen-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-loesungen-titel">Lösungen</p>
+          <ul class="menue__liste">
+            <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+            <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+            <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+            <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+            <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+            <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+            <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+            <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            <li><a class="menue__zur" href="#">Zur Lösungsübersicht</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-aktuelles" role="group" aria-labelledby="menue-aktuelles-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-aktuelles-titel">Aktuelles</p>
+          <ul class="menue__liste">
+            <li><a href="#">Events und Webinare</a></li>
+            <li><a class="menue__zur" href="#">Zu allen Meldungen</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-land" role="group" aria-labelledby="menue-land-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-land-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="menue__fuss">
+        <button class="menue__sprache" type="button" aria-expanded="false" aria-controls="menue-land">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="unsichtbar">Land und Sprache: Deutschland, Deutsch</span><span aria-hidden="true">DE</span>
+        </button>
+        <a class="menue__demo" href="#demo">Demo anfragen</a>
+      </div>
+    </div>
+  </div>
+</header>

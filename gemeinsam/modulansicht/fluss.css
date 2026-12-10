@@ -1,0 +1,26 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Abschnitte der Modulansicht im Farbfluss (Entwurf, 09.12.2026). Verhalten in fluss.js.
+   Die Töne stehen als data-ton an den Abschnitten (teile/bloecke); ohne Skript gelten die Flächen der Abschnitte,
+   dann mit Kante.
+   ========================================================================== */
+
+/* Teaser auf Dunkel: Schrift über .tief (stil.css); die Bildkarten bekommen eine feine Kante gegen den Grund */
+.ruhig .faecher-abschnitt.tief { padding: 24px 0 56px; }
+.faecher-abschnitt.tief .faecher__karte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .ruhig .faecher-abschnitt.tief { padding: 48px 0 96px; }
+}
+
+/* Beim Wechsel dunkel/hell blenden nur die Köpfe um (fluss.js), die Karten bleiben stehen */
+.farbwechsel main > section:not(.hero) > * { opacity: 1; }
+.farbwechsel main > section :is(.faecher__kopf, .bento__kopf) { opacity: calc(var(--einblenden, 1) * var(--ausblenden, 1)); }

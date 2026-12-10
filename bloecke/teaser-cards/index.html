@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de" class="ruhig">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teaser-Karten · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=97c50c51">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=b052092c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=5abf8f3c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=3b59cf0f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=d2cccb07">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=f6e2111e">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f24d7f7a">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=889abdb6" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0955c7f4" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=7680cd3f" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=f0306840" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body class="takt seitenaufbau">
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block</p>
+  <h1>Teaser-Karten</h1>
+  <p>Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Referenzen und News, mit Datum statt Bild für Events und Webinare, ohne Bild für Wissensartikel und Downloads.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/teaser-cards</code></dd></div>
+    <div><dt>Aufbau</dt><dd>Raster aus Karten des Teaser-Systems: mit Bild, mit Datum oder nur mit Text</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Teaser-Karten-Element mit Bild</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Teaser-Karten-Element mit Datum</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Teaser-Karten-Element ohne Bild</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../elemente/heading/">Überschrift</a></dd></div>
+    <div><dt>Stand</dt><dd>10.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+  </dl>
+</div></header>
+<main>
+<p class="pt-instanz">Seitenaufbau Modulansicht: Teaser-Karten-Element mit Bild</p>
+<!-- Teaser-Karten-Element mit Bild: Artikel-Grid für Fachartikel, Referenzen und News. Lesezeit nur beim Fachartikel und erst im Hover, News mit Datum als zweitem Chip (abgestimmt 10.12.). Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt" data-ton="#ffffff" aria-labelledby="artikel-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="artikel-titel">Teaser-Karten-Element mit Bild</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--3" role="list">
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 70% 50%"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Fachartikel</span></p>
+          <h3 class="teaser__titel">Befunde schneller freigeben: fünf Hebel im RIS</h3>
+          <p class="teaser__text">Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Befunde schneller freigeben: fünf Hebel im RIS</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta teaser__meta--hover">6 Min. Lesezeit</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async" style="--fokus: 16% 50%"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Referenz</span></p>
+          <h3 class="teaser__titel">Ein Verbund, drei Standorte, ein System</h3>
+          <p class="teaser__text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Ein Verbund, drei Standorte, ein System</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--fokus: 64% 50%"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">News</span><time class="teaser__kategorie teaser__erschienen" datetime="2026-12-03">03.12.2026</time></p>
+          <h3 class="teaser__titel">Neues Release: Online-Termine für Zuweiser</h3>
+          <p class="teaser__text">Ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Neues Release: Online-Termine für Zuweiser</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+<p class="pt-instanz">Seitenaufbau Modulansicht: Teaser-Karten-Element mit Datum</p>
+<!-- Teaser-Karten-Element mit Datum: Events und Webinare in derselben Karte, statt des Reiters oben ein Datum. Ort wird „Online“, der Button „Zur Anmeldung“. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt" data-ton="#ffffff" aria-labelledby="termine-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="termine-titel">Teaser-Karten-Element mit Datum</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--4" role="list">
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-05">05–06</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Karlsruhe</span></span></p>
+          <h3 class="teaser__titel">VSRN Frühjahrskurse</h3>
+          <p class="teaser__text">Incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: VSRN Frühjahrskurse</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-17">17</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Münster</span></span></p>
+          <h3 class="teaser__titel">MünsterRAD</h3>
+          <p class="teaser__text">Ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: MünsterRAD</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Webinar</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-17">17</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 14 Uhr</span></span></p>
+          <h3 class="teaser__titel">Teleradiologie: von der Genehmigung bis zum Betrieb</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Teleradiologie: von der Genehmigung bis zum Betrieb</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">45 Min.</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Online-Vortrag</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-24">24</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 11 Uhr</span></span></p>
+          <h3 class="teaser__titel">Qualitätsmanagement gegen den Personalmangel</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Qualitätsmanagement gegen den Personalmangel</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">30 Min.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+<p class="pt-instanz">Seitenaufbau Modulansicht: Teaser-Karten-Element ohne Bild</p>
+<!-- Teaser-Karten-Element ohne Bild: Wissensartikel und Downloads mit Format, die letzte Karte reduziert auf Titel und Pfeil. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt tief tief--1" data-ton="#064b5a" aria-labelledby="wissen-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="wissen-titel">Teaser-Karten-Element ohne Bild</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--4" role="list">
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Checkliste PDF</span></p>
+          <h3 class="teaser__titel">Was Sie jeden RIS-Anbieter fragen sollten</h3>
+          <p class="teaser__text">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: Was Sie jeden RIS-Anbieter fragen sollten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 4 Seiten</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Leitfaden</span></p>
+          <h3 class="teaser__titel">In fünf Schritten zur Teleradiologie</h3>
+          <p class="teaser__text">Minim veniam, quis nostrud exercitation ullamco laboris.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: In fünf Schritten zur Teleradiologie</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 12 Seiten</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Whitepaper</span></p>
+          <h3 class="teaser__titel">PACS in der Cloud: was Praxen wissen müssen</h3>
+          <p class="teaser__text">Reprehenderit in voluptate velit esse cillum dolore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: PACS in der Cloud: was Praxen wissen müssen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 8 Seiten</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--weiss">
+        <div class="teaser__flaeche"></div>
+        <div class="teaser__inhalt">
+          <h3 class="teaser__titel">Alle Wissensartikel</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Übersicht</span><span class="unsichtbar">: Alle Wissensartikel</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Teaser-Karten</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/teaser-cards/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

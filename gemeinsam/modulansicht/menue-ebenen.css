@@ -1,0 +1,254 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Mobilmenü als Ebenen (09.12.2026). Lädt nach navi-ton.css.
+   - Unter 1280 px geht das Menü über den ganzen Bildschirm auf statt als Karte unter dem Kopf. Der Kopf mit Logo,
+     Umschalter, Suche und Menü-Knopf bleibt darüber stehen (Menü liegt mit z-index -1 im Kopf, unter dessen Inhalt).
+   - Untermenüs öffnen als eigene Ebene von rechts statt als Akkordeon; die bisherige Ebene weicht ein Stück nach
+     links. Zurück führt eine Ebene hoch (menue-ebenen.js setzt data-lage: links, mitte, rechts).
+   - Land und Sprache sowie der Demo-Knopf stehen im festen Fuß. Land nur als Kürzel mit Globus wie in der Leiste
+     am Desktop, damit beide auch bei 320 px in eine Zeile passen. Die Länder sind eine eigene Ebene. Demo ist hier grün gefüllt: im offenen Menü ist er die Hauptaktion.
+   - Fläche folgt dem Umschalter: hell weiß mit Logo in Originalfarben (navi-ton.css, .kopf--menue), dunkel in
+     Tief 4 mit weißem Logo.
+   Ohne Bewegung (prefers-reduced-motion) wechseln die Ebenen sofort.
+   ========================================================================== */
+
+.menue--ebenen {
+  --menue-flaeche: var(--brand-white);
+  --menue-text: var(--brand-primary-1);
+  --menue-leise: color-mix(in srgb, var(--brand-primary-1) 80%, var(--brand-white)); /* 6:1 auf Weiß */
+  --menue-linie: rgb(4 68 84 / 0.14);
+  --menue-kontur: rgb(4 68 84 / 0.35);
+  --menue-link: var(--brand-secondary-1); /* 5:1 auf Weiß */
+  --menue-rand: calc((100% - var(--inhalt)) / 2);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--kopf-hoehe, 80px) 0 0;
+  border-radius: 0;
+  background: var(--menue-flaeche);
+  box-shadow: none;
+  color: var(--menue-text);
+}
+
+.menue--ebenen[hidden] { display: none; }
+
+:root[data-navi="dunkel"] .menue--ebenen {
+  --menue-flaeche: var(--surface-tief-4);
+  --menue-text: var(--brand-white);
+  --menue-leise: rgb(255 255 255 / 0.74);
+  --menue-linie: rgb(255 255 255 / 0.16);
+  --menue-kontur: rgb(255 255 255 / 0.45);
+  --menue-link: var(--brand-secondary-2); /* 6,5:1 auf Tief 4 */
+}
+
+/* Kopf bei offenem Menü: keine eigene Fläche und keine Unschärfe. Die Unschärfe (backdrop-filter) machte den Kopf
+   sonst zum Bezugsrahmen für position: fixed, das Menü wäre nur so hoch wie der Kopf. */
+.ruhig .kopf.kopf--menue {
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: none;
+}
+
+/* Seite dahinter steht still */
+html:has(.menue--ebenen:not([hidden])) { overflow: hidden; }
+
+/* ---------- Ebenen ---------- */
+.menue__buehne {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--menue-linie);
+}
+
+.menue__ebene {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px var(--menue-rand) 32px;
+  background: var(--menue-flaeche);
+}
+
+/* Untermenüs liegen über der ersten Ebene und schieben sich über sie */
+.menue__ebene + .menue__ebene { z-index: 1; box-shadow: -16px 0 32px -16px rgb(2 49 60 / 0.18); }
+
+.menue__ebene[data-lage="rechts"] { visibility: hidden; transform: translateX(100%); }
+.menue__ebene[data-lage="links"] { visibility: hidden; transform: translateX(-24%); opacity: 0.4; }
+
+.bewegung .menue__ebene {
+  --ebene-weich: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Sichtbarkeit erst nach dem Wegschieben abschalten, beim Hereinholen sofort */
+  transition: transform 0.4s var(--ebene-weich), opacity 0.4s var(--ebene-weich), visibility 0s linear 0.4s;
+}
+
+.bewegung .menue__ebene[data-lage="mitte"] {
+  transition: transform 0.4s var(--ebene-weich), opacity 0.4s var(--ebene-weich), visibility 0s;
+}
+
+/* Menü blendet beim Öffnen kurz ein, zusammen mit dem Logo im Kopf */
+.bewegung .menue--ebenen { transition: opacity 0.25s ease; }
+
+@starting-style {
+  .bewegung .menue--ebenen { opacity: 0; }
+}
+
+/* ---------- Erste Ebene: Hauptpunkte, darunter Unternehmen und Service ---------- */
+.menue--ebenen :is(.menue__haupt, .menue__service, .menue__liste) { margin: 0; padding: 0; list-style: none; }
+.menue--ebenen .menue__haupt > li { border-bottom: 1px solid var(--menue-linie); }
+
+.menue--ebenen a { color: inherit; }
+.menue--ebenen a:hover { background: none; }
+
+.menue--ebenen :is(.menue__haupt > li > a, .menue__weiter) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: left;
+}
+
+.menue__pfeil { flex: none; width: 20px; height: 20px; }
+.menue__weiter .menue__pfeil { color: var(--menue-leise); }
+
+.menue--ebenen .menue__service {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  margin-top: 16px;
+}
+
+.menue--ebenen .menue__service a {
+  padding: 10px 0;
+  border-radius: 0;
+  color: var(--menue-leise);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* ---------- Untermenü-Ebenen ---------- */
+.menue__zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: 2px 0 0 -6px;
+  padding: 0 10px 0 2px;
+  border-radius: 8px;
+  color: var(--menue-leise);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.menue__titel {
+  margin: 6px 0 8px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.menue--ebenen .menue__liste > li { border-bottom: 1px solid var(--menue-linie); }
+.menue--ebenen .menue__liste > li:has(> .menue__zur) { border-bottom: 0; }
+
+.menue--ebenen .menue__liste a {
+  display: block;
+  padding: 14px 0;
+  border-radius: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.menue--ebenen .menue__liste .kopf__produkt { margin-top: 2px; color: var(--menue-leise); }
+
+.menue--ebenen .menue__zur {
+  padding-top: 18px;
+  color: var(--menue-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .menue--ebenen :is(.menue__haupt > li > a, .menue__weiter, .menue__liste a:not(.menue__zur), .menue__service a):hover { color: var(--menue-link); }
+  .menue__zurueck:hover { color: var(--menue-text); }
+}
+
+/* Land und Sprache: Länder untereinander, Sprachen daneben in einer Zeile */
+.menue--ebenen .kopf__laender { display: block; }
+.menue--ebenen .kopf__laender dt { padding: 16px 0 2px; font-weight: 600; }
+.menue--ebenen .kopf__laender dt:not(:first-child) { margin-top: 8px; border-top: 1px solid var(--menue-linie); }
+.menue--ebenen .kopf__laender dd { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; }
+.menue--ebenen .kopf__laender a { padding: 8px 0; border-radius: 0; font-size: 18px; font-weight: 500; line-height: 26px; }
+.menue--ebenen .kopf__laender a[aria-current] { color: var(--menue-link); font-weight: 600; }
+
+/* ---------- Fester Fuß: Land und Sprache, Demo ---------- */
+.menue__fuss {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--menue-rand) calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--menue-linie);
+  background: var(--menue-flaeche);
+}
+
+.menue__sprache {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px 0 16px;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1.5px var(--menue-kontur);
+  color: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menue__sprache .icon { width: 18px; height: 18px; }
+.menue__sprache[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--menue-text); }
+
+@media (hover: hover) {
+  .menue__sprache:hover { background: color-mix(in srgb, var(--menue-text) 6%, transparent); }
+}
+
+.menue--ebenen .menue__demo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 0;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  background: var(--brand-primary-2);
+  color: var(--brand-primary-1);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.menue--ebenen .menue__demo:hover { background: color-mix(in srgb, var(--brand-primary-2) 82%, var(--brand-white)); }
+
+/* Ab Tablet-Breite nicht über die ganze Zeile, sondern rechts in natürlicher Breite */
+@media (min-width: 600px) {
+  .menue--ebenen .menue__demo { flex: none; margin-left: auto; padding: 0 32px; }
+}

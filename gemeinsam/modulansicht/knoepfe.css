@@ -1,0 +1,67 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Buttons mit den Effekten des Prototyps (Entwurf, 10.12.2026), für die Seitenaufbau Modulansicht.
+   ruhig.css nimmt Scan, durchschießenden Pfeil und federnden Druck zurück; hier kommen sie aus stil.css wieder:
+   - Scan: Ein Strahl fährt über den Button und legt das Negativ frei (Kopie aus knoepfe.js), beim Überfahren, mit
+     Tastaturfokus, beim Drücken und am offenen Menü.
+   - Der Pfeil im Chip schießt durch, der Druck federt (nur mit Bewegung).
+   Farben bleiben die des ruhigen Designs. Wo es helle und dunkle Buttons nach der Fläche tauscht, tauscht hier auch
+   das Negativ: dunkle Buttons bekommen den Leuchtkasten, helle das dunkle Negativ (Variablen wie in stil.css).
+   Nach ruhig.css und navi-ton.css laden.
+   ========================================================================== */
+
+.ruhig .scan-knopf {
+  --scan-grund: linear-gradient(90deg, transparent calc(var(--belichtung) * 100%), var(--flaeche, transparent) 0);
+  background: var(--scan-grund);
+  transition: --belichtung var(--dauer) var(--kurve), transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.ruhig .scan-knopf[data-richtung="-1"] {
+  --scan-grund: linear-gradient(270deg, transparent calc(var(--belichtung) * 100%), var(--flaeche, transparent) 0);
+}
+
+.ruhig .scan-knopf::after { content: ""; }
+
+@media (hover: hover) {
+  .ruhig .scan-knopf:hover { background: var(--scan-grund); }
+}
+
+.ruhig .scan-knopf:is(:active, [aria-expanded="true"]) { background: var(--scan-grund); }
+
+/* Negativ nach der Fläche: auf Weiß ist der helle Button dunkel (Leuchtkasten), auf Dunkel der dunkle hell */
+.ruhig section:not(.tief, .hero, .statement--flow) .knopf--hell {
+  --n-flaeche: var(--scan-strahl);
+  --n-text: var(--brand-primary-1);
+  --n-chip: var(--brand-primary-1);
+  --n-icon: var(--brand-white);
+  --n-kontur: var(--brand-primary-1);
+  --n-strahl: var(--brand-secondary-2);
+}
+
+.ruhig .tief .knopf--dunkel {
+  --n-flaeche: var(--brand-primary-1);
+  --n-text: var(--brand-white);
+  --n-chip: var(--brand-primary-2);
+  --n-icon: var(--brand-primary-1);
+  --n-kontur: var(--scan-strahl);
+  --n-strahl: var(--scan-strahl);
+}
+
+/* Demo im Kopf: Der Strahl legt wie im Prototyp den Leuchtkasten frei (Variablen aus stil.css). navi-ton.css füllt
+   ihn im festen Kopf beim Überfahren sofort grün; das nimmt der Scan hier zurück, die Schrift bleibt wie in Ruhe. */
+@media (min-width: 1280px) {
+  .ruhig .kopf--fest .kopf__demo:is(:hover, :active, [aria-expanded="true"]) { background: var(--scan-grund); color: var(--brand-white); }
+  :root[data-navi="hell"] .kopf--fest .kopf__demo:is(:hover, :active, [aria-expanded="true"]) { color: var(--brand-primary-1); }
+}
+
+/* Pfeil im Chip und Druck, nur mit Bewegung */
+@media (hover: hover) {
+  .bewegung.ruhig .knopf:hover .chip .icon { animation: durchschuss 0.55s both; }
+}
+
+.bewegung.ruhig .knopf:focus-visible .chip .icon { animation: durchschuss 0.55s both; }
+
+.bewegung.ruhig .scan-knopf:active {
+  transform: scale(0.96);
+  transition: --belichtung var(--dauer) var(--kurve), transform 0.08s ease-out;
+}

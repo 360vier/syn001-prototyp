@@ -1,0 +1,350 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Teaser-System (Entwurf, 10.12.2026) nach Figma. Abgestimmt: Aussparung immer unten links, im Hover
+   behält die Kachel ihre Farbe.
+
+   Eine Form für alle Teaser: Ecken mit --radius-karte, unten links eine Aussparung aus der Grundform des Logos, darin
+   der Pfeil. Daraus zwei Bausteine:
+   - Kachel (.teaser--kachel): Icon und Titel auf einer Farbfläche, feste Höhe. Für Seiten und Unterseiten im Raster.
+   - Karte (.teaser--karte): Bild oben (optional), darunter Kategorie, Datum, Titel, Teasertext, unten rechts Meta.
+     Die Höhe wächst mit dem Inhalt, in einer Reihe sind alle gleich hoch. Für Artikel, Wissen, Events, Webinare.
+   Der Fächer bleibt faecher.css (mit Bild); seine einfarbige Fassung steht unten (.faecher--farbe).
+
+   Ein Hover: Der Pfeil wird zum Button mit Text („Mehr erfahren“, „Mehr lesen“, „Herunterladen“, „Zur Anmeldung“),
+   in der Kachel erscheint dazu der Teasertext. Zwei Farbquellen: Die Karte nimmt ihre Farbe aus dem Farbkanon
+   (.teaser--sekundaer-1 usw.), der Button im Hover die Button-Farbe der Fläche, auf der der Teaser liegt.
+
+   Wie im Fächer ist der Grundstil der offene Zustand (Touch, schmale Fenster). Ruhe und Hover gibt es nur mit Maus ab
+   1024 px. Die Breite des offenen Buttons misst teaser.js je Beschriftung (--knopf-offen); ohne Skript 138 px.
+   Aussparung: clip-path mit shape() wie im Fächer; ohne shape() steht der Button auf der Fläche.
+   ========================================================================== */
+
+@property --knopf-b {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 46px;
+}
+
+/* ---------- Kopf der neuen Module wie bei den Kacheln des Prototyps (loesungen__kopf) ---------- */
+.teaser-modul__lead { margin-top: 16px; }
+
+@media (min-width: 1280px) {
+  .teaser-modul__kopf {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    column-gap: var(--grid-gutter);
+  }
+
+  .teaser-modul__kopf .h2 { grid-column: 1 / 7; }
+  .teaser-modul__lead { grid-column: 8 / -1; margin-top: 0; }
+}
+
+.farbwechsel main > section :is(.teaser-modul__kopf) {
+  opacity: calc(var(--einblenden, 1) * var(--ausblenden, 1));
+}
+
+/* ---------- Raster ---------- */
+.teaser-raster {
+  /* Button im Hover: Button-Farbe der Fläche. Hell: Primary 1 mit weißer Schrift, auf Tief umgekehrt. */
+  --knopf-grund: var(--brand-primary-1);
+  --knopf-schrift: var(--brand-white);
+  display: grid;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tief .teaser-raster {
+  --knopf-grund: var(--brand-white);
+  --knopf-schrift: var(--brand-primary-1);
+}
+
+@media (min-width: 600px) {
+  .teaser-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .teaser-raster { gap: var(--grid-gutter, 24px); margin-top: 48px; }
+  .teaser-raster--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .teaser-raster--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Farbkanon: Fläche und Schrift der Karte ---------- */
+.teaser { --teaser-grund: var(--brand-secondary-1); --teaser-schrift: var(--brand-white); }
+.teaser--sekundaer-1 { --teaser-grund: var(--brand-secondary-1); }
+.teaser--primaer-1 { --teaser-grund: var(--brand-primary-1); }
+.teaser--sekundaer-2 { --teaser-grund: var(--brand-secondary-2); --teaser-schrift: var(--brand-primary-1); }
+.teaser--sekundaer-3 { --teaser-grund: var(--brand-secondary-3); --teaser-schrift: var(--brand-primary-1); }
+.teaser--sekundaer-4 { --teaser-grund: #dadada; --teaser-schrift: var(--brand-primary-1); }
+.teaser--weiss { --teaser-grund: var(--brand-white); --teaser-schrift: var(--brand-primary-1); }
+
+/* Icons: auf dunklen Karten in Schriftfarbe, auf hellen im Verlauf (wie im Prototyp) */
+.teaser .ikon { --ikon-hoehe: 48px; --ikon-farbe: currentColor; }
+:is(.teaser--sekundaer-2, .teaser--sekundaer-3, .teaser--sekundaer-4, .teaser--weiss) .ikon {
+  --ikon-farbe: url(#ikon-verlauf) var(--brand-primary-1);
+}
+
+/* ---------- Form: Fläche mit Aussparung unten links ---------- */
+.teaser-raster > .teaser {
+  /* Button in Ruhe nur der Pfeil (46 × 36), offen mit Text (--knopf-offen). Aussparung 8 px um den Button. */
+  --knopf-b: var(--knopf-offen, 138px);
+  --kerbe-luft: 8px;
+  --ecke: var(--radius-karte, 12px);
+  --teaser-weich: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --teaser-schwung: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  color: var(--teaser-schrift);
+}
+
+.teaser__flaeche {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: var(--ecke);
+  background: var(--teaser-grund);
+}
+
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .teaser__flaeche {
+    --r: var(--ecke);          /* Außenecken und die beiden Ecken an der Aussparung */
+    --q: 18px;                 /* Innenecke der Aussparung, folgt dem runden Button */
+    --k: calc(36px + var(--kerbe-luft));
+    --n: calc(var(--knopf-b) + var(--kerbe-luft));
+    border-radius: 0;
+    clip-path: shape(
+      from 0 var(--r),
+      arc to var(--r) 0 of var(--r) cw,
+      hline to calc(100% - var(--r)),
+      arc to 100% var(--r) of var(--r) cw,
+      vline to calc(100% - var(--r)),
+      arc to calc(100% - var(--r)) 100% of var(--r) cw,
+      hline to calc(var(--n) + var(--r)),
+      arc to var(--n) calc(100% - var(--r)) of var(--r) cw,
+      vline to calc(100% - var(--k) + var(--q)),
+      arc to calc(var(--n) - var(--q)) calc(100% - var(--k)) of var(--q) ccw,
+      hline to var(--r),
+      arc to 0 calc(100% - var(--k) - var(--r)) of var(--r) cw,
+      close
+    );
+  }
+}
+
+/* ---------- Button in der Aussparung ----------
+   Inhalt rechtsbündig: Bei 46 px Breite bleibt nur der Pfeil, die Beschriftung läuft links heraus. Die ganze Karte
+   ist der Link (::after über die Karte; der Button ist nicht positioniert, Bezugsrahmen ist die Karte). */
+.teaser__fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.teaser__mehr {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: var(--knopf-b);
+  height: 36px;
+  padding: 0 12px 0 16px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--knopf-grund);
+  color: var(--knopf-schrift);
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.teaser__mehr svg,
+.teaser__mehr-text { flex: none; }
+.teaser__mehr:hover { text-decoration: none; }
+.teaser__mehr::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+.teaser__meta {
+  margin: 0;
+  padding-right: 24px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 20px;
+  opacity: 0.8;
+}
+
+/* ---------- Inhalt ---------- */
+.teaser__inhalt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Trennen nur lange Wörter („Patientenaufklärung“), nicht „ge-gen“ */
+.teaser__titel { margin: 0; font-weight: 500; font-size: 20px; line-height: 26px; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+.teaser__text { margin: 0; }
+
+/* Kachel: Icon und Titel auf der Farbfläche, der Teasertext klappt im Hover auf (0fr zu 1fr) */
+.teaser--kachel { min-height: 220px; }
+.teaser--kachel .teaser__inhalt { gap: 0; padding: 28px 28px 16px; }
+.teaser--kachel .ikon { margin-bottom: 24px; }
+.teaser--kachel .teaser__auf { display: grid; grid-template-rows: 1fr; }
+.teaser--kachel .teaser__text {
+  display: -webkit-box;
+  min-height: 0;
+  padding-top: 6px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* die Kachel hat eine feste Höhe */
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Karte: Bild oben in der Fläche, Inhalt darunter */
+.teaser--karte .teaser__inhalt { padding: 24px 24px 16px; }
+.teaser--karte.teaser--mit-bild .teaser__inhalt { padding-top: calc(var(--bild-h, 200px) + 24px); }
+.teaser--karte .teaser__text { font-size: 16px; line-height: 24px; }
+
+.teaser__bild {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--bild-h, 200px);
+  object-fit: cover;
+  object-position: var(--fokus, 50% 50%);
+}
+
+/* Kategorie: Seitentyp oder Artikelart, als Chip */
+.teaser__kategorie {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-white);
+  box-shadow: inset 0 0 0 1px rgb(4 68 84 / 0.16);
+  color: var(--brand-primary-1);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Chips nebeneinander. Bei News folgt der Kategorie das Datum als zweiter Chip, zurückgenommen: ohne Fläche, nur
+   mit feiner Kontur in der Schriftfarbe der Karte (abgestimmt 10.12.). */
+.teaser__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.teaser__kategorie.teaser__erschienen {
+  background: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent);
+  color: var(--teaser-schrift);
+}
+
+/* Datum für Termine: Tag groß in der Schriftfarbe der Karte, daneben Monat und Ort. Nicht in Grün (in Figma
+   zuerst surface/link, auf Primär 1 grün): Grün heißt „aktiv, klickbar“. */
+.teaser__datum { display: flex; align-items: center; gap: 12px; margin: 0; }
+.teaser__tag { font-weight: 500; font-size: 39px; line-height: 40px; white-space: nowrap; }
+.teaser__termin { display: grid; font-size: 13px; line-height: 20px; }
+.teaser__monat { font-weight: 500; }
+.teaser__ort { opacity: 0.8; }
+
+@media (min-width: 1280px) {
+  .teaser--kachel .teaser__inhalt { padding: 36px 36px 16px; }
+}
+/* ---------- Ruhe und Hover: nur mit Maus ab 1024 px ---------- */
+@media (hover: hover) and (min-width: 1024px) {
+  .teaser-raster > .teaser { --knopf-b: 46px; }
+  .teaser__mehr { background: var(--teaser-grund); color: var(--teaser-schrift); }
+  .teaser__mehr-text { opacity: 0; }
+
+  .teaser--kachel { height: 280px; min-height: 0; } /* unter 1280 px brechen Titel öfter um */
+  .teaser--kachel .teaser__auf { grid-template-rows: 0fr; }
+  .teaser--kachel .teaser__text { opacity: 0; }
+
+  .teaser-raster > .teaser:is(:hover, :focus-within) { --knopf-b: var(--knopf-offen, 138px); }
+  .teaser:is(:hover, :focus-within) .teaser__mehr { background: var(--knopf-grund); color: var(--knopf-schrift); }
+  .teaser:is(:hover, :focus-within) .teaser__mehr-text { opacity: 1; }
+  .teaser--kachel:is(:hover, :focus-within) .teaser__auf { grid-template-rows: 1fr; }
+  .teaser--kachel:is(:hover, :focus-within) .teaser__text { opacity: 1; }
+  .teaser--mit-bild:is(:hover, :focus-within) .teaser__bild { scale: 1.03; }
+
+  /* Lesezeit beim Fachartikel erst im Hover (abgestimmt 10.12.); auf Touch steht sie gleich da */
+  .teaser__meta--hover { opacity: 0; }
+  .teaser:is(:hover, :focus-within) .teaser__meta--hover { opacity: 0.8; }
+  .bewegung .teaser__meta--hover { transition: opacity 0.12s; }
+  .bewegung .teaser:is(:hover, :focus-within) .teaser__meta--hover { transition: opacity 0.3s 0.24s; }
+
+  /* Bewegung wie im Fächer. Zu: kurz. Auf: Button mit Schwung, der Text kommt nach. */
+  .bewegung .teaser-raster > .teaser { transition: --knopf-b 0.3s var(--teaser-weich); }
+  .bewegung .teaser__mehr { transition: background-color 0.25s, color 0.25s; }
+  .bewegung .teaser__mehr-text { transition: opacity 0.1s; }
+  .bewegung .teaser--kachel .teaser__auf { transition: grid-template-rows 0.35s var(--teaser-weich); }
+  .bewegung .teaser--kachel .teaser__text { transition: opacity 0.12s; }
+  .bewegung .teaser__bild { transition: scale 0.9s var(--teaser-weich); }
+
+  .bewegung .teaser-raster > .teaser:is(:hover, :focus-within) { transition: --knopf-b 0.45s var(--teaser-schwung) 0.08s; }
+  .bewegung .teaser:is(:hover, :focus-within) .teaser__mehr { transition: background-color 0.3s 0.08s, color 0.3s 0.08s; }
+  .bewegung .teaser:is(:hover, :focus-within) .teaser__mehr-text { transition: opacity 0.25s 0.24s; }
+  .bewegung .teaser--kachel:is(:hover, :focus-within) .teaser__auf { transition: grid-template-rows 0.5s var(--teaser-schwung) 0.05s; }
+  .bewegung .teaser--kachel:is(:hover, :focus-within) .teaser__text { transition: opacity 0.35s 0.2s; }
+}
+
+@media (hover: hover) and (min-width: 1280px) {
+  .teaser--kachel { height: 256px; } /* Figma */
+}
+
+/* ==========================================================================
+   Fächer einfarbig: Farbfläche aus dem Farbkanon statt Bild, Icon und Titel statt Glasbalken. Gleiche Höhe und
+   gleiches Verhalten wie der Fächer mit Bild (faecher.css, faecher.js). Fünf Kacheln, offen 464 zu 180 px (Figma).
+   ========================================================================== */
+.faecher--farbe {
+  --faecher-weich: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --faecher-schwung: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faecher.faecher--farbe .faecher__karte { height: 256px; } /* offen untereinander: Icon, Titel, Text, Button */
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .faecher.faecher--farbe .faecher__karte { height: 296px; }
+}
+.faecher.faecher--farbe .faecher__flaeche { background: var(--brand-secondary-1); }
+.faecher.faecher--farbe .faecher__flaeche::after { content: none; }
+.faecher.faecher--farbe .faecher__karte .faecher__inhalt {
+  inset: 0 0 auto;
+  gap: 0;
+  padding: 28px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.faecher--farbe .ikon { --ikon-hoehe: 48px; --ikon-farbe: currentColor; margin-bottom: 24px; }
+.faecher.faecher--farbe .faecher__titel { line-height: 26px; }
+.faecher.faecher--farbe .faecher__text { padding-top: 6px; }
+
+@media (min-width: 1024px) {
+  .faecher.faecher--farbe { height: 452px; }
+  .faecher.faecher--farbe .faecher__karte { height: auto; }
+  .faecher.faecher--farbe .faecher__karte[data-offen] { flex-grow: 2.6; }
+
+  /* Feste Breiten (Fünftel bzw. offene Kachel minus Rand), damit beim Aufziehen nichts umbricht */
+  .faecher.faecher--farbe .faecher__titel { width: calc((100cqw - 4 * var(--grid-gutter, 24px)) / 5 - 56px); }
+  .faecher.faecher--farbe .faecher__text { width: calc((100cqw - 4 * var(--grid-gutter, 24px)) * 2.6 / 6.6 - 56px); }
+
+  /* Schmal neben der offenen: Icon und Pfeil bleiben, der Titel geht (er bräche sonst mitten im Wort um) */
+  .faecher.faecher--farbe[data-offen] .faecher__karte:not([data-offen]) .faecher__inhalt { opacity: 1; }
+  .faecher.faecher--farbe[data-offen] .faecher__karte:not([data-offen]) .faecher__titel { opacity: 0; }
+  .bewegung .faecher--farbe .faecher__titel { transition: opacity 0.15s; }
+  .bewegung .faecher--farbe .faecher__karte[data-offen] .faecher__titel { transition: opacity 0.2s 0.15s; }
+}
+
+@media (min-width: 1280px) {
+  .faecher.faecher--farbe .faecher__karte .faecher__inhalt { padding: 36px; }
+  .faecher.faecher--farbe .faecher__titel { width: calc((100cqw - 4 * var(--grid-gutter, 24px)) / 5 - 72px); }
+  .faecher.faecher--farbe .faecher__text { width: calc((100cqw - 4 * var(--grid-gutter, 24px)) * 2.6 / 6.6 - 72px); }
+}

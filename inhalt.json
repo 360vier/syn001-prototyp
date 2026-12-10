@@ -7,6 +7,43 @@
     "formular": "",
     "feld": ""
   },
+  "pakete": {
+    "modulansicht": {
+      "beschreibung": "Stile und Skripte der Seitenaufbau Modulansicht. Laden nur dort und auf den Detailseiten ihrer Bausteine.",
+      "klasse": "takt seitenaufbau",
+      "frueh": [
+        "gemeinsam/modulansicht/navi-frueh.js"
+      ],
+      "css": [
+        "gemeinsam/modulansicht/ring.css",
+        "gemeinsam/modulansicht/frage.css",
+        "gemeinsam/modulansicht/kopf.css",
+        "gemeinsam/modulansicht/navi-ton.css",
+        "gemeinsam/modulansicht/menue-ebenen.css",
+        "gemeinsam/modulansicht/fluss.css",
+        "gemeinsam/modulansicht/knoepfe.css",
+        "gemeinsam/modulansicht/faecher.css",
+        "gemeinsam/modulansicht/teaser.css",
+        "gemeinsam/modulansicht/gruppe.css",
+        "gemeinsam/modulansicht/seite.css"
+      ],
+      "seite-js": "gemeinsam/modulansicht/module-bewegt.js",
+      "js": [
+        "gemeinsam/modulansicht/knoepfe.js",
+        "gemeinsam/modulansicht/parallax.js",
+        "gemeinsam/modulansicht/kopf.js",
+        "gemeinsam/modulansicht/ring.js",
+        "gemeinsam/modulansicht/scan.js",
+        "gemeinsam/modulansicht/frage.js",
+        "gemeinsam/modulansicht/fluss.js",
+        "gemeinsam/modulansicht/faecher.js",
+        "gemeinsam/modulansicht/teaser.js",
+        "gemeinsam/modulansicht/navi-ton.js",
+        "gemeinsam/modulansicht/menue-ebenen.js",
+        "gemeinsam/modulansicht/seite.js"
+      ]
+    }
+  },
   "seiten": [
     {
       "id": "startseite",
@@ -14,7 +51,9 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Der Einstieg mit Hero, Einrichtungen, RIS-Erklärung, Wechselgründen, Arbeitsablauf und Kundenstimmen.",
-      "template-teile": ["header-3"],
+      "template-teile": [
+        "header-3"
+      ],
       "bloecke": [
         "hero/startseite",
         "card-grid/arbeitsumfeld",
@@ -31,7 +70,10 @@
       "stand": "2026-12-03",
       "beschreibung": "Nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, ein Ansprechpartner aus dem Vertrieb, Zahlen, ein Globus mit den Referenzen, der Startbildschirm des RIS, der sich beim Scrollen aufbaut, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
       "klasse": "farbfluss",
-      "template-teile": ["header-3", "footer"],
+      "template-teile": [
+        "header-3",
+        "footer"
+      ],
       "bloecke": [
         "hero/komplettanbieter",
         "card-grid/einrichtungen",
@@ -60,6 +102,37 @@
       "beschreibung": "Derselbe Aufbau wie Beispiel-Seitenaufbau 2, alle Texte als Blindtext in ähnlicher Länge. So siehst du Abschnitte, Rhythmus und Gewichtung, ohne die Inhalte zu lesen. Ändert sich Seitenaufbau 2, zieht diese Fassung beim nächsten Erzeugen mit.",
       "vorlage": "startseite-v2",
       "blindtext": true
+    },
+    {
+      "id": "seitenaufbau-modulansicht",
+      "titel": "Seitenaufbau Modulansicht",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "Alle Module der neuen Gestaltung auf einer Seite, jedes mit seinem Namen als Überschrift und mit Blindtext: Hero mit Kachelring, Teaser-Fächer mit Bild und einfarbig, Medien und Text, Prozess in Schritten mit Icons und mit Ziffern, häufige Fragen, Kundenstimmen, Teaser-Kacheln, Teaser-Karten mit Bild, mit Datum und ohne Bild, Laufband und Gruppen mit Hintergrundform. Je zwei Abschnitte teilen sich eine Fläche, beim Scrollen gehen die Flächen ineinander über. ◐ in der Navigation schaltet sie beim Scrollen hell oder dunkel.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "template-teile": [
+        "header-4"
+      ],
+      "bloecke": [
+        "hero-ring/modulansicht",
+        "teaser-fan/einrichtungen",
+        "media-text/modulansicht",
+        "process-steps/modulansicht-icons",
+        "process-steps/modulansicht-ziffern",
+        "faq/modulansicht",
+        "testimonial-carousel/modulansicht",
+        "tile-grid/modulansicht",
+        "teaser-cards/artikel",
+        "teaser-cards/termine",
+        "teaser-fan/rollen",
+        "teaser-cards/wissen",
+        "marquee/modulansicht",
+        "group-background/form-1",
+        "group-background/form-2",
+        "group-background/form-3",
+        "group-background/form-4"
+      ]
     }
   ],
   "bloecke": [
@@ -72,8 +145,16 @@
       "stand": "2026-12-02",
       "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
       "instanzen": [
-        { "id": "startseite", "titel": "Software für den ganzen Workflow", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "komplettanbieter", "titel": "RIS, PACS und Teleradiologie vom selben Hersteller", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "startseite",
+          "titel": "Software für den ganzen Workflow",
+          "seite": "Beispiel-Seitenaufbau 1"
+        },
+        {
+          "id": "komplettanbieter",
+          "titel": "RIS, PACS und Teleradiologie vom selben Hersteller",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -85,8 +166,16 @@
       "stand": "2026-12-02",
       "beschreibung": "Überschrift, Einleitung und Bild, darunter verlinkte Karten in einer Reihe.",
       "instanzen": [
-        { "id": "arbeitsumfeld", "titel": "Das RIS in Ihrem Arbeitsumfeld", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "einrichtungen", "titel": "medavis richtet sich nach Ihrer Organisation", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "arbeitsumfeld",
+          "titel": "Das RIS in Ihrem Arbeitsumfeld",
+          "seite": "Beispiel-Seitenaufbau 1"
+        },
+        {
+          "id": "einrichtungen",
+          "titel": "medavis richtet sich nach Ihrer Organisation",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -98,8 +187,22 @@
       "stand": "2026-12-02",
       "beschreibung": "Bild in Form neben Überschrift, Text und Button.",
       "instanzen": [
-        { "id": "was-ist-ein-ris", "titel": "Was ist ein RIS?", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "portfolio", "titel": "Jede Übergabe zwischen zwei Systemen kostet Zeit", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "was-ist-ein-ris",
+          "titel": "Was ist ein RIS?",
+          "seite": "Beispiel-Seitenaufbau 1"
+        },
+        {
+          "id": "portfolio",
+          "titel": "Jede Übergabe zwischen zwei Systemen kostet Zeit",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "modulansicht",
+          "titel": "Bild-Text-Element",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        }
       ]
     },
     {
@@ -111,8 +214,16 @@
       "stand": "2026-12-03",
       "beschreibung": "Punkte mit Titel und Text, je Punkt eine Nummer oder ein Icon, dazu ein Button. Im Beispiel-Seitenaufbau 1 nummeriert, im zweiten mit den Icons von medavis neben dem Titel, weil die Anlässe keine Reihenfolge haben und der Ablauf des Wechsels direkt danach nummeriert ist.",
       "instanzen": [
-        { "id": "wechselgruende", "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "wechselanlaesse", "titel": "Ein Systemwechsel beginnt selten aus Neugier", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "wechselgruende",
+          "titel": "Sechs Gründe, warum Radiologien ihr RIS wechseln",
+          "seite": "Beispiel-Seitenaufbau 1"
+        },
+        {
+          "id": "wechselanlaesse",
+          "titel": "Ein Systemwechsel beginnt selten aus Neugier",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -124,8 +235,16 @@
       "stand": "2026-12-02",
       "beschreibung": "Prozessschritte als Reiter. Im Beispiel-Seitenaufbau 1 die Schritte vom Termin bis zur Abrechnung; die Texte ab Schritt 2 folgen noch.",
       "instanzen": [
-        { "id": "datensatz", "titel": "Ein Datensatz vom Termin bis zur Abrechnung", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "vorgang", "titel": "Ein Vorgang, vom ersten Termin bis zur Abrechnung", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "datensatz",
+          "titel": "Ein Datensatz vom Termin bis zur Abrechnung",
+          "seite": "Beispiel-Seitenaufbau 1"
+        },
+        {
+          "id": "vorgang",
+          "titel": "Ein Vorgang, vom ersten Termin bis zur Abrechnung",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -137,8 +256,22 @@
       "stand": "2026-12-03",
       "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
       "instanzen": [
-        { "id": "kundenstimmen", "titel": "Kundenstimmen", "seite": "Beispiel-Seitenaufbau 1" },
-        { "id": "betrieb", "titel": "Was Radiologien nach dem Umstieg berichten", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "kundenstimmen",
+          "titel": "Kundenstimmen",
+          "seite": "Beispiel-Seitenaufbau 1"
+        },
+        {
+          "id": "betrieb",
+          "titel": "Was Radiologien nach dem Umstieg berichten",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "modulansicht",
+          "titel": "Testimonial-Element",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        }
       ]
     },
     {
@@ -150,7 +283,17 @@
       "stand": "2026-12-03",
       "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
       "instanzen": [
-        { "id": "module", "titel": "Module und Funktionen vom Termin bis zur Auswertung", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "module",
+          "titel": "Module und Funktionen vom Termin bis zur Auswertung",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "modulansicht",
+          "titel": "Laufband-Element",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        }
       ]
     },
     {
@@ -162,7 +305,17 @@
       "stand": "2026-12-02",
       "beschreibung": "Verlinkte Kacheln in der Reiterform der Karte, mit Überschrift und Einleitung. Drei Spalten auf Desktop.",
       "instanzen": [
-        { "id": "loesungen", "titel": "Jedes Modul lässt sich auch einzeln einsetzen", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "loesungen",
+          "titel": "Jedes Modul lässt sich auch einzeln einsetzen",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "modulansicht",
+          "titel": "Teaser-Kachel-Element",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        }
       ]
     },
     {
@@ -174,7 +327,11 @@
       "stand": "2026-12-03",
       "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe. Die Zahlen zählen beim Eintritt in den sichtbaren Bereich hoch, ein Scan wie bei den Headlines belichtet sie dabei.",
       "instanzen": [
-        { "id": "referenzen", "titel": "Wo medavis heute im Einsatz ist", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "referenzen",
+          "titel": "Wo medavis heute im Einsatz ist",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -186,7 +343,11 @@
       "stand": "2026-12-03",
       "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Knopf hält ihn an. Die Länderknöpfe zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup.",
       "instanzen": [
-        { "id": "referenzen", "titel": "Von Cambridge bis Bandung", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "referenzen",
+          "titel": "Von Cambridge bis Bandung",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -198,7 +359,11 @@
       "stand": "2026-12-03",
       "beschreibung": "Links Überschrift, Lead und die Stationen des Ablaufs, rechts der Startbildschirm des medavis RIS als geometrische Ansicht, räumlich gekippt. Beim Scrollen setzt er sich zusammen: erst die Leisten, dann das Logo, dann die Kacheln Station für Station, zuletzt zwei Hinweise. Jede Station links läuft synchron mit ihren Kacheln: Text, Marke und eine Linie in ihrer Farbe. Auf Desktop bleibt der Abschnitt dafür stehen, mobil läuft der Aufbau mit dem Bild durchs Fenster. Bei „Bewegung reduzieren“ steht das fertige Bild da.",
       "instanzen": [
-        { "id": "ris-start", "titel": "Ein Startbildschirm für den ganzen Arbeitstag", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "ris-start",
+          "titel": "Ein Startbildschirm für den ganzen Arbeitstag",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -210,7 +375,11 @@
       "stand": "2026-12-02",
       "beschreibung": "Drei von Hand gewählte Anlässe als Karten, je mit Art, Datum und einer Handlung, dazu ein Button zur Übersicht.",
       "instanzen": [
-        { "id": "aktuell", "titel": "Was in der Radiologie-IT gerade ansteht", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "aktuell",
+          "titel": "Was in der Radiologie-IT gerade ansteht",
+          "seite": "Beispiel-Seitenaufbau 2"
+        }
       ]
     },
     {
@@ -222,7 +391,17 @@
       "stand": "2026-12-02",
       "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind. Daneben Überschrift und eine Unterlage zum Anfordern.",
       "instanzen": [
-        { "id": "wechsel", "titel": "Was Kliniken und Praxen vor dem Wechsel zu medavis fragen", "seite": "Beispiel-Seitenaufbau 2" }
+        {
+          "id": "wechsel",
+          "titel": "Was Kliniken und Praxen vor dem Wechsel zu medavis fragen",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "modulansicht",
+          "titel": "FAQ-Element",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        }
       ]
     },
     {
@@ -234,8 +413,17 @@
       "stand": "2026-12-03",
       "beschreibung": "Der Weg zur Demo. Variante Demo: letzter Abschnitt vor dem Footer und Ziel aller Links „Demo anfragen“, mit drei Schritten, Auswahl von Einrichtung und Anlass, Button und einem Satz gegen Bedenken. Variante Ansprechpartner: Portrait und Einladung einer Person aus dem Vertrieb, Button zum Demo-Termin und Telefonnummer; im Beispiel-Seitenaufbau 2 direkt nach dem Ablauf des Wechsels.",
       "instanzen": [
-        { "id": "demo", "titel": "Erst Ihre Abläufe, dann die Demo", "seite": "Beispiel-Seitenaufbau 2" },
-        { "id": "ansprechpartner", "titel": "Ihre Demo beginnt mit einem Gespräch", "seite": "Beispiel-Seitenaufbau 2", "flaeche": "tief tief--1" }
+        {
+          "id": "demo",
+          "titel": "Erst Ihre Abläufe, dann die Demo",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "ansprechpartner",
+          "titel": "Ihre Demo beginnt mit einem Gespräch",
+          "seite": "Beispiel-Seitenaufbau 2",
+          "flaeche": "tief tief--1"
+        }
       ]
     },
     {
@@ -248,7 +436,12 @@
       "beschreibung": "Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
       "flaechen": true,
       "instanzen": [
-        { "id": "fortschritt", "titel": "Fortschritt neu denken", "seite": "Beispiel-Seitenaufbau 2", "flaeche": "tief tief--3" }
+        {
+          "id": "fortschritt",
+          "titel": "Fortschritt neu denken",
+          "seite": "Beispiel-Seitenaufbau 2",
+          "flaeche": "tief tief--3"
+        }
       ]
     },
     {
@@ -260,8 +453,130 @@
       "stand": "2026-12-03",
       "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder einem Icon von medavis. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Im Beispiel-Seitenaufbau 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen.",
       "instanzen": [
-        { "id": "umstieg", "titel": "So läuft der Wechsel zu medavis", "seite": "Beispiel-Seitenaufbau 2" },
-        { "id": "untersuchungstag", "titel": "Sechs Stationen, ein Datensatz", "seite": "Variante Icons" }
+        {
+          "id": "umstieg",
+          "titel": "So läuft der Wechsel zu medavis",
+          "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "untersuchungstag",
+          "titel": "Sechs Stationen, ein Datensatz",
+          "seite": "Variante Icons"
+        },
+        {
+          "id": "modulansicht-icons",
+          "titel": "Prozessschritte-Element mit Icons",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        },
+        {
+          "id": "modulansicht-ziffern",
+          "titel": "Prozessschritte-Element mit Ziffern",
+          "seite": "Seitenaufbau Modulansicht",
+          "nur-auf-seite": "seitenaufbau-modulansicht"
+        }
+      ]
+    },
+    {
+      "id": "hero-ring",
+      "titel": "Hero mit Kachelring",
+      "block": "medavis/hero-ring",
+      "basis": "eigener Block: H1, Lead, Fragefeld und ein Ring aus Kacheln in einer 3D-Bühne",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "Die Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält Ring und Flow an. Über dem Ring statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Unter der H1 liegt eine Fläche in der Form des Bildzeichens.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "instanzen": [
+        {
+          "id": "modulansicht",
+          "titel": "Hero-Stage-Modul mit H1",
+          "seite": "Seitenaufbau Modulansicht"
+        }
+      ]
+    },
+    {
+      "id": "teaser-fan",
+      "titel": "Teaser-Fächer",
+      "block": "medavis/teaser-fan",
+      "basis": "eigener Block, Karten nebeneinander wie ein Fächer, je Karte Bild oder Farbfläche mit Icon",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "In Ruhe zeigt jede Karte einen Glasbalken mit Titel und dem Pfeil in der Aussparung unten links. Beim Überfahren wird eine Karte breit, klappt einen Satz auf, und der Pfeil wird zum Button „Mehr erfahren“. Mit Bild für die Einrichtungen, einfarbig mit Icon für die Rollen.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "instanzen": [
+        {
+          "id": "einrichtungen",
+          "titel": "Einrichtungs-Teaser-Element",
+          "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "rollen",
+          "titel": "Teaser-Fächer-Element einfarbig",
+          "seite": "Seitenaufbau Modulansicht"
+        }
+      ]
+    },
+    {
+      "id": "teaser-cards",
+      "titel": "Teaser-Karten",
+      "block": "medavis/teaser-cards",
+      "basis": "Raster aus Karten des Teaser-Systems: mit Bild, mit Datum oder nur mit Text",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Referenzen und News, mit Datum statt Bild für Events und Webinare, ohne Bild für Wissensartikel und Downloads.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "instanzen": [
+        {
+          "id": "artikel",
+          "titel": "Teaser-Karten-Element mit Bild",
+          "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "termine",
+          "titel": "Teaser-Karten-Element mit Datum",
+          "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "wissen",
+          "titel": "Teaser-Karten-Element ohne Bild",
+          "seite": "Seitenaufbau Modulansicht"
+        }
+      ]
+    },
+    {
+      "id": "group-background",
+      "titel": "Gruppe mit Hintergrundform",
+      "block": "core/group mit Block-Stil",
+      "basis": "core/group mit einer Form im Anschnitt, die oben und unten ausläuft",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "Ein Abschnitt mit Überschrift und Text, hinter dem eine Form im Anschnitt liegt, reduziert und nach oben und unten auslaufend. Vier Fassungen mit Fläche oder Linie an verschiedenen Ecken.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "instanzen": [
+        {
+          "id": "form-1",
+          "titel": "Group Background Element 1",
+          "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "form-2",
+          "titel": "Group Background Element 2",
+          "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "form-3",
+          "titel": "Group Background Element 3",
+          "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "form-4",
+          "titel": "Group Background Element 4",
+          "seite": "Seitenaufbau Modulansicht"
+        }
       ]
     }
   ],
@@ -276,6 +591,19 @@
       "beschreibung": "Die Navigation, für die ihr euch in der Worksession am 02.12. entschieden habt (Variante A). Oben die Utility Bar mit Land und Sprache, Unternehmen, Karriere, Kontakt und Support. Darunter Ihre Einrichtung, Lösungen, Customer Stories, Aktuelles und Wissen, rechts Suche und Demo-Button. Unter Lösungen stehen links die Hauptprodukte, rechts die weiteren Lösungen, jede mit Funktion und Produktname. Mobil steht alles im Menü.",
       "verwendung": "Beispiel-Seitenaufbau 1 und 2, auch in der Fassung mit Blindtext",
       "buehne": "dunkel"
+    },
+    {
+      "id": "header-4",
+      "titel": "Header mit Ton-Umschalter",
+      "block": "Template-Teil header",
+      "basis": "Navigation Variante A aus der Sitemap wie im Header mit Navigation aus der Sitemap, dazu Umschalter hell/dunkel und Mobilmenü mit Ebenen",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "Die Navigation aus der Sitemap, etwas feiner gesetzt. Auf der Hero-Stage steht sie dunkel auf dem Flow, beim Scrollen wird sie zur festen Leiste, hell oder dunkel: ◐ in der Utility Bar schaltet um. Untermenüs gehen als Tafeln vom Menüpunkt aus auf. Mobil öffnet sich ein Menü über den ganzen Bildschirm, Untermenüs als eigene Ebene nach rechts, Land und Demo-Button stehen im festen Fuß.",
+      "verwendung": "Seitenaufbau Modulansicht",
+      "buehne": "dunkel",
+      "ruhig": true,
+      "paket": "modulansicht"
     },
     {
       "id": "header",
@@ -307,7 +635,9 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Verlinkte Teaser-Karte mit Reiterform.",
-      "merkmale": [".karte"],
+      "merkmale": [
+        ".karte"
+      ],
       "einleitung": "Die Karten führen zu den Seiten je Einrichtung. Die Form mit dem Reiter oben rechts wächst mit der Breite mit."
     },
     {
@@ -316,7 +646,12 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Suche, Pfeile und Pause, dazu der Menü-Button mit Beschriftung, jeweils mit ihren Zuständen.",
-      "merkmale": [".menue-knopf", ".pfeil-knopf", ".video-knopf", ".kopf__suche"],
+      "merkmale": [
+        ".menue-knopf",
+        ".pfeil-knopf",
+        ".video-knopf",
+        ".kopf__suche"
+      ],
       "einleitung": "Icon-Buttons reagieren wie die Buttons: Ein Strahl fährt darüber und zeigt sie als Röntgennegativ. Links steht jeweils der echte Button, daneben die Zustände im Stillstand."
     }
   ],
@@ -329,7 +664,9 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Die Block-Stile mit ihren Zuständen. Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ.",
-      "merkmale": [".knopf"],
+      "merkmale": [
+        ".knopf"
+      ],
       "einleitung": "So reagieren die Buttons: Ein Strahl fährt darüber und zeigt den Button als Röntgennegativ. Links steht jeweils der echte Button: Fahr mit der Maus darüber oder geh mit der Tab-Taste durch die Seite. Daneben siehst du die Zustände im Stillstand."
     },
     {
@@ -340,7 +677,10 @@
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "H1 und H2, beide mit dem Scan beim Einblenden.",
-      "merkmale": ["h1", "h2"],
+      "merkmale": [
+        "h1",
+        "h2"
+      ],
       "einleitung": "Überschriften erscheinen wie ein Röntgenbild, das belichtet wird. Der Scan läuft jedes Mal, wenn eine Überschrift ins Bild kommt."
     }
   ],
@@ -364,7 +704,9 @@
       "stand": "2026-12-03",
       "beschreibung": "Die Icons von medavis in einer Höhe, mit der Farbe je Fläche. Acht aus dem Bestand, vier neu in derselben Konstruktion gezeichnet. Kommen sie ins Bild, bauen sie sich so auf, wie sie konstruiert sind.",
       "einleitung": "Alle Icons auf dieser Seite sind dieselben Dateien wie in den Blöcken. Sie stehen in einer gemeinsamen Höhe und bekommen ihre Farbe von der Fläche, auf der sie stehen.",
-      "merkmale": [".ikon"]
+      "merkmale": [
+        ".ikon"
+      ]
     }
   ],
   "weiterleitungen": {

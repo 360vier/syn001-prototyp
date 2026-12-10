@@ -1,0 +1,166 @@
+/* Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten. */
+/* ==========================================================================
+   Navigation hell oder dunkel (Entwurf, 09.12.2026, aus der Abstimmung mit dem Kunden)
+   Auf der Hero-Stage bleibt der Kopf dunkel auf dem Flow, so wie im Hero mit Kachelring. Beim Scrollen wird er in
+   der hellen Fassung weiß, damit das Logo im Seitenablauf in Originalfarben steht (Styleguide: Originalfarben nur auf
+   Weiß oder Hellgrau, auf dem Flow nur Weiß). Die dunkle Fassung ist die bisherige.
+   Der Umschalter (.kopf__ton) dient nur der Abstimmung: oben links in der Leiste, mobil neben der Suche. Er setzt
+   data-navi="hell|dunkel" am html-Element (navi-ton.js) und ändert nur die Navigation, nicht die Seite.
+   Lädt nach kopf.css.
+   ========================================================================== */
+
+/* ---------- Umschalter ---------- */
+.kopf__ton {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: rgb(255 255 255 / 0.78);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.kopf__ton:hover { color: var(--brand-white); background: rgb(255 255 255 / 0.12); }
+
+/* Kontrast-Symbol: gefüllte Hälfte links = dunkel, rechts = hell */
+.kopf__ton .icon { transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
+:root[data-navi="hell"] .kopf__ton .icon { transform: rotate(180deg); }
+
+/* Kurzer Hinweis beim Überfahren und mit Tastaturfokus, was der Knopf schaltet */
+.kopf__ton::after {
+  content: attr(data-tipp);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 3;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--brand-primary-1);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 8px 20px rgb(2 49 60 / 0.25);
+  color: var(--brand-white);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.kopf__ton:is(:hover, :focus-visible)::after { opacity: 1; }
+
+/* Mobil steht der Umschalter neben der Suche, die Leiste gibt es dort nicht */
+/* Platz ist knapp (Logo 150 px, Suche, Menü): Fläche 36 px, nach außen nur 20 px wirksam, Abstände 12 statt 16 px.
+   Unter 400 px nur 8 px, damit auch bei 375 px Breite Luft zum Logo bleibt. */
+.kopf__ton--mobil { width: 36px; height: 36px; margin-inline: -8px; }
+.kopf__ton--mobil .icon { width: 20px; height: 20px; }
+.kopf__ton--mobil::after { left: auto; right: 0; }
+
+@media (max-width: 1279px) {
+  .kopf__nav:has(.kopf__ton--mobil) { gap: 12px; }
+}
+
+@media (min-width: 360px) and (max-width: 399px) {
+  .kopf__nav:has(.kopf__ton--mobil) { gap: 8px; }
+}
+
+/* Unter 360 px reicht der Platz neben Logo, Suche und Menü nicht: Umschalter ausblenden (Wahl dann per ?navi=),
+   Abstände wie in kopf.css */
+@media (max-width: 359px) {
+  .kopf__ton--mobil { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .kopf__ton--mobil { display: none; }
+  /* In der Leiste ganz links; die übrigen Einträge stehen rechts */
+  .kopf__leiste-innen > .kopf__ton { margin-right: auto; margin-left: -6px; }
+}
+
+/* ---------- Logo: weiß und in Originalfarben übereinander, überblendet ---------- */
+.kopf__logo { position: relative; }
+.kopf__logo > picture { transition: opacity 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
+.kopf__logo-farbig { position: absolute; top: 0; left: 0; opacity: 0; }
+.kopf__logo-farbig img { display: block; }
+
+/* ---------- Helle Fassung, nur im festen Kopf (nach dem Scrollen) ---------- */
+.ruhig .kopf--navi { transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; }
+
+:root[data-navi="hell"] .kopf--navi.kopf--fest {
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 1px 0 rgb(4 68 84 / 0.08), 0 10px 24px -14px rgb(4 68 84 / 0.28);
+  color: var(--brand-primary-1);
+}
+
+/* Offenes Mobilmenü (menue-ebenen.css): Kopf sieht aus wie der feste, die Fläche kommt vom Menü */
+:root[data-navi="hell"] .kopf--menue { color: var(--brand-primary-1); }
+
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .kopf__logo > picture:not(.kopf__logo-farbig) { opacity: 0; }
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .kopf__logo-farbig { opacity: 1; }
+
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .kopf__ton { color: rgb(4 68 84 / 0.78); }
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .kopf__ton:hover { color: var(--brand-primary-1); background: rgb(4 68 84 / 0.07); }
+
+/* Menü-Knopf (mobil): Kontur und Chip dunkel statt weiß */
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .menue-knopf { box-shadow: inset 0 0 0 1.5px rgb(4 68 84 / 0.35); color: var(--brand-primary-1); }
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .menue-knopf .chip { background: var(--brand-primary-1); color: var(--brand-white); }
+:root[data-navi="hell"] :is(.kopf--fest, .kopf--menue) .menue-knopf:hover { background: rgb(4 68 84 / 0.06); }
+
+@media (min-width: 1280px) {
+  /* Übergänge wie in kopf.css, dazu die Schriftfarbe */
+  .ruhig .kopf--navi {
+    transition:
+      transform 0.55s var(--kopf-weich),
+      background-color 0.45s var(--kopf-weich),
+      box-shadow 0.45s var(--kopf-weich),
+      color 0.45s var(--kopf-weich),
+      -webkit-backdrop-filter 0.45s var(--kopf-weich),
+      backdrop-filter 0.45s var(--kopf-weich);
+  }
+
+  .kopf__logo > picture { transition-duration: 0.45s; }
+
+  /* Auch beim Überfahren und mit offener Tafel bleibt der feste Kopf weiß */
+  :root[data-navi="hell"] .kopf--navi.kopf--fest:is(:hover, :focus-within, :has([aria-expanded="true"])) {
+    background: rgb(255 255 255 / 0.98);
+    box-shadow: 0 1px 0 rgb(4 68 84 / 0.08), 0 10px 24px -14px rgb(4 68 84 / 0.28);
+  }
+
+  :root[data-navi="hell"] .kopf--fest .kopf__leiste { border-bottom-color: rgb(4 68 84 / 0.1); }
+  :root[data-navi="hell"] .kopf--fest .kopf__land { border-right-color: rgb(4 68 84 / 0.2); }
+  :root[data-navi="hell"] .kopf--fest :is(.kopf__service a, .kopf__land-knopf) { color: rgb(4 68 84 / 0.78); }
+  :root[data-navi="hell"] .kopf--fest :is(.kopf__service a, .kopf__land-knopf):hover { color: var(--brand-primary-1); }
+
+  /* Demo-Knopf: oben auf dem Flow grün gefüllt (Primär). Im festen Kopf nur grün konturiert (Sekundär), damit er
+     sich gegenüber den Primärknöpfen im Seitenablauf zurücknimmt; beim Überfahren füllt er sich grün.
+     Gilt in beiden Fassungen, nur die Schrift wechselt: auf Weiß dunkel, auf der dunklen Fläche weiß. */
+  .ruhig .kopf__demo { --flaeche: var(--brand-primary-2); --hover-mix: var(--brand-white); color: var(--brand-primary-1); }
+
+  .ruhig .kopf--fest .kopf__demo {
+    --flaeche: transparent;
+    box-shadow: inset 0 0 0 2px var(--brand-primary-2);
+    color: var(--brand-white);
+  }
+
+  :root[data-navi="hell"] .kopf--fest .kopf__demo { color: var(--brand-primary-1); }
+
+  .ruhig .kopf--fest .kopf__demo:is(:hover, :active, [aria-expanded="true"]) {
+    background: var(--brand-primary-2);
+    color: var(--brand-primary-1);
+  }
+
+  /* Tafeln auf Weiß: feine Kante, damit sie sich vom Kopf lösen */
+  :root[data-navi="hell"] .kopf--fest .kopf__tafel { box-shadow: 0 0 0 1px rgb(4 68 84 / 0.08), 0 16px 40px rgb(2 49 60 / 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kopf__ton .icon,
+  .kopf__logo > picture,
+  .kopf__ton::after { transition: none; }
+}
+
+@media (min-width: 1280px) and (prefers-reduced-motion: reduce) {
+  .ruhig .kopf--navi { transition: none; }
+}

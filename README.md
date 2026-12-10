@@ -32,8 +32,9 @@ Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen la
 | `teile/grundlagen/icons.html` | Musterseite der Icons: Satz, Farbe je Fläche, Größen | bei neuem Icon |
 | `teile/ikonen/*.svg` | die Icons von medavis, in Bausteinen mit `{{ikon:name}}` eingesetzt; **erzeugt** von `werkzeuge/ikonen.py` | nicht von Hand |
 | `gemeinsam/css/stil.css`, `gemeinsam/js/seite.js` | Design und Verhalten der Website | ja |
-| `gemeinsam/css/ruhig.css` | ruhiges Design, nur auf Einträgen mit `"ruhig": true` (derzeit keiner) | ja |
+| `gemeinsam/css/ruhig.css` | ruhiges Design, nur auf Einträgen mit `"ruhig": true` (derzeit die Seitenaufbau Modulansicht und ihre Bausteine) | ja |
 | `gemeinsam/css/navi.css` | Navigation aus der Sitemap (`header-3`), lädt nur auf Seiten mit diesem Header | ja |
+| `gemeinsam/modulansicht/` | Paket der Seitenaufbau Modulansicht: eigene Stile, Skripte und Bilder, laden nur dort und auf den Detailseiten ihrer Bausteine | ja |
 | `gemeinsam/css/prototyp.css`, `gemeinsam/js/prototyp.js` | Übersicht, Prototyp-Leiste, Mobilansicht (nicht Teil des Designs, Klassen mit `pt-`) | ja |
 | `gemeinsam/assets/` | Bilder, Formen, Videos | ja |
 | `erzeugen.py` | baut alles zusammen, mit Schutzprüfung | selten |
@@ -71,7 +72,8 @@ Die Übersicht ist so geordnet wie das spätere Theme. Jede Ebene ist ein Ordner
 - **Grundlagen:** Die Token-Seite liest `:root` und `@media (min-width: 1280px) { :root }` aus `stil.css`. Ein neuer Token erscheint, sobald er dort steht und in `tokens_html()` einer Tabelle zugeordnet ist.
 - **Umbenennen:** alte Adresse unter `weiterleitungen` eintragen (`"alt/pfad": "neu/pfad"`). `erzeugen.py` legt dort eine Weiterleitung an, auch für die Mobilansicht, damit verschickte Links weiter funktionieren.
 - **Icons:** `{{ikon:name}}` in einem Baustein setzt `teile/ikonen/<name>.svg` inline ein, damit die Farbe aus der Fläche kommt. Fehlt die Datei, bricht `erzeugen.py` ab. Ein neues Icon auch auf der Musterseite `teile/grundlagen/icons.html` eintragen.
-- Bildpfade in Bausteinen beginnen mit `{{assets}}`, zum Beispiel `src="{{assets}}ris-foto.jpg"`. `erzeugen.py` setzt den passenden relativen Pfad ein.
+- Bildpfade in Bausteinen beginnen mit `{{assets}}`, zum Beispiel `src="{{assets}}ris-foto.jpg"`. `erzeugen.py` setzt den passenden relativen Pfad ein. `{{gemeinsam}}` steht für den Ordner `gemeinsam/`, etwa für Bilder eines Pakets (`{{gemeinsam}}modulansicht/bilder/…`).
+- **Paket:** Braucht eine Seite eigene Stile und Skripte, die auf keiner anderen Seite laden dürfen, kommen sie in einen Ordner unter `gemeinsam/` und als Paket unter `pakete` in `inhalt.json`: `frueh` (Skripte ohne `defer`, vor dem ersten Zeichnen), `css` (nach `stil.css`, `ruhig.css`, `navi.css`), `seite-js` (statt `gemeinsam/js/seite.js`), `js` (danach), `klasse` (am `<body>`). `"paket": "<name>"` an der Seite und an ihren eigenen Blöcken und Template-Teilen hängt es an. Einträge ohne Paket bleiben Zeichen für Zeichen, wie sie sind. Instanzen einer Seite mit Paket in einem vorhandenen Block stehen mit `"nur-auf-seite"` darin: Die Blockseite zeigt dann nur einen Link auf die Seite und lädt nichts aus dem Paket.
 - **Status:** `entwurf` (In Arbeit), `abstimmung` (Zur Abstimmung), `freigegeben`. `stand` ist das Datum der letzten inhaltlichen Änderung (JJJJ-MM-TT).
 
 ### Feedback
@@ -254,9 +256,18 @@ Seit dem 09.12. tragen Beispiel-Seitenaufbau 1 und 2, auch die Fassung mit Blind
 - **Verhalten:** Der Kopf scrollt mit der Seite wie der alte Header, Demo-Button und Menü-Knopf behalten das Design der Seiten 1 und 2. Liegt der Kopf fest oben (nur im ruhigen Design), blendet sich die Utility Bar beim Herunterscrollen aus (`kopf--leiste-zu`).
 - **Stile:** `gemeinsam/css/navi.css`. `erzeugen.py` lädt die Datei auf jeder Seite und Detailseite mit `header-3` oder `footer-3` (`NAVI_TEILE`), im ruhigen Design nach `ruhig.css`. Die Regeln für `fuss--navi` gehören zum Footer nach Variante A, der derzeit auf keiner Seite steht.
 
+### Seitenaufbau Modulansicht
+
+Seit dem 10.12. im Prototyp: alle Module der neuen Gestaltung auf einer Seite, jedes mit seinem Namen als H2 und mit Blindtext, im ruhigen Design. Die Seite steht für sich: Stile, Skripte und Bilder kommen aus dem Paket `modulansicht` (`gemeinsam/modulansicht/`), das nur hier und auf den Detailseiten ihrer Bausteine lädt. Beispiel-Seitenaufbau 1 und 2 und die Fassung mit Blindtext bleiben davon unberührt.
+
+- **Folge:** Hero mit Kachelring, Teaser-Fächer mit Bild (Einrichtungen), Medien und Text, Prozess mit Icons und mit Ziffern, häufige Fragen, Kundenstimmen, Teaser-Kacheln, Teaser-Karten mit Bild und mit Datum, Teaser-Fächer einfarbig (Rollen), Teaser-Karten ohne Bild, Laufband, vier Gruppen mit Hintergrundform. Je zwei Abschnitte teilen sich eine Fläche, `fluss.js` lässt die Töne (`data-ton`) beim Scrollen ineinander übergehen.
+- **Neue Blöcke:** `hero-ring`, `teaser-fan`, `teaser-cards`, `group-background`. Neuer Template-Teil `header-4` (Navigation aus der Sitemap, feiner gesetzt, mit Umschalter hell/dunkel beim Scrollen und Mobilmenü mit Ebenen). Die übrigen Module stehen als weitere Instanz in ihren Blöcken (`media-text`, `process-steps`, `faq`, `testimonial-carousel`, `tile-grid`, `marquee`) mit `"nur-auf-seite"`.
+- **Bewegung:** `module-bewegt.js` ist eine Kopie von `seite.js`, in der Prozess, Laufband und Kundenstimmen auch im ruhigen Design laufen; `parallax.js` und `knoepfe.js`/`knoepfe.css` holen Parallax und die Button-Effekte von Seite 1 und 2 zurück. Ändert sich `seite.js`, zieht die Kopie nicht von selbst mit.
+- **Navigation hell oder dunkel:** `navi-frueh.js` setzt `data-navi` vor dem ersten Zeichnen, aus `?navi=hell|dunkel` im Link, sonst aus der letzten Wahl, sonst hell.
+
 ### Ruhiges Design
 
-`"ruhig": true` an einer Seite, einem Template-Teil oder einer Musterseite setzt `<html class="ruhig">` und lädt `gemeinsam/css/ruhig.css` nach `stil.css`; `seite.js` fragt die Klasse ab (`ruhig`, `effekte`), ohne sie läuft alles wie bisher. Seit dem 09.12. nutzt kein Eintrag im Prototyp das ruhige Design. Schalter und Datei bleiben, damit Abgestimmtes daraus wieder in den Prototyp kommen kann.
+`"ruhig": true` an einer Seite, einem Template-Teil oder einer Musterseite setzt `<html class="ruhig">` und lädt `gemeinsam/css/ruhig.css` nach `stil.css`; `seite.js` fragt die Klasse ab (`ruhig`, `effekte`), ohne sie läuft alles wie bisher. Seit dem 10.12. nutzt es die Seitenaufbau Modulansicht mit ihren Bausteinen; Beispiel-Seitenaufbau 1 und 2 nicht.
 
 ## Offen
 
