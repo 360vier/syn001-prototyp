@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de" class="ruhig">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bento-Raster · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=97c50c51">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=b052092c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=5abf8f3c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=3b59cf0f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=9dc6e0d7">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=d2cccb07">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=f6e2111e">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=f24d7f7a">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=889abdb6" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0955c7f4" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=7680cd3f" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=f0306840" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body class="takt seitenaufbau">
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block</p>
+  <h1>Bento-Raster</h1>
+  <p>Vier Karten unterschiedlicher Größe in einem Raster: zwei mit Icon, Titel und Text, eine hohe und eine breite mit Bild und „Mehr erfahren“. Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt, Karten mit Bild sind ganz klickbar. Auf Weiß und auf den tiefen Flächen.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/bento-grid</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block, Karten mit Icon oder Bild in verschiedenen Größen</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Bento-Grid-Element</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../elemente/heading/">Überschrift</a> · <a href="../../grundlagen/icons/">Icons</a></dd></div>
+    <div><dt>Stand</dt><dd>10.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+  </dl>
+</div></header>
+<main>
+<!-- Bento-Grid-Element nach Figma (Workfile Web-Relaunch, Seite „04 Look and Feel“, Rahmen „Bento-Grid“, 10.12.2026), dort auf Primär 1 entworfen, hier auf Weiß. Texte aus den Wechselanlässen, Stile in bento.css. -->
+<section class="bento-grid abschnitt" data-ton="#ffffff" aria-labelledby="bento-titel">
+  <div class="container">
+    <div class="bento__kopf">
+      <h2 class="h2" id="bento-titel">Bento-Grid-Element</h2>
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <ul class="bento" role="list">
+      <li class="bento__karte bento__karte--icon">
+        <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- System wird abgeschaltet (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__zug" d="M93.06 76A52 52 0 1 0 157.1 76M125.08 48V105" pathLength="1" style="--start: 0.45s"/></svg>
+        <h3 class="bento__titel">Ihr System wird abgekündigt</h3>
+        <p class="bento__text">Ein Wechsel gelingt reibungslos: Ihre Daten werden sicher übernommen, das neue System startet ohne Unterbrechung.</p>
+      </li>
+      <li class="bento__karte bento__karte--icon">
+        <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- Verbundene Standorte (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__teil" d="M125.08 41A21 21 0 0 1 125.08 83A21 21 0 0 1 125.08 41Z" style="--start: 0.45s"/><path class="ikon__linie ikon__teil" d="M64 141A21 21 0 0 1 64 183A21 21 0 0 1 64 141Z" style="--start: 0.53s"/><path class="ikon__linie ikon__teil" d="M186.16 141A21 21 0 0 1 186.16 183A21 21 0 0 1 186.16 141Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M106.44 92.52 82.64 131.48M143.72 92.52 167.52 131.48M99.76 162H150.4" pathLength="1" style="--start: 0.69s"/></svg>
+        <h3 class="bento__titel">Sie wachsen über mehrere Standorte</h3>
+        <p class="bento__text">Alle Standorte arbeiten in einem RIS mit gemeinsamer Arbeitsliste. Befunde entstehen dort, wo gerade Kapazitäten frei sind.</p>
+      </li>
+      <li class="bento__karte bento__karte--bild bento__karte--hoch">
+        <img class="bento__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 62% 50%">
+        <div class="bento__inhalt">
+          <h3 class="bento__titel">Bild und Befund liegen in getrennten Systemen</h3>
+          <p class="bento__text">Daten werden doppelt erfasst. RIS, PACS und Portal aus einer Hand schließen die Lücken, offene Schnittstellen binden den Rest an.</p>
+          <a class="bento__mehr" href="#">Mehr erfahren<span class="unsichtbar">: Bild und Befund liegen in getrennten Systemen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="bento__karte bento__karte--bild bento__karte--breit">
+        <img class="bento__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-praxen.jpg" alt="" width="1800" height="1199" loading="lazy" decoding="async" style="--fokus: 58% 50%">
+        <div class="bento__inhalt">
+          <h3 class="bento__titel">Zu wenig Personal für zu viele Untersuchungen</h3>
+          <p class="bento__text">Online-Termine und digitale Aufklärung entlasten Ihr Team. Ihre Geräte bleiben optimal ausgelastet.</p>
+          <a class="bento__mehr" href="#">Mehr erfahren<span class="unsichtbar">: Zu wenig Personal für zu viele Untersuchungen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block: Bento-Raster</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#bloecke/bento-grid/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

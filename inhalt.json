@@ -24,6 +24,7 @@
         "gemeinsam/modulansicht/knoepfe.css",
         "gemeinsam/modulansicht/faecher.css",
         "gemeinsam/modulansicht/teaser.css",
+        "gemeinsam/modulansicht/bento.css",
         "gemeinsam/modulansicht/gruppe.css",
         "gemeinsam/modulansicht/seite.css"
       ],
@@ -108,7 +109,7 @@
       "titel": "Seitenaufbau Modulansicht",
       "status": "entwurf",
       "stand": "2026-12-10",
-      "beschreibung": "Alle Module der neuen Gestaltung auf einer Seite, jedes mit seinem Namen als Überschrift und mit Blindtext: Hero mit Kachelring, Teaser-Fächer mit Bild und einfarbig, Medien und Text, Prozess in Schritten mit Icons und mit Ziffern, häufige Fragen, Kundenstimmen, Teaser-Kacheln, Teaser-Karten mit Bild, mit Datum und ohne Bild, Laufband und Gruppen mit Hintergrundform. Je zwei Abschnitte teilen sich eine Fläche, beim Scrollen gehen die Flächen ineinander über. ◐ in der Navigation schaltet sie beim Scrollen hell oder dunkel.",
+      "beschreibung": "Alle Module der neuen Gestaltung auf einer Seite, jedes mit seinem Namen als Überschrift und mit Blindtext: Hero mit Kachelring, Teaser-Fächer mit Bild und einfarbig, Medien und Text, Bento-Raster, Prozess in Schritten mit Icons und mit Ziffern, häufige Fragen, Kundenstimmen, Teaser-Kacheln, Teaser-Karten mit Bild, mit Datum und ohne Bild, Laufband und Gruppen mit Hintergrundform. Medien und Text, Bento-Raster und Prozess mit Icons stehen auf Weiß, danach teilen sich je zwei Abschnitte eine Fläche. Beim Scrollen gehen die Flächen ineinander über. ◐ in der Navigation schaltet sie beim Scrollen hell oder dunkel.",
       "ruhig": true,
       "paket": "modulansicht",
       "template-teile": [
@@ -118,6 +119,7 @@
         "hero-ring/modulansicht",
         "teaser-fan/einrichtungen",
         "media-text/modulansicht",
+        "bento-grid/modulansicht",
         "process-steps/modulansicht-icons",
         "process-steps/modulansicht-ziffern",
         "faq/modulansicht",
@@ -542,6 +544,24 @@
         {
           "id": "wissen",
           "titel": "Teaser-Karten-Element ohne Bild",
+          "seite": "Seitenaufbau Modulansicht"
+        }
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "titel": "Bento-Raster",
+      "block": "medavis/bento-grid",
+      "basis": "eigener Block, Karten mit Icon oder Bild in verschiedenen Größen",
+      "status": "entwurf",
+      "stand": "2026-12-10",
+      "beschreibung": "Vier Karten unterschiedlicher Größe in einem Raster: zwei mit Icon, Titel und Text, eine hohe und eine breite mit Bild und „Mehr erfahren“. Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt, Karten mit Bild sind ganz klickbar. Auf Weiß und auf den tiefen Flächen.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "instanzen": [
+        {
+          "id": "modulansicht",
+          "titel": "Bento-Grid-Element",
           "seite": "Seitenaufbau Modulansicht"
         }
       ]
