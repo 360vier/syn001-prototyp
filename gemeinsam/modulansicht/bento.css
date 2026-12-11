@@ -19,14 +19,12 @@
   --bento-grund: color-mix(in srgb, var(--brand-secondary-1) 16%, var(--brand-white));
   --bento-schrift: var(--brand-primary-1);
   --bento-link: var(--brand-primary-1);
-  --bento-glow: color-mix(in srgb, var(--brand-primary-2) 42%, transparent);
 }
 .bento-grid.tief,
 .tief .bento-grid {
   --bento-grund: color-mix(in srgb, var(--brand-secondary-1) 20%, transparent);
   --bento-schrift: var(--brand-white);
   --bento-link: var(--brand-primary-2);
-  --bento-glow: color-mix(in srgb, var(--brand-primary-2) 38%, transparent);
 }
 
 /* ---------- Kopf: mittig wie in Figma ---------- */
@@ -117,20 +115,20 @@
 .bento__mehr:focus-visible { outline: none; box-shadow: none; }
 .bewegung .bento__mehr svg { transition: translate 0.25s ease; }
 
-/* ---------- Karten mit Link heben sich ab (abgestimmt am 10.12.) ----------
-   Die Karte steigt 4 px, ein feiner Rand und ein leichter Schein in Primär 2 legen sich um sie: Grün heißt
-   klickbar. Mit der Maus beim Überfahren. Mit der Tastatur trägt die ganze Karte den Fokusrahmen aus stil.css
+/* ---------- Karten mit Link heben sich ab (abgestimmt am 10.12., Schein seit 11.12. im Laser-Ton) ----------
+   Die Karte steigt 4 px, Kante und Schein des Laser-Scans legen sich um sie (seite.css, --laser-glanz; vorher
+   Grün). Nur Karten mit Link. Mit der Maus beim Überfahren. Mit der Tastatur trägt die ganze Karte den Fokusrahmen aus stil.css
    (hellblaues Band, dunkler Ring), dazu Anheben und Schein; am Link selbst würde overflow: hidden ihn abschneiden. */
 .bento__karte:has(.bento__mehr:focus-visible) {
   translate: 0 -4px;
   outline: 3px solid var(--fokus-aussen);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--fokus-innen), 0 0 36px 2px var(--bento-glow);
+  box-shadow: 0 0 0 2px var(--fokus-innen), 0 0 28px 2px var(--laser-schein);
 }
 @media (hover: hover) {
   .bento__karte:has(.bento__mehr):hover {
     translate: 0 -4px;
-    box-shadow: 0 0 0 1.5px var(--brand-primary-2), 0 0 36px 2px var(--bento-glow);
+    box-shadow: var(--laser-glanz);
   }
 }
 .bewegung .bento__karte:has(.bento__mehr) {

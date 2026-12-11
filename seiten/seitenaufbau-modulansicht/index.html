@@ -13,17 +13,17 @@
   <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
   <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=97c50c51">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=b052092c">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=5abf8f3c">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=3b59cf0f">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=5a4624d7">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=74276159">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=b46667b0">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=d2cccb07">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=f6e2111e">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=941f8ca9">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=07e1b51d">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
@@ -818,10 +818,11 @@
 
     <!-- Die vier Hauptprodukte stehen mit Namen im Abschnitt davor. Hier die übrigen Lösungen aus der Hauptnavigation.
          Produktnamen fehlen, wo es keinen eigenen gibt oder er noch nicht bestätigt ist.
-         Seit 10.12. als Teaser-Kacheln nach dem Teaser-System (teaser.css): Icon und Titel, der Text im Hover. -->
+         Seit 10.12. als Teaser-Kacheln nach dem Teaser-System (teaser.css): Icon und Titel, der Text im Hover.
+         Seit 11.12. farblich gemischt: zwei Kacheln mit Flow (Horizont, Faltung), dazu Sekundär 1, 2 und 3. -->
     <ul class="loesungen__karten teaser-raster teaser-raster--3" role="list">
-      <li class="teaser teaser--kachel teaser--sekundaer-1">
-        <div class="teaser__flaeche"></div>
+      <li class="teaser teaser--kachel teaser--flow teaser--flow-horizont">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <svg class="ikon" width="248" height="221" viewBox="0 0 248.24 220.9" aria-hidden="true" focusable="false"><!-- Kalender mit Haken (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.73A9.75 9.75 0 0 1 243.48 14.5V206.4A9.75 9.75 0 0 1 233.73 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M62.47 -17.91V20.6M188.11 -17.91V20.6" pathLength="1" style="--start: 0.3s; --dauer: 0.3s"/><path class="ikon__zeile" d="M4.73 40.29C2.11 40.29 0 42.4 0 45.02C0 47.63 2.11 49.74 4.73 49.74H243.51C246.12 49.74 248.24 47.62 248.24 45.02C248.24 42.41 246.12 40.29 243.51 40.29H4.73Z" style="--start: 0.45s"/><path class="ikon__teil" d="M106.01 156.08C107.39 156.02 108.68 155.36 109.53 154.27L166.63 81.38C169.96 77.13 176.13 76.38 180.39 79.71C184.64 83.04 185.38 89.21 182.05 93.46L114.47 179.73C112.7 181.98 110.04 183.35 107.18 183.48C104.32 183.59 101.54 182.45 99.59 180.36L66.45 144.78C62.77 140.83 62.99 134.62 66.94 130.94C68.77 129.24 71.12 128.31 73.61 128.31C73.73 128.31 73.85 128.31 73.96 128.31C76.58 128.41 79 129.52 80.79 131.43L102.34 154.58C103.24 155.53 104.48 156.08 105.78 156.08C105.85 156.08 105.93 156.08 106.01 156.08ZM159.19 75.55L105.5 144.08L87.7 124.99C84.2 121.22 79.44 119.05 74.3 118.87C69.16 118.68 64.26 120.51 60.49 124.02C56.74 127.53 54.56 132.28 54.38 137.43C54.2 142.56 56.03 147.47 59.53 151.23L92.68 186.81C96.31 190.7 101.44 192.93 106.76 192.93C107.03 192.93 107.3 192.93 107.58 192.92C113.22 192.68 118.44 189.99 121.91 185.56L189.5 99.29C196.04 90.94 194.57 78.81 186.22 72.26C182.7 69.51 178.52 68.17 174.37 68.17C168.65 68.17 162.98 70.71 159.19 75.55Z" style="--start: 0.53s"/></svg>
           <h3 class="teaser__titel">Online-Terminbuchung</h3>
@@ -830,7 +831,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Online-Terminbuchung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
       <li class="teaser teaser--kachel teaser--sekundaer-1">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <svg class="ikon" width="309" height="221" viewBox="0 0 308.73 220.9" aria-hidden="true" focusable="false"><!-- Formular mit Stift (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.35 120.48V206.4A9.75 9.75 0 0 1 235.6 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.6A9.75 9.75 0 0 1 245.35 14.5V45.65" pathLength="1"/><path class="ikon__zeile" d="M32.32 41.35C29.72 41.35 27.6 43.46 27.6 46.08C27.6 48.69 29.72 50.8 32.32 50.8H98.89C101.5 50.8 103.61 48.69 103.61 46.08C103.61 43.46 101.5 41.35 98.89 41.35H32.32Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M32.32 78.58C29.72 78.58 27.6 80.69 27.6 83.29C27.6 85.89 29.72 88.01 32.32 88.01H134.52C137.13 88.01 139.24 85.9 139.24 83.29C139.24 80.68 137.13 78.58 134.52 78.58H32.32Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M32.32 115.75C29.72 115.75 27.6 117.87 27.6 120.48C27.6 123.09 29.72 125.19 32.32 125.19H115.55C118.15 125.19 120.27 123.08 120.27 120.48C120.27 117.88 118.15 115.75 115.55 115.75H32.32Z" style="--start: 0.61s"/><path class="ikon__teil ikon__teil--stift" d="M169.85 131.6L196.79 158.72L157.72 170.83L169.85 131.6ZM175.05 123.46L252.51 45.65L282.88 76.04L205.12 153.72L175.05 123.46ZM259.18 38.96L266.35 31.75C268.03 30.06 270.26 29.13 272.65 29.13H272.66C275.04 29.13 277.27 30.06 278.96 31.74L296.78 49.56C298.46 51.25 299.39 53.49 299.39 55.86C299.39 58.24 298.46 60.48 296.78 62.16L289.56 69.37L259.18 38.96ZM272.64 19.69C267.72 19.69 263.12 21.62 259.66 25.1L167.09 118.08C164.3 120.89 162.21 124.36 161.04 128.14L147.2 172.94C147.04 173.44 146.95 173.95 146.91 174.45V175.41C147.03 177.01 147.71 178.52 148.87 179.69C150.16 180.97 151.87 181.66 153.63 181.66C154.29 181.66 154.97 181.56 155.63 181.36L200.84 167.35C204.62 166.17 208.1 164.08 210.9 161.28L303.44 68.84C306.44 65.85 308.28 62 308.73 57.85V53.88C308.28 49.73 306.44 45.89 303.45 42.9L285.62 25.07C282.16 21.6 277.56 19.69 272.66 19.69H272.64Z" style="--start: 0.69s"/></svg>
           <h3 class="teaser__titel">Digitale Patientenaufklärung</h3>
@@ -838,8 +839,8 @@
         </div>
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Digitale Patientenaufklärung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
-      <li class="teaser teaser--kachel teaser--sekundaer-1">
-        <div class="teaser__flaeche"></div>
+      <li class="teaser teaser--kachel teaser--sekundaer-3">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <svg class="ikon" width="297" height="221" viewBox="0 0 297.19 220.9" aria-hidden="true" focusable="false"><!-- Befund und Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M244.83 144.49V206.4A9.75 9.75 0 0 1 235.08 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.08A9.75 9.75 0 0 1 244.83 14.5V23.58" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M244.83 23.99H287.67A5.05 5.05 0 0 1 292.72 29.04V134.33A5.05 5.05 0 0 1 287.67 139.38H172.48A5.05 5.05 0 0 1 167.43 134.33V29.04A5.05 5.05 0 0 1 172.48 23.99H244.83Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M36.29 62.51H64.47C66.34 62.51 67.86 60.99 67.86 59.11V30.93H93.37V59.11C93.37 60.99 94.89 62.51 96.76 62.51H124.95V88.02H96.76C94.89 88.02 93.37 89.53 93.37 91.41V119.59H67.86V91.41C67.86 89.53 66.34 88.02 64.47 88.02H36.29V62.51ZM64.47 24.14C62.59 24.14 61.07 25.66 61.07 27.54V55.72H32.89C31.01 55.72 29.5 57.24 29.5 59.11V91.41C29.5 93.28 31.01 94.8 32.89 94.8H61.07V122.99C61.07 124.86 62.59 126.38 64.47 126.38H96.76C98.64 126.38 100.16 124.86 100.16 122.99V94.8H128.34C130.22 94.8 131.74 93.28 131.74 91.41V59.11C131.74 57.24 130.22 55.72 128.34 55.72H100.16V27.54C100.16 25.66 98.64 24.14 96.76 24.14H64.47Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M34.67 151.16C32.06 151.16 29.93 153.29 29.93 155.92C29.93 158.54 32.06 160.67 34.67 160.67H134.2C136.82 160.67 138.95 158.54 138.95 155.92C138.95 153.29 136.82 151.16 134.2 151.16H34.67Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M34.67 172.64C32.06 172.64 29.93 174.77 29.93 177.4C29.93 180.02 32.06 182.14 34.67 182.14H115.73C118.35 182.14 120.48 180.01 120.48 177.4C120.48 174.78 118.35 172.64 115.73 172.64H34.67Z" style="--start: 0.61s"/><path class="ikon__teil" d="M239.02 89.73C237.17 91.59 237.18 94.6 239.04 96.46L267.27 124.51C268.19 125.43 269.4 125.89 270.61 125.89C271.82 125.89 273.05 125.42 273.98 124.49C275.83 122.63 275.82 119.62 273.96 117.77L245.74 89.72C244.81 88.79 243.61 88.33 242.39 88.33C241.17 88.33 239.95 88.8 239.02 89.73Z" style="--start: 0.77s"/><path class="ikon__teil" d="M199.24 73.15C199.24 60.27 209.71 49.8 222.58 49.8C235.46 49.8 245.93 60.27 245.93 73.15C245.93 86.03 235.46 96.5 222.58 96.5C209.71 96.5 199.24 86.02 199.24 73.15ZM189.73 73.15C189.73 91.26 204.47 106 222.58 106C240.7 106 255.44 91.26 255.44 73.15C255.44 55.04 240.7 40.3 222.58 40.3C204.47 40.3 189.73 55.03 189.73 73.15Z" style="--start: 0.69s"/></svg>
           <h3 class="teaser__titel">Patientenportal</h3>
@@ -847,8 +848,8 @@
         </div>
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Patientenportal</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
-      <li class="teaser teaser--kachel teaser--sekundaer-1">
-        <div class="teaser__flaeche"></div>
+      <li class="teaser teaser--kachel teaser--sekundaer-2">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild und Austausch (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil ikon__teil--nach-rechts" d="M248.97 40.23C246.75 41.88 246.4 44.87 248.18 46.92L258.37 58.63H203.07C200.22 58.63 197.91 60.75 197.91 63.38C197.91 66.01 200.22 68.13 203.07 68.13H258.24L248.21 79.43C246.41 81.46 246.73 84.45 248.93 86.11C249.89 86.84 251.04 87.19 252.19 87.19C253.68 87.19 255.16 86.6 256.18 85.45L273.1 66.39C274.65 64.65 274.66 62.15 273.14 60.4L256.21 40.96C255.19 39.79 253.7 39.19 252.19 39.19C251.06 39.19 249.92 39.53 248.97 40.23Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--nach-links" d="M216.01 79.43L199.08 98.49C197.54 100.23 197.52 102.73 199.05 104.48L215.98 123.92C217 125.09 218.49 125.7 220 125.7C221.13 125.7 222.27 125.35 223.22 124.65C225.44 123 225.79 120.01 224.01 117.96L213.81 106.26H269.12C271.97 106.26 274.27 104.13 274.27 101.5C274.27 98.87 271.97 96.75 269.12 96.75H213.95L223.98 85.46C225.78 83.43 225.46 80.43 223.26 78.77C222.3 78.04 221.15 77.69 220 77.69C218.51 77.69 217.03 78.28 216.01 79.43Z" style="--start: 0.61s"/></svg>
           <h3 class="teaser__titel">CD-Import</h3>
@@ -856,8 +857,8 @@
         </div>
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: CD-Import</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
-      <li class="teaser teaser--kachel teaser--sekundaer-1">
-        <div class="teaser__flaeche"></div>
+      <li class="teaser teaser--kachel teaser--flow teaser--flow-faltung">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- Verbundene Standorte (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__teil" d="M125.08 41A21 21 0 0 1 125.08 83A21 21 0 0 1 125.08 41Z" style="--start: 0.45s"/><path class="ikon__linie ikon__teil" d="M64 141A21 21 0 0 1 64 183A21 21 0 0 1 64 141Z" style="--start: 0.53s"/><path class="ikon__linie ikon__teil" d="M186.16 141A21 21 0 0 1 186.16 183A21 21 0 0 1 186.16 141Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M106.44 92.52 82.64 131.48M143.72 92.52 167.52 131.48M99.76 162H150.4" pathLength="1" style="--start: 0.69s"/></svg>
           <h3 class="teaser__titel">Telematikinfrastruktur</h3>
@@ -866,7 +867,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Telematikinfrastruktur</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
       <li class="teaser teaser--kachel teaser--sekundaer-1">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <svg class="ikon" width="248" height="221" viewBox="0 0 248.14 220.9" aria-hidden="true" focusable="false"><!-- Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.76A9.75 9.75 0 0 1 243.51 14.5V206.4A9.75 9.75 0 0 1 233.76 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__teil" d="M140.36 127.2C138.52 129.05 138.53 132.04 140.38 133.88L196.51 189.69C197.43 190.6 198.64 191.06 199.84 191.06C201.05 191.06 202.27 190.59 203.19 189.67C205.02 187.82 205.02 184.83 203.17 182.99L147.04 127.18C146.11 126.27 144.9 125.81 143.71 125.81C142.51 125.81 141.28 126.27 140.36 127.2Z" style="--start: 0.53s"/><path class="ikon__teil" d="M53.14 90.88C53.14 62.67 76.1 39.72 104.32 39.72C132.53 39.72 155.48 62.67 155.48 90.88C155.48 119.09 132.53 142.05 104.32 142.05C76.1 142.05 53.14 119.09 53.14 90.88ZM43.7 90.88C43.7 124.31 70.89 151.5 104.32 151.5C137.74 151.5 164.93 124.31 164.93 90.88C164.93 57.45 137.74 30.27 104.32 30.27C70.89 30.27 43.7 57.46 43.7 90.88Z" style="--start: 0.45s"/></svg>
           <h3 class="teaser__titel">Controlling und Auswertung</h3>
@@ -887,7 +888,7 @@
     </div>
     <ul class="teaser-raster teaser-raster--3" role="list">
       <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
-        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 70% 50%"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 70% 50%"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Fachartikel</span></p>
           <h3 class="teaser__titel">Befunde schneller freigeben: fünf Hebel im RIS</h3>
@@ -896,7 +897,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Befunde schneller freigeben: fünf Hebel im RIS</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta teaser__meta--hover">6 Min. Lesezeit</p></div>
       </li>
       <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
-        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async" style="--fokus: 16% 50%"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async" style="--fokus: 16% 50%"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Referenz</span></p>
           <h3 class="teaser__titel">Ein Verbund, drei Standorte, ein System</h3>
@@ -905,7 +906,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Ein Verbund, drei Standorte, ein System</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </li>
       <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
-        <div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--fokus: 64% 50%"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--fokus: 64% 50%"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">News</span><time class="teaser__kategorie teaser__erschienen" datetime="2026-12-03">03.12.2026</time></p>
           <h3 class="teaser__titel">Neues Release: Online-Termine für Zuweiser</h3>
@@ -926,7 +927,7 @@
     </div>
     <ul class="teaser-raster teaser-raster--4" role="list">
       <li class="teaser teaser--karte teaser--primaer-1">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
           <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-05">05–06</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Karlsruhe</span></span></p>
@@ -936,7 +937,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: VSRN Frühjahrskurse</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
       </li>
       <li class="teaser teaser--karte teaser--primaer-1">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
           <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-17">17</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Münster</span></span></p>
@@ -946,7 +947,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: MünsterRAD</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
       </li>
       <li class="teaser teaser--karte teaser--primaer-1">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Webinar</span></p>
           <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-17">17</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 14 Uhr</span></span></p>
@@ -955,7 +956,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Teleradiologie: von der Genehmigung bis zum Betrieb</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">45 Min.</p></div>
       </li>
       <li class="teaser teaser--karte teaser--primaer-1">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Online-Vortrag</span></p>
           <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-24">24</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 11 Uhr</span></span></p>
@@ -1033,7 +1034,7 @@
     </div>
     <ul class="teaser-raster teaser-raster--4" role="list">
       <li class="teaser teaser--karte teaser--weiss">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Checkliste PDF</span></p>
           <h3 class="teaser__titel">Was Sie jeden RIS-Anbieter fragen sollten</h3>
@@ -1042,7 +1043,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: Was Sie jeden RIS-Anbieter fragen sollten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 4 Seiten</p></div>
       </li>
       <li class="teaser teaser--karte teaser--weiss">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Leitfaden</span></p>
           <h3 class="teaser__titel">In fünf Schritten zur Teleradiologie</h3>
@@ -1051,7 +1052,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: In fünf Schritten zur Teleradiologie</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 12 Seiten</p></div>
       </li>
       <li class="teaser teaser--karte teaser--weiss">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <p class="teaser__chips"><span class="teaser__kategorie">Whitepaper</span></p>
           <h3 class="teaser__titel">PACS in der Cloud: was Praxen wissen müssen</h3>
@@ -1060,7 +1061,7 @@
         <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Herunterladen</span><span class="unsichtbar">: PACS in der Cloud: was Praxen wissen müssen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">PDF · 8 Seiten</p></div>
       </li>
       <li class="teaser teaser--karte teaser--weiss">
-        <div class="teaser__flaeche"></div>
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
         <div class="teaser__inhalt">
           <h3 class="teaser__titel">Alle Wissensartikel</h3>
         </div>

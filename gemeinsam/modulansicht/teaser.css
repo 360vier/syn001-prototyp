@@ -80,6 +80,32 @@
 .teaser--sekundaer-4 { --teaser-grund: #dadada; --teaser-schrift: var(--brand-primary-1); }
 .teaser--weiss { --teaser-grund: var(--brand-white); --teaser-schrift: var(--brand-primary-1); }
 
+/* Flow als Kachelgrund (11.12.2026): Ausschnitte der Flow-Grafik aus dem Styleguide, als Standbild wie überall
+   außerhalb des Hero (assets/, ruhig.css „Flow als Hintergrund“). Beschnitt, Lage und Drehung dürfen sich ändern,
+   Farben nicht. Text steht nur auf dem dunklen Bereich, darum ein Schleier in Tief 4 über dem Text: Offen (Touch,
+   schmale Fenster) steht der Text unten, der Schleier kommt von unten links und der Flow leuchtet oben hinter dem
+   Icon. Mit Maus ab 1024 px stehen Titel und Teasertext oben links, dort kommt der Schleier von oben links und der
+   Flow leuchtet unten rechts (Horizont dafür gedreht). Größe an der Höhe (auto …%), so deckt das Bild auch höhere
+   Kacheln. ::before trägt den Flow, ::after den Schleier. */
+.teaser--flow { --teaser-grund: var(--surface-tief-4); --teaser-schrift: var(--brand-white); }
+.teaser--flow .teaser__flaeche::before,
+.teaser--flow .teaser__flaeche::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.teaser--flow .teaser__flaeche::before { background-repeat: no-repeat; }
+.teaser--flow .teaser__flaeche::after {
+  background: linear-gradient(20deg, rgb(2 49 60 / 0.85) 0%, rgb(2 49 60 / 0.6) 45%, rgb(2 49 60 / 0) 85%);
+}
+.teaser--flow-horizont .teaser__flaeche::before {
+  background-image: url("../assets/hero-hintergrund-ruhig.svg");
+  background-position: 0 0;
+  background-size: auto 118%;
+}
+/* Faltung: der grün-blaue Schein liegt rechts */
+.teaser--flow-faltung .teaser__flaeche::before {
+  background-image: url("../assets/statement-hintergrund-ruhig.svg");
+  background-position: 70% 30%;
+  background-size: auto 143%;
+}
+
 /* Icons: auf dunklen Karten in Schriftfarbe, auf hellen im Verlauf (wie im Prototyp) */
 .teaser .ikon { --ikon-hoehe: 48px; --ikon-farbe: currentColor; }
 :is(.teaser--sekundaer-2, .teaser--sekundaer-3, .teaser--sekundaer-4, .teaser--weiss) .ikon {
@@ -100,6 +126,10 @@
   flex-direction: column;
   color: var(--teaser-schrift);
 }
+
+/* Hülle um die Fläche: trägt im Hover den Laser-Schein (seite.css), der so der Aussparung folgt. An der Fläche
+   selbst schnitte der clip-path ihn mit ab. */
+.teaser__rahmen { position: absolute; inset: 0; z-index: -1; }
 
 .teaser__flaeche {
   position: absolute;
@@ -270,6 +300,13 @@
   .teaser--kachel:is(:hover, :focus-within) .teaser__auf { grid-template-rows: 1fr; }
   .teaser--kachel:is(:hover, :focus-within) .teaser__text { opacity: 1; }
   .teaser--mit-bild:is(:hover, :focus-within) .teaser__bild { scale: 1.03; }
+  .teaser--flow .teaser__mehr { background: var(--brand-secondary-1); } /* Pfeil in Ruhe sichtbar wie im Fächer mit Bild */
+  .teaser--flow .teaser__flaeche::after {
+    background: linear-gradient(160deg, rgb(2 49 60 / 0.8) 0%, rgb(2 49 60 / 0.65) 50%, rgb(2 49 60 / 0) 85%);
+  }
+  .teaser--flow-horizont .teaser__flaeche::before { transform: rotate(180deg); } /* grüner Bogen von unten rechts */
+  .teaser-raster > .teaser:is(:hover, :focus-within) .teaser__rahmen { filter: var(--laser-filter); }
+  .bewegung .teaser__rahmen { transition: filter 0.4s var(--teaser-weich); }
 
   /* Lesezeit beim Fachartikel erst im Hover (abgestimmt 10.12.); auf Touch steht sie gleich da */
   .teaser__meta--hover { opacity: 0; }
@@ -341,6 +378,38 @@
   .faecher.faecher--farbe[data-offen] .faecher__karte:not([data-offen]) .faecher__titel { opacity: 0; }
   .bewegung .faecher--farbe .faecher__titel { transition: opacity 0.15s; }
   .bewegung .faecher--farbe .faecher__karte[data-offen] .faecher__titel { transition: opacity 0.2s 0.15s; }
+
+  /* Scan beim Öffnen (Entwurf 11.12.2026, justiert): Die Headlines deckt der Scan auf, darum läuft er dort über die
+     Schrift. Beim Hover liegt er im Hintergrund, im Schein: Ein Strahl zieht einmal hinter der geöffneten Kachel
+     von links nach rechts durch und lässt den Laser-Schein um sie aufleuchten. Sichtbar ist er nur, wo er über die
+     Kachel hinausragt (oben, unten, in der Aussparung) und als Licht im Schein. Strahl wie im Hero (ring.css), aber
+     ruhiger als die Headlines: 1,6 s statt 1 s. Ohne Bewegung kein Scan. */
+  .bewegung .faecher.faecher--farbe .faecher__karte::before {
+    content: "";
+    position: absolute;
+    top: -32px;
+    bottom: -32px;
+    left: 0;
+    z-index: -2; /* hinter dem Rahmen (-1), der Fläche und Schein trägt */
+    width: 120px;
+    margin-left: -120px;
+    border-right: 2px solid var(--scan-strahl);
+    background: linear-gradient(90deg, rgb(66 191 224 / 0), rgb(66 191 224 / 0.45));
+    box-shadow: 10px 0 28px -4px rgb(66 191 224 / 0.95);
+    -webkit-mask: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .bewegung .faecher.faecher--farbe .faecher__karte[data-offen]::before {
+    animation: faecher-scan 1.6s cubic-bezier(0.45, 0.05, 0.35, 1) 0.12s both;
+  }
+}
+
+@keyframes faecher-scan {
+  0% { left: 0%; opacity: 0; }
+  10%, 86% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 
 @media (min-width: 1280px) {

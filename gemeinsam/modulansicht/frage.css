@@ -71,7 +71,9 @@
   transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
-.fragefeld__feld:hover { border-color: rgb(255 255 255 / 0.85); }
+/* Überfahren: Kante und Schein des Laser-Scans (seite.css, 11.12.). :is() hebt die Regeln über die für das befüllte
+   Feld weiter unten; Hineinklicken (focus-within) steht danach und gewinnt beim Überfahren. */
+:is(.fragefeld__feld, .fragefeld[data-befuellt] .fragefeld__feld):hover { border-color: var(--laser-rand); box-shadow: 0 0 28px 2px var(--laser-schein); }
 .fragefeld__feld .fragefeld__eingabe { color: var(--brand-white); }
 .fragefeld__feld .fragefeld__eingabe::placeholder { color: rgb(255 255 255 / 0.86); }
 
@@ -89,7 +91,12 @@
 .fragefeld[data-befuellt] .fragefeld__eingabe { color: var(--brand-primary-1); }
 .fragefeld__feld:focus-within .fragefeld__eingabe::placeholder,
 .fragefeld[data-befuellt] .fragefeld__eingabe::placeholder { color: var(--leise-auf-weiss); }
-.fragefeld__feld:focus-within { outline: 3px solid var(--fokus-innen); outline-offset: 3px; }
+:is(.fragefeld__feld, .fragefeld[data-befuellt] .fragefeld__feld):focus-within {
+  border-color: var(--brand-white);
+  outline: 3px solid var(--fokus-innen);
+  outline-offset: 3px;
+  box-shadow: 0 0 36px 6px var(--laser-schein), 0 12px 32px rgb(2 49 60 / 0.3); /* Laser-Schein hinter dem Fokusring */
+}
 
 .fragefeld__senden {
   display: grid;
@@ -316,10 +323,10 @@
   font-size: 15px;
   line-height: 22px;
   text-decoration: none;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
-.nachricht__link:hover { border-color: var(--brand-white); text-decoration: none; }
+.nachricht__link:hover { border-color: var(--laser-rand); box-shadow: 0 0 18px var(--laser-schein); text-decoration: none; }
 .nachricht__link--gruen { border-color: var(--brand-primary-2); background: var(--brand-primary-2); color: var(--brand-primary-1); }
 .nachricht__link--gruen:hover { border-color: var(--brand-white); background: color-mix(in srgb, var(--brand-primary-2) 82%, var(--brand-white)); }
 
@@ -336,10 +343,10 @@
   line-height: 22px;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
-.fragefeld__nachfrage:hover { border-color: var(--brand-secondary-2); background: rgb(255 255 255 / 0.08); }
+.fragefeld__nachfrage:hover { border-color: var(--laser-rand); background: rgb(255 255 255 / 0.08); box-shadow: 0 0 18px var(--laser-schein); }
 
 /* Tippt gerade: drei Punkte (nur mit Bewegung, sonst kommt die Antwort sofort) */
 .nachricht--tippt { display: flex; gap: 5px; padding: 8px 4px; }
@@ -435,9 +442,15 @@
 .fragefeld[data-schwebt="zu"] .fragefeld__feld { cursor: pointer; }
 .fragefeld[data-schwebt="zu"] .fragefeld__eingabe { visibility: hidden; opacity: 0; }
 .fragefeld[data-schwebt="zu"] .fragefeld__senden { background: none; color: var(--brand-white); cursor: pointer; }
-.fragefeld[data-schwebt="zu"] .fragefeld__feld:hover { border-color: rgb(255 255 255 / 0.6); }
+.fragefeld[data-schwebt="zu"] .fragefeld__feld:hover { border-color: var(--laser-rand); }
 .fragefeld[data-schwebt="zu"] .fragefeld__feld:hover .fragefeld__senden { background: rgb(255 255 255 / 0.1); }
 .fragefeld[data-schwebt="zu"] .fragefeld__feld:focus-within { outline: none; } /* den Fokus zeigt der Knopf selbst */
+
+/* Bubble mit Laser-Schein beim Überfahren und im Fokus, ihr eigener Schatten bleibt */
+.fragefeld[data-schwebt] .fragefeld__feld:is(:hover, :focus-within) {
+  box-shadow: 0 0 28px 2px var(--laser-schein), 0 16px 40px rgb(0 0 0 / calc(var(--s-glas) * 0.28));
+}
+.fragefeld[data-schwebt]:not([data-befuellt]) .fragefeld__feld:not(:focus-within):hover { border-color: var(--laser-rand); }
 
 /* Unterwegs folgt alles direkt dem Scrollen; nur Auf- und Zuklappen der Bubble läuft als kurze Transition */
 .bewegung .fragefeld[data-schwebt] .fragefeld__feld { transition: background-color 0.25s, border-color 0.25s; }

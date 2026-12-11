@@ -214,7 +214,7 @@
   .faecher__karte[data-offen] .faecher__text { opacity: 1; }
   .faecher__karte[data-offen] .faecher__mehr { background: var(--brand-white); color: var(--brand-primary-1); }
   .faecher__karte[data-offen] .faecher__mehr-text { opacity: 1; }
-  .faecher__karte[data-offen] .faecher__rahmen { filter: drop-shadow(0 0 8px rgb(66 191 224 / 0.45)); }
+  .faecher__karte[data-offen] .faecher__rahmen { filter: var(--laser-filter); } /* Laser-Schein, seite.css (11.12.) */
 
   /* Schmal neben einer offenen Karte: nur Bild und Pfeil */
   .faecher[data-offen] .faecher__karte:not([data-offen]) .faecher__inhalt { opacity: 0; }

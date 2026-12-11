@@ -4,6 +4,37 @@
    Abschnitte: inhalt.json. Verhalten: seite.js, Farbfluss: fluss.js.
    ========================================================================== */
 
+/* ---------- Laser-Schein beim Überfahren (Feedback 11.12.2026) ----------
+   Was sich beim Überfahren hervorhebt, leuchtet in den Farben des Laser-Scans aus dem Hero (ring.css): eine helle
+   Kante und ein weicher Schein in Secondary 2. Grün bleibt den Buttons und aktiven Zuständen. Auf Dunkel ist die
+   Kante der helle Strahl selbst, auf Hell trüge er nicht (zu wenig Kontrast), dort ist sie Secondary 2.
+   Genutzt von: Fragefeld und Gesprächs-Chips (frage.css), Fächer (faecher.css), Teaser-Karten und -Kacheln
+   (teaser.css), Bento-Karten mit Link (bento.css), verlinkte Begriffe im Laufband (unten). Wer den Schein stärker
+   oder leiser will, dreht nur hier. */
+.seitenaufbau {
+  --laser-rand: var(--brand-secondary-2);
+  --laser-schein: rgb(66 191 224 / 0.55);
+}
+
+.seitenaufbau :is(.tief, .hero) {
+  --laser-rand: var(--scan-strahl);
+  --laser-schein: rgb(66 191 224 / 0.8);
+}
+
+/* Zusammengesetzt an beiden Stellen, sonst erbten dunkle Abschnitte die schon aufgelösten hellen Werte */
+.seitenaufbau,
+.seitenaufbau :is(.tief, .hero) {
+  --laser-glanz: 0 0 0 1.5px var(--laser-rand), 0 0 28px 2px var(--laser-schein);
+  /* Für Formen mit Aussparung (clip-path): Schatten folgen der Form, eine dünne Kante und der Schein */
+  --laser-filter: drop-shadow(0 0 0.75px var(--laser-rand)) drop-shadow(0 0 0.75px var(--laser-rand)) drop-shadow(0 0 16px var(--laser-schein));
+}
+
+/* Laufband: verlinkte Begriffe leuchten zum Scan zusätzlich an der Kante */
+@media (hover: hover) {
+  .seitenaufbau .laufband__begriff--link.scan-knopf:hover { box-shadow: inset 0 0 0 1px var(--laser-rand), 0 0 24px 2px var(--laser-schein); }
+}
+.bewegung .seitenaufbau .laufband__begriff--link.scan-knopf { transition: box-shadow 0.3s ease; }
+
 /* ---------- Takt: viel Luft zwischen den Abschnitten ----------
    Im Farbfluss trennt keine Kante die Abschnitte, nur der Abstand. Der Wechsel zwischen Dunkel und Hell braucht
    ihn: oben und unten je --abschnitt (mobil 88 px, ab 1280 px 160 px), zwischen zwei Modulen das Doppelte. */
