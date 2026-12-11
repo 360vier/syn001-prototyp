@@ -1,46 +1,40 @@
 <!-- Wie der Block marquee (Instanz mit #laufband-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
-<section class="laufband abschnitt tief" data-ton="#044454" aria-labelledby="laufband-titel">
-  <h2 class="unsichtbar" id="laufband-titel">Laufband-Element</h2>
-  <!-- Begriffe in der Größe der Knöpfe, ohne Icon. Verlinkt sind nur Begriffe mit eigenem Ziel (Lösungsseite, Fachartikel, Unterlage); die übrigen sind reine Schlagworte.
-       Reihenfolge nach Arbeitsschritt. Zeile 1 läuft nach links, Zeile 2 nach rechts (data-richtung). -->
+<section class="laufband laufband--kopf abschnitt tief" data-ton="#044454" aria-labelledby="laufband-titel">
+  <!-- Korrektur 11.12.2026 (Feedback: mehr Kontext und Inhaltsbezug, weniger Bewegung, weniger und kürzere Begriffe):
+       Kopf mit Satz, der die Schlagworte einordnet und in das Band überleitet. Zwei Zeilen wie bisher, aber 15 statt
+       29 Fachbegriffe; die längsten sind gekürzt (eEB statt Elektronische Ersatzbescheinigung, HL7 &amp; DICOM statt
+       HL7- und DICOM-Schnittstellen, CD-Import, KI im Befund). Zeile 1: Termin bis Befund, Zeile 2: Befund raus,
+       Abrechnung, Betrieb. Verlinkt sind nur Begriffe mit eigenem Ziel. -->
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="laufband-titel">Laufband-Element</h2>
+      <p class="lead teaser-modul__lead">Vom Termin bis zur Abrechnung arbeiten Sie in einem System. Eine Auswahl der Funktionen, die dazugehören:</p>
+    </div>
+  </div>
   <div class="laufband__zeile" data-richtung="1">
     <div class="laufband__spur">
       <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
         <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
-        <li><span class="knopf laufband__begriff">116117 Terminservice</span></li>
-        <li><span class="knopf laufband__begriff">Anrufererkennung</span></li>
-        <li><span class="knopf laufband__begriff">Patientenbenachrichtigung</span></li>
         <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
-        <li><span class="knopf laufband__begriff">Elektronische Ersatzbescheinigung</span></li>
-        <li><span class="knopf laufband__begriff">CD- und QR-Code-Import</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><span class="knopf laufband__begriff">eEB</span></li>
+        <li><span class="knopf laufband__begriff">CD-Import</span></li>
         <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
-        <li><span class="knopf laufband__begriff">Strukturierte Befundung</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund-Workflow</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund</a></li>
         <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
-        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
-        <li><span class="knopf laufband__begriff">Laboranbindung</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
       </ul>
     </div>
   </div>
   <div class="laufband__zeile" data-richtung="-1">
     <div class="laufband__spur">
-      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Auswertung">
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
-        <li><span class="knopf laufband__begriff">Überweiserportal</span></li>
+      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Betrieb">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
         <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
         <li><span class="knopf laufband__begriff">KIM</span></li>
-        <li><span class="knopf laufband__begriff">Qualifizierte Signatur</span></li>
-        <li><span class="knopf laufband__begriff">1-Click-Abrechnung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
         <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
-        <li><span class="knopf laufband__begriff">Privatliquidation</span></li>
-        <li><span class="knopf laufband__begriff">Billing Export Schweiz</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Echtzeit-Dashboard</a></li>
-        <li><span class="knopf laufband__begriff">Eigene Auswertungen</span></li>
-        <li><span class="knopf laufband__begriff">Nuklidverwaltung</span></li>
-        <li><span class="knopf laufband__begriff">Patient Data Access</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7- und DICOM-Schnittstellen</a></li>
+        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7 &amp; DICOM</a></li>
       </ul>
     </div>
   </div>

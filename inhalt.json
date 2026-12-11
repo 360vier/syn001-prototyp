@@ -286,8 +286,8 @@
       "block": "medavis/marquee",
       "basis": "eigener Block, zwei Listen mit Begriffen in der Größe des Buttons ohne Icon",
       "status": "entwurf",
-      "stand": "2026-12-03",
-      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
+      "stand": "2026-12-11",
+      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
       "instanzen": [
         {
           "id": "module",

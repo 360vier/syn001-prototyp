@@ -37,6 +37,15 @@
 }
 .bewegung .seitenaufbau .laufband__begriff--link.scan-knopf { transition: box-shadow 0.3s ease; }
 
+/* Platz für den Schein (Korrektur 11.12.2026): Die Ausblend-Maske der Zeilen schneidet alles außerhalb ihrer Fläche ab,
+   der Schein war oben und unten gekappt. Darum je Zeile oben und unten 28 px Luft (Schein 24 px plus 2 px). Die Zeilen
+   rücken um dasselbe Maß zusammen, Begriffe stehen weiter 12 px untereinander. Weil die Luft dabei über die Begriffe
+   der Nachbarzeile reicht, nimmt nur die Spur selbst den Zeiger an. */
+.bewegung .seitenaufbau .laufband__zeile { padding-block: 28px; pointer-events: none; }
+.bewegung .seitenaufbau .laufband__zeile + .laufband__zeile { margin-top: -44px; }
+.bewegung .seitenaufbau .laufband__spur { pointer-events: auto; }
+.bewegung .seitenaufbau .laufband__steuerung { margin-top: -12px; }
+
 /* ---------- Takt: viel Luft zwischen den Abschnitten ----------
    Im Farbfluss trennt keine Kante die Abschnitte, nur der Abstand. Der Wechsel zwischen Dunkel und Hell braucht
    ihn: oben und unten je --abschnitt (mobil 88 px, ab 1280 px 160 px), zwischen zwei Modulen das Doppelte. */
@@ -60,6 +69,17 @@
 .farbwechsel main > section :is(.ris__text, .prozess__raster, .fragen__raster, .stimmen > .container, .stimmen__flow,
   .stimmen__flow-halt, .loesungen__kopf, .laufband__zeile, .laufband__steuerung) {
   opacity: calc(var(--einblenden, 1) * var(--ausblenden, 1));
+}
+
+/* ---------- Laufband mit Kopf (Korrektur 11.12.2026) ----------
+   Kopf wie bei den anderen Modulen, darunter die zwei Zeilen. Abstand zwischen Kopf und Band. */
+.laufband--kopf .teaser-modul__kopf { margin-bottom: 32px; }
+/* Mit Bewegung stecken 16 px davon schon in der Luft der ersten Zeile (Platz für den Schein, oben) */
+.bewegung .seitenaufbau .laufband--kopf .teaser-modul__kopf { margin-bottom: 16px; }
+
+@media (min-width: 1280px) {
+  .laufband--kopf .teaser-modul__kopf { margin-bottom: 48px; }
+  .bewegung .seitenaufbau .laufband--kopf .teaser-modul__kopf { margin-bottom: 32px; }
 }
 
 /* H1 ohne Fläche (11.12.2026): die Form des Bildzeichens hinter der H1 ist entfallen, Größen in ring.css */
