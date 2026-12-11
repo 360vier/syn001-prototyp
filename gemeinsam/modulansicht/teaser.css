@@ -80,37 +80,39 @@
 .teaser--sekundaer-4 { --teaser-grund: #dadada; --teaser-schrift: var(--brand-primary-1); }
 .teaser--weiss { --teaser-grund: var(--brand-white); --teaser-schrift: var(--brand-primary-1); }
 
-/* Flow als Kachelgrund (11.12.2026): Ausschnitte der Flow-Grafik aus dem Styleguide, als Standbild wie überall
-   außerhalb des Hero (assets/, ruhig.css „Flow als Hintergrund“). Beschnitt, Lage und Drehung dürfen sich ändern,
-   Farben nicht. Text steht nur auf dem dunklen Bereich, darum ein Schleier in Tief 4 über dem Text: Offen (Touch,
-   schmale Fenster) steht der Text unten, der Schleier kommt von unten links und der Flow leuchtet oben hinter dem
-   Icon. Mit Maus ab 1024 px stehen Titel und Teasertext oben links, dort kommt der Schleier von oben links und der
-   Flow leuchtet unten rechts (Horizont dafür gedreht). Größe an der Höhe (auto …%), so deckt das Bild auch höhere
-   Kacheln. ::before trägt den Flow, ::after den Schleier. */
+/* Flow als Kachelgrund (11.12.2026): die gelieferten Flow-Bilder (Figma, Section „Flows“, Styleguide
+   Bildwelt Flow 01–08; 07 fehlt in der Lieferung), je Kachel ein anderes. Styleguide S. 29–32: ein Flow darf ganz oder
+   als Ausschnitt stehen, gespiegelt, gedreht und verzerrt werden; Farben, Helligkeit und Kontrast bleiben, kein Flow
+   mehrfach nebeneinander. Darum je Variante ein Ausschnitt (Lage, Größe) und wo nötig gespiegelt oder gedreht, so dass
+   die dunkle Fläche unter dem Text liegt und der helle Teil frei leuchtet. Text steht nur auf dem dunklen Bereich:
+   ein Schleier in Tief 4 liegt zusätzlich über dem Text, offen (Touch, schmale Fenster) von unten links, mit Maus ab
+   1024 px von oben links. Größe an der Höhe (auto …%), so deckt das Bild auch höhere Kacheln. Icons auf dem Flow in
+   Weiß (Styleguide S. 42). ::before trägt den Flow, ::after den Schleier. */
 .teaser--flow { --teaser-grund: var(--surface-tief-4); --teaser-schrift: var(--brand-white); }
 .teaser--flow .teaser__flaeche::before,
 .teaser--flow .teaser__flaeche::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.teaser--flow .teaser__flaeche::before { background-repeat: no-repeat; }
+.teaser--flow .teaser__flaeche::before {
+  background-repeat: no-repeat;
+  background-position: var(--flow-lage, 50% 50%);
+  background-size: auto var(--flow-hoehe, 115%);
+  transform: var(--flow-dreh, none);
+}
 .teaser--flow .teaser__flaeche::after {
   background: linear-gradient(20deg, rgb(2 49 60 / 0.85) 0%, rgb(2 49 60 / 0.6) 45%, rgb(2 49 60 / 0) 85%);
 }
-.teaser--flow-horizont .teaser__flaeche::before {
-  background-image: url("../assets/hero-hintergrund-ruhig.svg");
-  background-position: 0 0;
-  background-size: auto 118%;
-}
-/* Faltung: der grün-blaue Schein liegt rechts */
-.teaser--flow-faltung .teaser__flaeche::before {
-  background-image: url("../assets/statement-hintergrund-ruhig.svg");
-  background-position: 70% 30%;
-  background-size: auto 143%;
-}
+/* Lage gilt im Bild vor dem Spiegeln oder Drehen */
+.teaser--flow-1 .teaser__flaeche::before { background-image: url("bilder/flow-1.jpg"); --flow-lage: 0% 40%; --flow-hoehe: 135%; --flow-dreh: scaleX(-1); }
+.teaser--flow-2 .teaser__flaeche::before { background-image: url("bilder/flow-2.jpg"); --flow-lage: 100% 40%; --flow-hoehe: 135%; }
+.teaser--flow-3 .teaser__flaeche::before { background-image: url("bilder/flow-3.jpg"); --flow-lage: 40% 50%; --flow-hoehe: 120%; --flow-dreh: scaleX(-1); }
+.teaser--flow-4 .teaser__flaeche::before { background-image: url("bilder/flow-4.jpg"); --flow-lage: 100% 50%; --flow-hoehe: 160%; }
+.teaser--flow-5 .teaser__flaeche::before { background-image: url("bilder/flow-5.jpg"); --flow-lage: 0% 0%; --flow-hoehe: 130%; --flow-dreh: rotate(180deg); }
+.teaser--flow-6 .teaser__flaeche::before { background-image: url("bilder/flow-6.jpg"); --flow-lage: 30% 100%; --flow-hoehe: 160%; }
+.teaser--flow-8 .teaser__flaeche::before { background-image: url("bilder/flow-8.jpg"); --flow-lage: 50% 60%; --flow-hoehe: 125%; --flow-dreh: scaleX(-1); }
 
-/* Icons: auf dunklen Karten in Schriftfarbe, auf hellen im Verlauf (wie im Prototyp) */
+/* Icons nach Styleguide (Icons, Farbeinsatz S. 41–43): im Verlauf nur auf Weiß. Auf einfarbigen Flächen einfarbig
+   in der Schriftfarbe der Karte: Weiß auf Primär 1, Sekundär 1, Tief und Flow, Primär 1 auf Sekundär 2, 3 und 4. */
 .teaser .ikon { --ikon-hoehe: 48px; --ikon-farbe: currentColor; }
-:is(.teaser--sekundaer-2, .teaser--sekundaer-3, .teaser--sekundaer-4, .teaser--weiss) .ikon {
-  --ikon-farbe: url(#ikon-verlauf) var(--brand-primary-1);
-}
+.teaser--weiss .ikon { --ikon-farbe: url(#ikon-verlauf) var(--brand-primary-1); }
 
 /* ---------- Form: Fläche mit Aussparung unten links ---------- */
 .teaser-raster > .teaser {
@@ -302,9 +304,8 @@
   .teaser--mit-bild:is(:hover, :focus-within) .teaser__bild { scale: 1.03; }
   .teaser--flow .teaser__mehr { background: var(--brand-secondary-1); } /* Pfeil in Ruhe sichtbar wie im Fächer mit Bild */
   .teaser--flow .teaser__flaeche::after {
-    background: linear-gradient(160deg, rgb(2 49 60 / 0.8) 0%, rgb(2 49 60 / 0.65) 50%, rgb(2 49 60 / 0) 85%);
+    background: linear-gradient(160deg, rgb(2 49 60 / 0.72) 0%, rgb(2 49 60 / 0.4) 38%, rgb(2 49 60 / 0) 68%);
   }
-  .teaser--flow-horizont .teaser__flaeche::before { transform: rotate(180deg); } /* grüner Bogen von unten rechts */
   .teaser-raster > .teaser:is(:hover, :focus-within) .teaser__rahmen { filter: var(--laser-filter); }
   .bewegung .teaser__rahmen { transition: filter 0.4s var(--teaser-weich); }
 

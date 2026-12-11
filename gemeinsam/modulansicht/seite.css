@@ -16,8 +16,10 @@
   --laser-schein: rgb(66 191 224 / 0.55);
 }
 
+/* Kante auf Dunkel = --scan-strahl, aber als feste Farbe: ein color-mix() im drop-shadow interpoliert Chrome beim
+   Übergang als Schwarz, die Kante erschien dann erst dunkel und sprang am Ende auf hell (Feedback 11.12.2026) */
 .seitenaufbau :is(.tief, .hero) {
-  --laser-rand: var(--scan-strahl);
+  --laser-rand: rgb(170 226 241);
   --laser-schein: rgb(66 191 224 / 0.8);
 }
 

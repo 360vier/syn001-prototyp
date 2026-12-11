@@ -62,6 +62,8 @@
 }
 .bento__karte--icon { min-height: 220px; padding: 24px; }
 .bento__karte .ikon { --ikon-hoehe: 44px; flex: none; align-self: flex-start; margin-bottom: 10px; }
+/* Icons einfarbig in der Schriftfarbe: die Karten sind getönt, nicht weiß; Verlauf nur auf Weiß (Styleguide, Icons S. 41–43) */
+.bento__karte .ikon { --ikon-farbe: currentColor; }
 
 .bento__titel {
   margin: 0;
