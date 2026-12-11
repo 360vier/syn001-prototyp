@@ -587,7 +587,7 @@ if (effekte) {
 
   ebene(".hero__hintergrund", 0.4, "seite");
   ebene(".hero__bild", 0.22, "seite");
-  ebene(".hero__titelrahmen", 0.1, "seite");
+  ebene(".hero__text", 0.1, "seite"); // H1, Lead und Button zusammen, seit die H1 keine Hinterlegung mehr hat (11.12.2026)
   ebene(".umfeld__bild", 0.08);
   ebene(".umfeld__karten > li", (i) => -(0.04 + i * 0.02));
   ebene(".ris__form", 0.1);

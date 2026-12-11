@@ -332,7 +332,7 @@ mark { background: none; color: inherit; }
 .video-knopf[data-angehalten] .icon--anhalten { display: none; }
 .video-knopf[data-angehalten] .icon--abspielen { display: block; }
 
-.hero__text { position: relative; margin-top: -40px; }
+.hero__text { position: relative; margin-top: 32px; }
 
 .hero__titel {
   font-weight: 500;
@@ -340,27 +340,19 @@ mark { background: none; color: inherit; }
   line-height: var(--type-h1-lh);
 }
 
-/* Einrückung wie Figma (56/77/24 px), auf Geräten unter 390 px so weit kleiner, dass die Pillen passen */
-.hero__zeile { display: flex; }
-.hero__zeile:nth-child(1) { padding-left: clamp(0px, 100% - 280px, 56px); }
-.hero__zeile:nth-child(2) { padding-left: clamp(0px, 100% - 281px, 77px); }
-.hero__zeile:nth-child(3) { padding-left: clamp(0px, 100% - 241px, 24px); }
-
-.hero__pille {
-  padding: 4px 14px;
-  border-radius: var(--radius-full);
-  background: var(--brand-secondary-1);
-  white-space: nowrap;
-}
+/* H1 ohne Hinterlegung (Feedback 11.12.2026): Pillen und Silhouette hinter den Zeilen sind entfallen, die Zeilen
+   stehen bündig untereinander. Der Text steht deshalb nicht mehr über dem Video, sondern darunter bzw. daneben.
+   Die Spans .hero__pille bleiben im Markup ohne eigene Gestaltung. */
+.hero__zeile { display: block; }
 
 .hero__lead {
-  max-width: 302px;
-  margin: 24px 0 0 40px;
+  max-width: 34em;
+  margin: 24px 0 0;
   font-size: var(--type-body-l-size);
   line-height: var(--type-body-l-lh);
 }
 
-.hero__text .knopf { margin: 32px 0 0 40px; }
+.hero__text .knopf { margin: 32px 0 0; }
 
 @media (min-width: 1280px) {
   .hero { padding: 194px 0 133px; }
@@ -379,27 +371,17 @@ mark { background: none; color: inherit; }
   .hero__video--hoch { display: block; }
   .hero__bild .video-knopf { top: 12px; left: 12px; }
 
-  .hero__text { margin: 0 0 0 279px; padding-top: 35px; }
+  /* Text rechts neben dem Video (378 px + zwei Gutter) */
+  .hero__text { margin: 0 0 0 calc(378px + 2 * var(--grid-gutter)); padding-top: 35px; }
 
   .hero__titel {
-    width: 808px;
-    height: 264px;
-    padding-top: 2px;
-    background: url("../assets/hero-silhouette.svg") no-repeat 0 0 / 808px 264px;
     font-size: 64px;
-    line-height: 84px;
+    line-height: 72px;
     letter-spacing: 0.01em;
   }
 
-  .hero__zeile { display: block; }
-  .hero__zeile + .hero__zeile { margin-top: 4px; }
-  .hero__zeile:nth-child(1) { padding-left: 32px; }
-  .hero__zeile:nth-child(2) { padding-left: 112px; }
-  .hero__zeile:nth-child(3) { padding-left: 32px; }
-  .hero__pille { padding: 0; border-radius: 0; background: none; }
-
-  .hero__lead { max-width: 610px; margin: 31px 0 0 156px; }
-  .hero__text .knopf { margin: 31px 0 0 156px; }
+  .hero__lead { max-width: 610px; margin: 28px 0 0; }
+  .hero__text .knopf { margin: 32px 0 0; }
 }
 
 /* ---------- 02 · Arbeitsumfeld ---------- */
@@ -1229,18 +1211,12 @@ mark { background: none; color: inherit; }
 
 .stimmen__lead { max-width: 760px; margin-top: 16px; }
 
-/* H1 mit längeren Zeilen: Einrückung nach Pillenbreite (wie oben), unter 360 px etwas kleinere Schrift, damit die längste Pille passt */
+/* H1 mit längeren Zeilen: unter 360 px etwas kleinere Schrift, damit die längste Zeile passt */
 @media (max-width: 1279.98px) {
   .hero__titel--breit { font-size: min(var(--type-h1-size), 8.6vw); }
-  .hero__titel--breit .hero__zeile:nth-child(1) { padding-left: clamp(0px, 100% - 239px, 32px); }
-  .hero__titel--breit .hero__zeile:nth-child(2) { padding-left: clamp(0px, 100% - 306px, 44px); }
-  .hero__titel--breit .hero__zeile:nth-child(3) { padding-left: clamp(0px, 100% - 282px, 12px); }
 }
 
 @media (min-width: 1280px) {
-  /* H1 mit längeren Zeilen: Silhouette oben 58 px und unten 96 px breiter */
-  .hero__titel--breit { background-image: url("../assets/hero-silhouette-breit.svg"); }
-
   .portfolio { max-width: 560px; margin-top: 28px; }
   .portfolio a { grid-template-columns: 148px 1fr auto; gap: var(--grid-gutter); align-items: baseline; padding: 14px 0; }
   .portfolio__text { grid-column: 2; }
@@ -2264,8 +2240,7 @@ span.laufband__begriff { background: var(--flaeche); }
    Headlines, Prinzip „Scan“: Ein Detektorstrahl wie beim Röntgen oder CT fährt einmal über die
    Headline. Vor dem Strahl liegt nur ein schwaches latentes Bild, hinter ihm ist sie belichtet.
    H2: Strahl von links nach rechts, sobald die Headline ins Bild kommt.
-   H1: Strahl von oben nach unten durch die zusammenhängende Hinterlegung, danach ein kurzer
-   Belichtungsblitz. */
+   H1: Strahl von oben nach unten über die Zeilen, danach ein kurzer Belichtungsblitz. */
 
 @property --scan-x { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
 @property --scan-y { syntax: "<percentage>"; inherits: true; initial-value: 100%; }

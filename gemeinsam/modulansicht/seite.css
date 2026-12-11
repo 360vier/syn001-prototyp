@@ -60,39 +60,7 @@
   opacity: calc(var(--einblenden, 1) * var(--ausblenden, 1));
 }
 
-/* ---------- H1 auf der Fläche des Bildzeichens ----------
-   Wie die Silhouette unter der H1 im Prototyp (hero-silhouette.svg): je Zeile eine Kapsel, versetzt, mit Hohlkehlen
-   verbunden. seite.js misst die Zeilen, setzt sie treppenartig wie im Bildzeichen und rechnet den Umriss. */
-.hero--form .hero__titel { position: relative; isolation: isolate; }
-
-.hero--form .hero__titel .hero__zeile {
-  display: block;
-  width: fit-content;
-  margin: 0 auto;
-  padding-inline: 0.5em;
-}
-
-.titel-form {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  overflow: visible;
-  pointer-events: none;
-  fill: var(--brand-secondary-1);
-}
-
-/* Zeilenhöhe = Kapselhöhe; etwas mehr als im Kachelring, damit die Schrift Luft in der Fläche hat */
-.hero--form .hero__titel { line-height: 1.4; }
-.hero--form .hero__lead { margin-top: 24px; }
-
-@media (min-width: 1280px) {
-  .ruhig .hero--ring.hero--form .hero__titel { font-size: 56px; line-height: 76px; }
-}
-
-@media (min-width: 1280px) and (max-height: 880px) {
-  .ruhig .hero--ring.hero--form .hero__titel { font-size: 48px; line-height: 66px; }
-}
+/* H1 ohne Fläche (11.12.2026): die Form des Bildzeichens hinter der H1 ist entfallen, Größen in ring.css */
 
 /* ---------- Kundenstimmen mit Flow ----------
    Der Flow läuft oben und unten weich aus, damit er im Farbfluss ohne Kante steht. Ein Schleier hinter Zitat und

@@ -148,7 +148,7 @@
       "block": "medavis/hero",
       "basis": "eigener Block; Cover reicht wegen Video im Rahmen, Pause-Taste und Scan nicht",
       "status": "abstimmung",
-      "stand": "2026-12-02",
+      "stand": "2026-12-11",
       "beschreibung": "Video-Schleife im Rahmen (Desktop hochkant, mobil quer), H1 mit Scan und eine Pause-Taste für alle Bewegung.",
       "instanzen": [
         {
@@ -489,7 +489,7 @@
       "block": "medavis/hero-ring",
       "basis": "eigener Block: H1, Lead, Fragefeld und ein Ring aus Kacheln in einer 3D-Bühne",
       "status": "entwurf",
-      "stand": "2026-12-10",
+      "stand": "2026-12-11",
       "beschreibung": "Die Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält Ring und Flow an. Über dem Ring statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Unter der H1 liegt eine Fläche in der Form des Bildzeichens.",
       "ruhig": true,
       "paket": "modulansicht",
@@ -712,9 +712,9 @@
       "id": "heading",
       "titel": "Überschrift",
       "block": "core/heading",
-      "basis": "Block-Stil Scan; H1 mit zusammenhängender Hinterlegung",
+      "basis": "Block-Stil Scan; H1 ohne Hinterlegung",
       "status": "abstimmung",
-      "stand": "2026-12-02",
+      "stand": "2026-12-11",
       "beschreibung": "H1 und H2, beide mit dem Scan beim Einblenden.",
       "merkmale": [
         "h1",

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=75464cd2">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=34739b64">
   <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
   <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=74276159">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=b46667b0">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=d2cccb07">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=941f8ca9">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=c65731c7">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=07e1b51d">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
@@ -40,7 +40,7 @@
   <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
   <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
   <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
-  <script src="../../gemeinsam/modulansicht/seite.js?v=f0306840" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=ed745782" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
 <body class="takt seitenaufbau">
@@ -261,7 +261,7 @@
      öffnet sich der Ring in der Mitte und rahmt die Gesprächsfläche. Zehn Kacheln, je zwei verwandte
      Aufgaben zusammengefasst. Der Ring reicht etwa über die Containerbreite und blendet zu den Seiten aus. Bei „Bewegung reduzieren“ steht der Ring still, die Knöpfe wechseln ohne Animation.
      Die Kacheln sind nachgebaut, Inhalte vorläufig und mit medavis abzustimmen. -->
-<section class="hero hero--ring hero--form" aria-labelledby="hero-ring-titel" data-ton="#02313c">
+<section class="hero hero--ring" aria-labelledby="hero-ring-titel" data-ton="#02313c">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/hero-hintergrund-ruhig.svg">
     <!-- Flow fünfmal langsamer als in den anderen Heroes (30-s-Schleife statt 6 s), damit sich vorn nur der Ring bewegt -->
@@ -274,7 +274,6 @@
       <div class="hero__einleitung">
         <div class="hero__einleitung-innen">
           <h1 class="hero__titel" id="hero-ring-titel">
-            <svg class="titel-form" aria-hidden="true" focusable="false"><path/></svg>
             <span class="hero__zeile">Hero-Stage-Modul</span>
             <span class="hero__zeile">mit H1</span>
           </h1>
