@@ -80,11 +80,58 @@
 
 .pt-karte__aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Kartenraster (pt-karten--raster, 11.12.2026): alle Ebenen außer den Seiten, ab 701 px zwei Spalten, ab 1100 px drei.
+   Miniatur oben über die ganze Karte, darunter Titel, Status und Stand, die Ansichten unten bündig. Die Miniatur lädt
+   die Seite viermal so breit wie die Karte (gut 1300 bis 1600 px, also Desktop), kleinere Bausteine (--nah) doppelt. */
+@media (min-width: 701px) {
+  .pt-karten--raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .pt-karten--raster .pt-karte { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 10px 10px 14px; }
+  .pt-karten--raster :is(.pt-karte__kopf, .pt-karte__aktionen) { padding-inline: 6px; }
+  .pt-karten--raster .pt-karte__kopf { gap: 4px 10px; }
+  .pt-karten--raster .pt-karte h3 { flex-basis: 100%; }
+  .pt-karten--raster .pt-karte__aktionen { margin-top: auto; }
+  .pt-karten--raster .pt-karte__miniatur iframe { width: 400%; height: 400%; transform: scale(0.25); }
+  .pt-karten--raster .pt-karte__miniatur--nah iframe { width: 200%; height: 200%; transform: scale(0.5); }
+}
+@media (min-width: 1100px) { .pt-karten--raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Sprungmarken zu den Ebenen mit Anzahl, beim Scrollen fest oben, am Desktop bündig mit dem Inhalt */
+.pt-sprung {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px max(16px, calc((100% - 1200px) / 2));
+  border-bottom: 1px solid var(--pt-linie);
+  background: color-mix(in srgb, var(--pt-grund) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  scrollbar-width: none;
+}
+.pt-sprung::-webkit-scrollbar { display: none; }
+.pt-sprung a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--pt-linie);
+  border-radius: 999px;
+  background: var(--brand-white);
+  font-size: 14px;
+  font-weight: 500;
+}
+.pt-sprung a:hover { border-color: var(--brand-secondary-1); }
+.pt-sprung__zahl { color: var(--pt-text-leise); font-weight: 400; }
+.pt-bereich h2 { scroll-margin-top: 72px; }
+
 /* Am Handy (11.12.2026): kompakte Zeilen ohne Miniatur und ohne Buttons. Die ganze Zeile führt zur Seite (Link im
    Titel über die Zeile gezogen), der Pfeil rechts zeigt es an; dort steht die Seite ohnehin in ihrer Handy-Fassung.
-   Miniaturen lädt die Übersicht hier gar nicht erst (Skript in der Übersicht, data-src). Oben Sprungmarken zu den
-   Ebenen, beim Scrollen fest. */
-.pt-nur-schmal { display: none; }
+   Miniaturen lädt die Übersicht hier gar nicht erst (Skript in der Übersicht, data-src). Auch das Kartenraster steht
+   hier als Zeilen. */
 
 @media (max-width: 700px) {
   .pt-kopf { padding: 32px 0 28px; }
@@ -107,38 +154,7 @@
   .pt-karte h3 a:focus-visible { outline: none; }
   .pt-karte h3 a:focus-visible::after { outline: 2px solid var(--brand-secondary-1); outline-offset: 2px; }
 
-  .pt-nur-schmal { display: block; }
-  .pt-sprung {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--pt-linie);
-    background: color-mix(in srgb, var(--pt-grund) 90%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    scrollbar-width: none;
-  }
-  .pt-sprung::-webkit-scrollbar { display: none; }
-  .pt-sprung a {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--pt-linie);
-    border-radius: 999px;
-    background: var(--brand-white);
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .pt-sprung__zahl { color: var(--pt-text-leise); font-weight: 400; }
   .pt-bereich { padding-top: 28px; }
-  .pt-bereich h2 { scroll-margin-top: 72px; }
 }
 
 .pt-aktion {

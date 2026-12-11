@@ -650,24 +650,32 @@ def weiterleitung(alt, neu):
     )
 
 
+def in_uebersicht(art):
+    """Einträge der Übersicht. "ausgeblendet": true nimmt einen Eintrag heraus; seine Seite wird weiter erzeugt, Links
+    (Blockseiten, Mobilansicht, verschickte Adressen) funktionieren also weiter."""
+    return [x for x in I.get(art, []) if not x.get("ausgeblendet")]
+
+
 def uebersicht():
     stand = max(x["stand"] for art in ARTEN for x in I.get(art, []))
     bereiche = ""
     for art, (titel, _, _) in ARTEN.items():
-        if not I.get(art):
+        if not in_uebersicht(art):
             continue
         bereiche += (
             f'<section class="pt-bereich" aria-labelledby="pt-{art}">'
             f'<h2 id="pt-{art}">{titel}</h2>'
-            f'<ul class="pt-karten">{"".join(karte(art, x) for x in I[art])}</ul></section>\n'
+            f'<ul class="pt-karten{"" if art == "seiten" else " pt-karten--raster"}">'
+            f'{"".join(karte(art, x) for x in in_uebersicht(art))}</ul></section>\n'
         )
     hinweis = f'<p class="pt-hinweis">{e(I["hinweis"])}</p>' if I.get("hinweis") else ""
-    # Am Handy: Sprungmarken zu den Ebenen, die Liste ist dort lang (prototyp.css, nur unter 701 px)
+    # Sprungmarken zu den Ebenen, beim Scrollen fest oben (prototyp.css); Seiten stehen als Zeilen, alle anderen Ebenen
+    # als Kartenraster (pt-karten--raster, zwei oder drei Spalten), am Handy alles als kompakte Zeilen
     sprung = "".join(
-        f'<a href="#pt-{art}">{titel} <span class="pt-sprung__zahl">{len(I[art])}</span></a>'
-        for art, (titel, _, _) in ARTEN.items() if I.get(art)
+        f'<a href="#pt-{art}">{titel} <span class="pt-sprung__zahl">{len(in_uebersicht(art))}</span></a>'
+        for art, (titel, _, _) in ARTEN.items() if in_uebersicht(art)
     )
-    sprung = f'<nav class="pt-sprung pt-nur-schmal" aria-label="Ebenen">{sprung}</nav>\n'
+    sprung = f'<nav class="pt-sprung" aria-label="Ebenen">{sprung}</nav>\n'
     # Rechts oben: QR-Code mit der Adresse der Übersicht ("adresse"), damit man den Prototyp am Handy öffnet und dort
     # jede Seite in ihrer echten Mobilansicht sieht. Nur in breiten Fenstern; am Handy braucht es ihn nicht.
     qr = (

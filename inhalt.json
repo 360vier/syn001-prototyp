@@ -50,6 +50,7 @@
     {
       "id": "startseite",
       "titel": "Beispiel-Seitenaufbau 1",
+      "ausgeblendet": true,
       "status": "abstimmung",
       "stand": "2026-12-02",
       "beschreibung": "Der Einstieg mit Hero, Einrichtungen, RIS-Erklärung, Wechselgründen, Arbeitsablauf und Kundenstimmen.",
@@ -68,6 +69,7 @@
     {
       "id": "startseite-v2",
       "titel": "Beispiel-Seitenaufbau 2",
+      "ausgeblendet": true,
       "status": "abstimmung",
       "stand": "2026-12-03",
       "beschreibung": "Nach dem Jour fixe vom 02.12.: medavis als Komplettanbieter statt nur RIS, Überschriften mit einer Aussage statt eines Etiketts, alle hellen Abschnitte in dunklem Türkis, die beim Scrollen fließend ineinander übergehen. Neu und noch in Arbeit: ein Laufband mit Modulen und Funktionen, Lösungs-Kacheln, ein Statement mit Zeilen-Scan, der Ablauf des Wechsels in Schritten, ein Ansprechpartner aus dem Vertrieb, Zahlen, ein Globus mit den Referenzen, der Startbildschirm des RIS, der sich beim Scrollen aufbaut, Aktuelles, häufige Fragen, ein Abschluss mit Demo-Anfrage und der Footer.",
@@ -99,6 +101,7 @@
     {
       "id": "seitenaufbau-2-blindtext",
       "titel": "Beispiel-Seitenaufbau 2, Blindtext",
+      "ausgeblendet": true,
       "status": "abstimmung",
       "stand": "2026-12-07",
       "beschreibung": "Derselbe Aufbau wie Beispiel-Seitenaufbau 2, alle Texte als Blindtext in ähnlicher Länge. So siehst du Abschnitte, Rhythmus und Gewichtung, ohne die Inhalte zu lesen. Ändert sich Seitenaufbau 2, zieht diese Fassung beim nächsten Erzeugen mit.",
