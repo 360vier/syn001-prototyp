@@ -184,3 +184,10 @@
 .bewegung .seitenaufbau .frage { transition: background-size 0.5s cubic-bezier(0.35, 0, 0.15, 1); }
 .bewegung .seitenaufbau .frage__zeichen { transition: rotate 0.4s cubic-bezier(0.35, 0, 0.15, 1); }
 .bewegung .seitenaufbau .frage__senkrecht { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ---------- Nur Hero (Seite „Hero-Stage“, 11.12.2026) ----------
+   Die Seite zeigt nur den Hero mit Navigation und scrollt nicht: Der Hero füllt das Fenster genau, Seite und Body
+   schneiden ab. Das mobile Menü scrollt weiter in sich (menue-ebenen.css), das Gespräch im Fragefeld bleibt im Hero. */
+html:has(body.nur-hero),
+body.nur-hero { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.nur-hero .hero { height: 100svh; min-height: 0; }

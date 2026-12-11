@@ -139,6 +139,22 @@
         "group-background/form-3",
         "group-background/form-4"
       ]
+    },
+    {
+      "id": "hero-stage",
+      "titel": "Hero-Stage",
+      "status": "entwurf",
+      "stand": "2026-12-11",
+      "beschreibung": "Nur der Einstieg der Modulansicht: Hero-Stage mit H1, Fragefeld mit KI und Kachelring darunter. Die Navigation lässt sich bedienen, die Seite scrollt nicht. So kannst du den Hero für sich zeigen und ausprobieren.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "klasse": "nur-hero",
+      "template-teile": [
+        "header-4"
+      ],
+      "bloecke": [
+        "hero-ring/modulansicht"
+      ]
     }
   ],
   "bloecke": [
