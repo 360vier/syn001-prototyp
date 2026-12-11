@@ -1034,3 +1034,21 @@ if (bewegung) {
     aufbauen([...imBild]);
   };
 }
+
+// ---------- Footer: Schnelleinstiege beim Aufklappen im Bild halten (11.12.2026) ----------
+// Das <details> steht am Seitenende, was aufklappt, wüchse unter den Fensterrand. Solange es aufklappt, rollt die
+// Seite mit, bis der Footer ganz zu sehen ist, höchstens bis der Schalter oben unter dem Kopf steht.
+for (const uebersicht of document.querySelectorAll(".fuss__uebersicht")) {
+  const schalter = uebersicht.querySelector("summary");
+  const fuss = uebersicht.closest(".fuss") || uebersicht;
+  uebersicht.addEventListener("toggle", () => {
+    if (!uebersicht.open) return;
+    const ende = performance.now() + 700;
+    const folgen = () => {
+      const schritt = Math.min(fuss.getBoundingClientRect().bottom - innerHeight, schalter.getBoundingClientRect().top - 120);
+      if (schritt > 0) window.scrollBy(0, schritt);
+      if (performance.now() < ende) requestAnimationFrame(folgen);
+    };
+    requestAnimationFrame(folgen);
+  });
+}

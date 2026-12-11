@@ -234,6 +234,10 @@
 .pt-leiste__klappe svg { transition: transform 0.2s ease; }
 
 .pt-leiste[data-zu] > :not(.pt-leiste__klappe) { display: none; }
+
+/* Die Leiste liegt unten links über der Seite. Der Footer bekommt im Prototyp unten so viel Luft, dass seine letzte
+   Zeile (Schnelleinstiege, seit 11.12.2026) über der Leiste steht und klickbar bleibt. */
+body:has(.pt-leiste) .fuss { padding-bottom: 92px; }
 .pt-leiste[data-zu] .pt-leiste__klappe svg { transform: rotate(180deg); }
 
 @media (max-width: 700px) {

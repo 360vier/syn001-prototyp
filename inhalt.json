@@ -155,6 +155,56 @@
       "bloecke": [
         "hero-ring/modulansicht"
       ]
+    },
+    {
+      "id": "seitenaufbau-3",
+      "titel": "Beispiel-Seitenaufbau 3",
+      "status": "entwurf",
+      "stand": "2026-12-11",
+      "beschreibung": "Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß mit hellgrauen Formen im Hintergrund eine Gruppe mit Bild und Liste, direkt daran das Laufband in zwei Zeilen, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "klasse": "flaechen-takt",
+      "template-teile": [
+        "header-4",
+        "footer"
+      ],
+      "bloecke": [
+        "hero-ring/modulansicht",
+        "teaser-fan/einrichtungen",
+        "stats/referenzen",
+        "tile-grid/modulansicht",
+        "group-background/bild-liste",
+        "marquee/nach-liste",
+        "bento-grid/modulansicht",
+        "process-steps/modulansicht-ziffern",
+        "assemble/ris-start",
+        "testimonial-carousel/modulansicht",
+        "teaser-cards/artikel",
+        "faq/modulansicht",
+        "statement/kurz",
+        "globe/referenzen",
+        "teaser-cards/termine"
+      ],
+      "flaechen": {
+        "stats/referenzen": "tief tief--4",
+        "process-steps/modulansicht-ziffern": "tief",
+        "assemble/ris-start": "tief",
+        "faq/modulansicht": "",
+        "globe/referenzen": "tief tief--4 auf-flow",
+        "teaser-cards/termine": "tief auf-flow"
+      },
+      "toene": {
+        "teaser-fan/einrichtungen": "#03313c",
+        "stats/referenzen": "#03313c",
+        "tile-grid/modulansicht": "#03313c",
+        "process-steps/modulansicht-ziffern": "#044454",
+        "assemble/ris-start": "#044454",
+        "faq/modulansicht": "#ffffff",
+        "statement/kurz": "#02313c",
+        "globe/referenzen": "#02313c",
+        "teaser-cards/termine": "#02313c"
+      }
     }
   ],
   "bloecke": [
@@ -275,8 +325,8 @@
       "block": "medavis/testimonial-carousel",
       "basis": "eigener Block, Einträge als Zitat mit schema.org-Review",
       "status": "abstimmung",
-      "stand": "2026-12-03",
-      "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten.",
+      "stand": "2026-12-11",
+      "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten. In der Modulansicht und im Beispiel-Seitenaufbau 3 ist der Rahmen Glas auf dem Flow: ein Rechteck mit Aussparung unten rechts, in der Pause, Zurück und Weiter stehen; das Foto ragt über die Kante.",
       "instanzen": [
         {
           "id": "kundenstimmen",
@@ -303,7 +353,7 @@
       "basis": "eigener Block, zwei Listen mit Begriffen in der Größe des Buttons ohne Icon",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
+      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um. Auf Weiß (Beispiel-Seitenaufbau 3) liegen die Schlagworte hellgrau, verlinkte Begriffe weiß mit feiner Kontur.",
       "instanzen": [
         {
           "id": "module",
@@ -315,6 +365,12 @@
           "titel": "Laufband-Element",
           "seite": "Seitenaufbau Modulansicht",
           "nur-auf-seite": "seitenaufbau-modulansicht"
+        },
+        {
+          "id": "nach-liste",
+          "titel": "Ohne Kopf, auf Weiß",
+          "seite": "Beispiel-Seitenaufbau 3",
+          "nur-auf-seite": "seitenaufbau-3"
         }
       ]
     },
@@ -454,7 +510,7 @@
       "block": "medavis/statement",
       "basis": "eigener Block: Überschrift und Absätze als reiner Text, ein Skript bildet die Zeilen für den Scan",
       "status": "entwurf",
-      "stand": "2026-12-03",
+      "stand": "2026-12-11",
       "beschreibung": "Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
       "flaechen": true,
       "instanzen": [
@@ -463,6 +519,13 @@
           "titel": "Fortschritt neu denken",
           "seite": "Beispiel-Seitenaufbau 2",
           "flaeche": "tief tief--3"
+        },
+        {
+          "id": "kurz",
+          "titel": "Fortschritt neu denken, gekürzt",
+          "seite": "Beispiel-Seitenaufbau 3",
+          "flaeche": "tief tief--3",
+          "nur-auf-seite": "seitenaufbau-3"
         }
       ]
     },
@@ -546,8 +609,8 @@
       "block": "medavis/teaser-cards",
       "basis": "Raster aus Karten des Teaser-Systems: mit Bild, mit Datum oder nur mit Text",
       "status": "entwurf",
-      "stand": "2026-12-10",
-      "beschreibung": "Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Referenzen und News, mit Datum statt Bild für Events und Webinare, ohne Bild für Wissensartikel und Downloads.",
+      "stand": "2026-12-11",
+      "beschreibung": "Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Referenzen und News, mit Datum statt Bild für Events und Webinare, ohne Bild für Wissensartikel und Downloads. Auf dem Flow (Beispiel-Seitenaufbau 3, Fläche „auf-flow“) sind die Karten aus Glas wie der Rahmen der Kundenstimmen.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -607,7 +670,7 @@
       "block": "core/group mit Block-Stil",
       "basis": "core/group mit einer Form im Anschnitt, die oben und unten ausläuft",
       "status": "entwurf",
-      "stand": "2026-12-10",
+      "stand": "2026-12-11",
       "beschreibung": "Ein Abschnitt mit Überschrift und Text, hinter dem eine Form im Anschnitt liegt, reduziert und nach oben und unten auslaufend. Vier Fassungen mit Fläche oder Linie an verschiedenen Ecken.",
       "ruhig": true,
       "paket": "modulansicht",
@@ -631,6 +694,11 @@
           "id": "form-4",
           "titel": "Group Background Element 4",
           "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "bild-liste",
+          "titel": "Group mit Bild und Liste",
+          "seite": "Beispiel-Seitenaufbau 3"
         }
       ]
     }
@@ -675,11 +743,11 @@
       "id": "footer",
       "titel": "Footer",
       "block": "Template-Teil footer",
-      "basis": "Kurzbeschreibung mit Organization-Schema, Newsletter, Seitenübersicht, Rechtliches, Länderwahl",
+      "basis": "Kurzbeschreibung mit Organization-Schema, Newsletter, Seitenübersicht zum Aufklappen, Rechtliches, Länderwahl",
       "status": "entwurf",
-      "stand": "2026-12-02",
-      "beschreibung": "Steht auf jeder Seite unter dem letzten Block.",
-      "verwendung": "alle Seiten, im Prototyp bisher im Beispiel-Seitenaufbau 2",
+      "stand": "2026-12-11",
+      "beschreibung": "Steht auf jeder Seite unter dem letzten Block. Die Seitenübersicht ist seit 11.12. zugeklappt und lässt sich aufklappen, damit der Footer schlank bleibt.",
+      "verwendung": "alle Seiten, im Prototyp bisher im Beispiel-Seitenaufbau 2 und 3",
       "ort": "unten"
     }
   ],

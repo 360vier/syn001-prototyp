@@ -1,0 +1,2 @@
+<!-- Kontur zu zitat-aussparung.svg: 1 px innen in Laser-Blau mit 12 % (Stroke 2 px, an der Form beschnitten) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="76" viewBox="0 0 196 76"><clipPath id="innen"><path d="M0 0H196A21 21 0 0 1 175 21H42A21 21 0 0 0 21 42V55A21 21 0 0 1 0 76Z"/></clipPath><path d="M196 0A21 21 0 0 1 175 21H42A21 21 0 0 0 21 42V55A21 21 0 0 1 0 76" fill="none" stroke="#42bfe0" stroke-opacity="0.12" stroke-width="2" clip-path="url(#innen)"/></svg>

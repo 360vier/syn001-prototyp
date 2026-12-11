@@ -1,14 +1,14 @@
 // Seitenaufbau Modulansicht (übernommen am 10.12.2026): Paket „modulansicht“ in inhalt.json. Lädt nur auf dieser Seite und den Detailseiten ihrer Bausteine, nie auf den Beispiel-Seitenaufbauten.
 // Kopie von gemeinsam/js/seite.js, statt seiner geladen. Unterschied: Prozess, Laufband und Kundenstimmen laufen
-// auch im ruhigen Design. Parallax: parallax.js.
+// auch im ruhigen Design, seit 11.12.2026 auch Statement (Zeilen-Scan, laufender Flow) und Zahlen. Parallax: parallax.js.
 // medavis Prototyp: Menü, Schritt-Reiter, Kundenstimmen-Karussell mit Autoplay, Hero-Video, Laufband, Farbfluss, Scan-Headlines, Parallax.
 // Läuft auf ganzen Seiten wie auf Block-, Komponenten- und Elementseiten: Jeder Teil prüft, ob seine Elemente da sind.
 
 const desktop = window.matchMedia("(min-width: 1280px)");
 const bewegung = document.documentElement.classList.contains("bewegung");
-// Ruhiges Design von Beispiel-Seitenaufbau 3 (<html class="ruhig">, nur Einträge mit "ruhig": true, erzeugen.py): Es bewegen sich nur der Flow im Hero, der Aufbau des
-// RIS-Startbildschirms, der Globus und der Scan der Überschriften. Alles, was nur mit „effekte“ läuft, steht dann still:
-// Scan der Knöpfe, Parallax, Statement, Zahlen, Prozess, Laufband, Wechsel und Automatik der Kundenstimmen.
+// Ruhiges Design (<html class="ruhig">, nur Einträge mit "ruhig": true, erzeugen.py): Alles, was nur mit „effekte“ läuft,
+// steht dann still, etwa der Scan der Buttons. In diesem Paket laufen Prozess, Laufband, Kundenstimmen, Statement und
+// Zahlen trotzdem (siehe oben).
 const ruhig = document.documentElement.classList.contains("ruhig");
 const effekte = bewegung && !ruhig;
 let parallaxAnstossen = () => {};
@@ -651,7 +651,8 @@ if (effekte) {
 // und läuft darin weich an und aus; der Fortschritt zieht gedämpft nach wie beim Parallax.
 // Gibt es keine Strecke (kurze Seite, Text schon oben), belichtet er einmal Zeile für Zeile im Takt.
 // Screenreader lesen den Text am Stück (.unsichtbar), die Zeilen sind für sie verborgen.
-if (effekte) {
+// Läuft hier auch im ruhigen Design (Korrektur 11.12.2026, Beispiel-Seitenaufbau 3).
+if (bewegung) {
   const schriftDa = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
   const weich = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
   const span = (klasse, text) => {
@@ -776,8 +777,7 @@ for (const flow of document.querySelectorAll(".statement--flow")) {
   if (!bild || !knopf) continue;
   const bewegt = bild.getAttribute("src");
   const standbild = bewegt.replace("statement-hintergrund.svg", "statement-hintergrund-ruhig.svg");
-  // Im ruhigen Grunddesign bewegt sich der Flow nur im Hero: hier immer das Standbild, ohne Taste
-  if (ruhig) { if (bewegt !== standbild) bild.src = standbild; continue; }
+  // Der Flow läuft hier auch im ruhigen Design, mit Taste zum Anhalten (Korrektur 11.12.2026)
   if (!bewegung) continue;
   knopf.hidden = false;
   knopf.addEventListener("click", () => {
@@ -799,7 +799,8 @@ for (const kopf of document.querySelectorAll(".fragen__kopf")) {
 // Wie der Scan der Headlines: läuft bei jedem Eintritt in den sichtbaren Bereich und setzt sich
 // zurück, sobald die Reihe den Bildschirm ganz verlassen hat. Der Endwert steht im Markup; ohne
 // Script und bei „Bewegung reduzieren“ bleibt er einfach stehen. Screenreader lesen .unsichtbar.
-if (effekte) {
+// Läuft hier auch im ruhigen Design (Korrektur 11.12.2026, Beispiel-Seitenaufbau 3).
+if (bewegung) {
   // cubic-bezier(0.55, 0.05, 0.3, 1) wie beim Scan der H2, als Funktion von t (0…1)
   const kurve = (x1, y1, x2, y2) => {
     const b = (t, a, c) => 3 * a * t * (1 - t) ** 2 + 3 * c * t * t * (1 - t) + t ** 3;
@@ -1036,4 +1037,22 @@ if (bewegung) {
     void document.body.offsetWidth; // Animationen sicher neu beginnen
     aufbauen([...imBild]);
   };
+}
+
+// ---------- Footer: Schnelleinstiege beim Aufklappen im Bild halten (11.12.2026) ----------
+// Das <details> steht am Seitenende, was aufklappt, wüchse unter den Fensterrand. Solange es aufklappt, rollt die
+// Seite mit, bis der Footer ganz zu sehen ist, höchstens bis der Schalter oben unter dem Kopf steht.
+for (const uebersicht of document.querySelectorAll(".fuss__uebersicht")) {
+  const schalter = uebersicht.querySelector("summary");
+  const fuss = uebersicht.closest(".fuss") || uebersicht;
+  uebersicht.addEventListener("toggle", () => {
+    if (!uebersicht.open) return;
+    const ende = performance.now() + 700;
+    const folgen = () => {
+      const schritt = Math.min(fuss.getBoundingClientRect().bottom - innerHeight, schalter.getBoundingClientRect().top - 120);
+      if (schritt > 0) window.scrollBy(0, schritt);
+      if (performance.now() < ende) requestAnimationFrame(folgen);
+    };
+    requestAnimationFrame(folgen);
+  });
 }

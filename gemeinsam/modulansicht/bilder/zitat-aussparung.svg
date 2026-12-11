@@ -1,0 +1,3 @@
+<!-- Rahmen der Kundenstimmen (11.12.2026): Ecke unten rechts mit der Aussparung (175 × 55 px, Radien 21 px) für Pause,
+     Zurück und Weiter. Maske in Originalgröße unten rechts, der Rest des Rahmens ist ein Rechteck (seite.css). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="76" viewBox="0 0 196 76"><path d="M0 0H196A21 21 0 0 1 175 21H42A21 21 0 0 0 21 42V55A21 21 0 0 1 0 76Z" fill="#000"/></svg>

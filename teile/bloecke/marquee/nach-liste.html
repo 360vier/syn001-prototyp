@@ -1,0 +1,38 @@
+<!-- Laufband ohne Kopf (Korrektur 11.12.2026, Beispiel-Seitenaufbau 3): dieselben zwei Zeilen und 15 Begriffe wie die
+     Instanz „modulansicht“, aber ohne Überschrift und Einleitung. Es schließt auf Weiß direkt an die Liste der Gruppe
+     davor an (.laufband--anschluss, seite.css im Paket modulansicht). Ändern sich die Begriffe, beide Instanzen anpassen. -->
+<section class="laufband laufband--anschluss abschnitt" data-ton="#ffffff" aria-label="Funktionen des medavis RIS">
+  <div class="laufband__zeile" data-richtung="1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
+        <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
+        <li><span class="knopf laufband__begriff">eEB</span></li>
+        <li><span class="knopf laufband__begriff">CD-Import</span></li>
+        <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="laufband__zeile" data-richtung="-1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Betrieb">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
+        <li><span class="knopf laufband__begriff">KIM</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
+        <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7 &amp; DICOM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container laufband__steuerung">
+    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Laufband anhalten" hidden>
+      <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </div>
+</section>

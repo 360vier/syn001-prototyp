@@ -1,0 +1,1583 @@
+<!doctype html>
+<html lang="de" class="ruhig">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Beispiel-Seitenaufbau 3 · Seite · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=d177683d">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=734713c8">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=b052092c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=d09d6dca">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=4d31c474">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=5ce89250">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=fd7cac91" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0955c7f4" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=7680cd3f" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=f50dedc8" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body class="flaechen-takt takt seitenaufbau">
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<!-- Header mit Ton-Umschalter (übernommen aus der Seitenaufbau Modulansicht, 10.12.2026): Navigation Variante A
+     aus der Sitemap wie header-3, filigraner (kopf.css): kleinere Schrift, Linie wächst beim Überfahren, Land nur
+     als Kürzel. Beim Scrollen hell oder dunkel, ◐ in der Utility Bar schaltet um (navi-ton.js). Untermenüs als
+     Tafeln, die vom Knopf aus aufgehen (kopf.js). Mobil ein Menü über den ganzen Bildschirm mit Ebenen
+     (menue-ebenen.js). Stile und Skripte im Paket gemeinsam/modulansicht/. -->
+<header class="kopf kopf--navi">
+  <div class="kopf__leiste">
+    <div class="container kopf__leiste-innen">
+      <!-- Nur zur Abstimmung: schaltet die Navigation beim Scrollen zwischen hell und dunkel (navi-ton.js) -->
+      <button class="kopf__ton" type="button" role="switch" aria-checked="true" data-tipp="Navigation beim Scrollen: hell"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><span class="unsichtbar">Helle Navigation beim Scrollen</span></button>
+      <div class="kopf__land">
+        <button class="kopf__land-knopf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-land">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span><span class="unsichtbar">Land und Sprache: Deutschland, Deutsch</span><span class="kopf__land-kuerzel" aria-hidden="true">DE</span></span>
+          <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+        </button>
+        <div class="kopf__tafel kopf__tafel--land" id="tafel-land" hidden>
+          <p class="kopf__tafel-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <nav class="kopf__service" aria-label="Unternehmen und Service">
+        <ul>
+          <li><a href="#">Unternehmen</a></li>
+          <li><a href="#">Karriere</a></li>
+          <li><a href="#">Kontakt</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container kopf__innen">
+    <a class="kopf__logo" href="#">
+      <picture>
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/assets/logo-medavis.svg">
+        <img src="../../gemeinsam/assets/logo-medavis-mobil.svg" alt="medavis – a synava company" width="150" height="31">
+      </picture>
+      <!-- Logo in Originalfarben (Styleguide: nur auf Weiß oder Hellgrau), sichtbar in der hellen Navigation -->
+      <picture class="kopf__logo-farbig">
+        <source media="(min-width: 1280px)" srcset="../../gemeinsam/modulansicht/bilder/logo-medavis-farbig.svg">
+        <img src="../../gemeinsam/modulansicht/bilder/logo-medavis-mobil-farbig.svg" alt="" width="150" height="31">
+      </picture>
+    </a>
+
+    <nav class="kopf__nav" aria-label="Hauptnavigation">
+      <ul class="kopf__punkte">
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-einrichtung">
+            Ihre Einrichtung
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-einrichtung" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Kliniken</a></li>
+              <li><a href="#">Praxen</a></li>
+              <li><a href="#">Praxisverbünde</a></li>
+              <li><a href="#">MVZ</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Einrichtungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt kopf__punkt--breit">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-loesungen">
+            Lösungen
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel kopf__tafel--breit" id="tafel-loesungen" hidden>
+            <a class="kopf__einstieg" href="#">
+              <span class="kopf__einstieg-titel">Alles aus einer Hand</span>
+              <span class="kopf__einstieg-text">Jede Lösung auch einzeln integrierbar.</span>
+              <span class="kopf__zur">Zur Lösungsübersicht</span>
+            </a>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Hauptprodukte">
+              <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+              <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+              <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            </ul>
+            <ul class="kopf__liste kopf__liste--produkte" aria-label="Weitere Lösungen">
+              <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+              <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+              <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+              <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+              <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#" lang="en">Customer Stories</a></li>
+        <li class="kopf__punkt">
+          <button class="kopf__auf" type="button" data-tafel aria-expanded="false" aria-controls="tafel-aktuelles">
+            Aktuelles
+            <svg class="kopf__pfeil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="kopf__tafel" id="tafel-aktuelles" hidden>
+            <ul class="kopf__liste">
+              <li><a href="#">Events und Webinare</a></li>
+            </ul>
+            <a class="kopf__zur" href="#">Zu allen Meldungen</a>
+          </div>
+        </li>
+        <li class="kopf__punkt"><a href="#">Wissen</a></li>
+      </ul>
+      <button class="kopf__ton kopf__ton--mobil" type="button" role="switch" aria-checked="true" data-tipp="Navigation beim Scrollen: hell"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg><span class="unsichtbar">Helle Navigation beim Scrollen</span></button>
+
+      <div class="kopf__aktionen">
+        <button class="scan-knopf kopf__suche" type="button" aria-label="Suche">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="scan-knopf kopf__demo" href="#demo">Demo anfragen</a>
+      </div>
+
+      <button class="scan-knopf menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
+        <span>Menü</span>
+        <span class="chip chip--dunkel" aria-hidden="true">
+          <svg class="icon icon--menue" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="icon__strich icon__strich--1" d="M3 4.5h12"/><path class="icon__strich icon__strich--2" d="M3 9h12"/><path class="icon__strich icon__strich--3" d="M3 13.5h12"/></svg>
+        </span>
+      </button>
+    </nav>
+
+    <!-- Mobil: Menü über den ganzen Bildschirm. Untermenüs gehen als eigene Ebene nach rechts
+         auf, Zurück führt eine Ebene hoch. Land und Sprache und der Demo-Knopf stehen im festen Fuß. -->
+    <div class="menue menue--ebenen" id="menue" hidden>
+      <div class="menue__buehne">
+        <div class="menue__ebene" id="menue-start" data-lage="mitte">
+          <ul class="menue__haupt">
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-ihre-einrichtung">Ihre Einrichtung<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-loesungen">Lösungen<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><a href="#" lang="en">Customer Stories</a></li>
+            <li><button class="menue__weiter" type="button" aria-expanded="false" aria-controls="menue-aktuelles">Aktuelles<svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg></button></li>
+            <li><a href="#">Wissen</a></li>
+          </ul>
+          <ul class="menue__service" aria-label="Unternehmen und Service">
+            <li><a href="#">Unternehmen</a></li>
+            <li><a href="#">Karriere</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-ihre-einrichtung" role="group" aria-labelledby="menue-ihre-einrichtung-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-ihre-einrichtung-titel">Ihre Einrichtung</p>
+          <ul class="menue__liste">
+            <li><a href="#">Kliniken</a></li>
+            <li><a href="#">Praxen</a></li>
+            <li><a href="#">Praxisverbünde</a></li>
+            <li><a href="#">MVZ</a></li>
+            <li><a class="menue__zur" href="#">Zu allen Einrichtungen</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-loesungen" role="group" aria-labelledby="menue-loesungen-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-loesungen-titel">Lösungen</p>
+          <ul class="menue__liste">
+            <li><a href="#">Radiologie-Informationssystem (RIS)<span class="kopf__produkt">medavis RIS</span></a></li>
+            <li><a href="#">PACS und Viewer<span class="kopf__produkt">image4med</span></a></li>
+            <li><a href="#">Teleradiologie<span class="kopf__produkt">radiance365</span></a></li>
+            <li><a href="#">Online-Terminbuchung<span class="kopf__produkt">booking4med</span></a></li>
+            <li><a href="#">Digitale Patientenaufklärung<span class="kopf__produkt">InformMe</span></a></li>
+            <li><a href="#">Patientenportal<span class="kopf__produkt">portal4med</span></a></li>
+            <li><a href="#">Zuweiserportal<span class="kopf__produkt">portal4med</span></a></li>
+            <li><a href="#">Telematikinfrastruktur<span class="kopf__produkt">TI-Package</span></a></li>
+            <li><a href="#">CD-Import<span class="kopf__produkt">CD-DLX-Importer</span></a></li>
+            <li><a class="menue__zur" href="#">Zur Lösungsübersicht</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-aktuelles" role="group" aria-labelledby="menue-aktuelles-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-aktuelles-titel">Aktuelles</p>
+          <ul class="menue__liste">
+            <li><a href="#">Events und Webinare</a></li>
+            <li><a class="menue__zur" href="#">Zu allen Meldungen</a></li>
+          </ul>
+        </div>
+        <div class="menue__ebene" id="menue-land" role="group" aria-labelledby="menue-land-titel" data-lage="rechts">
+          <button class="menue__zurueck" type="button"><svg class="menue__pfeil" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Zurück</button>
+          <p class="menue__titel" id="menue-land-titel">Land und Sprache</p>
+          <dl class="kopf__laender">
+            <dt>Deutschland</dt>
+            <dd><a href="#" lang="de" aria-current="true">Deutsch</a></dd>
+            <dt>Schweiz</dt>
+            <dd><a href="#" lang="de-CH">Deutsch</a> <a href="#" lang="fr-CH">Français</a> <a href="#" lang="it-CH">Italiano</a></dd>
+            <dt lang="en">International</dt>
+            <dd><a href="#" lang="en">English</a></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="menue__fuss">
+        <button class="menue__sprache" type="button" aria-expanded="false" aria-controls="menue-land">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="unsichtbar">Land und Sprache: Deutschland, Deutsch</span><span aria-hidden="true">DE</span>
+        </button>
+        <a class="menue__demo" href="#demo">Demo anfragen</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<!-- Block: Hero mit Kachelring (medavis/hero-ring) · modulansicht -->
+<!-- Hero mit Kachelring (08.12.2026): Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln
+     auf einem Ring in einer 3D-Bühne, leicht von oben gesehen. Die Reihenfolge folgt grob dem Ablauf in der
+     Radiologie, vom Auftrag bis zur Abrechnung. Der Ring dreht sich langsam von selbst.
+     Steuerung (ring.js): Zeiger über dem Ring links oder rechts dreht in diese Richtung, je weiter außen, desto
+     schneller; in der Mitte hält der Ring an und holt die nächste Kachel nach vorn. Ziehen mit Maus oder Finger dreht
+     direkt und läuft mit Schwung aus. Ein Klick auf eine Kachel holt sie nach vorn, mit Fokus auf dem Ring drehen
+     die Pfeiltasten. Eine Taste unten rechts hält Ring und Flow an (WCAG 2.2.2). Über dem Ring statt eines Knopfs ein Fragefeld wie ein Chat mit getippten Leitfragen (frage.js); im Gespräch
+     öffnet sich der Ring in der Mitte und rahmt die Gesprächsfläche. Zehn Kacheln, je zwei verwandte
+     Aufgaben zusammengefasst. Der Ring reicht etwa über die Containerbreite und blendet zu den Seiten aus. Bei „Bewegung reduzieren“ steht der Ring still, die Knöpfe wechseln ohne Animation.
+     Die Kacheln sind nachgebaut, Inhalte vorläufig und mit medavis abzustimmen. -->
+<section class="hero hero--ring" aria-labelledby="hero-ring-titel" data-ton="#02313c">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/hero-hintergrund-ruhig.svg">
+    <!-- Flow fünfmal langsamer als in den anderen Heroes (30-s-Schleife statt 6 s), damit sich vorn nur der Ring bewegt -->
+    <img class="hero__hintergrund" src="../../gemeinsam/assets/hero-hintergrund-langsam.svg" alt="" width="1920" height="1080">
+  </picture>
+
+  <div class="container hero-ring">
+    <div class="hero__text">
+      <!-- Titel und Lead stehen in einer Hülle, die sich im Gespräch zusammenschiebt (Grid 1fr → 0fr) -->
+      <div class="hero__einleitung">
+        <div class="hero__einleitung-innen">
+          <h1 class="hero__titel" id="hero-ring-titel">
+            <span class="hero__zeile">Hero-Stage-Modul</span>
+            <span class="hero__zeile">mit H1</span>
+          </h1>
+          <p class="hero__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+
+      <!-- Frage statt Demo-Knopf (der steht schon in der Navigation): Das Feld ist durchsichtig und tippt im Platzhalter
+           nacheinander die vier wichtigsten Fragen. Beim Fokus wird es weiß und schlägt Fragen vor, beim Tippen nur
+           passende (Combobox). Der Senden-Knopf zeigt funkelnde Sterne als Hinweis auf einen Assistenten; leer
+           abgeschickt stellt er die Frage, die gerade im Feld steht.
+           Gespräch im Hero statt im Dialog: Nach der ersten Frage schieben sich Titel und Lead zusammen, das Feld wird
+           zur Gesprächsfläche (Kopfzeile, Verlauf, Feld unten), und der Ring öffnet sich in der Mitte. Die Kachel zum
+           Thema der Frage steht links neben der Öffnung. Schließen (X oder Escape im leeren Feld) fügt alles wieder
+           zusammen; der Verlauf bleibt für die nächste Frage erhalten.
+           Antworten sind im Entwurf vorbereitet und kommen aus Aussagen, die schon im Prototyp stehen (Wechsel, FAQ,
+           Einrichtungen). Ob und wie ein echter Assistent antwortet, ist mit medavis zu klären.
+           Ohne Skript führt das Formular zur Demo-Anfrage. Verhalten: frage.js, Ring: ring.js -->
+      <div class="fragefeld">
+        <div class="fragefeld__kopf">
+          <span class="fragefeld__avatar" aria-hidden="true"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" focusable="false" fill="currentColor"><use href="#frage-funken"/></svg></span>
+          <p class="fragefeld__titel">Fragen an medavis <span class="fragefeld__hinweis">Entwurf: vorbereitete Antworten</span></p>
+          <button class="fragefeld__zu" type="button" aria-label="Gespräch schließen">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#frage-zu"/></svg>
+          </button>
+        </div>
+        <div class="fragefeld__verlauf" role="log" aria-live="polite" aria-relevant="additions" aria-label="Gespräch mit medavis"></div>
+        <form class="fragefeld__form" action="#demo" autocomplete="off">
+          <label class="unsichtbar" for="frage-eingabe">Ihre Frage zum medavis RIS</label>
+          <div class="fragefeld__feld">
+            <input class="fragefeld__eingabe" id="frage-eingabe" name="frage" type="text" enterkeyhint="send" placeholder="Passt das RIS zu unserer Einrichtung?" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="frage-vorschlaege">
+            <button class="fragefeld__senden fragefeld__senden--funken" type="submit">
+              <span class="unsichtbar">Frage stellen</span>
+  <svg class="funken" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+              <path class="funken__gross" d="M10 7C10.6 11.2 12.8 13.4 17 14 12.8 14.6 10.6 16.8 10 21 9.4 16.8 7.2 14.6 3 14 7.2 13.4 9.4 11.2 10 7Z"/>
+              <path class="funken__klein" d="M18 2.6C18.27 4.55 19.25 5.53 21.2 5.8 19.25 6.07 18.27 7.05 18 9 17.73 7.05 16.75 6.07 14.8 5.8 16.75 5.53 17.73 4.55 18 2.6Z"/>
+              <path class="funken__winzig" d="M19.6 16C19.77 17.2 20.4 17.83 21.6 18 20.4 18.17 19.77 18.8 19.6 20 19.43 18.8 18.8 18.17 17.6 18 18.8 17.83 19.43 17.2 19.6 16Z"/>
+            </svg>
+            </button>
+            <ul class="fragefeld__vorschlaege" id="frage-vorschlaege" role="listbox" aria-label="Vorgeschlagene Fragen" hidden></ul>
+          </div>
+        </form>
+        <p class="fragefeld__fuss">Verbindlich für Ihre Einrichtung ist das Gespräch mit unserem Team.</p>
+      </div>
+
+      <svg class="fragefeld__symbole" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="frage-funken" viewBox="0 0 24 24"><path d="M10 7C10.6 11.2 12.8 13.4 17 14 12.8 14.6 10.6 16.8 10 21 9.4 16.8 7.2 14.6 3 14 7.2 13.4 9.4 11.2 10 7Z"/><path d="M18 2.6C18.27 4.55 19.25 5.53 21.2 5.8 19.25 6.07 18.27 7.05 18 9 17.73 7.05 16.75 6.07 14.8 5.8 16.75 5.53 17.73 4.55 18 2.6Z"/><path d="M19.6 16C19.77 17.2 20.4 17.83 21.6 18 20.4 18.17 19.77 18.8 19.6 20 19.43 18.8 18.8 18.17 17.6 18 18.8 17.83 19.43 17.2 19.6 16Z"/></symbol>
+        <symbol id="frage-senden" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+        <symbol id="frage-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="frage-pfeil" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+      </svg>
+    </div>
+
+    <!-- Der Ring. ring.js setzt Radius (--r), Drehung (--phi) und je Kachel die Nähe zur Vorderseite (--naehe).
+         Der Ring ist gewölbt wie bei aeline: die vordere Kachel steht oben, zu den Seiten fallen die Kacheln ab. -->
+    <div class="ring" role="group" tabindex="0" aria-roledescription="Karussell" aria-label="Was das medavis RIS abdeckt, mit den Pfeiltasten drehbar">
+      <ul class="ring__rad">
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Auftrag und Anmeldung</span>
+          <span class="ring__zahl" aria-hidden="true"><b>40</b><span class="ring__status">offen</span></span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Termine und Tageslisten</span>
+          <span class="ring__kalender" aria-hidden="true"><i></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i class="voll"></i><i></i><i class="voll"></i><i></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Arbeitsliste und Leistungs­erfassung</span>
+          <span class="ring__liste" aria-hidden="true">
+            <span><i>CT</i><s style="--l: .82"></s><b>14</b></span>
+            <span><i>MR</i><s style="--l: .55"></s><b>8</b></span>
+            <span><i>RÖ</i><s style="--l: .36"></s><b>5</b></span>
+          </span>
+        </li>
+        <li class="ring__kachel ring__kachel--dunkel">
+          <span class="ring__titel">Befundung und Spracherkennung</span>
+          <span class="ring__welle" aria-hidden="true"><i style="--h: .3"></i><i style="--h: .6"></i><i style="--h: .9"></i><i style="--h: .5"></i><i style="--h: .75"></i><i style="--h: 1"></i><i style="--h: .55"></i><i style="--h: .35"></i><i style="--h: .7"></i><i style="--h: .45"></i><i style="--h: .85"></i><i style="--h: .4"></i><i style="--h: .25"></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Bilder im PACS</span>
+          <span class="ring__bild" aria-hidden="true">
+            <svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ring-schnitt" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fb3b8"/><stop offset=".7" stop-color="#4d6a72"/><stop offset="1" stop-color="#1d3138"/></radialGradient></defs><rect width="120" height="64" fill="#071c22"/><g transform="translate(30 32)"><ellipse rx="22" ry="17" fill="url(#ring-schnitt)"/><ellipse rx="15" ry="11" fill="none" stroke="#c9d6d9" stroke-opacity=".5"/><circle cx="-6" r="4" fill="#dfe8ea" fill-opacity=".7"/><circle cx="7" cy="2" r="3" fill="#dfe8ea" fill-opacity=".5"/></g><g transform="translate(90 32)"><ellipse rx="22" ry="17" fill="url(#ring-schnitt)"/><path d="M-12 -4c6-6 18-6 24 0M-10 6c6 4 14 4 20 0" stroke="#dfe8ea" stroke-opacity=".55" fill="none"/></g><path class="ring__mess" d="M60 0v64"/></svg>
+          </span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Tele­radiologie</span>
+          <span class="ring__netz" aria-hidden="true"><svg viewBox="0 0 120 56"><path d="M14 12 60 40M106 12 60 40M60 8v32" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 3" fill="none"/><circle cx="14" cy="12" r="6"/><circle cx="106" cy="12" r="6"/><circle cx="60" cy="8" r="6"/><circle cx="60" cy="42" r="9" class="mitte"/></svg></span>
+        </li>
+        <li class="ring__kachel ring__kachel--weiss">
+          <span class="ring__titel">Zuweiser­portal</span>
+          <span class="ring__portal" aria-hidden="true"><span><b></b><s style="--l: .8"></s></span><span><b></b><s style="--l: .6"></s></span><span class="neu"><b></b><s style="--l: .7"></s></span></span>
+        </li>
+        <li class="ring__kachel ring__kachel--hell">
+          <span class="ring__titel">KIS-Anbindung</span>
+          <span class="ring__kis" aria-hidden="true"><b>KIS</b><svg viewBox="0 0 24 12"><path d="M2 4h19l-3-3M22 8H3l3 3" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>RIS</b></span>
+        </li>
+        <li class="ring__kachel ring__kachel--dunkel">
+          <span class="ring__titel">Abrechnung und Mahnwesen</span>
+          <span class="ring__dokument" aria-hidden="true"><i style="--l: .9"></i><i style="--l: .7"></i><i style="--l: .8"></i><i class="summe" style="--l: .45"></i></span>
+        </li>
+        <li class="ring__kachel ring__kachel--akzent">
+          <span class="ring__titel">Statistik und Nachweise</span>
+          <span class="ring__balken" aria-hidden="true"><i style="--h: .45"></i><i style="--h: .7"></i><i style="--h: .55"></i><i style="--h: .9"></i><i style="--h: .65"></i><i style="--h: .8"></i><i style="--h: .5"></i></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unten weicher Auslauf in den Ton des Seitengrunds, der beim Scrollen in den nächsten Abschnitt übergeht (fluss.js) -->
+  <div class="hero__auslauf" aria-hidden="true"></div>
+
+  <!-- Anhalten für alles, was sich im Hero von selbst bewegt: Flow und Ring (WCAG 2.2.2). Unten rechts an der Containerkante. -->
+  <button class="scan-knopf video-knopf ring__halt" type="button" aria-label="Bewegung anhalten">
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</section>
+
+<!-- Block: Teaser-Fächer (medavis/teaser-fan) · einrichtungen -->
+<!-- Block: Einrichtungen als Fächer-Karten, Fassung nach Figma (10.12.2026). Verhalten in faecher.js, Stile in faecher.css (Paket gemeinsam/modulansicht/). In Ruhe
+     Glasbalken mit Titel und Pfeil-Knopf in einer Kerbe unten links; die offene Karte wird breit, leuchtet am Rand,
+     klappt einen Satz auf, der Knopf fährt zu „Mehr erfahren“ auf. Die ganze Karte ist der Link.
+     Bildregel: keine analogen Röntgenfilme, keine Stethoskope, keine Geräte außerhalb der Radiologie. -->
+<section class="umfeld faecher-abschnitt tief tief--4" data-ton="#03313c" aria-labelledby="einrichtungen-titel">
+  <div class="container">
+    <div class="faecher__kopf">
+      <h2 class="h2" id="einrichtungen-titel">Einrichtungs-Teaser-Element</h2>
+      <p class="lead">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+    </div>
+
+    <ul class="faecher" role="list">
+      <li class="faecher__karte" style="--fokus: 64% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Kliniken</h3>
+          <div class="faecher__auf"><p class="faecher__text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Kliniken</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 50% 45%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-praxen.jpg" alt="" width="1800" height="1199" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Radiologische Praxen</h3>
+          <div class="faecher__auf"><p class="faecher__text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Radiologische Praxen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 70% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">MVZ mit Radiologie</h3>
+          <div class="faecher__auf"><p class="faecher__text">Ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: MVZ mit Radiologie</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+      <li class="faecher__karte" style="--fokus: 16% 50%">
+        <div class="faecher__rahmen"><div class="faecher__flaeche"><img class="faecher__bild" src="../../gemeinsam/assets/befundung-foto.jpg" alt="" width="2000" height="1143" loading="lazy" decoding="async"></div></div>
+        <div class="faecher__inhalt">
+          <h3 class="faecher__titel">Praxisverbünde</h3>
+          <div class="faecher__auf"><p class="faecher__text">Sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id.</p></div>
+        </div>
+        <a class="faecher__mehr" href="#"><span class="faecher__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Praxisverbünde</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Zahlenreihe (medavis/stats) · referenzen -->
+<section class="zahlen tief tief--4" aria-labelledby="zahlen-titel" data-ton="#03313c">
+  <div class="container">
+    <h2 class="h2" id="zahlen-titel">Wo medavis heute im Einsatz ist</h2>
+    <!-- Dieser Satz beschreibt medavis für Suchmaschinen und KI-Antworten. Er steht gleichlautend im Footer (Organization-Schema) und auf der Seite Unternehmen. -->
+    <p class="lead zahlen__lead">medavis entwickelt seit mehr als 25 Jahren Software für die Radiologie: RIS, PACS, Teleradiologie und Portale für Kliniken, radiologische Praxen, Praxisverbünde und MVZ.</p>
+
+    <!-- Öffentliche Angaben von medavis, gelesen am 03.12.2026: medavis.com/radiology-workflows (Installationen, Länder)
+         und medavis.com/clinics (Installationen mit KIS). Vor dem Livegang von medavis bestätigen lassen.
+         Zahlen je Einrichtungstyp veröffentlicht medavis nicht; die Referenzlisten sind ausdrücklich eine Auswahl.
+         data-zaehlen ist der Zielwert fürs Hochzählen (js/seite.js). Ohne Script und bei „Bewegung reduzieren“
+         steht der Wert fest da; Screenreader lesen den Text in .unsichtbar. -->
+    <ul class="zahlen__reihe">
+      <li class="zahl">
+        <span class="zahl__wert" data-zaehlen="900"><span class="unsichtbar">mehr als 900</span><span aria-hidden="true">900+</span></span>
+        <span class="zahl__name">Installationen</span>
+      </li>
+      <li class="zahl">
+        <span class="zahl__wert" data-zaehlen="20"><span class="unsichtbar">mehr als 20</span><span aria-hidden="true">20+</span></span>
+        <span class="zahl__name">Länder</span>
+      </li>
+      <li class="zahl">
+        <span class="zahl__wert" data-zaehlen="200"><span class="unsichtbar">mehr als 200</span><span aria-hidden="true">200+</span></span>
+        <span class="zahl__name">Installationen mit KIS-Anbindung</span>
+      </li>
+    </ul>
+    <p class="zahlen__quelle">Angaben von medavis, Stand Dezember 2026</p>
+  </div>
+</section>
+
+<!-- Block: Kachelraster (medavis/tile-grid) · modulansicht -->
+<!-- Wie der Block tile-grid (Instanz mit #loesungen-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="loesungen abschnitt tief tief--4" data-ton="#03313c" aria-labelledby="loesungen-titel">
+  <div class="container">
+    <div class="loesungen__kopf">
+      <h2 class="h2" id="loesungen-titel">Teaser-Kachel-Element</h2>
+    </div>
+
+    <!-- Die vier Hauptprodukte stehen mit Namen im Abschnitt davor. Hier die übrigen Lösungen aus der Hauptnavigation.
+         Produktnamen fehlen, wo es keinen eigenen gibt oder er noch nicht bestätigt ist.
+         Seit 10.12. als Teaser-Kacheln nach dem Teaser-System (teaser.css): Icon und Titel, der Text im Hover.
+         Seit 11.12. farblich gemischt: drei Kacheln mit je einem anderen gelieferten Flow (Ausschnitt), dazu Sekundär
+         1, 2 und 3, versetzt wie ein Schachbrett. -->
+    <ul class="loesungen__karten teaser-raster teaser-raster--3" role="list">
+      <li class="teaser teaser--kachel teaser--flow teaser--flow-5">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="248" height="221" viewBox="0 0 248.24 220.9" aria-hidden="true" focusable="false"><!-- Kalender mit Haken (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.73A9.75 9.75 0 0 1 243.48 14.5V206.4A9.75 9.75 0 0 1 233.73 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M62.47 -17.91V20.6M188.11 -17.91V20.6" pathLength="1" style="--start: 0.3s; --dauer: 0.3s"/><path class="ikon__zeile" d="M4.73 40.29C2.11 40.29 0 42.4 0 45.02C0 47.63 2.11 49.74 4.73 49.74H243.51C246.12 49.74 248.24 47.62 248.24 45.02C248.24 42.41 246.12 40.29 243.51 40.29H4.73Z" style="--start: 0.45s"/><path class="ikon__teil" d="M106.01 156.08C107.39 156.02 108.68 155.36 109.53 154.27L166.63 81.38C169.96 77.13 176.13 76.38 180.39 79.71C184.64 83.04 185.38 89.21 182.05 93.46L114.47 179.73C112.7 181.98 110.04 183.35 107.18 183.48C104.32 183.59 101.54 182.45 99.59 180.36L66.45 144.78C62.77 140.83 62.99 134.62 66.94 130.94C68.77 129.24 71.12 128.31 73.61 128.31C73.73 128.31 73.85 128.31 73.96 128.31C76.58 128.41 79 129.52 80.79 131.43L102.34 154.58C103.24 155.53 104.48 156.08 105.78 156.08C105.85 156.08 105.93 156.08 106.01 156.08ZM159.19 75.55L105.5 144.08L87.7 124.99C84.2 121.22 79.44 119.05 74.3 118.87C69.16 118.68 64.26 120.51 60.49 124.02C56.74 127.53 54.56 132.28 54.38 137.43C54.2 142.56 56.03 147.47 59.53 151.23L92.68 186.81C96.31 190.7 101.44 192.93 106.76 192.93C107.03 192.93 107.3 192.93 107.58 192.92C113.22 192.68 118.44 189.99 121.91 185.56L189.5 99.29C196.04 90.94 194.57 78.81 186.22 72.26C182.7 69.51 178.52 68.17 174.37 68.17C168.65 68.17 162.98 70.71 159.19 75.55Z" style="--start: 0.53s"/></svg>
+          <h3 class="teaser__titel">Online-Terminbuchung</h3>
+          <div class="teaser__auf"><p class="teaser__text">Patienten buchen selbst, mit Erinnerung und Warteliste. Am Empfang klingelt das Telefon seltener.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Online-Terminbuchung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-1">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="309" height="221" viewBox="0 0 308.73 220.9" aria-hidden="true" focusable="false"><!-- Formular mit Stift (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.35 120.48V206.4A9.75 9.75 0 0 1 235.6 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.6A9.75 9.75 0 0 1 245.35 14.5V45.65" pathLength="1"/><path class="ikon__zeile" d="M32.32 41.35C29.72 41.35 27.6 43.46 27.6 46.08C27.6 48.69 29.72 50.8 32.32 50.8H98.89C101.5 50.8 103.61 48.69 103.61 46.08C103.61 43.46 101.5 41.35 98.89 41.35H32.32Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M32.32 78.58C29.72 78.58 27.6 80.69 27.6 83.29C27.6 85.89 29.72 88.01 32.32 88.01H134.52C137.13 88.01 139.24 85.9 139.24 83.29C139.24 80.68 137.13 78.58 134.52 78.58H32.32Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M32.32 115.75C29.72 115.75 27.6 117.87 27.6 120.48C27.6 123.09 29.72 125.19 32.32 125.19H115.55C118.15 125.19 120.27 123.08 120.27 120.48C120.27 117.88 118.15 115.75 115.55 115.75H32.32Z" style="--start: 0.61s"/><path class="ikon__teil ikon__teil--stift" d="M169.85 131.6L196.79 158.72L157.72 170.83L169.85 131.6ZM175.05 123.46L252.51 45.65L282.88 76.04L205.12 153.72L175.05 123.46ZM259.18 38.96L266.35 31.75C268.03 30.06 270.26 29.13 272.65 29.13H272.66C275.04 29.13 277.27 30.06 278.96 31.74L296.78 49.56C298.46 51.25 299.39 53.49 299.39 55.86C299.39 58.24 298.46 60.48 296.78 62.16L289.56 69.37L259.18 38.96ZM272.64 19.69C267.72 19.69 263.12 21.62 259.66 25.1L167.09 118.08C164.3 120.89 162.21 124.36 161.04 128.14L147.2 172.94C147.04 173.44 146.95 173.95 146.91 174.45V175.41C147.03 177.01 147.71 178.52 148.87 179.69C150.16 180.97 151.87 181.66 153.63 181.66C154.29 181.66 154.97 181.56 155.63 181.36L200.84 167.35C204.62 166.17 208.1 164.08 210.9 161.28L303.44 68.84C306.44 65.85 308.28 62 308.73 57.85V53.88C308.28 49.73 306.44 45.89 303.45 42.9L285.62 25.07C282.16 21.6 277.56 19.69 272.66 19.69H272.64Z" style="--start: 0.69s"/></svg>
+          <h3 class="teaser__titel">Digitale Patientenaufklärung</h3>
+          <div class="teaser__auf"><p class="teaser__text">Den Aufklärungsbogen füllen Patienten vorab aus. Unterschrieben wird direkt im Vorgang.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Digitale Patientenaufklärung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--flow teaser--flow-3">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="297" height="221" viewBox="0 0 297.19 220.9" aria-hidden="true" focusable="false"><!-- Befund und Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M244.83 144.49V206.4A9.75 9.75 0 0 1 235.08 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.08A9.75 9.75 0 0 1 244.83 14.5V23.58" pathLength="1"/><path class="ikon__linie ikon__rahmen" d="M244.83 23.99H287.67A5.05 5.05 0 0 1 292.72 29.04V134.33A5.05 5.05 0 0 1 287.67 139.38H172.48A5.05 5.05 0 0 1 167.43 134.33V29.04A5.05 5.05 0 0 1 172.48 23.99H244.83Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil" d="M36.29 62.51H64.47C66.34 62.51 67.86 60.99 67.86 59.11V30.93H93.37V59.11C93.37 60.99 94.89 62.51 96.76 62.51H124.95V88.02H96.76C94.89 88.02 93.37 89.53 93.37 91.41V119.59H67.86V91.41C67.86 89.53 66.34 88.02 64.47 88.02H36.29V62.51ZM64.47 24.14C62.59 24.14 61.07 25.66 61.07 27.54V55.72H32.89C31.01 55.72 29.5 57.24 29.5 59.11V91.41C29.5 93.28 31.01 94.8 32.89 94.8H61.07V122.99C61.07 124.86 62.59 126.38 64.47 126.38H96.76C98.64 126.38 100.16 124.86 100.16 122.99V94.8H128.34C130.22 94.8 131.74 93.28 131.74 91.41V59.11C131.74 57.24 130.22 55.72 128.34 55.72H100.16V27.54C100.16 25.66 98.64 24.14 96.76 24.14H64.47Z" style="--start: 0.45s"/><path class="ikon__zeile" d="M34.67 151.16C32.06 151.16 29.93 153.29 29.93 155.92C29.93 158.54 32.06 160.67 34.67 160.67H134.2C136.82 160.67 138.95 158.54 138.95 155.92C138.95 153.29 136.82 151.16 134.2 151.16H34.67Z" style="--start: 0.53s"/><path class="ikon__zeile" d="M34.67 172.64C32.06 172.64 29.93 174.77 29.93 177.4C29.93 180.02 32.06 182.14 34.67 182.14H115.73C118.35 182.14 120.48 180.01 120.48 177.4C120.48 174.78 118.35 172.64 115.73 172.64H34.67Z" style="--start: 0.61s"/><path class="ikon__teil" d="M239.02 89.73C237.17 91.59 237.18 94.6 239.04 96.46L267.27 124.51C268.19 125.43 269.4 125.89 270.61 125.89C271.82 125.89 273.05 125.42 273.98 124.49C275.83 122.63 275.82 119.62 273.96 117.77L245.74 89.72C244.81 88.79 243.61 88.33 242.39 88.33C241.17 88.33 239.95 88.8 239.02 89.73Z" style="--start: 0.77s"/><path class="ikon__teil" d="M199.24 73.15C199.24 60.27 209.71 49.8 222.58 49.8C235.46 49.8 245.93 60.27 245.93 73.15C245.93 86.03 235.46 96.5 222.58 96.5C209.71 96.5 199.24 86.02 199.24 73.15ZM189.73 73.15C189.73 91.26 204.47 106 222.58 106C240.7 106 255.44 91.26 255.44 73.15C255.44 55.04 240.7 40.3 222.58 40.3C204.47 40.3 189.73 55.03 189.73 73.15Z" style="--start: 0.69s"/></svg>
+          <h3 class="teaser__titel">Patientenportal</h3>
+          <div class="teaser__auf"><p class="teaser__text">Bilder und Befunde zum Abruf für Ihre Patienten, ohne CD und Papierausdruck.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Patientenportal</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-2">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="298" height="221" viewBox="0 0 297.86 220.9" aria-hidden="true" focusable="false"><!-- Röntgenbild und Austausch (Bestand) --><path class="ikon__linie ikon__rahmen" d="M245.4 144.62V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V23.61" pathLength="1"/><path class="ikon__teil" d="M76.48 31.98C71.21 33.42 55.17 37.81 55.17 48.6C55.17 67.08 102.66 70.21 121.03 70.73V84.2C104.15 83.93 88.13 82.53 75.38 80.18C62.45 77.81 56.28 75.07 53.9 73.47C54.36 73.16 54.99 72.78 55.85 72.35C58.92 70.82 60.14 67.14 58.58 64.13C57.02 61.12 53.27 59.93 50.2 61.46C43.78 64.66 40.53 68.7 40.53 73.46C40.53 81.61 49.56 87.3 68.97 91.39C83.11 94.37 101.41 96.12 121.03 96.42V110.4C99.96 110.14 79.96 108.5 64.18 105.71C47.35 102.72 40.07 99.25 37.71 97.43C38 97.21 38.38 96.94 38.88 96.64C41.81 94.87 42.71 91.1 40.91 88.23C39.1 85.36 35.26 84.47 32.33 86.24C27.2 89.35 24.6 93.11 24.6 97.42C24.6 106.24 35.13 112.44 57.75 116.94C74.89 120.35 97.17 122.34 121.03 122.63V141.98C100.38 141.73 80.75 140.31 65.16 137.92C49.38 135.49 42.3 132.81 39.27 131.23C39.8 130.95 40.46 130.64 41.27 130.3C44.44 128.98 45.92 125.39 44.57 122.28C43.23 119.17 39.57 117.73 36.4 119.05C33.61 120.21 25.1 123.76 25.1 131.23C25.1 139.61 35.37 145.15 58.39 149.2C75.37 152.18 97.41 153.93 121.03 154.2V173.56C101.33 173.35 82.55 172.13 67.61 170.05C54.71 168.26 47.76 166.3 44.12 164.89C44.15 164.88 44.19 164.86 44.23 164.85C47.44 163.63 49.03 160.08 47.79 156.94C46.54 153.79 42.93 152.23 39.73 153.45C36.96 154.5 28.54 157.71 28.54 164.9C28.54 172.84 38.19 177.77 60.79 181.4C77.14 184.02 98.39 185.56 121.15 185.78C121.72 188.58 124.24 190.69 127.26 190.69C130.28 190.69 132.79 188.58 133.36 185.78C155.97 185.54 177.06 184.01 193.3 181.4C215.91 177.77 225.55 172.84 225.55 164.9C225.55 156.96 216 153.96 212.4 152.74C209.15 151.65 205.6 153.35 204.49 156.54C203.37 159.74 205.1 163.21 208.36 164.31C208.96 164.51 209.5 164.71 209.98 164.89C206.34 166.3 199.38 168.26 186.49 170.05C171.65 172.11 153.03 173.33 133.48 173.55V154.21C154.63 153.98 174.89 152.54 191.08 150.09C194.47 149.58 196.81 146.46 196.28 143.12C195.76 139.79 192.58 137.5 189.18 138.01C173.59 140.37 154 141.75 133.48 141.98V122.62C144.38 122.48 154.96 121.99 165.03 121.14C168.46 120.85 171 117.89 170.7 114.52C170.41 111.16 167.4 108.67 163.96 108.96C154.25 109.78 144.02 110.26 133.48 110.4V96.41C144.63 96.23 155.56 95.57 165.41 94.47C168.82 94.08 171.28 91.05 170.89 87.7C170.5 84.35 167.42 81.93 163.99 82.32C154.6 83.37 144.16 84 133.48 84.19V70.76C145.28 70.51 156.54 69.51 166.36 67.84C169.75 67.26 172.02 64.1 171.43 60.77C170.84 57.45 167.61 55.22 164.23 55.8C155.09 57.35 144.56 58.28 133.48 58.53V56.56C133.48 53.19 130.7 50.45 127.26 50.45C123.82 50.45 121.03 53.19 121.03 56.56V58.52C107.86 58.2 95.42 56.9 85.44 54.79C74.85 52.54 69.97 50 68.21 48.6C69.6 47.51 73 45.62 79.83 43.76C83.14 42.85 85.08 39.48 84.16 36.23C83.39 33.53 80.88 31.76 78.16 31.76C77.61 31.76 77.04 31.83 76.48 31.98Z" style="--start: 0.45s"/><path class="ikon__linie ikon__rahmen" d="M245.4 24H288.28A5.05 5.05 0 0 1 293.33 29.05V134.47A5.05 5.05 0 0 1 288.28 139.52H172.97A5.05 5.05 0 0 1 167.92 134.47V29.05A5.05 5.05 0 0 1 172.97 24H245.4Z" pathLength="1" style="--start: 0.25s; --dauer: 0.45s"/><path class="ikon__teil ikon__teil--nach-rechts" d="M248.97 40.23C246.75 41.88 246.4 44.87 248.18 46.92L258.37 58.63H203.07C200.22 58.63 197.91 60.75 197.91 63.38C197.91 66.01 200.22 68.13 203.07 68.13H258.24L248.21 79.43C246.41 81.46 246.73 84.45 248.93 86.11C249.89 86.84 251.04 87.19 252.19 87.19C253.68 87.19 255.16 86.6 256.18 85.45L273.1 66.39C274.65 64.65 274.66 62.15 273.14 60.4L256.21 40.96C255.19 39.79 253.7 39.19 252.19 39.19C251.06 39.19 249.92 39.53 248.97 40.23Z" style="--start: 0.53s"/><path class="ikon__teil ikon__teil--nach-links" d="M216.01 79.43L199.08 98.49C197.54 100.23 197.52 102.73 199.05 104.48L215.98 123.92C217 125.09 218.49 125.7 220 125.7C221.13 125.7 222.27 125.35 223.22 124.65C225.44 123 225.79 120.01 224.01 117.96L213.81 106.26H269.12C271.97 106.26 274.27 104.13 274.27 101.5C274.27 98.87 271.97 96.75 269.12 96.75H213.95L223.98 85.46C225.78 83.43 225.46 80.43 223.26 78.77C222.3 78.04 221.15 77.69 220 77.69C218.51 77.69 217.03 78.28 216.01 79.43Z" style="--start: 0.61s"/></svg>
+          <h3 class="teaser__titel">CD-Import</h3>
+          <div class="teaser__auf"><p class="teaser__text">Fremdaufnahmen von CD und DVD werden eingelesen und im PACS dem richtigen Patienten zugeordnet.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: CD-Import</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--flow teaser--flow-2">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- Verbundene Standorte (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__teil" d="M125.08 41A21 21 0 0 1 125.08 83A21 21 0 0 1 125.08 41Z" style="--start: 0.45s"/><path class="ikon__linie ikon__teil" d="M64 141A21 21 0 0 1 64 183A21 21 0 0 1 64 141Z" style="--start: 0.53s"/><path class="ikon__linie ikon__teil" d="M186.16 141A21 21 0 0 1 186.16 183A21 21 0 0 1 186.16 141Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M106.44 92.52 82.64 131.48M143.72 92.52 167.52 131.48M99.76 162H150.4" pathLength="1" style="--start: 0.69s"/></svg>
+          <h3 class="teaser__titel">Telematikinfrastruktur</h3>
+          <div class="teaser__auf"><p class="teaser__text">Anbindung an die TI mit ePA und eAU, direkt aus dem RIS heraus.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Telematikinfrastruktur</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--kachel teaser--sekundaer-3">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <svg class="ikon" width="248" height="221" viewBox="0 0 248.14 220.9" aria-hidden="true" focusable="false"><!-- Lupe (Bestand) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H233.76A9.75 9.75 0 0 1 243.51 14.5V206.4A9.75 9.75 0 0 1 233.76 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__teil" d="M140.36 127.2C138.52 129.05 138.53 132.04 140.38 133.88L196.51 189.69C197.43 190.6 198.64 191.06 199.84 191.06C201.05 191.06 202.27 190.59 203.19 189.67C205.02 187.82 205.02 184.83 203.17 182.99L147.04 127.18C146.11 126.27 144.9 125.81 143.71 125.81C142.51 125.81 141.28 126.27 140.36 127.2Z" style="--start: 0.53s"/><path class="ikon__teil" d="M53.14 90.88C53.14 62.67 76.1 39.72 104.32 39.72C132.53 39.72 155.48 62.67 155.48 90.88C155.48 119.09 132.53 142.05 104.32 142.05C76.1 142.05 53.14 119.09 53.14 90.88ZM43.7 90.88C43.7 124.31 70.89 151.5 104.32 151.5C137.74 151.5 164.93 124.31 164.93 90.88C164.93 57.45 137.74 30.27 104.32 30.27C70.89 30.27 43.7 57.46 43.7 90.88Z" style="--start: 0.45s"/></svg>
+          <h3 class="teaser__titel">Controlling und Auswertung</h3>
+          <div class="teaser__auf"><p class="teaser__text">Kennzahlen zu Auslastung und Leistungen, für alle Standorte aus einer Datenbank.</p></div>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr erfahren</span><span class="unsichtbar">: Controlling und Auswertung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Gruppe mit Hintergrundform (core/group mit Block-Stil) · bild-liste -->
+<!-- Group mit Bild und Liste (11.12.2026), nach Figma „Bild Text mit Hintergrund Group Element“ (oberer Teil): links ein
+     Bild in der Form des Bildzeichens mit weißer Kante, rechts Überschrift, zwei Absätze, Zwischenüberschrift und eine
+     Liste mit grünen Strichen. Dahinter zwei Formen in Hellgrau aus Figma, die in sich oben und unten auslaufen; sie reichen
+     über den Abschnitt hinaus und liegen auch hinter dem, was auf Weiß folgt. Texte als Blindtext in der Zeichenzahl der
+     Vorlage. Stile: gruppe.css (Paket gemeinsam/modulansicht/).
+     Bildregel: keine analogen Röntgenfilme, keine Stethoskope, keine Geräte außerhalb der Radiologie. -->
+<section class="gruppe gruppe--bild abschnitt" data-ton="#ffffff" aria-labelledby="gruppe-bild-titel">
+  <svg class="gruppe__form gruppe__form--grau" viewBox="0 0 1440 1624" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><linearGradient id="gruppe-bild-verlauf-1" x1="949" y1="106.5" x2="949" y2="864.5" gradientUnits="userSpaceOnUse"><stop stop-color="#dadada" stop-opacity="0"/><stop offset="0.15" stop-color="#dadada"/><stop offset="0.85" stop-color="#dadada"/><stop offset="1" stop-color="#dadada" stop-opacity="0"/></linearGradient><linearGradient id="gruppe-bild-verlauf-2" x1="678.61" y1="887.5" x2="678.61" y2="1598.5" gradientUnits="userSpaceOnUse"><stop stop-color="#dadada" stop-opacity="0"/><stop offset="0.2" stop-color="#dadada"/><stop offset="0.8" stop-color="#dadada"/><stop offset="1" stop-color="#dadada" stop-opacity="0"/></linearGradient></defs><path d="M448.57 1325.54C539.885 1379.27 521.462 1480.53 390.898 1480.53H24.8383C-79.2926 1480.53 -165 1568.98 -165 1676.85C-165 1784.73 -79.2926 1874 24.8383 1874H556.707C661.639 1874 746.946 1785.97 746.946 1676.85C746.946 1636.35 734.931 1599.15 714.505 1567.74C655.231 1491.28 675.656 1352 848.273 1352H1188.7C1293.63 1352 1378.14 1264.38 1378.14 1155.26C1378.14 1115.17 1364.92 1075.91 1345.3 1044.5C1293.63 963.489 1309.25 831.231 1480.27 831.231H1872.36C1977.29 831.231 2063 743.197 2063 634.085C2063 524.972 1977.29 437.351 1872.36 437.351H1467.05C1336.49 437.351 1261.99 308.4 1332.88 239.791C1364.92 207.967 1378.14 161.263 1378.14 112.907C1378.14 5.44731 1293.63 -83 1188.7 -83H690.475C585.142 -83 499.435 5.44731 499.435 112.907C499.435 220.366 585.142 310.053 690.475 310.053H922.768C1095.79 310.053 1121.82 439.831 1062.14 516.293C1037.31 548.53 1023.69 589.861 1023.69 634.085C1023.69 707.24 1062.54 764.276 1117.41 803.953C1202.72 869.668 1091.78 958.529 961.615 958.529H544.692C439.76 958.529 354.052 1046.56 354.052 1155.26C354.052 1228.42 390.898 1291.65 448.57 1325.54Z" fill="url(#gruppe-bild-verlauf-1)" fill-opacity="0.4"/><path d="M-156.135 1110.38C-78.4679 1156.09 -94.1376 1242.24 -205.187 1242.24H-516.535C-605.103 1242.24 -678 1317.5 -678 1409.27C-678 1501.04 -605.103 1577 -516.535 1577H-64.1605C25.0882 1577 97.6453 1502.1 97.6453 1409.27C97.6453 1374.81 87.4261 1343.16 70.0533 1316.44C19.638 1251.39 37.0107 1132.88 183.828 1132.88H473.375C562.624 1132.88 634.5 1058.33 634.5 965.504C634.5 931.397 623.259 897.988 606.567 871.265C562.624 802.349 575.909 689.821 721.364 689.821H1054.85C1144.1 689.821 1217 614.918 1217 522.09C1217 429.262 1144.1 354.711 1054.85 354.711H710.123C599.073 354.711 535.713 244.997 596.007 186.628C623.259 159.553 634.5 119.815 634.5 78.6758C634.5 -12.7454 562.624 -88 473.375 -88H49.6144C-39.9749 -88 -112.872 -12.7454 -112.872 78.6758C-112.872 170.097 -39.9749 246.407 49.6144 246.407H247.188C394.346 246.407 416.488 356.825 365.732 421.873C344.612 449.299 333.03 484.467 333.03 522.09C333.03 584.326 366.073 632.858 412.741 666.612C485.298 722.519 390.939 798.125 280.23 798.125H-74.3793C-163.628 798.125 -236.526 873.028 -236.526 965.504C-236.526 1027.74 -205.187 1081.55 -156.135 1110.38Z" fill="url(#gruppe-bild-verlauf-2)" fill-opacity="0.3"/></svg>
+  <div class="container gruppe__raster">
+    <figure class="gruppe__bild">
+      <!-- Ausschnitt wie in Figma: Das Bild ist 129 % so breit wie die Form und links um 21 % verschoben -->
+      <svg viewBox="0 0 527 410" role="img" aria-labelledby="gruppe-bild-alt" focusable="false">
+        <title id="gruppe-bild-alt">Radiologin bespricht mit einer Patientin die Untersuchung am Gerät</title>
+        <defs><clipPath id="gruppe-bild-form"><path d="M479.395 2L479.476 2.00684C488.659 2.75424 499.96 5.66778 509.022 12.0879C518.168 18.5664 525 28.6095 525 43.3184V241.841C525 273.624 500.032 299.382 469.321 299.382H469.301L469.28 299.381L469.321 297.382L469.279 299.381H469.26C469.246 299.381 469.224 299.38 469.196 299.38C469.14 299.379 469.057 299.376 468.946 299.374C468.725 299.37 468.397 299.364 467.968 299.355C467.109 299.339 465.844 299.314 464.224 299.284C460.982 299.224 456.315 299.14 450.616 299.047C439.218 298.861 423.693 298.638 407.18 298.489C374.107 298.192 337.212 298.194 321.498 299.376C305.658 300.567 297.417 302.683 292.741 306.105C288.249 309.394 286.748 314.117 285.312 321.998C283.977 329.321 285.84 335.709 288.182 341.56C288.768 343.024 289.377 344.438 289.974 345.835C290.566 347.221 291.148 348.594 291.656 349.928C292.663 352.569 293.46 355.248 293.46 357.864C293.46 373.769 287.574 386.077 277.724 394.376C267.918 402.638 254.368 406.774 239.251 406.774C209.801 406.774 180.785 407.911 143.335 406.773C121.387 406.107 98.2584 406.724 78.7715 407.202C69.0406 407.441 60.2054 407.645 52.9053 407.633C45.6472 407.621 39.7573 407.397 35.9873 406.744C28.0507 405.369 19.5676 398.275 13.1641 389.276C6.70941 380.206 2.00011 368.701 2 357.864C2 342.038 8.28845 326.47 18.3672 314.849C28.4478 303.226 42.4445 295.421 57.915 295.421H175.31C193.257 295.421 209.708 289.275 218.646 281.113C223.111 277.037 225.506 272.648 225.611 268.438C225.714 264.313 223.625 259.834 217.977 255.474C202.166 244.024 190.789 227.415 190.789 206.018C190.789 193.152 194.749 181.071 202.03 171.613L202.038 171.604C210.044 161.34 212.2 147.629 206.769 136.588C201.386 125.648 188.232 116.731 164.371 116.731H98.9639C68.1328 116.731 43.172 90.5003 43.1719 59.1914C43.1719 27.8657 68.1488 2 98.9639 2H479.395Z"/></clipPath></defs>
+        <image href="../../gemeinsam/modulansicht/bilder/gruppe-beratung.jpg" x="-108" y="-35" width="675" height="451" preserveAspectRatio="xMidYMid slice" clip-path="url(#gruppe-bild-form)"/>
+        <path d="M479.395 2L479.476 2.00684C488.659 2.75424 499.96 5.66778 509.022 12.0879C518.168 18.5664 525 28.6095 525 43.3184V241.841C525 273.624 500.032 299.382 469.321 299.382H469.301L469.28 299.381L469.321 297.382L469.279 299.381H469.26C469.246 299.381 469.224 299.38 469.196 299.38C469.14 299.379 469.057 299.376 468.946 299.374C468.725 299.37 468.397 299.364 467.968 299.355C467.109 299.339 465.844 299.314 464.224 299.284C460.982 299.224 456.315 299.14 450.616 299.047C439.218 298.861 423.693 298.638 407.18 298.489C374.107 298.192 337.212 298.194 321.498 299.376C305.658 300.567 297.417 302.683 292.741 306.105C288.249 309.394 286.748 314.117 285.312 321.998C283.977 329.321 285.84 335.709 288.182 341.56C288.768 343.024 289.377 344.438 289.974 345.835C290.566 347.221 291.148 348.594 291.656 349.928C292.663 352.569 293.46 355.248 293.46 357.864C293.46 373.769 287.574 386.077 277.724 394.376C267.918 402.638 254.368 406.774 239.251 406.774C209.801 406.774 180.785 407.911 143.335 406.773C121.387 406.107 98.2584 406.724 78.7715 407.202C69.0406 407.441 60.2054 407.645 52.9053 407.633C45.6472 407.621 39.7573 407.397 35.9873 406.744C28.0507 405.369 19.5676 398.275 13.1641 389.276C6.70941 380.206 2.00011 368.701 2 357.864C2 342.038 8.28845 326.47 18.3672 314.849C28.4478 303.226 42.4445 295.421 57.915 295.421H175.31C193.257 295.421 209.708 289.275 218.646 281.113C223.111 277.037 225.506 272.648 225.611 268.438C225.714 264.313 223.625 259.834 217.977 255.474C202.166 244.024 190.789 227.415 190.789 206.018C190.789 193.152 194.749 181.071 202.03 171.613L202.038 171.604C210.044 161.34 212.2 147.629 206.769 136.588C201.386 125.648 188.232 116.731 164.371 116.731H98.9639C68.1328 116.731 43.172 90.5003 43.1719 59.1914C43.1719 27.8657 68.1488 2 98.9639 2H479.395Z" fill="none" stroke="#fff" stroke-width="4"/>
+      </svg>
+    </figure>
+    <div class="gruppe__text">
+      <h2 class="h2" id="gruppe-bild-titel">Eos exercitation eum quo distinctio-corrupti</h2>
+      <p>Tempora expedita illo dicta tempor voluptate. Eos reprehenderit iure veritatis hic reprehenderit sed molestias qui occaecati – nostrud reprehenderit, reprehenderit vel necessitatibus duis expedita in alias laudantium. Qui delectus: iste consectetur molestias vel deserunt provident.</p>
+      <p>Hic facilis consectetur non tempor: exercitationem rem dicta quas fuga eligendi exercitationem elit magnam. Commodo, distinctio qui illum dolores reiciendis. Eos consequat eum quo voluptatibus inventore, praesentium non molestiae est magnam cupiditate-occaecati.</p>
+      <h3 class="gruppe__zwischen">Quam sapiente quo nulla culpa</h3>
+      <ul class="gruppe__liste" role="list">
+        <li>Sed reprehenderit deserunt ab rem architecto</li>
+        <li>Laborum aperiam dolores quo quidem sit soluta</li>
+        <li>Aliquam quaerat, aliquid necessitatibus, illum repudiandae vel</li>
+        <li>Animi accusantium hic iure laboriosam</li>
+        <li>Blanditiis perferendis est distinctio exercitationem</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Laufband (medavis/marquee) · nach-liste -->
+<!-- Laufband ohne Kopf (Korrektur 11.12.2026, Beispiel-Seitenaufbau 3): dieselben zwei Zeilen und 15 Begriffe wie die
+     Instanz „modulansicht“, aber ohne Überschrift und Einleitung. Es schließt auf Weiß direkt an die Liste der Gruppe
+     davor an (.laufband--anschluss, seite.css im Paket modulansicht). Ändern sich die Begriffe, beide Instanzen anpassen. -->
+<section class="laufband laufband--anschluss abschnitt" data-ton="#ffffff" aria-label="Funktionen des medavis RIS">
+  <div class="laufband__zeile" data-richtung="1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
+        <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
+        <li><span class="knopf laufband__begriff">eEB</span></li>
+        <li><span class="knopf laufband__begriff">CD-Import</span></li>
+        <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="laufband__zeile" data-richtung="-1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Betrieb">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
+        <li><span class="knopf laufband__begriff">KIM</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
+        <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7 &amp; DICOM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container laufband__steuerung">
+    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Laufband anhalten" hidden>
+      <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- Block: Bento-Raster (medavis/bento-grid) · modulansicht -->
+<!-- Bento-Grid-Element nach Figma (Workfile Web-Relaunch, Seite „04 Look and Feel“, Rahmen „Bento-Grid“, 10.12.2026), dort auf Primär 1 entworfen, hier auf Weiß. Texte aus den Wechselanlässen, Stile in bento.css. -->
+<section class="bento-grid abschnitt" data-ton="#ffffff" aria-labelledby="bento-titel">
+  <div class="container">
+    <div class="bento__kopf">
+      <h2 class="h2" id="bento-titel">Bento-Grid-Element</h2>
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <ul class="bento" role="list">
+      <li class="bento__karte bento__karte--icon">
+        <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- System wird abgeschaltet (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__zug" d="M93.06 76A52 52 0 1 0 157.1 76M125.08 48V105" pathLength="1" style="--start: 0.45s"/></svg>
+        <h3 class="bento__titel">Ihr System wird abgekündigt</h3>
+        <p class="bento__text">Ein Wechsel gelingt reibungslos: Ihre Daten werden sicher übernommen, das neue System startet ohne Unterbrechung.</p>
+      </li>
+      <li class="bento__karte bento__karte--icon">
+        <svg class="ikon" width="250" height="221" viewBox="0 0 250.15 220.9" aria-hidden="true" focusable="false"><!-- Verbundene Standorte (neu) --><path class="ikon__linie ikon__rahmen" d="M14.5 4.75H235.65A9.75 9.75 0 0 1 245.4 14.5V206.4A9.75 9.75 0 0 1 235.65 216.15H14.5A9.75 9.75 0 0 1 4.75 206.4V14.5A9.75 9.75 0 0 1 14.5 4.75Z" pathLength="1"/><path class="ikon__linie ikon__teil" d="M125.08 41A21 21 0 0 1 125.08 83A21 21 0 0 1 125.08 41Z" style="--start: 0.45s"/><path class="ikon__linie ikon__teil" d="M64 141A21 21 0 0 1 64 183A21 21 0 0 1 64 141Z" style="--start: 0.53s"/><path class="ikon__linie ikon__teil" d="M186.16 141A21 21 0 0 1 186.16 183A21 21 0 0 1 186.16 141Z" style="--start: 0.61s"/><path class="ikon__linie ikon__zug" d="M106.44 92.52 82.64 131.48M143.72 92.52 167.52 131.48M99.76 162H150.4" pathLength="1" style="--start: 0.69s"/></svg>
+        <h3 class="bento__titel">Sie wachsen über mehrere Standorte</h3>
+        <p class="bento__text">Alle Standorte arbeiten in einem RIS mit gemeinsamer Arbeitsliste. Befunde entstehen dort, wo gerade Kapazitäten frei sind.</p>
+      </li>
+      <li class="bento__karte bento__karte--bild bento__karte--hoch">
+        <img class="bento__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 62% 50%">
+        <div class="bento__inhalt">
+          <h3 class="bento__titel">Bild und Befund liegen in getrennten Systemen</h3>
+          <p class="bento__text">Daten werden doppelt erfasst. RIS, PACS und Portal aus einer Hand schließen die Lücken, offene Schnittstellen binden den Rest an.</p>
+          <a class="bento__mehr" href="#">Mehr erfahren<span class="unsichtbar">: Bild und Befund liegen in getrennten Systemen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+      <li class="bento__karte bento__karte--bild bento__karte--breit">
+        <img class="bento__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-praxen.jpg" alt="" width="1800" height="1199" loading="lazy" decoding="async" style="--fokus: 58% 50%">
+        <div class="bento__inhalt">
+          <h3 class="bento__titel">Zu wenig Personal für zu viele Untersuchungen</h3>
+          <p class="bento__text">Online-Termine und digitale Aufklärung entlasten Ihr Team. Ihre Geräte bleiben optimal ausgelastet.</p>
+          <a class="bento__mehr" href="#">Mehr erfahren<span class="unsichtbar">: Zu wenig Personal für zu viele Untersuchungen</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Prozess in Schritten (medavis/process-steps) · modulansicht-ziffern -->
+<!-- Wie der Block process-steps (Instanz mit #umstieg-titel) (Variante Ziffern), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="prozess abschnitt tief" data-ton="#044454" aria-labelledby="umstieg-titel">
+  <div class="container prozess__raster">
+    <div class="prozess__kopf">
+      <h2 class="h2" id="umstieg-titel">Prozessschritte-Element mit Ziffern</h2>
+      <p class="lead prozess__lead">Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+
+    <ol class="prozess__schritte">
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">01</span>
+        <h3 class="prozess__titel">Abläufe aufnehmen</h3>
+        <p class="prozess__text">Wir sehen uns an, wie Termine, Untersuchungen und Befunde heute bei Ihnen laufen, mit allen Geräten und Schnittstellen.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">02</span>
+        <h3 class="prozess__titel">System einrichten</h3>
+        <p class="prozess__text">Arbeitslisten, Befundvorlagen und Rechte richten wir nach Ihrer Organisation ein, für einen Standort oder für alle.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">03</span>
+        <h3 class="prozess__titel">Daten übernehmen</h3>
+        <p class="prozess__text">Patientenstamm, Termine und Vorbefunde übernehmen wir aus dem bisherigen System und prüfen sie vor dem Start mit Ihnen.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">04</span>
+        <h3 class="prozess__titel">Team schulen</h3>
+        <p class="prozess__text">Anmeldung, MTR und Radiologen üben mit den Untersuchungen, die bei Ihnen täglich vorkommen.</p>
+      </li>
+      <li class="prozess__schritt">
+        <span class="prozess__marke" aria-hidden="true">05</span>
+        <h3 class="prozess__titel">Start mit Begleitung</h3>
+        <p class="prozess__text">Am ersten Tag im neuen System ist Ihr Projektteam von medavis erreichbar. [Umfang der Begleitung mit medavis klären]</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Block: Scrollytelling mit Produktansicht (medavis/assemble) · ris-start -->
+<!-- Scrollytelling mit Produktansicht: Der Startbildschirm des medavis RIS setzt sich beim Scrollen Teil für Teil zusammen.
+     Vorlage ist ein Bildschirmfoto des RIS; nachgebaut als geometrische Ansicht in HTML, damit sie scharf bleibt und die
+     Farben der Marke trägt. Die Beschriftungen der Kacheln sind sinngemäß übersetzt; vor dem Livegang mit der deutschen
+     Oberfläche abgleichen. Die Ansicht ist für Screenreader ein Bild (role="img"); was sie zeigt, steht in Lead und Stationen.
+     Schritte (data-schritt): 1 Leisten, 2 Logo, 3 bis 7 die Kachelgruppen nach Station, 8 die beiden Hinweise.
+     Die Station links mit derselben Nummer läuft synchron mit ihren Kacheln (dasselbe --t). Farbe je Station: --ton.
+     Verhalten: js/aufbau.js. Ohne Skript und bei „Bewegung reduzieren“ steht das fertige Bild da.
+     Im Beispiel-Seitenaufbau 2 direkt nach den Kundenstimmen, auf Tief 3 zwischen Tief 5 und Tief 1. -->
+<section class="aufbau tief" aria-labelledby="ris-start-titel" data-ton="#044454">
+  <div class="aufbau__buehne">
+    <div class="container aufbau__raster">
+      <div class="aufbau__kopf">
+        <h2 class="h2" id="ris-start-titel">Ein Startbildschirm für den ganzen Arbeitstag</h2>
+        <p class="lead aufbau__lead">Halb acht: Am CT warten die ersten Patienten, am Empfang liegen neue Aufträge, und in der Abrechnung sind Mahnungen fällig. Im medavis RIS sehen Sie das alles, bevor Sie die erste Liste öffnen.</p>
+      </div>
+
+      <ol class="aufbau__stationen">
+        <li class="aufbau__station" data-schritt="3" style="--ton: var(--ton-a)">
+          <span class="aufbau__marke" aria-hidden="true"></span>
+          <span class="aufbau__name">Anmeldung</span>
+          <span class="aufbau__was">Aufträge, Anmeldung und Disposition</span>
+        </li>
+        <li class="aufbau__station" data-schritt="4" style="--ton: var(--ton-b)">
+          <span class="aufbau__marke" aria-hidden="true"></span>
+          <span class="aufbau__name">Untersuchung</span>
+          <span class="aufbau__was">Räume und Geräte mit Warteliste, Leistungserfassung, Nuklide</span>
+        </li>
+        <li class="aufbau__station" data-schritt="5" style="--ton: var(--ton-c)">
+          <span class="aufbau__marke" aria-hidden="true"></span>
+          <span class="aufbau__name">Befundung</span>
+          <span class="aufbau__was">Arbeitsliste, Arztplatz und Textverarbeitung</span>
+        </li>
+        <li class="aufbau__station" data-schritt="6" style="--ton: var(--ton-d)">
+          <span class="aufbau__marke" aria-hidden="true"></span>
+          <span class="aufbau__name">Abrechnung</span>
+          <span class="aufbau__was">Abrechnung, Zahlungseingänge und Mahnungen</span>
+        </li>
+        <li class="aufbau__station" data-schritt="7" style="--ton: var(--ton-e)">
+          <span class="aufbau__marke" aria-hidden="true"></span>
+          <span class="aufbau__name">Auswertung</span>
+          <span class="aufbau__was">Tageslisten, Suchlisten und Statistik</span>
+        </li>
+      </ol>
+
+      <!-- Bahn: mobil die Strecke, auf der das Bild klebt, während es sich aufbaut. Bildfläche: container-type, damit alle
+           Maße der Ansicht in cqw mit der Breite wachsen. Die Ansicht ist räumlich gekippt; im Aufbau fallen die Teile
+           aus der Höhe (translate z) auf ihren Platz. -->
+      <div class="aufbau__bahn">
+        <div class="aufbau__bild" role="img" aria-label="Startbildschirm des medavis RIS: oben die Werkzeugleiste, darunter Kacheln für Aufträge, Anmeldung, Disposition, CT, MR, alle Räume, Leistungserfassung, Arbeitsliste, Arzt, Abrechnung, Zahlungseingänge, Mahnungen, Tageslisten, Suchlisten, Statistik, Textverarbeitung und Nuklidverwaltung.">
+          <svg class="aufbau__symbole" width="0" height="0" aria-hidden="true" focusable="false">
+            <symbol id="ris-start-klinik" viewBox="0 0 24 24"><path d="M5 21V8h14v13M3 21h18M10 21v-4h4v4M12 10.5v4M10 12.5h4"/></symbol>
+            <symbol id="ris-start-ausweis" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="9" cy="11.5" r="2"/><path d="M5.5 17c.6-1.6 1.9-2.5 3.5-2.5s2.9.9 3.5 2.5M15 11h4M17 9v4"/></symbol>
+            <symbol id="ris-start-haken" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+            <symbol id="ris-start-formular" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h5M8 14h8M8 17.5h4M14.5 8l1.5 1.5L18.5 7"/></symbol>
+            <symbol id="ris-start-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
+            <symbol id="ris-start-liste" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+            <symbol id="ris-start-arzt" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M15.5 17.5v3M14 19h3"/></symbol>
+            <symbol id="ris-start-dokument" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h4"/></symbol>
+            <symbol id="ris-start-rechner" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7.5h8M8.5 12h2M9.5 11v2M13.5 12h2M8.6 15.6l1.8 1.8M10.4 15.6l-1.8 1.8M13.5 16.5h2"/></symbol>
+            <symbol id="ris-start-euro" viewBox="0 0 24 24"><path d="M18 6.5a7 7 0 1 0 0 11M4 10h9M4 14h9"/></symbol>
+            <symbol id="ris-start-glocke" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+            <symbol id="ris-start-kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9.5h18M8 3v4M16 3v4"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3l2 2"/></symbol>
+            <symbol id="ris-start-lupe" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+            <symbol id="ris-start-statistik" viewBox="0 0 24 24"><path d="M4 20h16M7 17v-4M11 17V9M15 17v-6M19 17V6"/></symbol>
+            <symbol id="ris-start-wechseln" viewBox="0 0 24 24"><path d="M19 12a7 7 0 0 1-12.5 4.3M5 12a7 7 0 0 1 12.5-4.3M17.5 4v3.7h-3.7M6.5 20v-3.7h3.7"/></symbol>
+            <symbol id="ris-start-stift" viewBox="0 0 24 24"><path d="M5 19l1-4 9.5-9.5 3 3L9 18zM13.5 7.5l3 3"/></symbol>
+            <symbol id="ris-start-zahnrad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5M6 6l1.8 1.8M16.2 16.2L18 18M6 18l1.8-1.8M16.2 7.8L18 6"/></symbol>
+            <symbol id="ris-start-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+            <symbol id="ris-start-person" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19.5c.9-3 3.4-4.5 6.5-4.5s5.6 1.5 6.5 4.5"/></symbol>
+            <symbol id="ris-start-gruppe" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.7-2.8 2.8-4.3 5.5-4.3s4.8 1.5 5.5 4.3M15 15c2.6-.4 4.6.9 5.5 3.5"/></symbol>
+            <symbol id="ris-start-ab" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+            <symbol id="ris-start-an" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4"/></symbol>
+            <symbol id="ris-start-brief" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+          </svg>
+
+          <div class="schirm">
+            <div class="schirm__flaeche"></div>
+
+            <!-- Schritt 1: Leisten. Die Beschriftungen der Werkzeugknöpfe sind als Striche angedeutet. -->
+            <div class="schirm__seite aufbau__flug" data-schritt="1" style="--dx: -6cqw; --dz: 24cqw">
+              <svg class="schirm__glyphe" viewBox="0 0 24 24"><use href="#ris-start-gruppe"/></svg>
+              <svg class="schirm__glyphe" viewBox="0 0 24 24"><use href="#ris-start-person"/></svg>
+              <svg class="schirm__glyphe schirm__glyphe--unten" viewBox="0 0 24 24"><use href="#ris-start-brief"/></svg>
+            </div>
+            <div class="schirm__leiste aufbau__flug" data-schritt="1" style="--dy: -7cqw; --dz: 24cqw">
+              <div class="schirm__knoepfe">
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-wechseln"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-stift"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-zahnrad"/></svg><i></i></span>
+              </div>
+              <div class="schirm__knoepfe">
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-zahnrad"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-monitor"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-person"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-wechseln"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-ab"/></svg><i></i></span>
+                <span class="schirm__knopf"><svg viewBox="0 0 24 24"><use href="#ris-start-an"/></svg><i></i></span>
+              </div>
+            </div>
+
+            <!-- Schritt 2: Logo -->
+            <div class="schirm__logo aufbau__flug" data-schritt="2" style="--dy: -4cqw; --dz: 30cqw">
+              <img src="../../gemeinsam/assets/logo-medavis.svg" alt="" width="225" height="46">
+              <span>RIS</span>
+            </div>
+
+            <!-- Schritt 3 bis 7: Kacheln. Jeder Platz ist vorgezeichnet (gestrichelt); die Kachel fällt aus der Höhe
+                 darauf, ihr Schatten auf dem Platz wird dabei dichter. Lage im Raster: grid-area Zeile / Spalte. -->
+            <ul class="schirm__kacheln">
+              <li class="schirm__platz" data-schritt="3" style="grid-area: 1 / 1">
+                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -16cqw; --dy: -3cqw; --dr: -9deg"><span class="schirm__titel">Aufträge</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-klinik"/></svg><span class="schirm__zahl">40 offen</span></div>
+              </li>
+              <li class="schirm__platz" data-schritt="3" style="grid-area: 2 / 1">
+                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -18cqw; --dy: 1cqw; --dr: 7deg"><span class="schirm__titel">Anmeldung</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-ausweis"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="3" style="grid-area: 3 / 1">
+                <div class="schirm__kachel schirm__kachel--a aufbau__flug" style="--dx: -15cqw; --dy: 5cqw; --dr: -5deg"><span class="schirm__titel">Disposition</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-haken"/></svg></div>
+              </li>
+
+              <li class="schirm__platz" data-schritt="4" style="grid-area: 1 / 2">
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: -4cqw; --dy: -16cqw; --dr: 8deg"><span class="schirm__titel">CT (256) S1</span><span class="schirm__zahl">14 wartend</span></div>
+              </li>
+              <li class="schirm__platz" data-schritt="4" style="grid-area: 2 / 2">
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: 3cqw; --dy: -18cqw; --dr: -6deg"><span class="schirm__titel">MR (1,5 T) S1</span><span class="schirm__zahl">8 wartend</span></div>
+              </li>
+              <li class="schirm__platz" data-schritt="4" style="grid-area: 3 / 2">
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: -2cqw; --dy: -20cqw; --dr: 5deg"><span class="schirm__titel">Alle Räume</span></div>
+              </li>
+              <li class="schirm__platz" data-schritt="4" style="grid-area: 4 / 2">
+                <div class="schirm__kachel schirm__kachel--b aufbau__flug" style="--dx: 4cqw; --dy: -22cqw; --dr: -8deg"><span class="schirm__titel">Leistungserfassung</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-formular"/></svg><span class="schirm__zahl">8 offen</span></div>
+              </li>
+              <li class="schirm__platz" data-schritt="4" style="grid-area: 2 / 6">
+                <div class="schirm__kachel schirm__kachel--f aufbau__flug" style="--dx: 12cqw; --dy: -14cqw; --dr: 9deg"><span class="schirm__titel">Nuklidverwaltung</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-atom"/></svg></div>
+              </li>
+
+              <li class="schirm__platz" data-schritt="5" style="grid-area: 1 / 3">
+                <div class="schirm__kachel schirm__kachel--c aufbau__flug" style="--dx: 6cqw; --dy: -16cqw; --dr: -7deg"><span class="schirm__titel">Arbeitsliste</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-liste"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="5" style="grid-area: 2 / 3">
+                <div class="schirm__kachel schirm__kachel--c aufbau__flug" style="--dx: 9cqw; --dy: -14cqw; --dr: 6deg"><span class="schirm__titel">Arzt</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-arzt"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="5" style="grid-area: 1 / 6">
+                <div class="schirm__kachel schirm__kachel--f aufbau__flug" style="--dx: 14cqw; --dy: -12cqw; --dr: -9deg"><span class="schirm__titel">Textverarbeitung</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-dokument"/></svg></div>
+              </li>
+
+              <li class="schirm__platz" data-schritt="6" style="grid-area: 1 / 4">
+                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: 3cqw; --dy: 18cqw; --dr: 7deg"><span class="schirm__titel">Abrechnung</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-rechner"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="6" style="grid-area: 2 / 4">
+                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: -3cqw; --dy: 16cqw; --dr: -6deg"><span class="schirm__titel">Zahlungseingänge</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-euro"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="6" style="grid-area: 3 / 4">
+                <div class="schirm__kachel schirm__kachel--d aufbau__flug" style="--dx: 2cqw; --dy: 14cqw; --dr: 8deg"><span class="schirm__titel">Mahnungen</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-glocke"/></svg><span class="schirm__zahl">5 fällig</span></div>
+              </li>
+
+              <li class="schirm__platz" data-schritt="7" style="grid-area: 1 / 5">
+                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 16cqw; --dy: 2cqw; --dr: -8deg"><span class="schirm__titel">Tageslisten</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-kalender"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="7" style="grid-area: 2 / 5">
+                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 18cqw; --dy: 5cqw; --dr: 6deg"><span class="schirm__titel">Suchlisten</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-lupe"/></svg></div>
+              </li>
+              <li class="schirm__platz" data-schritt="7" style="grid-area: 3 / 5">
+                <div class="schirm__kachel schirm__kachel--e aufbau__flug" style="--dx: 15cqw; --dy: 9cqw; --dr: -5deg"><span class="schirm__titel">Statistik</span><svg class="schirm__icon" viewBox="0 0 24 24"><use href="#ris-start-statistik"/></svg></div>
+              </li>
+            </ul>
+
+            <!-- Schritt 8: zwei Hinweise schweben über dem Bildschirm -->
+            <div class="schirm__hinweis schirm__hinweis--zahl aufbau__flug" data-schritt="8" style="--dx: -8cqw; --dy: 6cqw">
+              <span class="schirm__chip"><svg viewBox="0 0 24 24"><use href="#ris-start-glocke"/></svg></span>
+              <span>Zahl auf jeder Kachel<br>offen, wartend, fällig</span>
+            </div>
+            <div class="schirm__hinweis schirm__hinweis--ansicht aufbau__flug" data-schritt="8" style="--dx: 8cqw; --dy: -6cqw">
+              <span class="schirm__chip"><svg viewBox="0 0 24 24"><use href="#ris-start-stift"/></svg></span>
+              <span>Ansicht<br>wechseln und bearbeiten</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="../../gemeinsam/js/aufbau.js?v=7e52e52e"></script>
+</section>
+
+<!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · modulansicht -->
+<!-- Wie der Block testimonial-carousel (Instanz mit #betrieb-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="stimmen abschnitt mit-flow tief tief--4" data-ton="#02313c" aria-labelledby="betrieb-titel">
+  <!-- Flow ein zweites Mal, hier langsam (32-s-Schleife); oben und unten läuft er weich aus, über dem Text liegt ein
+       Schleier. Die Taste unten rechts tauscht ihn gegen das Standbild (seite.js). -->
+  <picture class="stimmen__flow" aria-hidden="true">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/statement-hintergrund-ruhig.svg">
+    <img src="../../gemeinsam/modulansicht/bilder/stimmen-flow.svg" data-ruhig="../../gemeinsam/assets/statement-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+  </picture>
+  <div class="container">
+    <h2 class="h2" id="betrieb-titel">Testimonial-Element</h2>
+    <p class="lead stimmen__lead">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+    <!-- Jede Stimme ist ein schema.org-Review in Microdata: Faktenzeile = description, Suchbegriff = keywords,
+         Produkt = itemReviewed, Person und Einrichtung = author. Beides ist nicht sichtbar, aber im HTML maschinenlesbar.
+         data-kategorie: Einrichtung · Rolle · Produkt, für spätere Filter. -->
+    <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen">
+      <div class="stimmen__folien" aria-live="polite">
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Teleradiologie · Radiologie · radiance365" itemscope itemtype="https://schema.org/Review">
+          <meta itemprop="description" content="Dr. Axel Kayembe ist Radiologe in Frankreich und arbeitet mit radiance365, dem Teleradiologie-Netzwerk von medavis.">
+          <meta itemprop="keywords" content="Teleradiologie Netzwerk Radiologie Frankreich">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="radiance365"><meta itemprop="applicationCategory" content="Teleradiologie-Netzwerk"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-kayembe.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Von Anfang an waren die Interaktionen <mark class="zitat__pille">direkt, persönlich und reaktionsschnell.</mark> Das medavis Team hat sich wirklich die Zeit genommen, die Anforderungen und Einschränkungen unserer spezifischen Umgebung zu verstehen.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. Axel Kayembe</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Radiologe</span> in <span itemprop="workLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Frankreich</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Klinik · Radiologie · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Das Evangelische Krankenhaus Mülheim an der Ruhr befundet mit dem medavis RIS direkt aus der Patientenliste per Spracherkennung. Das RIS ist eng an das KIS des Hauses gekoppelt.">
+          <meta itemprop="keywords" content="RIS Krankenhaus Befundung Spracherkennung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-nolte-ernsting.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir arbeiten mit der Patientenliste, haben gleichzeitig das Bild aufgerufen, dazu poppt sofort die Befundmaske auf und wir diktieren direkt via Spracherkennung. Das <mark class="zitat__pille">erspart Zwischenschritte via Maus.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Claus Nolte-Ernsting</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Chefarzt der Klinik für Diagnostische und Interventionelle Radiologie</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Evangelisches Krankenhaus Mülheim an der Ruhr</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · Geschäftsführung · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Team Radiologie Plus hat das medavis RIS an 10 Standorten mit 14 Sites in der Nordostschweiz eingeführt. Die Einführung lief bei laufendem Betrieb in drei Go-lives zwischen Juli und November.">
+          <meta itemprop="keywords" content="RIS Einführung radiologischer Verbund mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-andreisek.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Es war ja eine Operation am offenen Herzen, und wäre dort etwas schiefgegangen, hätten wir tagelang keine Patienten behandeln können. Auch die medavis Experten in der Projektgruppe <mark class="zitat__pille">wussten genau, was zu tun ist.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Gustav Andreisek</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Institutsdirektor der Radiologie</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Spital Thurgau AG</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Team Radiologie Plus</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · IT · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Klinik Dr. Hancken vergibt Termine für Stade, Bremervörde und Buxtehude zentral über ein gemeinsames medavis RIS. Statistiken für alle Standorte kommen aus einer Datenbank.">
+          <meta itemprop="keywords" content="zentrale Terminvergabe Radiologie mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../gemeinsam/assets/logo-klinik-dr-hancken.jpg" alt="" width="316" height="254" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir hatten im gesamten Projektverlauf <mark class="zitat__pille">nicht einen Tag Verzug,</mark> wir konnten jeden Termin, der geplant war, genau so einhalten.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Herr Brenk</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Projektleiter IT</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Klinik Dr. Hancken</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Stade</span></span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · Radiologie (Inhaber) · image4med PACS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Radiologische Praxis Senftenberg ist auf das PACS image4med umgestiegen und arbeitet mit dem Viewer im Browser. RIS und PACS kommen von medavis, mit einem Ansprechpartner für beide Systeme.">
+          <meta itemprop="keywords" content="PACS Browser Viewer Radiologie Praxis">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../gemeinsam/assets/kunde-deparade.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>image4med ist ein PACS, das man einfach intuitiv bedienen kann, ganz ohne zusätzliche Software. Der Viewer <mark class="zitat__pille">läuft direkt im Browser</mark> und passt damit perfekt in meinen Alltag als Praxisinhaber.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. André Deparade</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Facharzt für Radiologie und Inhaber</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Radiologische Praxis Senftenberg">Radiologischen Praxis Senftenberg</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · IT · RIS, PACS und Überweiserportal" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Über das Überweiserportal portal4med ist die Radiologie Mühleninsel mit etwa 60 zuweisenden Ärzten vernetzt. Aufnahmen und Befunde aus RIS und PACS gehen automatisch ins Portal.">
+          <meta itemprop="keywords" content="Überweiserportal Radiologie Befundübermittlung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="portal4med"><meta itemprop="applicationCategory" content="Überweiserportal"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../gemeinsam/assets/logo-radiologie-muehleninsel.png" alt="" width="483" height="370" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>IT-seitig überzeugt mich insbesondere die voll automatisierte Übertragung der Aufnahmen und Befunde von RIS und PACS in das Portal – das funktioniert <mark class="zitat__pille">ganz ohne unser Zutun.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Manuel Hanke</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">IT-Leiter</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">Gemeinschaftspraxis Radiologie Mühleninsel</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Landshut</span></span></span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stimmen__steuerung">
+        <!-- Punkte je Stimme setzt js/seite.js davor (.stimmen__anzeige). Die Pause-Taste erscheint nur mit Bewegung
+             (automatischer Wechsel); Zurück und Weiter bilden eine geteilte Pille. -->
+        <div class="stimmen__knoepfe">
+          <button class="scan-knopf pfeil-knopf stimmen__halt" type="button" aria-label="Kundenstimmen anhalten" hidden>
+            <svg class="icon icon--anhalten" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+            <svg class="icon icon--abspielen" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <div class="stimmen__blaettern">
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Vorherige Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+            </button>
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scan-knopf knopf knopf--hell stimmen__mehr" href="#">
+      <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+      Alle Customer Stories
+    </a>
+  </div>
+  <button class="scan-knopf video-knopf stimmen__flow-halt" type="button" aria-label="Hintergrund anhalten" hidden>
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</section>
+
+<!-- Block: Teaser-Karten (medavis/teaser-cards) · artikel -->
+<!-- Teaser-Karten-Element mit Bild: Artikel-Grid für Fachartikel, Customer Stories und News (Customer Story statt Referenz seit 11.12.2026, mit Porträt aus den Kundenstimmen). Lesezeit nur beim Fachartikel und erst im Hover, News mit Datum als zweitem Chip (abgestimmt 10.12.). Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt" data-ton="#ffffff" aria-labelledby="artikel-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="artikel-titel">Teaser-Karten-Element mit Bild</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--3" role="list">
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-mvz.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async" style="--fokus: 70% 50%"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Fachartikel</span></p>
+          <h3 class="teaser__titel">Befunde schneller freigeben: fünf Hebel im RIS</h3>
+          <p class="teaser__text">Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Befunde schneller freigeben: fünf Hebel im RIS</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta teaser__meta--hover">6 Min. Lesezeit</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/assets/kunde-deparade.jpg" alt="" width="639" height="800" loading="lazy" decoding="async" style="--fokus: 50% 16%"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Customer Story</span></p>
+          <h3 class="teaser__titel">Ein Verbund, drei Standorte, ein System</h3>
+          <p class="teaser__text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Ein Verbund, drei Standorte, ein System</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+      <li class="teaser teaser--karte teaser--sekundaer-3 teaser--mit-bild">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"><img class="teaser__bild" src="../../gemeinsam/modulansicht/bilder/einrichtung-kliniken.jpg" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="--fokus: 64% 50%"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">News</span><time class="teaser__kategorie teaser__erschienen" datetime="2026-12-03">03.12.2026</time></p>
+          <h3 class="teaser__titel">Neues Release: Online-Termine für Zuweiser</h3>
+          <p class="teaser__text">Ea commodo consequat. Duis aute irure dolor in reprehenderit.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Mehr lesen</span><span class="unsichtbar">: Neues Release: Online-Termine für Zuweiser</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Block: Häufige Fragen (medavis/faq) · modulansicht -->
+<!-- Wie der Block faq (Instanz mit #fragen-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="fragen abschnitt" data-ton="#ffffff" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
+  <div class="container fragen__raster">
+    <div class="fragen__kopf">
+      <h2 class="h2" id="fragen-titel">FAQ-Element</h2>
+      <p class="lead fragen__lead">In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.</p>
+    </div>
+
+    <div class="fragen__liste">
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">IT-Leitung</span>
+          <h3 class="frage__titel" itemprop="name">Wie wird medavis an unser KIS angebunden?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Das medavis RIS tauscht Aufträge, Leistungen und Befunde über HL7 mit dem KIS aus. Bilder laufen über DICOM. [Angebundene KIS-Systeme mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Geschäftsführung</span>
+          <h3 class="frage__titel" itemprop="name">Lässt sich das System bei laufendem Betrieb wechseln?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Ja. Die Umstellung wird in Etappen geplant, im Verbund zum Beispiel Standort für Standort. Team Radiologie Plus hat so zehn Standorte in der Nordostschweiz umgestellt, in drei Go-lives zwischen Juli und November.</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">IT-Leitung</span>
+          <h3 class="frage__titel" itemprop="name">Was passiert mit den Daten aus unserem bisherigen System?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">medavis übernimmt sie in das neue System. Welche Daten in welchem Umfang, legen wir vorab gemeinsam fest. [Umfang der Datenübernahme mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Radiologie</span>
+          <h3 class="frage__titel" itemprop="name">Müssen wir RIS und PACS gleichzeitig tauschen?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Nein. Jedes Produkt läuft auch einzeln, zum Beispiel image4med neben Ihrem vorhandenen RIS. Kommt später ein weiteres medavis-Produkt dazu, braucht es zwischen beiden keine fremde Schnittstelle.</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Geschäftsführung und IT</span>
+          <h3 class="frage__titel" itemprop="name">Läuft medavis bei uns im Haus oder in der Cloud?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Das hängt vom Produkt und von Ihren Vorgaben ab. Der Viewer von image4med läuft im Browser, ohne zusätzliche Software auf den Arbeitsplätzen. [Betriebsmodelle je Produkt und Hosting-Standort mit medavis klären]</p>
+        </div>
+      </details>
+      <details class="frage" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+        <summary class="frage__kopf">
+          <span class="frage__rolle">Anwender</span>
+          <h3 class="frage__titel" itemprop="name">Wie lernt unser Team das neue System?</h3>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
+        </summary>
+        <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Vor dem Start schult medavis Ihr Team. Danach helfen die Lernvideos der medavis Academy und ein Support, der Ihre Installation kennt. [Form und Umfang der Schulung mit medavis klären]</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Statement mit Zeilen-Scan (medavis/statement) · kurz -->
+<!-- Statement, gekürzt (11.12.2026): Überschrift und erster Absatz von „fortschritt“, sonst gleich. Stehen direkt danach
+     Abschnitte mit .auf-flow, reicht der Flow bis unter den letzten davon (seite.css, seite.js im Paket modulansicht). -->
+<section class="statement statement--flow tief tief--3" aria-labelledby="statement-kurz" data-ton="#02313c">
+  <picture class="statement__hintergrund">
+    <source srcset="../../gemeinsam/assets/statement-hintergrund-ruhig.svg" media="(prefers-reduced-motion: reduce)">
+    <img src="../../gemeinsam/assets/statement-hintergrund.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+  </picture>
+  <div class="container">
+    <div class="statement__text" data-statement>
+      <h2 id="statement-kurz">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
+      <p>Wir entwickeln Software, die sich nahtlos in Ihre Systemlandschaft einfügt. Damit schützen Sie Ihre bisherigen Investitionen und sichern sich gleichzeitig die technologische Spitzenposition von morgen.</p>
+    </div>
+  </div>
+  <button class="scan-knopf video-knopf statement__halt" type="button" aria-label="Hintergrund anhalten" hidden>
+    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+  </button>
+</section>
+
+<!-- Block: Globus mit Referenzen (medavis/globe) · referenzen -->
+<section class="globus tief tief--4 auf-flow" aria-labelledby="globus-titel" data-ton="#02313c">
+  <div class="container globus__raster">
+    <div class="globus__kopf">
+      <h2 class="h2" id="globus-titel">Von Cambridge bis Bandung</h2>
+      <p class="lead globus__lead">medavis nennt 76 Kliniken und radiologische Praxen in neun Ländern öffentlich als Referenz. Das ist eine Auswahl: Insgesamt ist medavis in mehr als 20 Ländern im Einsatz.</p>
+    </div>
+
+    <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
+         Die Ortsnamen und im Zoom die Städtemarken hängen per CSS Anchor Positioning an unsichtbaren Markierungen von cobe; ohne diese Technik
+         fehlen nur Namen und Städtemarken, der Zoom zum Land bleibt.
+         Reihenfolge im Raster: mobil Kopf, Globus, Angaben; auf Desktop Kopf und Angaben links, der Globus rechts. -->
+    <div class="globus__buehne">
+      <canvas class="globus__leinwand" role="img" aria-label="Globus mit den Orten der Referenzen. Die Liste der Länder und Einrichtungen steht im Text."></canvas>
+      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Globus anhalten" hidden>
+        <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+        <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+      <button class="scan-knopf knopf knopf--hell globus__welt" type="button" hidden>
+        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.75"/><path d="M2.25 9h13.5M9 2.25c1.9 2 2.8 4.25 2.8 6.75S10.9 13.75 9 15.75C7.1 13.75 6.2 11.5 6.2 9S7.1 4.25 9 2.25z"/></svg></span>
+        Weltansicht
+      </button>
+    </div>
+
+    <div class="globus__info">
+      <ul class="globus__legende">
+        <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">36</span> Kliniken und Krankenhäuser</span></li>
+        <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span><span class="globus__wert">40</span> radiologische Praxen und Verbünde</span></li>
+        <li class="globus__art globus__art--sitz"><span class="globus__punkt" aria-hidden="true"></span><span>Firmensitz Karlsruhe, die Linien führen zu den Referenzen im Ausland</span></li>
+      </ul>
+
+      <!-- Länder als Knöpfe: drehen den Globus zum Land, zoomen passend zur Größe des Lands und halten die Drehung an.
+           Im Zoom stehen Städtemarken mit der Zahl der Referenzen, ein Klick zeigt die Einrichtungen. Ein zweiter Klick
+           aufs Land oder „Weltansicht“ zoomt zurück. Ohne WebGL bleiben die Knöpfe gesperrt und zeigen nur die Zahl je Land. -->
+      <p class="globus__hinweis" id="globus-laender">Zum Land zoomen</p>
+      <ul class="globus__laender" aria-labelledby="globus-laender">
+        <li><button class="globus__land" type="button" data-land="Deutschland" aria-pressed="false" disabled>Deutschland <span class="globus__anzahl">54</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Schweiz" aria-pressed="false" disabled>Schweiz <span class="globus__anzahl">9</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Kroatien" aria-pressed="false" disabled>Kroatien <span class="globus__anzahl">7</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Bahrain" aria-pressed="false" disabled>Bahrain <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Belgien" aria-pressed="false" disabled>Belgien <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Indonesien" aria-pressed="false" disabled>Indonesien <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Nordmazedonien" aria-pressed="false" disabled>Nordmazedonien <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Südafrika" aria-pressed="false" disabled>Südafrika <span class="globus__anzahl">1</span></button></li>
+        <li><button class="globus__land" type="button" data-land="Vereinigtes Königreich" aria-pressed="false" disabled>Vereinigtes Königreich <span class="globus__anzahl">1</span></button></li>
+      </ul>
+
+      <!-- Alle Referenzen nach Land: Textfassung des Globus für Screenreader, nicht sichtbar -->
+      <div class="unsichtbar">
+        <h3>Alle 76 Referenzen nach Land</h3>
+        <ul>
+        <li>
+          <h4>Deutschland: 54</h4>
+          <ul>
+            <li>GeRN, Aurich</li>
+            <li>MEOCLINIC, Berlin</li>
+            <li>Radiological Centre North, Berlin</li>
+            <li>Radiologie im Klinikum Bernau, Bernau bei Berlin</li>
+            <li>Marienhaus Klinikum Eifel, Bitburg</li>
+            <li>Praxisnetz Radiologie &amp; Nuklearmedizin Bonn, Bonn</li>
+            <li>Klinikum Darmstadt, Darmstadt</li>
+            <li>Radiologicum Donauwörth, Donauwörth</li>
+            <li>Praxis für Radiologie, Dresden</li>
+            <li>Evangelisches Krankenhaus Düsseldorf, Düsseldorf</li>
+            <li>Kliniken Essen-Mitte, Essen</li>
+            <li>Praxis für Radiologie und Nuklearmedizin Euskirchen, Euskirchen</li>
+            <li>Gemeinschaftspraxis Friedrichshafen, Friedrichshafen</li>
+            <li>Radiologie Greven, Greven</li>
+            <li>Asklepios Klinik Altona, Hamburg</li>
+            <li>Asklepios Klinik Barmbek, Hamburg</li>
+            <li>Asklepios Klinik Harburg, Hamburg</li>
+            <li>Radiologie Hoheluft, Hamburg</li>
+            <li>Radiologie im Israelitischen Krankenhaus, Hamburg</li>
+            <li>Radiologische Allianz, Hamburg</li>
+            <li>Radiologie Oberland, Agatharied Hospital, Hausham</li>
+            <li>Radiologie Herne, Herne</li>
+            <li>Radiologie Herrsching, Herrsching</li>
+            <li>MVZ Radiologie und Nuklearmedizin Hildesheim, Hildesheim</li>
+            <li>Klinik Nordfriesland, Husum</li>
+            <li>Diagnosticum Bavaria Center, Ingolstadt</li>
+            <li>Radiologie Iserlohn, Iserlohn</li>
+            <li>iRad, Karlsruhe</li>
+            <li>Radiologie und Nuklearmedizin Kaufbeuren–Landsberg–Füssen, Kaufbeuren</li>
+            <li>Radiologie Mühleninsel, Landshut</li>
+            <li>Eichhof-Stiftung, Lauterbach</li>
+            <li>Caritas-Krankenhaus, Lebach</li>
+            <li>Gemeinschaftspraxis Ludwigsburg, Ludwigsburg</li>
+            <li>Röntgeninstitut Mechernich am Kreiskrankenhaus, Mechernich</li>
+            <li>Radiologisches Zentrum Mühlhausen, Mühlhausen</li>
+            <li>Evangelisches Krankenhaus Mülheim an der Ruhr, Mülheim an der Ruhr</li>
+            <li>Gemeinschaftspraxis München-Nord, München</li>
+            <li>Gemeinschaftspraxis München-Ost, München</li>
+            <li>Radiologicum München, München</li>
+            <li>Radiologie Munich Center, München</li>
+            <li>Radiologie am Prinzregentenplatz, München</li>
+            <li>Radiologie Franken-Hohenlohe, Neckarsulm</li>
+            <li>Radiologie am Neumarkt, Neuss</li>
+            <li>310KLINIK, Nürnberg</li>
+            <li>Praxis für Radiologie und Nuklearmedizin Ravensburg, Ravensburg</li>
+            <li>Diakonie-Klinikum, Schwäbisch Hall</li>
+            <li>MVZ Siegen, Siegen</li>
+            <li>radiox, Soest</li>
+            <li>Klinik Dr. Hancken, Stade</li>
+            <li>Karl-Olga-Krankenhaus (Sana), Stuttgart</li>
+            <li>MediClin Müritz-Klinikum, Waren</li>
+            <li>Radiologie Wittlich, Wittlich</li>
+            <li>Diagnostikzentrum Wolfsburg, Wolfsburg</li>
+            <li>radprax Holding, Wuppertal</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Schweiz: 9</h4>
+          <ul>
+            <li>IMAMED Radiologie Nordwest, Basel</li>
+            <li>Merian Iselin Klinik, Basel</li>
+            <li>radiologie gersag, Emmenbrücke</li>
+            <li>RODIAG Diagnostikzentren, Olten</li>
+            <li>Spital Oberengadin, Samedan</li>
+            <li>Radiologie Spital Uster, Uster</li>
+            <li>Team Radiologie Plus, Spital Thurgau AG, Weinfelden</li>
+            <li>MRI Station Square, Medizinisch-Radiologisches Institut, Zürich</li>
+            <li>Uniklinik Balgrist, Zürich</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Kroatien: 7</h4>
+          <ul>
+            <li>MARIN MED Policlinic, Dubrovnik</li>
+            <li>Special Hospital Thallasotherapia, Opatija</li>
+            <li>Special Hospital Medico, Rijeka</li>
+            <li>Affidea Croatia, Zagreb</li>
+            <li>Clinical Hospital Merkur, Zagreb</li>
+            <li>MEDIKOL Policlinic Chain, Zagreb</li>
+            <li>University Hospital Dubrava, Zagreb</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Bahrain: 1</h4>
+          <ul>
+            <li>Bahrain Defence Force Hospital, Manama</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Belgien: 1</h4>
+          <ul>
+            <li>AZ Sint-Lucas, Gent</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Indonesien: 1</h4>
+          <ul>
+            <li>St. Borromeus Hospital, Bandung</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Nordmazedonien: 1</h4>
+          <ul>
+            <li>Acibadem Sistina Hospital, Skopje</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Südafrika: 1</h4>
+          <ul>
+            <li>Northern Radiologists, Netcare Pholoso Hospital, Polokwane</li>
+          </ul>
+        </li>
+        <li>
+          <h4>Vereinigtes Königreich: 1</h4>
+          <ul>
+            <li>Wolfson Brain Image Centre, University of Cambridge, Cambridge</li>
+          </ul>
+        </li>
+        </ul>
+      </div>
+
+      <p class="globus__quelle">Auswahl aus den Referenzlisten von medavis für Kliniken und radiologische Praxen, Orte auf Stadtebene. Der Globus zeigt nicht alle Kunden von medavis.</p>
+    </div>
+
+  </div>
+
+  <!-- Daten: [Einrichtung, Ort, Land, Breite, Länge, Art] mit Art k = Klinik, p = radiologische Praxis oder Verbund.
+       Quelle: Recherche in den Referenzlisten auf medavis.de (Kliniken und Krankenhäuser, radiologische Praxen), Dezember 2026.
+       Koordinaten auf Stadtebene; Stade korrigiert (die Recherche nannte die Lage von Hamburg-Altona).
+       Vor dem Livegang Namen und Orte mit den Referenzseiten von medavis abgleichen und den Firmensitz bestätigen. -->
+  <script type="application/json" class="globus__daten">
+  [
+    ["Klinik Dr. Hancken", "Stade", "Deutschland", 53.6, 9.476, "k"],
+    ["Asklepios Klinik Altona", "Hamburg", "Deutschland", 53.551, 9.936, "k"],
+    ["Asklepios Klinik Barmbek", "Hamburg", "Deutschland", 53.586, 10.024, "k"],
+    ["Asklepios Klinik Harburg", "Hamburg", "Deutschland", 53.458, 9.987, "k"],
+    ["Radiologie im Israelitischen Krankenhaus", "Hamburg", "Deutschland", 53.569, 9.984, "k"],
+    ["MEOCLINIC", "Berlin", "Deutschland", 52.507, 13.335, "k"],
+    ["Karl-Olga-Krankenhaus (Sana)", "Stuttgart", "Deutschland", 48.775, 9.182, "k"],
+    ["Diakonie-Klinikum", "Schwäbisch Hall", "Deutschland", 49.112, 9.738, "k"],
+    ["310KLINIK", "Nürnberg", "Deutschland", 49.452, 11.077, "k"],
+    ["Evangelisches Krankenhaus Düsseldorf", "Düsseldorf", "Deutschland", 51.226, 6.773, "k"],
+    ["Kliniken Essen-Mitte", "Essen", "Deutschland", 51.456, 7.012, "k"],
+    ["Röntgeninstitut Mechernich am Kreiskrankenhaus", "Mechernich", "Deutschland", 50.593, 6.653, "k"],
+    ["Klinikum Darmstadt", "Darmstadt", "Deutschland", 49.873, 8.65, "k"],
+    ["Eichhof-Stiftung", "Lauterbach", "Deutschland", 50.635, 9.638, "k"],
+    ["Marienhaus Klinikum Eifel", "Bitburg", "Deutschland", 49.968, 6.529, "k"],
+    ["Caritas-Krankenhaus", "Lebach", "Deutschland", 49.405, 6.907, "k"],
+    ["Radiologie im Klinikum Bernau", "Bernau bei Berlin", "Deutschland", 52.676, 13.503, "k"],
+    ["MediClin Müritz-Klinikum", "Waren", "Deutschland", 53.516, 12.682, "k"],
+    ["Klinik Nordfriesland", "Husum", "Deutschland", 54.481, 9.052, "k"],
+    ["Evangelisches Krankenhaus Mülheim an der Ruhr", "Mülheim an der Ruhr", "Deutschland", 51.428, 6.883, "k"],
+    ["Radiologie Spital Uster", "Uster", "Schweiz", 47.492, 8.718, "k"],
+    ["Uniklinik Balgrist", "Zürich", "Schweiz", 47.367, 8.548, "k"],
+    ["Team Radiologie Plus, Spital Thurgau AG", "Weinfelden", "Schweiz", 47.568, 9.102, "k"],
+    ["Spital Oberengadin", "Samedan", "Schweiz", 46.469, 9.839, "k"],
+    ["Merian Iselin Klinik", "Basel", "Schweiz", 47.546, 7.588, "k"],
+    ["Wolfson Brain Image Centre, University of Cambridge", "Cambridge", "Vereinigtes Königreich", 52.205, 0.121, "k"],
+    ["AZ Sint-Lucas", "Gent", "Belgien", 51.054, 3.724, "k"],
+    ["University Hospital Dubrava", "Zagreb", "Kroatien", 45.832, 16.019, "k"],
+    ["Affidea Croatia", "Zagreb", "Kroatien", 45.815, 15.982, "k"],
+    ["Clinical Hospital Merkur", "Zagreb", "Kroatien", 45.832, 15.976, "k"],
+    ["Special Hospital Thallasotherapia", "Opatija", "Kroatien", 45.337, 14.305, "k"],
+    ["Special Hospital Medico", "Rijeka", "Kroatien", 45.327, 14.442, "k"],
+    ["Acibadem Sistina Hospital", "Skopje", "Nordmazedonien", 41.996, 21.409, "k"],
+    ["Bahrain Defence Force Hospital", "Manama", "Bahrain", 26.218, 50.585, "k"],
+    ["Northern Radiologists, Netcare Pholoso Hospital", "Polokwane", "Südafrika", -23.905, 29.469, "k"],
+    ["St. Borromeus Hospital", "Bandung", "Indonesien", -6.914, 107.609, "k"],
+    ["Radiologie Hoheluft", "Hamburg", "Deutschland", 53.57, 9.984, "p"],
+    ["radprax Holding", "Wuppertal", "Deutschland", 51.256, 7.15, "p"],
+    ["Praxis für Radiologie", "Dresden", "Deutschland", 51.05, 13.738, "p"],
+    ["Radiological Centre North", "Berlin", "Deutschland", 52.522, 13.405, "p"],
+    ["Radiologie Iserlohn", "Iserlohn", "Deutschland", 51.376, 7.7, "p"],
+    ["iRad", "Karlsruhe", "Deutschland", 49.007, 8.404, "p"],
+    ["Radiologie Franken-Hohenlohe", "Neckarsulm", "Deutschland", 49.204, 9.226, "p"],
+    ["Gemeinschaftspraxis Ludwigsburg", "Ludwigsburg", "Deutschland", 48.896, 9.19, "p"],
+    ["Radiologie und Nuklearmedizin Kaufbeuren–Landsberg–Füssen", "Kaufbeuren", "Deutschland", 47.879, 10.622, "p"],
+    ["Praxis für Radiologie und Nuklearmedizin Ravensburg", "Ravensburg", "Deutschland", 47.782, 9.611, "p"],
+    ["Gemeinschaftspraxis Friedrichshafen", "Friedrichshafen", "Deutschland", 47.651, 9.479, "p"],
+    ["MVZ Radiologie und Nuklearmedizin Hildesheim", "Hildesheim", "Deutschland", 52.118, 9.798, "p"],
+    ["Diagnostikzentrum Wolfsburg", "Wolfsburg", "Deutschland", 52.423, 10.787, "p"],
+    ["Radiologie Oberland, Agatharied Hospital", "Hausham", "Deutschland", 47.776, 11.848, "p"],
+    ["Radiologie Herne", "Herne", "Deutschland", 51.539, 7.222, "p"],
+    ["Praxisnetz Radiologie & Nuklearmedizin Bonn", "Bonn", "Deutschland", 50.737, 7.098, "p"],
+    ["Radiologie Wittlich", "Wittlich", "Deutschland", 49.986, 6.889, "p"],
+    ["radiox", "Soest", "Deutschland", 51.575, 8.106, "p"],
+    ["Radiologisches Zentrum Mühlhausen", "Mühlhausen", "Deutschland", 51.209, 10.457, "p"],
+    ["Radiologie Greven", "Greven", "Deutschland", 52.094, 7.606, "p"],
+    ["Radiologie Mühleninsel", "Landshut", "Deutschland", 48.537, 12.151, "p"],
+    ["MVZ Siegen", "Siegen", "Deutschland", 50.875, 8.024, "p"],
+    ["GeRN", "Aurich", "Deutschland", 53.469, 7.482, "p"],
+    ["Radiologische Allianz", "Hamburg", "Deutschland", 53.551, 9.993, "p"],
+    ["Gemeinschaftspraxis München-Nord", "München", "Deutschland", 48.197, 11.601, "p"],
+    ["Radiologicum München", "München", "Deutschland", 48.137, 11.575, "p"],
+    ["Radiologie Herrsching", "Herrsching", "Deutschland", 47.955, 11.175, "p"],
+    ["Radiologie am Prinzregentenplatz", "München", "Deutschland", 48.142, 11.594, "p"],
+    ["Radiologie Munich Center", "München", "Deutschland", 48.137, 11.575, "p"],
+    ["Gemeinschaftspraxis München-Ost", "München", "Deutschland", 48.125, 11.648, "p"],
+    ["Diagnosticum Bavaria Center", "Ingolstadt", "Deutschland", 48.766, 11.425, "p"],
+    ["Radiologicum Donauwörth", "Donauwörth", "Deutschland", 48.714, 10.78, "p"],
+    ["Praxis für Radiologie und Nuklearmedizin Euskirchen", "Euskirchen", "Deutschland", 50.657, 6.792, "p"],
+    ["Radiologie am Neumarkt", "Neuss", "Deutschland", 51.197, 6.697, "p"],
+    ["IMAMED Radiologie Nordwest", "Basel", "Schweiz", 47.559, 7.588, "p"],
+    ["RODIAG Diagnostikzentren", "Olten", "Schweiz", 47.35, 7.904, "p"],
+    ["MRI Station Square, Medizinisch-Radiologisches Institut", "Zürich", "Schweiz", 47.377, 8.541, "p"],
+    ["radiologie gersag", "Emmenbrücke", "Schweiz", 47.096, 8.306, "p"],
+    ["MEDIKOL Policlinic Chain", "Zagreb", "Kroatien", 45.815, 15.982, "p"],
+    ["MARIN MED Policlinic", "Dubrovnik", "Kroatien", 42.649, 18.094, "p"]
+  ]
+  </script>
+  <script type="module" src="../../gemeinsam/js/globus.js?v=de0bc7de"></script>
+</section>
+
+<!-- Block: Teaser-Karten (medavis/teaser-cards) · termine -->
+<!-- Teaser-Karten-Element mit Datum: Events und Webinare in derselben Karte, statt des Reiters oben ein Datum. Ort wird „Online“, der Button „Zur Anmeldung“. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
+<section class="teaser-modul abschnitt tief auf-flow" data-ton="#02313c" aria-labelledby="termine-titel">
+  <div class="container">
+    <div class="teaser-modul__kopf">
+      <h2 class="h2" id="termine-titel">Teaser-Karten-Element mit Datum</h2>
+    </div>
+    <ul class="teaser-raster teaser-raster--4" role="list">
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-05">05–06</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Karlsruhe</span></span></p>
+          <h3 class="teaser__titel">VSRN Frühjahrskurse</h3>
+          <p class="teaser__text">Incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: VSRN Frühjahrskurse</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Kongress</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-02-17">17</time><span class="teaser__termin"><span class="teaser__monat">Februar 2027</span><span class="teaser__ort">Münster</span></span></p>
+          <h3 class="teaser__titel">MünsterRAD</h3>
+          <p class="teaser__text">Ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Termin ansehen</span><span class="unsichtbar">: MünsterRAD</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">Vor Ort</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Webinar</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-17">17</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 14 Uhr</span></span></p>
+          <h3 class="teaser__titel">Teleradiologie: von der Genehmigung bis zum Betrieb</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Teleradiologie: von der Genehmigung bis zum Betrieb</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">45 Min.</p></div>
+      </li>
+      <li class="teaser teaser--karte teaser--primaer-1">
+        <div class="teaser__rahmen"><div class="teaser__flaeche"></div></div>
+        <div class="teaser__inhalt">
+          <p class="teaser__chips"><span class="teaser__kategorie">Online-Vortrag</span></p>
+          <p class="teaser__datum"><time class="teaser__tag" datetime="2027-03-24">24</time><span class="teaser__termin"><span class="teaser__monat">März 2027</span><span class="teaser__ort">Online, 11 Uhr</span></span></p>
+          <h3 class="teaser__titel">Qualitätsmanagement gegen den Personalmangel</h3>
+        </div>
+        <div class="teaser__fuss"><a class="teaser__mehr" href="#"><span class="teaser__mehr-text">Zur Anmeldung</span><span class="unsichtbar">: Qualitätsmanagement gegen den Personalmangel</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="teaser__meta">30 Min.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+</main>
+<!-- Footer: Kurzbeschreibung von medavis als schema.org-Organization (derselbe Satz wie in der Zahlenreihe und auf der Seite Unternehmen),
+     Newsletter, Seitenübersicht nach Sitemap, Rechtliches und Länderwahl. Kein Hinweis für Patienten (Abstimmung 02.12.). -->
+<footer class="fuss" itemscope itemtype="https://schema.org/Organization">
+  <meta itemprop="name" content="medavis GmbH">
+  <link itemprop="url" href="https://www.medavis.com/">
+  <div class="container">
+    <div class="fuss__oben">
+      <div class="fuss__marke">
+        <a class="fuss__logo" href="#"><img src="../../gemeinsam/assets/logo-medavis.svg" alt="medavis, zur Startseite" width="225" height="46"></a>
+        <p class="fuss__satz" itemprop="description">medavis entwickelt seit mehr als 25 Jahren Software für die Radiologie: RIS, PACS, Teleradiologie und Portale für Kliniken, radiologische Praxen, Praxisverbünde und MVZ.</p>
+      </div>
+
+      <form class="fuss__newsletter" action="#" method="post" data-prototyp="Im Prototyp wird nichts gesendet.">
+        <h2 class="fuss__newsletter-titel">Newsletter</h2>
+        <p class="fuss__newsletter-text">Neues zu RIS, PACS und gesetzlichen Vorgaben, [Rhythmus]. Abmelden können Sie sich jederzeit.</p>
+        <label class="fuss__label" for="newsletter-mail">E-Mail-Adresse</label>
+        <div class="fuss__eingabe">
+          <input id="newsletter-mail" name="email" type="email" autocomplete="email" placeholder=" " required>
+          <button class="scan-knopf knopf knopf--gruen" type="submit">
+            <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+            Anmelden
+          </button>
+        </div>
+        <p class="fuss__klein">Mit der Anmeldung stimmen Sie dem Versand zu. Details in der <a href="#">Datenschutzerklärung</a>.</p>
+        <p class="fuss__klein" data-rueckmeldung role="status"></p>
+      </form>
+    </div>
+
+    <div class="fuss__unten">
+      <p>© 2026 medavis GmbH</p>
+      <ul class="fuss__links">
+        <li><a href="#">Impressum</a></li>
+        <li><a href="#">Datenschutz</a></li>
+        <li><a href="#">Barrierefreiheit</a></li>
+        <li><button type="button">Cookie-Einstellungen</button></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+      <ul class="fuss__laender" aria-label="Land und Sprache">
+        <li><a href="#" aria-current="page">Deutschland</a></li>
+        <li><a href="#">Schweiz</a></li>
+        <li><a href="#" lang="en">International</a></li>
+      </ul>
+    </div>
+
+    <!-- Schnelleinstiege zum Aufklappen (11.12.2026): Der Footer bleibt schlank, die Seiten nach Sitemap liegen in einem
+         <details> unter der Zeile mit den Rechtslinks, zu Beginn zugeklappt, Schalter dezent in deren Schriftgröße.
+         Ohne Script bedienbar, Tastatur und Screenreader bringt das Element mit; seite.js hält beim Aufklappen am
+         Seitenende den neuen Inhalt im Bild. -->
+    <details class="fuss__uebersicht">
+      <summary class="fuss__schalter">Schnelleinstiege<span class="fuss__zeichen" aria-hidden="true"></span></summary>
+      <nav class="fuss__nav" aria-label="Schnelleinstiege">
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">Einrichtungen</h2>
+          <ul>
+            <li><a href="#">Kliniken</a></li>
+            <li><a href="#">Radiologische Praxen</a></li>
+            <li><a href="#">Praxisverbünde und Ketten</a></li>
+            <li><a href="#">MVZ mit Radiologie</a></li>
+          </ul>
+        </div>
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">Lösungen</h2>
+          <ul>
+            <li><a href="#">Radiologie-Informationssystem</a></li>
+            <li><a href="#">PACS und Viewer</a></li>
+            <li><a href="#">Teleradiologie</a></li>
+            <li><a href="#">Zuweiserportal</a></li>
+            <li><a href="#">Patientenportal</a></li>
+            <li><a href="#">Online-Terminbuchung</a></li>
+            <li><a href="#">Digitale Patientenaufklärung</a></li>
+            <li><a href="#">CD-Import</a></li>
+            <li><a href="#">Telematikinfrastruktur</a></li>
+          </ul>
+        </div>
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">Wissen und Aktuelles</h2>
+          <ul>
+            <li><a href="#">Customer Stories</a></li>
+            <li><a href="#">Events und Webinare</a></li>
+            <li><a href="#">Fachartikel</a></li>
+            <li><a href="#">Downloads</a></li>
+            <li><a href="#">Häufige Fragen</a></li>
+            <li><a href="#">Glossar</a></li>
+          </ul>
+        </div>
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">medavis</h2>
+          <ul>
+            <li><a href="#">Unternehmen</a></li>
+            <li><a href="#">Partner</a></li>
+            <li><a href="#">Zertifikate</a></li>
+            <li><a href="#">Karriere</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+      </nav>
+    </details>
+  </div>
+</footer>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Seite: Beispiel-Seitenaufbau 3</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../mobil/#seiten/seitenaufbau-3/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

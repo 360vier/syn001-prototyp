@@ -350,9 +350,10 @@ def seite(eintrag):
         else:
             vorne += stueck
     haupt = ""
-    for ref in eintrag.get("flaechen", {}):
-        if ref not in eintrag["bloecke"]:
-            raise SystemExit(f"Seite „{eintrag['id']}“: Fläche für „{ref}“, der Block steht nicht auf der Seite")
+    for feld in ("flaechen", "toene"):
+        for ref in eintrag.get(feld, {}):
+            if ref not in eintrag["bloecke"]:
+                raise SystemExit(f"Seite „{eintrag['id']}“: {feld} für „{ref}“, der Block steht nicht auf der Seite")
     for ref in eintrag["bloecke"]:
         bid, _, iid = ref.partition("/")
         block = eintrag_von("bloecke", bid)
@@ -373,6 +374,15 @@ def seite(eintrag):
                 klassen = [k for k in m.group(2).split() if not re.fullmatch(r"tief(--\d)?|hellgrau", k)]
                 return f'{m.group(1)}{" ".join(klassen + ueber.split())}"'
             stueck = re.sub(r'(<section class=")([^"]*)"', umfaerben, stueck, count=1)
+        # toene an der Seite: Ton des Abschnitts im Farbfluss (data-ton, fluss.js) nur auf dieser Seite, passend zur
+        # Fläche aus "flaechen". Ersetzt data-ton am ersten <section> oder setzt es, wenn es fehlt.
+        ton = eintrag.get("toene", {}).get(ref)
+        if ton:
+            m = re.search(r"<section\b[^>]*>", stueck)
+            alt_tag = m.group()
+            neu_tag = (re.sub(r'data-ton="[^"]*"', f'data-ton="{ton}"', alt_tag) if "data-ton=" in alt_tag
+                       else alt_tag[:-1] + f' data-ton="{ton}">')
+            stueck = stueck[:m.start()] + neu_tag + stueck[m.end():]
         haupt +=f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
     rumpf = vorne + f"<main>{haupt}</main>\n" + hinten
     if eintrag.get("blindtext"):

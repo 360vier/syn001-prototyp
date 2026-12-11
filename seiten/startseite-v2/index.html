@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=34739b64">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=d177683d">
   <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cba29f44">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=07e1b51d">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=2a5aede0" defer></script>
+  <script src="../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
 <body class="farbfluss">
@@ -1497,7 +1497,7 @@
         <p class="fuss__newsletter-text">Neues zu RIS, PACS und gesetzlichen Vorgaben, [Rhythmus]. Abmelden können Sie sich jederzeit.</p>
         <label class="fuss__label" for="newsletter-mail">E-Mail-Adresse</label>
         <div class="fuss__eingabe">
-          <input id="newsletter-mail" name="email" type="email" autocomplete="email" required>
+          <input id="newsletter-mail" name="email" type="email" autocomplete="email" placeholder=" " required>
           <button class="scan-knopf knopf knopf--gruen" type="submit">
             <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
             Anmelden
@@ -1507,54 +1507,6 @@
         <p class="fuss__klein" data-rueckmeldung role="status"></p>
       </form>
     </div>
-
-    <nav class="fuss__nav" aria-label="Seitenübersicht">
-      <div class="fuss__spalte">
-        <h2 class="fuss__titel">Einrichtungen</h2>
-        <ul>
-          <li><a href="#">Kliniken</a></li>
-          <li><a href="#">Radiologische Praxen</a></li>
-          <li><a href="#">Praxisverbünde und Ketten</a></li>
-          <li><a href="#">MVZ mit Radiologie</a></li>
-        </ul>
-      </div>
-      <div class="fuss__spalte">
-        <h2 class="fuss__titel">Lösungen</h2>
-        <ul>
-          <li><a href="#">Radiologie-Informationssystem</a></li>
-          <li><a href="#">PACS und Viewer</a></li>
-          <li><a href="#">Teleradiologie</a></li>
-          <li><a href="#">Zuweiserportal</a></li>
-          <li><a href="#">Patientenportal</a></li>
-          <li><a href="#">Online-Terminbuchung</a></li>
-          <li><a href="#">Digitale Patientenaufklärung</a></li>
-          <li><a href="#">CD-Import</a></li>
-          <li><a href="#">Telematikinfrastruktur</a></li>
-        </ul>
-      </div>
-      <div class="fuss__spalte">
-        <h2 class="fuss__titel">Wissen und Aktuelles</h2>
-        <ul>
-          <li><a href="#">Customer Stories</a></li>
-          <li><a href="#">Events und Webinare</a></li>
-          <li><a href="#">Fachartikel</a></li>
-          <li><a href="#">Downloads</a></li>
-          <li><a href="#">Häufige Fragen</a></li>
-          <li><a href="#">Glossar</a></li>
-        </ul>
-      </div>
-      <div class="fuss__spalte">
-        <h2 class="fuss__titel">medavis</h2>
-        <ul>
-          <li><a href="#">Unternehmen</a></li>
-          <li><a href="#">Partner</a></li>
-          <li><a href="#">Zertifikate</a></li>
-          <li><a href="#">Karriere</a></li>
-          <li><a href="#">Kontakt</a></li>
-          <li><a href="#">Support</a></li>
-        </ul>
-      </div>
-    </nav>
 
     <div class="fuss__unten">
       <p>© 2026 medavis GmbH</p>
@@ -1571,6 +1523,61 @@
         <li><a href="#" lang="en">International</a></li>
       </ul>
     </div>
+
+    <!-- Schnelleinstiege zum Aufklappen (11.12.2026): Der Footer bleibt schlank, die Seiten nach Sitemap liegen in einem
+         <details> unter der Zeile mit den Rechtslinks, zu Beginn zugeklappt, Schalter dezent in deren Schriftgröße.
+         Ohne Script bedienbar, Tastatur und Screenreader bringt das Element mit; seite.js hält beim Aufklappen am
+         Seitenende den neuen Inhalt im Bild. -->
+    <details class="fuss__uebersicht">
+      <summary class="fuss__schalter">Schnelleinstiege<span class="fuss__zeichen" aria-hidden="true"></span></summary>
+      <nav class="fuss__nav" aria-label="Schnelleinstiege">
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">Einrichtungen</h2>
+          <ul>
+            <li><a href="#">Kliniken</a></li>
+            <li><a href="#">Radiologische Praxen</a></li>
+            <li><a href="#">Praxisverbünde und Ketten</a></li>
+            <li><a href="#">MVZ mit Radiologie</a></li>
+          </ul>
+        </div>
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">Lösungen</h2>
+          <ul>
+            <li><a href="#">Radiologie-Informationssystem</a></li>
+            <li><a href="#">PACS und Viewer</a></li>
+            <li><a href="#">Teleradiologie</a></li>
+            <li><a href="#">Zuweiserportal</a></li>
+            <li><a href="#">Patientenportal</a></li>
+            <li><a href="#">Online-Terminbuchung</a></li>
+            <li><a href="#">Digitale Patientenaufklärung</a></li>
+            <li><a href="#">CD-Import</a></li>
+            <li><a href="#">Telematikinfrastruktur</a></li>
+          </ul>
+        </div>
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">Wissen und Aktuelles</h2>
+          <ul>
+            <li><a href="#">Customer Stories</a></li>
+            <li><a href="#">Events und Webinare</a></li>
+            <li><a href="#">Fachartikel</a></li>
+            <li><a href="#">Downloads</a></li>
+            <li><a href="#">Häufige Fragen</a></li>
+            <li><a href="#">Glossar</a></li>
+          </ul>
+        </div>
+        <div class="fuss__spalte">
+          <h2 class="fuss__titel">medavis</h2>
+          <ul>
+            <li><a href="#">Unternehmen</a></li>
+            <li><a href="#">Partner</a></li>
+            <li><a href="#">Zertifikate</a></li>
+            <li><a href="#">Karriere</a></li>
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+      </nav>
+    </details>
   </div>
 </footer>
 <nav class="pt-leiste" aria-label="Prototyp">

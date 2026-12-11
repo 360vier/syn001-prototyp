@@ -37,3 +37,59 @@
 @media (min-width: 1280px) {
   .gruppe__lead { margin-top: 24px; }
 }
+
+/* ---------- Group mit Bild und Liste (11.12.2026) ----------
+   Nach Figma „Bild Text mit Hintergrund Group Element“, oberer Teil: links das Bild in der Form des Bildzeichens,
+   rechts Text mit Liste. Die zwei hellgrauen Formen laufen in sich aus (Verlauf im SVG); das SVG hat den Rahmen aus
+   Figma (1440 × 1624) und reicht über den Abschnitt hinaus, damit die Formen auch hinter dem Folgenden auf Weiß liegen.
+   Die Abschnitte danach sind im Farbfluss durchsichtig. */
+.gruppe--bild { min-height: 0; overflow: visible; }
+
+.gruppe__form--grau {
+  inset: 0 0 auto;
+  height: max(100%, calc(100vw * 1624 / 1440));
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.gruppe__raster { display: grid; row-gap: 40px; }
+
+.gruppe__bild { max-width: 527px; margin: 0; }
+.gruppe__bild svg { display: block; width: 100%; height: auto; }
+
+.gruppe__text { max-width: 560px; }
+.gruppe__text > p { margin-top: 16px; }
+.gruppe__text > .h2 + p { margin-top: 24px; }
+
+.gruppe__zwischen {
+  margin-top: 40px;
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-lh);
+  font-weight: 500;
+  color: var(--surface-heading);
+}
+
+/* Liste wie in Figma: kurzer Strich in Primary 2 statt Punkt */
+.gruppe__liste { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.gruppe__liste li { position: relative; padding-left: 28px; }
+.gruppe__liste li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.5lh - 1px);
+  left: 0;
+  width: 19px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--brand-primary-2);
+}
+
+@media (min-width: 1280px) {
+  .gruppe__raster {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: start;
+  }
+
+  .gruppe__bild { grid-column: 1 / 7; }
+  .gruppe__text { grid-column: 7 / -1; }
+}

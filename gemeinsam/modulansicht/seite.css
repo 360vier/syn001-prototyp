@@ -93,8 +93,14 @@
   z-index: -1;
   display: block;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+  /* Die ersten und letzten 80 px bleiben ganz durchsichtig: Die Parallaxe (parallax.js, 0.08) schiebt den Flow um bis
+     zu 80 px, der Abschnitt schneidet ab (.mit-flow, overflow: clip). Ohne diesen Rand lag an der Schnittkante schon
+     ein Teil des Flows, oben am Übergang vom Scrollytelling sah man eine harte Kante (Korrektur 11.12.2026). */
+  --flow-rand: 80px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--flow-rand), #000 calc(var(--flow-rand) + 20%),
+    #000 calc(80% - var(--flow-rand)), transparent calc(100% - var(--flow-rand)));
+  mask-image: linear-gradient(to bottom, transparent var(--flow-rand), #000 calc(var(--flow-rand) + 20%),
+    #000 calc(80% - var(--flow-rand)), transparent calc(100% - var(--flow-rand)));
 }
 
 .stimmen__flow img { width: 100%; max-width: none; height: 100%; object-fit: cover; }
@@ -114,12 +120,17 @@
 }
 
 
-/* ---------- Kundenstimmen: Glas in der Form der Blockseite (10.12.) ----------
+/* ---------- Kundenstimmen: Glas mit Aussparung für die Buttons (11.12.2026) ----------
    Verhalten und Steuerung wie auf der Blockseite des Prototyps (module-bewegt.js): Automatik mit Lesezeit, Anhalten-
-   Taste, Überblendung „neu belichten“. Der Rahmen hat die Form von dort (Fläche mit Lasche oben links, mobil die
-   9-Slice-Form), als Glas: dunkle Fläche der Blockseite (Primary 1) mit 75 % und Unschärfe wie der Balken im Fächer
-   (8 px), dazu eine feine Kontur. Form als Maske und Kontur als Bild aus bilder/zitat-glas*.svg.
-   Ohne Masken (mobil in Firefox) bleibt das Rechteck mit Kontur aus ruhig.css. */
+   Taste, Überblendung „neu belichten“. Der Rahmen ist nach dem neuen Entwurf ein Rechteck mit 16 px Radius, unten
+   rechts ausgespart (175 × 55 px): Dort stehen Pause, Zurück und Weiter direkt auf dem Flow, bündig mit der rechten
+   und unteren Kante. Die Kontur ist Laser-Blau mit 12 %. Das Glas bleibt: Primary 1 mit 75 % und 8 px Unschärfe.
+   Drei Ecken rundet border-radius, die Ecke mit der Aussparung ist eine Maske in Originalgröße (196 × 76 px) aus
+   bilder/zitat-aussparung.svg, ihre Kontur bilder/zitat-aussparung-kontur.svg. Zwei Flächen decken den Rest ab und
+   greifen 1 px in die Ecke, damit an den Stößen keine Naht entsteht (mit 9-Slice zeigte die Unschärfe feine Linien).
+   Mobil ragt das Foto oben 40 px über die Kante. Ab 1280 px liegt der Rahmen im 12er-Raster in den Spalten 3 bis 11,
+   das Foto beginnt mit Spalte 2 und ragt links über die Kante, die Punkte stehen links vor der Aussparung auf der
+   Linie der letzten Zeile von Name und Funktion. */
 .ruhig .seitenaufbau .tief .stimmen__slider { --stimmen-grund: rgb(4 68 84 / 0.75); }
 
 .seitenaufbau .stimmen__slider::before {
@@ -127,34 +138,60 @@
   backdrop-filter: blur(8px);
 }
 
-@supports (-webkit-mask-box-image: none) or (mask-border-source: none) {
-  .ruhig .seitenaufbau .tief .stimmen__slider::before {
-    border-style: solid;
-    border-width: 66px 24px 26px 144px;
-    border-radius: 0;
-    border-image: url("bilder/zitat-glas-mobil-kontur.svg") 66 24 26 144 fill;
-    box-shadow: none;
-    -webkit-mask-box-image: url("bilder/zitat-glas-mobil.svg") 66 24 26 144 / 66px 24px 26px 144px;
-    mask-border: url("bilder/zitat-glas-mobil.svg") 66 24 26 144 fill / 66px 24px 26px 144px;
-  }
+.ruhig .seitenaufbau .stimmen__slider {
+  padding-bottom: calc(var(--steuerung-hoehe, var(--pfeil)) + var(--zitat-rand));
 }
+.ruhig .seitenaufbau .stimmen__slider::before {
+  border-radius: 16px 16px 0 16px;
+  background: url("bilder/zitat-aussparung-kontur.svg") 100% 100% / 196px 76px no-repeat, var(--stimmen-grund);
+  -webkit-mask:
+    url("bilder/zitat-aussparung.svg") 100% 100% / 196px 76px no-repeat,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 75px) no-repeat,
+    linear-gradient(#000 0 0) 0 0 / calc(100% - 195px) 100% no-repeat;
+  mask:
+    url("bilder/zitat-aussparung.svg") 100% 100% / 196px 76px no-repeat,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 75px) no-repeat,
+    linear-gradient(#000 0 0) 0 0 / calc(100% - 195px) 100% no-repeat;
+}
+.ruhig .seitenaufbau .tief .stimmen__slider::before { box-shadow: inset 0 0 0 1px rgb(66 191 224 / 0.12); }
+
+/* Steuerung unten bündig: Punkte links im Rahmen, Buttons rechts in der Aussparung. Der Abstand dazwischen hält die
+   Punkte auch vor der Aussparung, die 10 px breiter ist als die Buttons; sonst rücken die Buttons in eine zweite Zeile. */
+.ruhig .seitenaufbau .stimmen__steuerung { right: 0; bottom: 0; column-gap: 32px; }
 
 @media (min-width: 1280px) {
-  .ruhig .seitenaufbau .stimmen__slider { --form-oben: 48px; }
-  .ruhig .seitenaufbau .zitat__foto { top: 64px; }
-  .ruhig .seitenaufbau .zitat__marke { top: calc(var(--form-oben) + var(--zitat-rand) - 26px); }
-
-  .ruhig .seitenaufbau .tief .stimmen__slider::before {
-    border: 0;
-    border-image: none;
-    border-radius: 0;
-    box-shadow: none;
-    background: url("bilder/zitat-glas-kontur.svg") no-repeat 0 0 / 100% 100%, var(--stimmen-grund);
-    -webkit-mask: url("bilder/zitat-glas.svg") no-repeat 0 0 / 100% 100%;
-    mask: url("bilder/zitat-glas.svg") no-repeat 0 0 / 100% 100%;
-    -webkit-mask-box-image: none;
-    mask-border: none;
+  .ruhig .seitenaufbau .stimmen__slider {
+    --spalte: calc((100% + var(--grid-gutter)) / 12); /* ein Spaltenschritt, in % der Rahmenbreite */
+    width: auto;
+    height: auto;
+    padding: 0;
   }
+  .ruhig .seitenaufbau .stimmen__slider::before { inset: 0 var(--spalte) 0 calc(2 * var(--spalte)); }
+
+  /* Die Stimmen liegen wie mobil übereinander im Raster: Der Rahmen ist 380 px hoch wie im Entwurf und wächst mit der
+     längsten Stimme, etwa wenn Name und Funktion bei 1280 px mehrere Zeilen brauchen. */
+  .ruhig .seitenaufbau .zitat {
+    position: relative;
+    inset: auto;
+    min-height: 380px;
+    padding: 60px calc(var(--spalte) + 56px) 24px calc(2 * var(--spalte) + 169px);
+  }
+  .ruhig .seitenaufbau .zitat__foto { top: 33px; left: calc(var(--spalte) - 6px); width: 224px; height: 281px; --rahmen: 6px; }
+  .ruhig .seitenaufbau .zitat__marke { top: 22px; left: calc(2 * var(--spalte) + 85px); }
+
+  /* Name und Funktion links unter dem Zitat, die letzte Zeile 24 px über der Unterkante; rechts Platz für die Punkte
+     (bis sieben Stimmen) vor der Aussparung: 175 + 56 + 130 + Gutter von der Rahmenkante, minus den Rand rechts (56) */
+  .ruhig .seitenaufbau .zitat__quelle {
+    position: static;
+    margin: auto calc(175px + 130px + var(--grid-gutter)) 0 0;
+    padding-top: 32px;
+  }
+  .ruhig .seitenaufbau .stimmen__anzeige {
+    top: auto;
+    right: calc(var(--spalte) + 175px + 56px);
+    bottom: calc(24px + (var(--type-body-lh) - 24px) / 2);
+  }
+  .ruhig .seitenaufbau .stimmen__knoepfe { right: var(--spalte); bottom: 0; }
 }
 
 /* ---------- Häufige Fragen: Hover über die Trennlinie (10.12.) ----------
@@ -184,6 +221,121 @@
 .bewegung .seitenaufbau .frage { transition: background-size 0.5s cubic-bezier(0.35, 0, 0.15, 1); }
 .bewegung .seitenaufbau .frage__zeichen { transition: rotate 0.4s cubic-bezier(0.35, 0, 0.15, 1); }
 .bewegung .seitenaufbau .frage__senkrecht { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ---------- Laufband auf Weiß (11.12.2026) ----------
+   Bisher stand das Laufband nur auf Dunkel. Auf Weiß (Abschnitt ohne .tief) liegen Schlagworte hellgrau mit Schrift
+   in Primary 1, verlinkte Begriffe weiß mit feiner Kontur; der Scan legt wie auf Dunkel den Leuchtkasten frei. */
+.laufband:not(.tief) .laufband__begriff { --flaeche: var(--surface-hell); color: var(--text-leise); }
+.laufband:not(.tief) .laufband__begriff--link.scan-knopf {
+  --flaeche: var(--brand-white);
+  color: var(--brand-primary-1);
+  box-shadow: inset 0 0 0 1px rgb(4 68 84 / 0.22), 0 0 0 0 transparent;
+}
+/* Schein beim Überfahren wie auf Dunkel, in den hellen Laser-Werten (oben); die Ruhe-Kontur oben würde ihn sonst ersetzen */
+@media (hover: hover) {
+  .laufband:not(.tief) .laufband__begriff--link.scan-knopf:hover {
+    box-shadow: inset 0 0 0 1px var(--laser-rand), 0 0 24px 2px var(--laser-schein);
+  }
+}
+
+/* ---------- Abstand nach Fläche (Korrektur 11.12.2026) ----------
+   Den vollen Takt (--abschnitt oben und unten) braucht nur der Wechsel von einer Hintergrundfarbe zur nächsten. Stehen
+   zwei Abschnitte auf derselben Fläche, rückt jeder an dieser Seite auf den halben Takt, zusammen also der halbe
+   Abstand. seite.js vergleicht data-ton und setzt .flaeche-weiter (oben gleich) und .flaeche-bleibt (unten gleich).
+   Gilt auf Seiten mit body.flaechen-takt (inhalt.json, "klasse"). Hero, Statement mit Flow und das laufende
+   Scrollytelling haben eigene Maße und bleiben, wie sie sind. */
+.ruhig .flaechen-takt.seitenaufbau main > section.flaeche-weiter:not(.hero, .statement--flow, .aufbau--an) {
+  padding-top: calc(var(--abschnitt) / 2);
+}
+.ruhig .flaechen-takt.seitenaufbau main > section.flaeche-bleibt:not(.hero, .statement--flow, .aufbau--an) {
+  padding-bottom: calc(var(--abschnitt) / 2);
+}
+
+/* Laufband ohne Kopf direkt unter einem Abschnitt auf derselben Fläche (Beispiel-Seitenaufbau 3): Es schließt an dessen
+   Liste an, darum oben kein eigener Abstand; die Luft für den Schein in der ersten Zeile bleibt. */
+.ruhig .flaechen-takt.seitenaufbau main > section.flaeche-weiter.laufband--anschluss { padding-top: 0; }
+
+/* ---------- Teaser-Karten auf dem Flow (11.12.2026) ----------
+   .auf-flow (Fläche an der Seite, inhalt.json) stellt Karten auf den Flow, als Glas wie der Rahmen der Kundenstimmen:
+   Primary 1 mit 75 % und 8 px Unschärfe, Schrift weiß. Der Button steht in der Aussparung direkt auf dem Flow, darum
+   beim Überfahren und offen (Touch) weiß mit Schrift in Primary 1 wie auf jeder dunklen Fläche (.tief .teaser-raster
+   in teaser.css): Er hebt sich so klar vom Flow ab; zuvor war er dort dunkel und kaum zu sehen (Feedback 11.12.2026).
+   Der Flow selbst kommt vom Statement davor, das bis unter diesen Abschnitt reicht. */
+.auf-flow .teaser { --teaser-grund: rgb(4 68 84 / 0.75); --teaser-schrift: var(--brand-white); }
+.auf-flow .teaser__flaeche,
+.auf-flow .teaser__mehr {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.auf-flow .teaser .ikon { --ikon-farbe: currentColor; }
+
+/* ---------- Newsletter im Footer wie das Fragefeld im Hero (11.12.2026) ----------
+   Ruhend durchsichtig mit heller Kontur und leichter Unschärfe, beim Überfahren Kante und Schein des Laser-Scans,
+   mit Fokus oder Text deckend weiß (frage.css). „Text drin“ erkennt :placeholder-shown, darum trägt das Feld im
+   Footer einen leeren Platzhalter (ein Leerzeichen). */
+.seitenaufbau .fuss__eingabe input {
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  background: rgb(255 255 255 / 0);
+  color: var(--brand-white);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s, color 0.25s;
+}
+.seitenaufbau .fuss__eingabe input:hover { border-color: var(--laser-rand); box-shadow: 0 0 28px 2px var(--laser-schein); }
+.seitenaufbau .fuss__eingabe input:is(:focus, :not(:placeholder-shown)) {
+  border-color: var(--brand-white);
+  background: var(--brand-white);
+  color: var(--brand-primary-1);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.seitenaufbau .fuss__eingabe input:focus-visible {
+  outline: 3px solid var(--fokus-innen);
+  outline-offset: 3px;
+  box-shadow: 0 0 36px 6px var(--laser-schein);
+}
+
+/* Statement mit Flow vor Abschnitten .auf-flow: Der Flow reicht bis unter den letzten davon (--flow-weiter misst
+   seite.js), läuft erst darunter aus. Die Abschnitte danach sind im Farbfluss durchsichtig. */
+.statement--flow:has(+ .auf-flow) { overflow: visible; }
+.statement--flow:has(+ .auf-flow) .statement__hintergrund {
+  bottom: calc(-1 * var(--flow-weiter, 0px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 92%, transparent);
+}
+/* Das Statement ist ein eigener Stapel (isolation) und malt mit seinem Flow nach allem nicht positionierten Inhalt der
+   Abschnitte darunter, also darüber: Lead, Legende und Länder des Globus lagen so unter dem Flow. Positioniert malt
+   der Inhalt später und steht über dem Flow. */
+.statement--flow ~ .auf-flow > .container { position: relative; }
+
+/* Globus auf dem Flow (Beispiel-Seitenaufbau 3): Schleier hinter dem Text wie bei den Kundenstimmen, damit Lead, Legende
+   und Länder auch auf den hellen Stellen des Flows mindestens 4,5:1 haben (Tief 4 mit 72 %; auch auf dem hellsten Grün
+   des Flows rund 5:1). Mobil über die ganze Höhe, oben und unten weich auslaufend; ab 1280 px nur hinter der
+   Textspalte links, zum Globus hin auslaufend. */
+.statement--flow ~ .globus.auf-flow > .container { z-index: 0; }
+.statement--flow ~ .globus.auf-flow > .container::before {
+  content: "";
+  position: absolute;
+  inset: -44px calc(-1 * var(--bleed));
+  z-index: -1;
+  background: rgb(2 49 60 / 0.72);
+  -webkit-mask-image: linear-gradient(transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(transparent, #000 44px, #000 calc(100% - 44px), transparent);
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .statement--flow ~ .globus.auf-flow > .container::before {
+    inset: -80px auto -80px calc(-1 * var(--bleed));
+    width: calc(var(--bleed) + 5 / 12 * 100% + 200px);
+    background: linear-gradient(to right, rgb(2 49 60 / 0.72) calc(100% - 200px), transparent);
+    -webkit-mask-image: linear-gradient(transparent, #000 80px, #000 calc(100% - 80px), transparent);
+    mask-image: linear-gradient(transparent, #000 80px, #000 calc(100% - 80px), transparent);
+  }
+}
+
+/* Beispiel-Seitenaufbau 3 ohne Quellenangabe unter den Zahlen (Feedback 11.12.2026); Version 2 behält sie. */
+.flaechen-takt .zahlen__quelle { display: none; }
 
 /* ---------- Nur Hero (Seite „Hero-Stage“, 11.12.2026) ----------
    Die Seite zeigt nur den Hero mit Navigation und scrollt nicht: Der Hero füllt das Fenster genau, Seite und Body

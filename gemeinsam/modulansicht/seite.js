@@ -18,6 +18,41 @@
     });
   }
 
+  // ---------- Abstand nach Fläche (11.12.2026) ----------
+  // Gleicher data-ton wie der Nachbar: Abschnitt steht auf derselben Fläche, der Abstand dorthin halbiert sich
+  // (seite.css, nur mit body.flaechen-takt).
+  if (document.body.classList.contains("flaechen-takt")) {
+    const abschnitte = [...document.querySelectorAll("main > section[data-ton]")];
+    abschnitte.forEach((s, i) => {
+      const vor = abschnitte[i - 1];
+      if (vor && vor === s.previousElementSibling && vor.dataset.ton.toLowerCase() === s.dataset.ton.toLowerCase()) {
+        vor.classList.add("flaeche-bleibt");
+        s.classList.add("flaeche-weiter");
+      }
+    });
+    // Der Footer steht auf Tief 4 (stil.css): Endet die Seite auf derselben Fläche, rückt auch er auf den halben Takt
+    const letzter = abschnitte.at(-1);
+    if (letzter && document.querySelector("main ~ .fuss") && letzter.dataset.ton.toLowerCase() === "#02313c") {
+      letzter.classList.add("flaeche-bleibt");
+    }
+  }
+
+  // ---------- Flow vom Statement bis unter die folgenden Abschnitte (11.12.2026) ----------
+  // Stehen nach einem Statement mit Flow Abschnitte .auf-flow (Beispiel-Seitenaufbau 3: Globus und Termine), reicht
+  // der Flow bis unter das Ende des letzten: --flow-weiter ist der Abstand vom Ende des Statements bis dorthin.
+  // Stile: seite.css.
+  for (const statement of document.querySelectorAll(".statement--flow")) {
+    const folgende = [];
+    for (let el = statement.nextElementSibling; el?.classList.contains("auf-flow"); el = el.nextElementSibling) folgende.push(el);
+    if (!folgende.length) continue;
+    const letzter = folgende.at(-1);
+    const messen = () => statement.style.setProperty("--flow-weiter",
+      Math.round(letzter.getBoundingClientRect().bottom - statement.getBoundingClientRect().bottom) + "px");
+    messen();
+    const beobachter = new ResizeObserver(messen);
+    for (const el of folgende) beobachter.observe(el);
+  }
+
   // ---------- Nur Hero (Seite „Hero-Stage“, 11.12.2026) ----------
   // Die Seite scrollt nicht. Auf niedrigen Fenstern ist der Hero höher als das Fenster; dann wird sein Inhalt (Titel,
   // Fragefeld, Ring) mit CSS zoom so weit verkleinert, dass alles ganz hineinpasst. Gemessen wird nur beim Laden und
