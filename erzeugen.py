@@ -22,6 +22,8 @@ import shutil
 from pathlib import Path
 from urllib.parse import quote
 
+from werkzeuge.qr import svg as qr_svg
+
 WURZEL = Path(__file__).resolve().parent
 I = json.loads((WURZEL / "inhalt.json").read_text(encoding="utf-8"))
 R = json.loads((WURZEL / "regeln.json").read_text(encoding="utf-8"))
@@ -611,11 +613,13 @@ def karte(art, eintrag):
     fb_link = f'<a class="pt-aktion" href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>' if fb else ""
     # Miniatur: die Detailseite selbst, verkleinert, ohne Skripte (fertiger Zustand) und ohne Prototyp-Rahmen (#miniatur).
     # Seiten und Blöcke in Desktopbreite, die kleineren Bausteine näher dran. sandbox sperrt die Skripte; dieselbe Herkunft
-    # bleibt erlaubt, sonst laden manche Browser den Rahmen gar nicht.
+    # bleibt erlaubt, sonst laden manche Browser den Rahmen gar nicht. Adresse nur in data-src: Das Skript am Ende der
+    # Übersicht lädt Miniaturen erst ab 701 px. Am Handy wären es Dutzende ganze Seiten samt Videos, iOS wirft sie beim
+    # Scrollen aus dem Speicher und die Karten werden leer (11.12.2026).
     nah = " pt-karte__miniatur--nah" if art in BAUSTEINE else ""
     miniatur = (
         f'<a class="pt-karte__miniatur{nah}" href="{pfad}" tabindex="-1" aria-hidden="true">'
-        f'<iframe src="{pfad}#miniatur" loading="lazy" sandbox="allow-same-origin" tabindex="-1" title="Vorschau"></iframe></a>'
+        f'<iframe data-src="{pfad}#miniatur" loading="lazy" sandbox="allow-same-origin" tabindex="-1" title="Vorschau"></iframe></a>'
     )
     return (
         f'<li class="pt-karte">{miniatur}'
@@ -658,14 +662,37 @@ def uebersicht():
             f'<ul class="pt-karten">{"".join(karte(art, x) for x in I[art])}</ul></section>\n'
         )
     hinweis = f'<p class="pt-hinweis">{e(I["hinweis"])}</p>' if I.get("hinweis") else ""
+    # Am Handy: Sprungmarken zu den Ebenen, die Liste ist dort lang (prototyp.css, nur unter 701 px)
+    sprung = "".join(
+        f'<a href="#pt-{art}">{titel} <span class="pt-sprung__zahl">{len(I[art])}</span></a>'
+        for art, (titel, _, _) in ARTEN.items() if I.get(art)
+    )
+    sprung = f'<nav class="pt-sprung pt-nur-schmal" aria-label="Ebenen">{sprung}</nav>\n'
+    # Rechts oben: QR-Code mit der Adresse der Übersicht ("adresse"), damit man den Prototyp am Handy öffnet und dort
+    # jede Seite in ihrer echten Mobilansicht sieht. Nur in breiten Fenstern; am Handy braucht es ihn nicht.
+    qr = (
+        '<figure class="pt-qr pt-nur-breit">'
+        + qr_svg(I["adresse"], "QR-Code: Prototyp auf dem Handy öffnen")
+        + "<figcaption>Auf dem Handy ansehen</figcaption></figure>"
+    ) if I.get("adresse") else ""
     return (
         kopf(f"{I['titel']} · {I['projekt']}", "", "pt-uebersicht", mit_skript=False)
         + '<header class="pt-kopf"><div class="pt-breite">'
         f'<p class="pt-kennung">{e(I["projekt"])}</p><h1>{e(I["titel"])}</h1>'
-        f'<p class="pt-einleitung">{e(I["einleitung"])}</p>{hinweis}'
+        f'<p class="pt-einleitung">{e(I["einleitung"])}</p>{hinweis}{qr}'
         "</div></header>\n"
-        f'<main class="pt-breite">\n{bereiche}</main>\n'
+        + sprung
+        + f'<main class="pt-breite">\n{bereiche}</main>\n'
         f'<footer class="pt-fuss pt-breite">Letzte Änderung {datum(stand)} · Prototyp, nicht öffentlich verlinkt</footer>\n'
+        "<script>\n"
+        "// Miniaturen erst ab 701 px laden (siehe karte()); wird das Fenster später breit, kommen sie dazu\n"
+        'const breit = matchMedia("(min-width: 701px)");\n'
+        "const miniaturen = () => {\n"
+        "  if (!breit.matches) return;\n"
+        '  document.querySelectorAll("iframe[data-src]").forEach((f) => { f.src = f.dataset.src; f.removeAttribute("data-src"); });\n'
+        "};\n"
+        'miniaturen();\nbreit.addEventListener("change", miniaturen);\n'
+        "</script>\n"
         "</body>\n</html>\n"
     )
 

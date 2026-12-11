@@ -1,7 +1,8 @@
 {
   "projekt": "SYN001 · medavis-Website",
-  "titel": "Entwürfe zur Abstimmung",
-  "einleitung": "Hier liegen alle Entwürfe als klickbare Prototypen, geordnet wie später im WordPress-Editor: Seiten bestehen aus Blöcken, Blöcke aus Komponenten und Elementen, alles baut auf denselben Grundlagen auf. Schau dir jeden Eintrag am Desktop und in der Mobilansicht an und gib uns über „Feedback“ direkt Rückmeldung.",
+  "titel": "Prototyp Übersicht",
+  "adresse": "https://360vier.github.io/syn001-prototyp/",
+  "einleitung": "UI-Design hinterlegt als klickbare Prototypen, strukturiert wie im WordPress-Editor: Seiten → Blöcke → Komponenten & Elemente. Desktop- und Mobilansicht wählbar.",
   "hinweis": "Texte in eckigen Klammern sowie Bilder und Videos mit Wasserzeichen sind Platzhalter.",
   "feedback": {
     "formular": "",

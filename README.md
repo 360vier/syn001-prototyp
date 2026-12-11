@@ -42,6 +42,7 @@ Dann http://localhost:8767 öffnen. Nach jeder Änderung `erzeugen.py` laufen la
 | `werkzeuge/video-schleife.swift` | setzt die Quelle der Hero-Videos aus einzelnen Clips zusammen | bei neuem Material |
 | `werkzeuge/video-ausschnitt.swift` | schneidet die Hero-Videos aus der Quelle | bei neuem Material |
 | `werkzeuge/ikonen.py` | baut `teile/ikonen` aus dem Figma-Export der Bestands-Icons und zeichnet die neuen Motive | bei neuem Icon |
+| `werkzeuge/qr.py` | QR-Code als SVG ohne fremde Bibliothek; `erzeugen.py` setzt damit rechts oben in die Übersicht einen Code mit `adresse` aus `inhalt.json` (Übersicht am Handy öffnen, unter 700 px ausgeblendet) | selten |
 
 ### Ebenen und Namen
 
@@ -90,6 +91,7 @@ Repo und Seite sind öffentlich. `erzeugen.py` schreibt nichts, wenn der sichtba
 
 - **Übersicht** (`index.html`): Einstieg für den Kunden, in Kundensprache per du. Die Website-Texte selbst siezen.
 - **Zeilen** in der Übersicht: je Eintrag eine Zeile mit Miniatur, Titel, Status, Stand und den Ansichten „Desktop“ und „Mobil“. Ohne Beschreibung und ohne Liste der Teile; beides steht auf der Detailseite. Die Miniatur ist die Detailseite selbst in einem `iframe` mit `#miniatur`: in zehnfacher Größe geladen und auf ein Zehntel verkleinert, Seiten und Blöcke also in Desktopbreite, Komponenten, Elemente und Grundlagen doppelt so nah. `sandbox` sperrt dort die Skripte, also steht alles im fertigen Zustand da (wie bei „Bewegung reduzieren“, der Globus fehlt); `prototyp.css` blendet Leiste, Kopf und Instanz-Beschriftungen aus und setzt kurze Blöcke mittig. Die Rahmen laden erst, wenn die Zeile in die Nähe kommt.
+- **Übersicht am Handy** (unter 701 px, seit 11.12.): kompakte Zeilen mit Titel, Status und Stand, die ganze Zeile führt zur Seite (Pfeil rechts). Keine Miniaturen: Das Skript am Ende der Übersicht setzt ihre Adresse (`data-src`) erst ab 701 px, sonst lüde das Handy Dutzende ganzer Seiten samt Videos, und iOS ließe die Karten beim Scrollen verschwinden. Oben Sprungmarken zu den Ebenen mit Anzahl, beim Scrollen fest. Am Desktop führt der QR-Code rechts oben (`adresse` in `inhalt.json`, `werkzeuge/qr.py`) dorthin.
 - **Detailseiten** außer den Seiten haben denselben Kopf (`detailkopf()` in `erzeugen.py`): Ebene, Titel, Beschreibung, darunter WordPress-Name, Aufbau, Verwendung, Bausteine oder „Gehört zu“ und Stand mit Status. Seiten bleiben ohne Kopf, so wie sie später im Browser stehen.
 - **Prototyp-Leiste** unten links auf jeder Seite: zurück zur Übersicht, Titel und Status, Mobilansicht, Feedback (Link zum Formular, siehe oben), SEO/GEO. Lässt sich einklappen. Unter 700 px fallen Titel und Mobilansicht weg, unter 420 px auch der Status.
 - **Mobilansicht** (`mobil/#<pfad>`): zeigt einen Eintrag in einem 390 px breiten Rahmen. Lädt nur Ziele aus `inhalt.json`; alte Pfade aus `weiterleitungen` leitet sie auf die neuen um.

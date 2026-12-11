@@ -22,6 +22,15 @@
 .pt-einleitung { max-width: 680px; margin-top: 16px; font-size: 18px; line-height: 28px; }
 .pt-hinweis { max-width: 680px; margin-top: 12px; font-size: 14px; line-height: 22px; color: #cfe7ee; }
 
+/* QR-Code rechts oben: öffnet die Übersicht am Handy (Adresse aus inhalt.json). Weißer Grund mit Ruhezone, damit
+   jede Kamera ihn liest; unter 700 px ausgeblendet (pt-nur-breit). */
+.pt-kopf .pt-breite { position: relative; }
+.pt-qr { position: absolute; top: 0; right: 0; display: grid; justify-items: center; gap: 8px; width: 132px; }
+.pt-qr__code { display: block; width: 100%; height: auto; border-radius: 8px; }
+.pt-qr figcaption { font-size: 13px; line-height: 18px; text-align: center; color: #cfe7ee; }
+/* Bis 1000 px stünde der Code neben der Einleitung zu eng: Text bekommt rechts Platz frei */
+@media (min-width: 701px) and (max-width: 1000px) { .pt-kopf .pt-breite > :not(.pt-qr) { margin-right: 156px; } }
+
 .pt-bereich { padding-top: 40px; }
 .pt-bereich h2 { font-size: 26px; line-height: 32px; font-weight: 500; }
 
@@ -71,9 +80,65 @@
 
 .pt-karte__aktionen { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Am Handy (11.12.2026): kompakte Zeilen ohne Miniatur und ohne Buttons. Die ganze Zeile führt zur Seite (Link im
+   Titel über die Zeile gezogen), der Pfeil rechts zeigt es an; dort steht die Seite ohnehin in ihrer Handy-Fassung.
+   Miniaturen lädt die Übersicht hier gar nicht erst (Skript in der Übersicht, data-src). Oben Sprungmarken zu den
+   Ebenen, beim Scrollen fest. */
+.pt-nur-schmal { display: none; }
+
 @media (max-width: 700px) {
-  .pt-karte { grid-template-columns: 112px minmax(0, 1fr); padding-right: 12px; }
-  .pt-karte__aktionen { grid-column: 2; }
+  .pt-kopf { padding: 32px 0 28px; }
+  .pt-einleitung { font-size: 16px; line-height: 25px; }
+
+  .pt-karte {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 12px 44px 12px 16px;
+    background: var(--brand-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23044454' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E") no-repeat right 16px center / 16px;
+  }
+  .pt-karte:active { background-color: var(--pt-grund); }
+  .pt-karte__miniatur, .pt-karte .pt-aktion--haupt { display: none; }
+  .pt-karte__aktionen { position: relative; z-index: 1; margin-top: 8px; } /* etwa Feedback bleibt ein eigener Link */
+  .pt-karte__aktionen:not(:has(.pt-aktion:not(.pt-aktion--haupt, .pt-nur-breit))) { display: none; }
+  .pt-karte__kopf { gap: 4px 10px; }
+  .pt-karte h3 { flex-basis: 100%; font-size: 17px; line-height: 24px; }
+  .pt-karte h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .pt-karte h3 a:focus-visible { outline: none; }
+  .pt-karte h3 a:focus-visible::after { outline: 2px solid var(--brand-secondary-1); outline-offset: 2px; }
+
+  .pt-nur-schmal { display: block; }
+  .pt-sprung {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--pt-linie);
+    background: color-mix(in srgb, var(--pt-grund) 90%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    scrollbar-width: none;
+  }
+  .pt-sprung::-webkit-scrollbar { display: none; }
+  .pt-sprung a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--pt-linie);
+    border-radius: 999px;
+    background: var(--brand-white);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .pt-sprung__zahl { color: var(--pt-text-leise); font-weight: 400; }
+  .pt-bereich { padding-top: 28px; }
+  .pt-bereich h2 { scroll-margin-top: 72px; }
 }
 
 .pt-aktion {
