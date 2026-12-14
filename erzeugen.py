@@ -350,7 +350,7 @@ def seite(eintrag):
         else:
             vorne += stueck
     haupt = ""
-    for feld in ("flaechen", "toene"):
+    for feld in ("flaechen", "toene", "h3"):
         for ref in eintrag.get(feld, {}):
             if ref not in eintrag["bloecke"]:
                 raise SystemExit(f"Seite „{eintrag['id']}“: {feld} für „{ref}“, der Block steht nicht auf der Seite")
@@ -383,6 +383,12 @@ def seite(eintrag):
             neu_tag = (re.sub(r'data-ton="[^"]*"', f'data-ton="{ton}"', alt_tag) if "data-ton=" in alt_tag
                        else alt_tag[:-1] + f' data-ton="{ton}">')
             stueck = stueck[:m.start()] + neu_tag + stueck[m.end():]
+        # h3 an der Seite: Die Überschrift des Abschnitts steht nur auf dieser Seite eine Ebene tiefer (erste .h2 wird
+        # <h3 class="h3">, stil.css), etwa die Termine unter dem Globus im Beispiel-Seitenaufbau 3.
+        if ref in eintrag.get("h3", []):
+            stueck, n = re.subn(r'<h2 class="h2"([^>]*)>(.*?)</h2>', r'<h3 class="h3"\1>\2</h3>', stueck, count=1, flags=re.S)
+            if not n:
+                raise SystemExit(f"Seite „{eintrag['id']}“: h3 für „{ref}“, der Block hat keine Überschrift .h2")
         haupt +=f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
     rumpf = vorne + f"<main>{haupt}</main>\n" + hinten
     if eintrag.get("blindtext"):

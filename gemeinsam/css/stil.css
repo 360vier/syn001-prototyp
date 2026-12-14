@@ -29,6 +29,7 @@
   --type-zitat-size: 20px; --type-zitat-lh: 30px; /* Zitat der Kundenstimmen */
   --type-statement-size: 24px; --type-statement-lh: 32px;
   --type-h2-size: 25px;   --type-h2-lh: 32px;
+  --type-h3-size: 20px;   --type-h3-lh: 28px; /* H3 · Subline: mobil so groß wie H4, getrennt über den Schnitt (Regular) */
   --type-h4-size: 20px;   --type-h4-lh: 28px;
   --type-body-l-size: 16px; --type-body-l-lh: 24px;
   --type-body-size: 16px; --type-body-lh: 24px;
@@ -52,6 +53,7 @@
     --type-statement-size: 44px; --type-statement-lh: 56px;
     --type-zitat-size: 26px; --type-zitat-lh: 36px;
     --type-h2-size: 39px;   --type-h2-lh: 48px;
+    --type-h3-size: 31px;   --type-h3-lh: 40px;
     --type-h4-size: 25px;   --type-h4-lh: 32px;
     --type-body-l-size: 20px; --type-body-l-lh: 32px;
     --radius-image: 16px;
@@ -111,6 +113,15 @@ mark { background: none; color: inherit; }
   font-weight: 600;
   font-size: var(--type-h2-size);
   line-height: var(--type-h2-lh);
+  letter-spacing: 0.01em;
+}
+
+/* H3 · Subline nach den Foundations: Regular, Desktop 31/40, darunter in der Größe von H4 */
+.h3 {
+  color: var(--surface-heading);
+  font-weight: 400;
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-lh);
   letter-spacing: 0.01em;
 }
 
@@ -1910,10 +1921,10 @@ mark { background: none; color: inherit; }
   border-bottom: 1px solid rgb(255 255 255 / 0.18);
 }
 
-/* Schnelleinstiege zum Aufklappen (11.12.2026): unter der Zeile mit den Rechtslinks, Schalter in deren Schriftgröße
-   und Farbe, mit kleinem Plus; aufgeklappt stehen die Spalten darunter, abgesetzt durch eine feine Linie */
-.fuss__uebersicht { margin-top: 16px; }
-.fuss__uebersicht > .fuss__nav { padding: 32px 0 8px; border-top: 1px solid rgb(255 255 255 / 0.18); border-bottom: 0; }
+/* Schnelleinstiege zum Aufklappen (11.12.2026): über der Trennlinie zur Zeile mit Copyright und Rechtslinks, Schalter
+   in deren Schriftgröße und Farbe, mit kleinem Plus; aufgeklappt stehen die Spalten zwischen Schalter und Linie */
+.fuss__uebersicht { padding: 20px 0; border-bottom: 1px solid rgb(255 255 255 / 0.18); } /* zwischen den Linien, wo früher die Spalten standen */
+.fuss__uebersicht > .fuss__nav { padding: 20px 0 12px; border-bottom: 0; }
 
 .fuss__schalter {
   display: inline-flex;
@@ -1929,8 +1940,6 @@ mark { background: none; color: inherit; }
 .fuss__schalter::-webkit-details-marker { display: none; }
 .fuss__schalter:hover { color: var(--brand-white); text-decoration: underline; text-underline-offset: 4px; }
 .fuss__schalter:focus-visible { outline: 2px solid var(--brand-white); outline-offset: 4px; border-radius: 4px; }
-.fuss__uebersicht[open] { padding-bottom: 8px; }
-.fuss__uebersicht[open] > .fuss__schalter { margin-bottom: 16px; }
 
 /* Plus, aufgeklappt ein Minus */
 .fuss__zeichen { position: relative; flex: none; width: 10px; height: 10px; }
@@ -1965,6 +1974,7 @@ mark { background: none; color: inherit; }
   .fuss__zeichen::after { transition: none; }
 }
 
+.fuss__spalte { min-width: 0; hyphens: auto; } /* lange Wörter wie „Telematikinfrastruktur“ trennen statt über den Rand laufen */
 .fuss__spalte ul { display: grid; gap: 8px; margin-top: 12px; }
 .fuss__spalte a { color: var(--text-leise); }
 .fuss__spalte a:hover { color: var(--brand-white); }
@@ -2049,7 +2059,8 @@ mark { background: none; color: inherit; }
   .fuss__logo img { width: 225px; }
   .fuss__newsletter { grid-column: 7 / -1; }
   .fuss__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 56px 0; }
-  .fuss__uebersicht > .fuss__nav { padding: 40px 0 16px; }
+  .fuss__uebersicht { padding: 24px 0; }
+  .fuss__uebersicht > .fuss__nav { padding: 32px 0 16px; }
   .fuss__unten { justify-content: space-between; }
 }
 
