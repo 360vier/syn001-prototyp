@@ -420,3 +420,7 @@
   .faecher.faecher--farbe .faecher__titel { width: calc((100cqw - 4 * var(--grid-gutter, 24px)) / 5 - 72px); }
   .faecher.faecher--farbe .faecher__text { width: calc((100cqw - 4 * var(--grid-gutter, 24px)) * 2.6 / 6.6 - 72px); }
 }
+
+/* Überschrift eine Ebene tiefer (h3 an der Seite, inhalt.json, etwa die Termine unter dem Globus): im Schnitt der
+   übrigen Abschnittsüberschriften, Semi-Bold statt Regular (Korrektur 16.12.2026). */
+.teaser-modul__kopf .h3 { font-weight: 600; }

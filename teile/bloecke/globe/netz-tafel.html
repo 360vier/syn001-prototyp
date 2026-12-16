@@ -1,0 +1,40 @@
+<!-- Globus als Netz mit Textblock auf einer Fläche (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): wie „netz“, aber
+     Kopf und Angaben links vom Globus stehen zusammen in einem Block (.globus__tafel) auf einer Fläche wie die
+     Terminkarten darunter. Mobil steht der Block über dem Globus. Ändert sich Text oder Datenlage, beide Instanzen
+     anpassen. Stile: seite.css (Paket modulansicht). -->
+<section class="globus globus--tafel tief tief--4" aria-labelledby="globus-titel">
+  <div class="container globus__raster">
+    <div class="globus__tafel">
+      <div class="globus__kopf">
+        <h2 class="h2" id="globus-titel">Globus-Element</h2>
+        <p class="lead globus__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      </div>
+
+      <div class="globus__info">
+        <ul class="globus__legende">
+          <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span>Lorem ipsum dolor sit amet</span></li>
+          <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span>Consectetur adipiscing elit</span></li>
+        </ul>
+        <p class="globus__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+    </div>
+
+    <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
+         Reihenfolge im Raster: mobil der Textblock, darunter der Globus; auf Desktop der Textblock links, der Globus rechts. -->
+    <div class="globus__buehne">
+      <canvas class="globus__leinwand" role="img" aria-label="Globus mit verbundenen Punkten auf allen Erdteilen"></canvas>
+      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Globus anhalten" hidden>
+        <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+        <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Daten im Netz-Modus: start (Mitte für das Erscheinen der Punkte), punkte [Breite, Länge, Art] mit Art k
+       (Sekundär 2) oder p (Primär 2), linien als Paare von Punktnummern, in der Reihenfolge ihres Erscheinens. -->
+  <script type="application/json" class="globus__daten">
+{"start": [48.1, 11.6], "punkte": [[51.5, -0.1, "k"], [48.9, 2.4, "p"], [40.4, -3.7, "k"], [53.6, 10.0, "p"], [48.1, 11.6, "k"], [41.9, 12.5, "p"], [52.2, 21.0, "k"], [59.3, 18.1, "p"], [38.0, 23.7, "k"], [41.0, 29.0, "p"], [33.6, -7.6, "k"], [30.0, 31.2, "p"], [6.5, 3.4, "k"], [-1.3, 36.8, "p"], [-26.2, 28.0, "k"], [-33.9, 18.4, "p"], [9.0, 38.7, "k"], [24.7, 46.7, "p"], [25.2, 55.3, "k"], [41.3, 69.2, "p"], [28.6, 77.2, "k"], [19.1, 72.9, "p"], [13.0, 77.6, "k"], [13.8, 100.5, "p"], [1.35, 103.8, "k"], [-6.2, 106.8, "p"], [22.3, 114.2, "k"], [31.2, 121.5, "p"], [37.6, 127.0, "k"], [35.7, 139.7, "p"], [14.6, 121.0, "k"], [-31.95, 115.9, "p"], [-33.9, 151.2, "k"], [-36.8, 174.8, "p"], [49.3, -123.1, "k"], [37.8, -122.4, "p"], [41.9, -87.6, "k"], [40.7, -74.0, "p"], [25.8, -80.2, "k"], [19.4, -99.1, "p"], [4.7, -74.1, "k"], [-12.0, -77.0, "p"], [-23.6, -46.6, "k"], [-34.6, -58.4, "p"]], "linien": [[4, 9], [0, 37], [3, 7], [1, 12], [9, 18], [2, 42], [18, 21], [11, 13], [21, 24], [13, 14], [6, 19], [24, 32], [26, 29], [37, 36], [39, 40], [35, 29], [40, 42], [20, 23], [5, 10]]}
+  </script>
+  <script type="module" src="{{js:globus.js}}"></script>
+</section>

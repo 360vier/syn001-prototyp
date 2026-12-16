@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=e30bf496">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=38017dca">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=bb2901c2">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=350463a3">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=3c4bf06f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=0e71307b">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=c23873be">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
@@ -1133,8 +1133,8 @@
 <!-- Statement, gekürzt, mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): Text wie „kurz“. Statt der
      animierten Grafik liegt das gelieferte Bild flow-3 2_bgr dahinter (2000 × 1334, unverändert übernommen). Wie beim
      Flow reicht es bis unter die folgenden Abschnitte .auf-flow; es ist so hoch wie das Fenster und bleibt stehen,
-     während die Abschnitte darüber ziehen. Es bewegt sich nicht von selbst, darum ohne Anhalten-Taste. Hinter dem Text
-     liegt ein weicher dunkler Hof. Stile: seite.css (Paket modulansicht), Messung der Strecke: seite.js. -->
+     während die Abschnitte darüber ziehen. Es bewegt sich nicht von selbst, darum ohne Anhalten-Taste. Ohne Schleier und
+     ohne Hof hinter dem Text. Stile: seite.css (Paket modulansicht), Messung der Strecke: seite.js. -->
 <section class="statement statement--flow statement--bild tief" aria-labelledby="statement-kurz" data-ton="#022834">
   <div class="statement__hintergrund" aria-hidden="true">
     <img class="statement__bild" src="../../gemeinsam/modulansicht/bilder/flow-3-2-bgr.webp" alt="" width="2000" height="1334" loading="lazy" decoding="async">
@@ -1147,35 +1147,36 @@
   </div>
 </section>
 
-<!-- Block: Globus mit Referenzen (medavis/globe) · netz -->
-<!-- Globus als Netz (16.12.2026, Beispiel-Seitenaufbau 4): ohne Kundenbezug. Kein Text zu Referenzen, keine Namen
-     auf der Karte, kein Firmensitz und kein Zoom zum Land. Die Punkte sind frei über die Erdteile verteilt, damit sie
-     sich auf jeder Seite des Globus gut verteilen; die Linien verbinden Punkte untereinander und bauen sich beim
-     Einstieg nacheinander auf (Netz-Modus in js/globus.js). Passt zu Vernetzung, Netzwerk und Remote-Befundung
-     (Feedback mit Verweis auf radiance365). Texte als Blindtext. -->
-<section class="globus tief tief--4 auf-flow" aria-labelledby="globus-titel" data-ton="#022834">
+<!-- Block: Globus mit Referenzen (medavis/globe) · netz-tafel -->
+<!-- Globus als Netz mit Textblock auf einer Fläche (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): wie „netz“, aber
+     Kopf und Angaben links vom Globus stehen zusammen in einem Block (.globus__tafel) auf einer Fläche wie die
+     Terminkarten darunter. Mobil steht der Block über dem Globus. Ändert sich Text oder Datenlage, beide Instanzen
+     anpassen. Stile: seite.css (Paket modulansicht). -->
+<section class="globus globus--tafel tief tief--4 auf-flow" aria-labelledby="globus-titel" data-ton="#022834">
   <div class="container globus__raster">
-    <div class="globus__kopf">
-      <h2 class="h2" id="globus-titel">Globus-Element</h2>
-      <p class="lead globus__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+    <div class="globus__tafel">
+      <div class="globus__kopf">
+        <h2 class="h2" id="globus-titel">Globus-Element</h2>
+        <p class="lead globus__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      </div>
+
+      <div class="globus__info">
+        <ul class="globus__legende">
+          <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span>Lorem ipsum dolor sit amet</span></li>
+          <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span>Consectetur adipiscing elit</span></li>
+        </ul>
+        <p class="globus__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
     </div>
 
     <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
-         Reihenfolge im Raster: mobil Kopf, Globus, Angaben; auf Desktop Kopf und Angaben links, der Globus rechts. -->
+         Reihenfolge im Raster: mobil der Textblock, darunter der Globus; auf Desktop der Textblock links, der Globus rechts. -->
     <div class="globus__buehne">
       <canvas class="globus__leinwand" role="img" aria-label="Globus mit verbundenen Punkten auf allen Erdteilen"></canvas>
       <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Globus anhalten" hidden>
         <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
         <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
       </button>
-    </div>
-
-    <div class="globus__info">
-      <ul class="globus__legende">
-        <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span>Lorem ipsum dolor sit amet</span></li>
-        <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span>Consectetur adipiscing elit</span></li>
-      </ul>
-      <p class="globus__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
     </div>
 
   </div>
