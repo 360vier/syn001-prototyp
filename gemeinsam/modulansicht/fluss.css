@@ -63,3 +63,32 @@
     radial-gradient(1100px 620px at 100% 100%, rgb(13 120 147 / 0.42), rgb(13 120 147 / 0.12) 50%, transparent 78%),
     var(--surface-tief-4);
 }
+
+/* ---------- Dunkler Grund #022834 (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7, .tiefer-grund am <body>) ----------
+   Alle dunklen Flächen stehen auf #022834: die Töne der Abschnitte (toene in inhalt.json), --grund für Schrift und
+   Schleier, Tief 4 für Footer, Kopfleiste und Kartenflächen, dazu der Hof im Hero (ring.css). Darauf liegen die Lichter
+   wie bisher, an denselben Stellen und gleich weich. Die breiten Lagen sind jetzt Verläufe aus Primär 1: innen ein
+   Hauch Sekundär 1, nach außen Primär 1, das in den Grund ausläuft. Die hellen Stellen bleiben in Sekundär 2. Weiße
+   Schrift hat auch an der hellsten Stelle über 7 : 1. */
+.tiefer-grund {
+  --grund-dunkel: #022834;
+  --surface-tief-4: var(--grund-dunkel);
+}
+.tiefer-grund .tief { --grund: var(--grund-dunkel); }
+
+.tiefer-grund.mit-licht.farbwechsel::before {
+  background:
+    radial-gradient(70vw 60vh at 0% 8%, rgb(66 191 224 / 0.22), rgb(66 191 224 / 0.06) 45%, transparent 72%),
+    radial-gradient(95vw 85vh at 100% 100%, rgb(13 120 147 / 0.34), rgb(4 68 84 / 0.85) 38%, rgb(4 68 84 / 0.3) 62%, transparent 82%);
+}
+.tiefer-grund.mit-licht.farbwechsel::after {
+  background:
+    radial-gradient(90vw 80vh at 100% 0%, rgb(13 120 147 / 0.36), rgb(4 68 84 / 0.85) 38%, rgb(4 68 84 / 0.3) 62%, transparent 82%),
+    radial-gradient(70vw 60vh at 0% 96%, rgb(66 191 224 / 0.2), rgb(66 191 224 / 0.05) 45%, transparent 72%);
+}
+.tiefer-grund.mit-licht .fuss {
+  background:
+    radial-gradient(900px 560px at 0% 55%, rgb(66 191 224 / 0.18), rgb(66 191 224 / 0.05) 45%, transparent 72%),
+    radial-gradient(1200px 680px at 100% 100%, rgb(13 120 147 / 0.3), rgb(4 68 84 / 0.8) 40%, rgb(4 68 84 / 0.25) 64%, transparent 82%),
+    var(--grund-dunkel);
+}

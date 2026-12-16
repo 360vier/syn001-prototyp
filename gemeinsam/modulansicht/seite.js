@@ -30,9 +30,9 @@
         s.classList.add("flaeche-weiter");
       }
     });
-    // Der Footer steht auf Tief 4 (stil.css): Endet die Seite auf derselben Fläche, rückt auch er auf den halben Takt
+    // Der Footer steht auf Tief 4 (stil.css; mit .tiefer-grund auf #022834, fluss.css): Endet die Seite auf derselben Fläche, rückt auch er auf den halben Takt
     const letzter = abschnitte.at(-1);
-    if (letzter && document.querySelector("main ~ .fuss") && letzter.dataset.ton.toLowerCase() === "#02313c") {
+    if (letzter && document.querySelector("main ~ .fuss") && letzter.dataset.ton.toLowerCase() === (document.body.classList.contains("tiefer-grund") ? "#022834" : "#02313c")) {
       letzter.classList.add("flaeche-bleibt");
     }
   }
@@ -51,6 +51,17 @@
     messen();
     const beobachter = new ResizeObserver(messen);
     for (const el of folgende) beobachter.observe(el);
+  }
+
+  // ---------- Laufband auf dem Flow der Kundenstimmen (16.12.2026) ----------
+  // Steht ein Laufband .auf-flow direkt vor den Kundenstimmen (Beispiel-Seitenaufbau 7), reicht deren Flow bis unter das
+  // Laufband: --flow-vor ist dessen Höhe. Stile: seite.css.
+  for (const laufband of document.querySelectorAll(".laufband.auf-flow")) {
+    const stimmen = laufband.nextElementSibling;
+    if (!stimmen?.classList.contains("mit-flow")) continue;
+    const messen = () => stimmen.style.setProperty("--flow-vor", Math.round(laufband.getBoundingClientRect().height) + "px");
+    messen();
+    new ResizeObserver(messen).observe(laufband);
   }
 
   // ---------- Nur Hero (Seite „Hero-Stage“, 11.12.2026) ----------

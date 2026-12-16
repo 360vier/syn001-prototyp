@@ -62,6 +62,7 @@
 /* Ohne Schleier: Der Flow steht in voller Leuchtkraft */
 .ruhig .karten-seite .hero::before,
 .ruhig .karten-seite .hero::after { content: none; }
+.karten-seite .hero__grund { display: contents; } /* kein Rahmen: das Bild steht fest (ring.css) */
 .karten-seite .hero__auslauf { display: none; } /* lief unten in den Grund der nächsten Fläche aus */
 
 /* Schrift auf dem Flow nur auf dunklem Grund (Styleguide: Informationen im hellen Bereich des Flows hinterlegen).

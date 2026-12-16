@@ -432,6 +432,21 @@
    vom 16.12.2026), oben bündig und so breit wie der Hero; schmale Fenster zeigen einen Ausschnitt um die Stelle, an der
    sich die Bänder kreuzen (rechts der Mitte, daher 60 %). parallax.js lässt es langsamer laufen
    als den Inhalt. Auf Beispiel-Seitenaufbau 6 steht es fest hinter der ganzen Seite (karten.css). */
+/* Übergang in den ersten Abschnitt (Korrektur 16.12.2026): Der Rahmen um das Bild läuft unten über gut ein Drittel der
+   Höhe ins Durchsichtige aus, darunter liegt der Seitengrund mit dem Licht (fluss.js, fluss.css) wie im Abschnitt danach.
+   Zuvor deckte ein 160 px hoher Verlauf in --fluss das Bild ab: Er war als weiche Kante zu sehen, und unter dem Hero
+   setzte das Licht mit einer Linie ein. Der Rahmen steht still, nur das Bild darin läuft mit der Parallaxe. Auf
+   Beispiel-Seitenaufbau 6 steht das Bild fest hinter der Seite, dort gibt es den Rahmen nicht (karten.css). */
+.hero__grund {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 56%, rgb(0 0 0 / 0.72) 70%, rgb(0 0 0 / 0.32) 84%, rgb(0 0 0 / 0.08) 94%, transparent);
+  mask-image: linear-gradient(to bottom, #000 56%, rgb(0 0 0 / 0.72) 70%, rgb(0 0 0 / 0.32) 84%, rgb(0 0 0 / 0.08) 94%, transparent);
+}
+.hero--bild .hero__auslauf { display: none; }
+
 .hero__grundbild {
   position: absolute;
   inset: 0;
@@ -445,7 +460,7 @@
 }
 
 /* Ohne Schleier wie in Figma: das Bild steht in voller Leuchtkraft. Schrift nur auf dunklem Grund (Styleguide): hinter
-   Titel, Lead und Fragefeld ein weicher Hof in Tief 4 ohne Kante, wie auf Beispiel-Seitenaufbau 5 (karten.css). In der
+   Titel, Lead und Fragefeld ein weicher Hof im dunklen Grund der Seite (Tief 4, mit .tiefer-grund #022834) ohne Kante, wie auf Beispiel-Seitenaufbau 5 (karten.css). In der
    Mitte 62 %: Weiß hat dort auch auf dem hellsten Grün des Bildes knapp 6 : 1. */
 .ruhig .hero.hero--bild::before,
 .ruhig .hero.hero--bild::after { content: none; }
@@ -454,6 +469,7 @@
   position: absolute;
   inset: -96px -160px;
   z-index: -1;
-  background: radial-gradient(closest-side, rgb(2 49 60 / 0.62) 58%, rgb(2 49 60 / 0.3) 80%, rgb(2 49 60 / 0));
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--grund-dunkel, #02313c) 62%, transparent) 58%,
+    color-mix(in srgb, var(--grund-dunkel, #02313c) 30%, transparent) 80%, transparent);
   pointer-events: none;
 }
