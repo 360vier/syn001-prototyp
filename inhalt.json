@@ -214,7 +214,7 @@
       "titel": "Beispiel-Seitenaufbau 4",
       "status": "entwurf",
       "stand": "2026-12-16",
-      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit zwei Änderungen. Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Gruppe mit Bild und Liste steht ohne die hellgrauen Formen im Hintergrund, das Bild als Rechteck mit runden Ecken statt in der Form des Bildzeichens: Alle Elemente und Boxen sind Rechtecke mit abgerundeten Ecken. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß eine Gruppe mit Bild und Liste, direkt daran das Laufband in zwei Zeilen, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit drei Änderungen. Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Gruppe mit Bild und Liste steht ohne die hellgrauen Formen im Hintergrund, das Bild als Rechteck mit runden Ecken statt in der Form des Bildzeichens: Alle Elemente und Boxen sind Rechtecke mit abgerundeten Ecken. Das Laufband mit den Begriffen steht nicht mehr auf Weiß nach der Gruppe, sondern auf Primary 1 hinter dem Scrollytelling. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß eine Gruppe mit Bild und Liste, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, danach das Laufband in zwei Zeilen, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
       "ruhig": true,
       "paket": "modulansicht",
       "klasse": "flaechen-takt",
@@ -228,10 +228,10 @@
         "stats/referenzen",
         "tile-grid/primaer",
         "group-background/bild-liste-rechteck",
-        "marquee/nach-liste",
         "bento-grid/modulansicht",
         "process-steps/modulansicht-ziffern",
         "assemble/ris-start",
+        "marquee/nach-scrollytelling",
         "testimonial-carousel/modulansicht",
         "teaser-cards/artikel",
         "faq/modulansicht",
@@ -253,6 +253,7 @@
         "tile-grid/primaer": "#03313c",
         "process-steps/modulansicht-ziffern": "#044454",
         "assemble/ris-start": "#044454",
+        "marquee/nach-scrollytelling": "#044454",
         "faq/modulansicht": "#ffffff",
         "statement/kurz": "#02313c",
         "globe/referenzen": "#02313c",
@@ -409,7 +410,7 @@
       "basis": "eigener Block, zwei Listen mit Begriffen in der Größe des Buttons ohne Icon",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um. Auf Weiß (Beispiel-Seitenaufbau 3) liegen die Schlagworte hellgrau, verlinkte Begriffe weiß mit feiner Kontur.",
+      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um. Auf Weiß (Beispiel-Seitenaufbau 3) liegen die Schlagworte hellgrau, verlinkte Begriffe weiß mit feiner Kontur. In Beispiel-Seitenaufbau 4 steht es ohne Kopf auf Primär 1 hinter dem Scrollytelling.",
       "instanzen": [
         {
           "id": "module",
@@ -427,6 +428,12 @@
           "titel": "Ohne Kopf, auf Weiß",
           "seite": "Beispiel-Seitenaufbau 3",
           "nur-auf-seite": "seitenaufbau-3"
+        },
+        {
+          "id": "nach-scrollytelling",
+          "titel": "Ohne Kopf, auf Primär 1 hinter dem Scrollytelling",
+          "seite": "Beispiel-Seitenaufbau 4",
+          "nur-auf-seite": "seitenaufbau-4"
         }
       ]
     },

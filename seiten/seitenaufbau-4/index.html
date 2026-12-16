@@ -573,46 +573,6 @@
   </div>
 </section>
 
-<!-- Block: Laufband (medavis/marquee) · nach-liste -->
-<!-- Laufband ohne Kopf (Korrektur 11.12.2026, Beispiel-Seitenaufbau 3): dieselben zwei Zeilen und 15 Begriffe wie die
-     Instanz „modulansicht“, aber ohne Überschrift und Einleitung. Es schließt auf Weiß direkt an die Liste der Gruppe
-     davor an (.laufband--anschluss, seite.css im Paket modulansicht). Ändern sich die Begriffe, beide Instanzen anpassen. -->
-<section class="laufband laufband--anschluss abschnitt" data-ton="#ffffff" aria-label="Funktionen des medavis RIS">
-  <div class="laufband__zeile" data-richtung="1">
-    <div class="laufband__spur">
-      <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
-        <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
-        <li><span class="knopf laufband__begriff">eEB</span></li>
-        <li><span class="knopf laufband__begriff">CD-Import</span></li>
-        <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund</a></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="laufband__zeile" data-richtung="-1">
-    <div class="laufband__spur">
-      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Betrieb">
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
-        <li><span class="knopf laufband__begriff">KIM</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
-        <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
-        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
-        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7 &amp; DICOM</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="container laufband__steuerung">
-    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Laufband anhalten" hidden>
-      <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
-      <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-    </button>
-  </div>
-</section>
-
 <!-- Block: Bento-Raster (medavis/bento-grid) · modulansicht -->
 <!-- Bento-Grid-Element nach Figma (Workfile Web-Relaunch, Seite „04 Look and Feel“, Rahmen „Bento-Grid“, 10.12.2026), dort auf Primär 1 entworfen, hier auf Weiß. Texte aus den Wechselanlässen, Stile in bento.css. -->
 <section class="bento-grid abschnitt" data-ton="#ffffff" aria-labelledby="bento-titel">
@@ -873,6 +833,47 @@
     </div>
   </div>
   <script type="module" src="../../gemeinsam/js/aufbau.js?v=7e52e52e"></script>
+</section>
+
+<!-- Block: Laufband (medavis/marquee) · nach-scrollytelling -->
+<!-- Laufband ohne Kopf auf Dunkel (Korrektur 16.12.2026, Beispiel-Seitenaufbau 4): dieselben zwei Zeilen und 15 Begriffe
+     wie die Instanzen „modulansicht“ und „nach-liste“, aber hinter dem Scrollytelling auf Primär 1 (tief), darum ohne
+     Anschluss an eine Liste. Auf Dunkel gilt die Gestaltung der Modulansicht. Ändern sich die Begriffe, alle drei
+     Instanzen anpassen. -->
+<section class="laufband abschnitt tief" data-ton="#044454" aria-label="Funktionen des medavis RIS">
+  <div class="laufband__zeile" data-richtung="1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
+        <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
+        <li><span class="knopf laufband__begriff">eEB</span></li>
+        <li><span class="knopf laufband__begriff">CD-Import</span></li>
+        <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="laufband__zeile" data-richtung="-1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Betrieb">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
+        <li><span class="knopf laufband__begriff">KIM</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
+        <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7 &amp; DICOM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container laufband__steuerung">
+    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Laufband anhalten" hidden>
+      <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </div>
 </section>
 
 <!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · modulansicht -->
