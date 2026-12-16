@@ -27,7 +27,8 @@
         "gemeinsam/modulansicht/teaser.css",
         "gemeinsam/modulansicht/bento.css",
         "gemeinsam/modulansicht/gruppe.css",
-        "gemeinsam/modulansicht/seite.css"
+        "gemeinsam/modulansicht/seite.css",
+        "gemeinsam/modulansicht/karten.css"
       ],
       "seite-js": "gemeinsam/modulansicht/module-bewegt.js",
       "js": [
@@ -246,6 +247,60 @@
         "faq/modulansicht": "",
         "globe/netz": "tief tief--4 auf-flow",
         "teaser-cards/termine": "tief auf-flow"
+      },
+      "toene": {
+        "teaser-fan/einrichtungen": "#03313c",
+        "stats/referenzen": "#03313c",
+        "tile-grid/primaer": "#03313c",
+        "process-steps/modulansicht-ziffern": "#044454",
+        "assemble/ris-start": "#044454",
+        "marquee/nach-scrollytelling": "#044454",
+        "faq/modulansicht": "#ffffff",
+        "statement/kurz": "#02313c",
+        "globe/netz": "#02313c",
+        "teaser-cards/termine": "#02313c"
+      },
+      "h3": [
+        "teaser-cards/termine"
+      ]
+    },
+    {
+      "id": "seitenaufbau-5",
+      "titel": "Beispiel-Seitenaufbau 5",
+      "status": "entwurf",
+      "stand": "2026-12-16",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 4, aber ohne Farbwechsel beim Scrollen. Der Flow steht fest und in voller Leuchtkraft hinter der ganzen Seite. Jeder Abschnitt mit eigener Farbe liegt als große Karte mit runden Ecken darüber und lässt links und rechts Platz, sodass der Flow immer durchscheint; beim Scrollen fahren die Karten über den Flow. Hero, Kundenstimmen und Statement stehen direkt auf dem Flow. Globus und Termine liegen als Karten auf Tief 4, der Footer ebenso. Die Navigation ist eine schwebende Bar, eingerückt wie die Karten. Die Lichtreflexe aus Version 4 liegen jetzt in den dunklen Karten. Den Flow hält die Taste unten rechts im Hero an.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "klasse": "karten-seite mit-licht",
+      "template-teile": [
+        "header-4",
+        "footer"
+      ],
+      "bloecke": [
+        "hero-ring/modulansicht",
+        "teaser-fan/einrichtungen",
+        "stats/referenzen",
+        "tile-grid/primaer",
+        "group-background/bild-liste-rechteck",
+        "bento-grid/modulansicht",
+        "process-steps/modulansicht-ziffern",
+        "assemble/ris-start",
+        "marquee/nach-scrollytelling",
+        "testimonial-carousel/modulansicht",
+        "teaser-cards/artikel",
+        "faq/modulansicht",
+        "statement/kurz",
+        "globe/netz",
+        "teaser-cards/termine"
+      ],
+      "flaechen": {
+        "stats/referenzen": "tief tief--4",
+        "process-steps/modulansicht-ziffern": "tief",
+        "assemble/ris-start": "tief",
+        "faq/modulansicht": "",
+        "globe/netz": "tief tief--4",
+        "teaser-cards/termine": "tief tief--4"
       },
       "toene": {
         "teaser-fan/einrichtungen": "#03313c",

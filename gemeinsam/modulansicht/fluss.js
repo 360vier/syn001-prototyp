@@ -16,9 +16,20 @@
 // weiche Lichtreflexe auf dem Seitengrund (fluss.css). Sie gehen mit dem Ton über: --licht-a und --licht-b sind die
 // Stärken zweier Lagen (Licht von links oben bzw. rechts oben), je dunkle Fläche abwechselnd, auf Weiß, auf dem Flow
 // und im Hero 0.
+// Karten (16.12.2026, nur mit .karten-seite am <body>, Beispiel-Seitenaufbau 5): kein Farbfluss. Der Flow steht fest
+// hinter der Seite, jeder Abschnitt mit eigener Farbe liegt als Karte darüber (karten.css). Hier bekommen nur die
+// einfarbig dunklen Karten abwechselnd die Lichtlage a oder b (.karte--licht-a, .karte--licht-b).
 (() => {
   const abschnitte = [...document.querySelectorAll("main > section")];
   if (abschnitte.length < 2) return;
+
+  if (document.body.classList.contains("karten-seite")) {
+    if (!document.body.classList.contains("mit-licht")) return;
+    abschnitte
+      .filter((el) => el.matches(".tief:not(.hero, .mit-flow, .auf-flow, .statement--flow)"))
+      .forEach((el, i) => el.classList.add(i % 2 ? "karte--licht-b" : "karte--licht-a"));
+    return;
+  }
 
   // ---------- Farben: sRGB <-> OKLab ----------
   const linear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);

@@ -1,0 +1,193 @@
+/* Seitenaufbau Modulansicht: Paket „modulansicht“ in inhalt.json. Lädt als letzte Datei des Pakets, gilt nur mit
+   .karten-seite am <body> (Beispiel-Seitenaufbau 5). */
+/* ==========================================================================
+   Karten über dem Flow (16.12.2026, Beispiel-Seitenaufbau 5)
+   Kein Farbwechsel beim Scrollen (fluss.js steigt mit .karten-seite aus). Der Flow des Heros steht fest hinter der
+   ganzen Seite, nicht abgeschwächt: ohne Schleier, ohne Parallaxe. Jeder Abschnitt mit eigener Farbe liegt als
+   große Karte darüber, mit runden Ecken und Platz links, rechts und zwischen den Karten, damit der Flow immer
+   durchscheint. Hero, Kundenstimmen und Statement haben keine eigene Farbe und stehen direkt auf dem Flow; ihre
+   eigenen Flow-Bilder und Schleier fallen weg. Auch der Footer ist eine Karte, die Navigation eine schwebende Bar,
+   eingerückt wie die Karten. Den Flow hält die Taste unten rechts im Hero an (ring.js tauscht das Bild).
+   Die Lichtreflexe der dunklen Flächen (Version 4) liegen hier in den dunklen Karten selbst: fluss.js gibt ihnen
+   abwechselnd .karte--licht-a oder .karte--licht-b.
+   ========================================================================== */
+
+.karten-seite {
+  --karte-rand: 12px;   /* links und rechts bis zum Fensterrand */
+  --karte-luft: 12px;   /* zwischen zwei Karten */
+  --karte-radius: 20px;
+  --bar-radius: 16px;
+  background-color: var(--surface-tief-4); /* unter dem Flow, falls das Bild noch lädt */
+}
+
+@media (min-width: 768px) {
+  .karten-seite { --karte-rand: 20px; --karte-luft: 16px; --karte-radius: 28px; }
+}
+
+@media (min-width: 1280px) {
+  .karten-seite { --karte-rand: 40px; --karte-luft: 24px; --karte-radius: 32px; --bar-radius: 24px; }
+}
+
+/* Innenabstand der Karten: kleiner als der Takt im Farbfluss, dort brauchte der Wechsel der Farbe den Weg */
+.takt.seitenaufbau.karten-seite { --abschnitt: 64px; }
+
+@media (min-width: 1280px) {
+  .takt.seitenaufbau.karten-seite { --abschnitt: 112px; }
+}
+
+/* ---------- Flow fest im Hintergrund ---------- */
+.karten-seite .hero__hintergrund {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  translate: none !important; /* parallax.js verschiebt sonst das Bild mit dem Scrollen */
+}
+
+/* Der Hero ist hier kein eigener Stapel: Sonst läge das feste Bild mit ihm über den Karten, sobald er beim Scrollen
+   z-index 5 bekommt (frage.css, für die Bubble des Fragefelds). So liegt das Bild ganz unten auf der Seite, die Bubble
+   (z-index 20) bleibt über den Karten. */
+.karten-seite .hero.hero--ring,
+.karten-seite .hero--ring:has(.fragefeld[data-schwebt]) { isolation: auto; z-index: auto; }
+
+/* Ohne Schleier: Der Flow steht in voller Leuchtkraft */
+.ruhig .karten-seite .hero::before,
+.ruhig .karten-seite .hero::after { content: none; }
+.karten-seite .hero__auslauf { display: none; } /* lief unten in den Grund der nächsten Fläche aus */
+
+/* Schrift auf dem Flow nur auf dunklem Grund (Styleguide: Informationen im hellen Bereich des Flows hinterlegen).
+   Statt eines Schleiers über den ganzen Hero liegt nur hinter Titel, Lead und Fragefeld ein weicher Hof in Tief 4
+   ohne Kante; daneben leuchtet der Flow voll. In der Mitte 62 %: Weiß hat dort auch auf dem hellsten Grün des Flows
+   knapp 6 : 1. Dasselbe hinter dem Kopf der Kundenstimmen und dem Text des Statements. */
+.karten-seite .hero--ring .hero__text::before,
+.karten-seite .stimmen__lead::before,
+.karten-seite .statement--flow .statement__text::before {
+  content: "";
+  position: absolute;
+  inset: -96px -160px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(2 49 60 / 0.62) 58%, rgb(2 49 60 / 0.3) 80%, rgb(2 49 60 / 0));
+  pointer-events: none;
+}
+.karten-seite .stimmen__lead,
+.karten-seite .statement--flow .statement__text { position: relative; }
+/* Kundenstimmen: der Hof hängt am Lead und reicht nach oben über die Überschrift */
+.karten-seite .stimmen__lead::before { inset: -152px -240px -96px; }
+
+.karten-seite :is(.stimmen, .statement--flow) { background-color: transparent; }
+.karten-seite :is(.stimmen__flow, .stimmen__flow-halt, .statement__hintergrund),
+.karten-seite .statement--flow .statement__halt { display: none; }
+
+/* ---------- Karten ----------
+   Alle Abschnitte außer Hero, Kundenstimmen und Statement. Eigener Stapel (isolation), damit Teile mit negativem
+   z-index über der Fläche der Karte bleiben. overflow: clip statt hidden, sonst kleben die Köpfe von Prozess und
+   Fragen und die Bühne des Scrollytellings nicht mehr (sticky). */
+.karten-seite main > section:not(.hero, .mit-flow, .statement--flow),
+.karten-seite .fuss {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: var(--karte-luft) var(--karte-rand) 0;
+  border-radius: var(--karte-radius);
+  box-shadow: 0 32px 64px -32px rgb(1 22 28 / 0.6);
+}
+
+.karten-seite main > section:not(.hero, .mit-flow, .statement--flow, .tief) { background-color: var(--brand-white); }
+
+/* Dunkle Karten: feine helle Kante, damit sie sich auch vor den dunklen Stellen des Flows lösen */
+.karten-seite main > section.tief:not(.hero, .mit-flow, .statement--flow),
+.karten-seite .fuss {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 32px 64px -32px rgb(1 22 28 / 0.6);
+}
+
+.karten-seite .fuss { margin-bottom: var(--karte-luft); }
+
+/* Gleicher Innenabstand in allen Karten; das laufende Scrollytelling behält seine eigenen Maße */
+.ruhig .karten-seite.seitenaufbau main > section:not(.hero, .mit-flow, .statement--flow, .aufbau--an) {
+  padding-block: var(--abschnitt);
+}
+
+/* Wie in Version 3 und 4 ohne Quellenangabe unter den Zahlen */
+.karten-seite .zahlen__quelle { display: none; }
+
+/* ---------- Licht in den dunklen Karten ----------
+   Wie in Version 4 nur aus der Palette: Sekundär 2 als helles Licht von einer Ecke, Sekundär 1 als tieferer Schein
+   von der gegenüberliegenden. Feste Größen, damit es auch in sehr hohen Karten (Scrollytelling) an den Ecken bleibt.
+   Weiße Schrift behält auch an der hellsten Stelle über 7 : 1. */
+.karten-seite main > section.karte--licht-a {
+  background-image:
+    radial-gradient(900px 640px at 0 0, rgb(66 191 224 / 0.24), rgb(66 191 224 / 0.08) 45%, transparent 72%),
+    radial-gradient(1100px 760px at 100% 100%, rgb(13 120 147 / 0.5), rgb(13 120 147 / 0.16) 50%, transparent 78%);
+}
+
+.karten-seite main > section.karte--licht-b {
+  background-image:
+    radial-gradient(1000px 700px at 100% 0, rgb(13 120 147 / 0.55), rgb(13 120 147 / 0.18) 50%, transparent 78%),
+    radial-gradient(900px 640px at 0 100%, rgb(66 191 224 / 0.22), rgb(66 191 224 / 0.07) 45%, transparent 72%);
+}
+
+/* ---------- Navigation als schwebende Bar ----------
+   Eingerückt wie die Karten, mit Abstand oben und runden Ecken. Auf dem Hero dunkles Glas, damit Logo und
+   Navigation vor den hellen Stellen des Flows lesbar bleiben; nach dem Scrollen wie bisher dunkel oder hell
+   (Umschalter ◐, navi-ton.css). Ab 1280 px klappt die Leiste beim Herunterscrollen in der Bar zusammen, statt die
+   Bar nach oben zu schieben: So bleibt sie mit Abstand und runden Ecken stehen. */
+.ruhig .karten-seite .kopf {
+  inset: var(--karte-luft) var(--karte-rand) auto;
+  border-radius: var(--bar-radius);
+}
+
+/* Fläche und Unschärfe nur ohne offenes Mobilmenü: backdrop-filter machte den Kopf zum Bezugsrahmen für
+   position: fixed, das Menü wäre nur so hoch wie die Bar (menue-ebenen.css) */
+.ruhig .karten-seite .kopf:not(.kopf--menue) {
+  background: rgb(2 49 60 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 16px 40px -20px rgb(1 22 28 / 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.ruhig .karten-seite .kopf--fest:not(.kopf--menue),
+.ruhig .karten-seite .kopf--navi:not(.kopf--menue):is(:hover, :focus-within, :has([aria-expanded="true"])) {
+  background: color-mix(in srgb, var(--surface-tief-4) 92%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 40px -20px rgb(1 22 28 / 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+:root[data-navi="hell"] .karten-seite .kopf--navi.kopf--fest:not(.kopf--menue),
+:root[data-navi="hell"] .karten-seite .kopf--navi.kopf--fest:not(.kopf--menue):is(:hover, :focus-within, :has([aria-expanded="true"])) {
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: inset 0 0 0 1px rgb(4 68 84 / 0.08), 0 16px 40px -20px rgb(1 22 28 / 0.55);
+}
+
+.ruhig .karten-seite .kopf__innen { padding-block: 10px; }
+
+/* Mobil ist die Bar 24 px schmaler als der Kopf über die ganze Breite: innen nur 8 statt 16 px Rand, damit neben
+   Logo, Umschalter, Suche und Menü genug Luft bleibt */
+@media (max-width: 767px) {
+  .ruhig .karten-seite .kopf__innen { width: calc(100% - 16px); }
+}
+
+@media (min-width: 1280px) {
+  .ruhig .karten-seite .kopf--navi {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    transform: none;
+    transition:
+      grid-template-rows 0.45s var(--kopf-weich),
+      background-color 0.45s var(--kopf-weich),
+      box-shadow 0.45s var(--kopf-weich),
+      color 0.45s var(--kopf-weich);
+  }
+
+  .karten-seite .kopf--navi > .kopf__leiste { min-height: 0; }
+  .ruhig .karten-seite .kopf--navi.kopf--leiste-zu { grid-template-rows: 0fr auto; transform: none; }
+  .karten-seite .kopf--navi.kopf--leiste-zu > .kopf__leiste { overflow: clip; border-bottom-color: transparent; }
+
+  .ruhig .karten-seite .kopf--navi .kopf__innen { --kopf-luft: 20px; padding-block: var(--kopf-luft); }
+  .ruhig .karten-seite .kopf--navi.kopf--fest .kopf__innen { --kopf-luft: 14px; }
+  .ruhig .karten-seite .kopf__logo img { width: 180px; } /* Styleguide: digital nicht unter 180 px */
+}
+
+@media (min-width: 1280px) and (prefers-reduced-motion: reduce) {
+  .ruhig .karten-seite .kopf--navi { transition: none; }
+}
