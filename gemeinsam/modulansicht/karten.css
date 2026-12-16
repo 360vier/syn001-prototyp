@@ -50,7 +50,7 @@
 .karten-seite .hero__grundbild {
   position: fixed;
   inset: 0 0 auto;
-  height: max(150lvh, 100vw * 1815 / 1626);
+  height: max(150lvh, 100vw * 1619 / 2000);
 }
 
 /* Der Hero ist hier kein eigener Stapel: Sonst läge das feste Bild mit ihm über den Karten, sobald er beim Scrollen
