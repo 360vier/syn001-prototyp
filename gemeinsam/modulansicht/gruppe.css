@@ -115,8 +115,16 @@
   mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 
+/* Im Farbfluss (Beispiel-Seitenaufbau 7) ist der Abschnitt durchsichtig, der Seitengrund (--fluss) geht beim Scrollen von
+   Dunkel in Weiß über. Das Bild ist Hellgrau auf Weiß und wird mit dem Grund multipliziert: Sein Weiß nimmt in jedem
+   Moment genau den Ton des Grundes an, es gibt keine Kante, und das Grau zeigt sich erst, wenn der Grund hell wird.
+   Dafür trägt die Hülle den Ton des Grundes. Ohne Farbfluss (Karten, Version 5 und 6) ist --fluss nicht gesetzt, das
+   Bild liegt dann auf dem Weiß des Abschnitts. */
+.gruppe__flow { background: var(--fluss, transparent); }
+
 .gruppe__flow img {
   position: absolute;
+  mix-blend-mode: multiply;
   top: -80px;
   left: 0;
   width: 100%;

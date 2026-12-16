@@ -438,3 +438,17 @@
   object-position: 50% 0;
   pointer-events: none;
 }
+
+/* Ohne Schleier wie in Figma: das Bild steht in voller Leuchtkraft. Schrift nur auf dunklem Grund (Styleguide): hinter
+   Titel, Lead und Fragefeld ein weicher Hof in Tief 4 ohne Kante, wie auf Beispiel-Seitenaufbau 5 (karten.css). In der
+   Mitte 62 %: Weiß hat dort auch auf dem hellsten Grün des Bildes knapp 6 : 1. */
+.ruhig .hero.hero--bild::before,
+.ruhig .hero.hero--bild::after { content: none; }
+.hero--bild .hero__text::before {
+  content: "";
+  position: absolute;
+  inset: -96px -160px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(2 49 60 / 0.62) 58%, rgb(2 49 60 / 0.3) 80%, rgb(2 49 60 / 0));
+  pointer-events: none;
+}

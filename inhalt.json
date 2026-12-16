@@ -371,6 +371,60 @@
       "h3": [
         "teaser-cards/termine"
       ]
+    },
+    {
+      "id": "seitenaufbau-7",
+      "titel": "Beispiel-Seitenaufbau 7",
+      "status": "entwurf",
+      "stand": "2026-12-16",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 4, mit dem Anlauf und dem Farbwechsel von Fläche zu Fläche beim Scrollen, dazu die Korrekturen vom 16.12.2026. Herostage: Statt des animierten Flows liegt ein Bild aus dem Flow (hero-bgr-flow-7) dahinter, ohne Schleier und in voller Leuchtkraft; es läuft beim Scrollen langsamer als der Inhalt. Nur hinter Titel, Lead und Fragefeld liegt ein weicher dunkler Hof, damit die Schrift gut lesbar bleibt. Kachelring: Die vordere Kachel ist ohne Kontur hervorgehoben, nur über Kontrast; ihr Akzent nimmt die Farbe mit dem stärksten Kontrast zur Kachel an, die übrigen Teile treten zurück. Gruppe mit Bild und Liste: Hinter dem Abschnitt auf Weiß liegt der Flow invers in Hellgrau mit Parallaxe, Zwischenüberschrift und Liste stehen auf einer weißen Fläche.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "klasse": "flaechen-takt mit-licht",
+      "template-teile": [
+        "header-4",
+        "footer"
+      ],
+      "bloecke": [
+        "hero-ring/bild",
+        "teaser-fan/einrichtungen",
+        "stats/referenzen",
+        "tile-grid/primaer",
+        "group-background/bild-liste-flow",
+        "bento-grid/modulansicht",
+        "process-steps/modulansicht-ziffern",
+        "assemble/ris-start",
+        "marquee/nach-scrollytelling",
+        "testimonial-carousel/modulansicht",
+        "teaser-cards/artikel",
+        "faq/modulansicht",
+        "statement/kurz",
+        "globe/netz",
+        "teaser-cards/termine"
+      ],
+      "flaechen": {
+        "stats/referenzen": "tief tief--4",
+        "process-steps/modulansicht-ziffern": "tief",
+        "assemble/ris-start": "tief",
+        "faq/modulansicht": "",
+        "globe/netz": "tief tief--4 auf-flow",
+        "teaser-cards/termine": "tief auf-flow"
+      },
+      "toene": {
+        "teaser-fan/einrichtungen": "#03313c",
+        "stats/referenzen": "#03313c",
+        "tile-grid/primaer": "#03313c",
+        "process-steps/modulansicht-ziffern": "#044454",
+        "assemble/ris-start": "#044454",
+        "marquee/nach-scrollytelling": "#044454",
+        "faq/modulansicht": "#ffffff",
+        "statement/kurz": "#02313c",
+        "globe/netz": "#02313c",
+        "teaser-cards/termine": "#02313c"
+      },
+      "h3": [
+        "teaser-cards/termine"
+      ]
     }
   ],
   "bloecke": [
@@ -765,7 +819,7 @@
         {
           "id": "bild",
           "titel": "Hero-Stage-Modul mit Hintergrundbild",
-          "seite": "Beispiel-Seitenaufbau 6"
+          "seite": "Beispiel-Seitenaufbau 7"
         }
       ]
     },
@@ -897,7 +951,7 @@
         {
           "id": "bild-liste-flow",
           "titel": "Group mit Bild und Liste, Flow invers mit Parallaxe",
-          "seite": "Beispiel-Seitenaufbau 5"
+          "seite": "Beispiel-Seitenaufbau 7"
         }
       ]
     }
