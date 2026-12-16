@@ -56,6 +56,9 @@
 
 .gruppe__bild { max-width: 527px; margin: 0; }
 .gruppe__bild svg { display: block; width: 100%; height: auto; }
+/* Fassung Rechteck (Beispiel-Seitenaufbau 4, 16.12.): Bild im Rahmen wie beim Bild-Text-Element, gleiche Fläche wie die
+   Form (527 × 410), keine Hintergrundform. */
+.gruppe__bild--rechteck .rahmenbild { aspect-ratio: 527 / 410; }
 
 .gruppe__text { max-width: 560px; }
 .gruppe__text > p { margin-top: 16px; }

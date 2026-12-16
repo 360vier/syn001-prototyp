@@ -214,7 +214,7 @@
       "titel": "Beispiel-Seitenaufbau 4",
       "status": "entwurf",
       "stand": "2026-12-16",
-      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit einer Änderung an den Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß mit hellgrauen Formen im Hintergrund eine Gruppe mit Bild und Liste, direkt daran das Laufband in zwei Zeilen, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit zwei Änderungen. Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Gruppe mit Bild und Liste steht ohne die hellgrauen Formen im Hintergrund, das Bild als Rechteck mit runden Ecken statt in der Form des Bildzeichens: Alle Elemente und Boxen sind Rechtecke mit abgerundeten Ecken. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß eine Gruppe mit Bild und Liste, direkt daran das Laufband in zwei Zeilen, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
       "ruhig": true,
       "paket": "modulansicht",
       "klasse": "flaechen-takt",
@@ -227,7 +227,7 @@
         "teaser-fan/einrichtungen",
         "stats/referenzen",
         "tile-grid/primaer",
-        "group-background/bild-liste",
+        "group-background/bild-liste-rechteck",
         "marquee/nach-liste",
         "bento-grid/modulansicht",
         "process-steps/modulansicht-ziffern",
@@ -761,6 +761,11 @@
           "id": "bild-liste",
           "titel": "Group mit Bild und Liste",
           "seite": "Beispiel-Seitenaufbau 3"
+        },
+        {
+          "id": "bild-liste-rechteck",
+          "titel": "Group mit Bild und Liste, ohne Hintergrundform, Bild als Rechteck",
+          "seite": "Beispiel-Seitenaufbau 4"
         }
       ]
     }
