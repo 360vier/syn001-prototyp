@@ -271,6 +271,19 @@ for _s in PRAESENTATION:
         _liste = INSTANZEN_AKTUELL.setdefault(_bid, [])
         if _iid not in [i for i, _ in _liste]:
             _liste.append((_iid, _s))
+# Was tatsächlich auf den Seiten steht, bevor "instanzen-aktuell" die Blockseite überschreibt (für die Bausteine)
+AUF_SEITEN = {b: list(liste) for b, liste in INSTANZEN_AKTUELL.items()}
+# "instanzen-aktuell" an einem genutzten Block: Die Blockseite zeigt statt der Instanzen von den Seiten diese, im
+# Design der ersten Präsentationsseite, die den Block nutzt (Background Element: der Hintergrund als eigenes Element).
+# Die Instanzen von den Seiten stehen dann auf der Archivseite.
+for _b in I.get("bloecke", []):
+    if _b.get("instanzen-aktuell") and _b["id"] in INSTANZEN_AKTUELL:
+        _ids = {x["id"] for x in _b["instanzen"]}
+        for _iid in _b["instanzen-aktuell"]:
+            if _iid not in _ids:
+                raise SystemExit(f"Block „{_b['id']}“: instanzen-aktuell nennt unbekannte Instanz „{_iid}“")
+        _s0 = GENUTZT[("bloecke", _b["id"])][0]
+        INSTANZEN_AKTUELL[_b["id"]] = [(_iid, _s0) for _iid in _b["instanzen-aktuell"]]
 # Stand eines genutzten Eintrags: Er steht so da wie auf der Präsentationsseite, also mindestens mit deren Stand.
 # Der eigene Stand gilt für seine Archivseite.
 for (_art, _id), _seiten in GENUTZT.items():
@@ -285,7 +298,7 @@ def aktueller_quelltext():
     """HTML aller eingebauten Instanzen und Template-Teile der Präsentationsseiten, für die Bausteine."""
     global _aktueller_text
     if _aktueller_text is None:
-        _aktueller_text = "".join(teil(f"bloecke/{b}/{i}", "") for b, liste in INSTANZEN_AKTUELL.items() for i, _ in liste)
+        _aktueller_text = "".join(teil(f"bloecke/{b}/{i}", "") for b, liste in AUF_SEITEN.items() for i, _ in liste)
         _aktueller_text += "".join(teil(f"template-teile/{t}", "") for a, t in GENUTZT if a == "template-teile")
     return _aktueller_text
 
@@ -504,7 +517,8 @@ def blockseite(art, eintrag, archiv=False):
         for iid, s_ in liste:
             if len(liste) > 1:
                 x = next(y for y in eintrag["instanzen"] if y["id"] == iid)
-                inhalt += f'<p class="pt-instanz">{e(s_["titel"])}: {e(x["titel"])}</p>\n'
+                ort = "" if eintrag.get("instanzen-aktuell") else f'{e(s_["titel"])}: '
+                inhalt += f'<p class="pt-instanz">{ort}{e(x["titel"])}</p>\n'
             inhalt += instanz_auf_seite(s_, f"{eintrag['id']}/{iid}", basis)
         rumpf = f"<main>\n{inhalt}</main>\n"
     else:
@@ -580,7 +594,12 @@ def gehoert_zu(eintrag):
 
 
 def bausteine(art, eintrag):
-    """Die Komponenten, Elemente und Grundlagen, die in einem Block oder Template-Teil stecken."""
+    """Die Komponenten, Elemente und Grundlagen, die in einem Block oder Template-Teil stecken. Bei einem aktuellen
+    Block nur die in seinen aktuellen Instanzen und nur aktuelle Bausteine."""
+    if art == "bloecke" and kontext(art, eintrag):
+        text = "".join(teil(f"bloecke/{eintrag['id']}/{i}", "") for i, _ in INSTANZEN_AKTUELL[eintrag["id"]])
+        return [(a, x) for a in BAUSTEINE for x in I.get(a, []) if aktuell(a, x)
+                and any(hat_merkmal(text, m) for m in x.get("merkmale", []))]
     text = quelltext(art, eintrag)
     return [(a, x) for a in BAUSTEINE for x in I.get(a, []) if any(hat_merkmal(text, m) for m in x.get("merkmale", []))]
 
@@ -617,7 +636,7 @@ def detailkopf(art, eintrag, archiv=False):
         if archiv:
             paare = [(x["seite"], x["titel"]) for x in aeltere_instanzen(eintrag)]
         elif kontext(art, eintrag):
-            titel_ = {x["id"]: x["titel"] for x in eintrag["instanzen"]}
+            titel_ = {x["id"]: x.get("verwendung", x["titel"]) for x in eintrag["instanzen"]}
             paare = [(s_["titel"], titel_[i]) for i, s_ in INSTANZEN_AKTUELL[eintrag["id"]]]
         else:
             paare = [(x["seite"], x["titel"]) for x in eintrag.get("instanzen", [])]
@@ -638,7 +657,10 @@ def detailkopf(art, eintrag, archiv=False):
         if teile_:
             angaben.append(("Bausteine", verweise(teile_, basis)))
     else:
-        module = [(a, x) for a, x in gehoert_zu(eintrag) if not PRAESENTATION or not aktuell(art, eintrag) or aktuell(a, x)]
+        module = gehoert_zu(eintrag)
+        if PRAESENTATION and aktuell(art, eintrag):
+            # Nur aktuelle Blöcke und Template-Teile, und nur, wenn der Baustein in ihrer aktuellen Fassung steckt
+            module = [(a, x) for a, x in module if aktuell(a, x) and (art, eintrag) in bausteine(a, x)]
         if module:
             angaben.append(("Gehört zu", verweise(module, basis)))
     if mit_archivseite(art, eintrag):

@@ -343,6 +343,9 @@
 html:has(body.nur-hero),
 body.nur-hero { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .nur-hero .hero { height: 100svh; min-height: 0; }
+/* Hero-Stage mit dem Hero aus Beispiel-Seitenaufbau 7 (16.12.2026): Das Bild läuft unten ins Durchsichtige aus. Mit nur
+   einem Abschnitt läuft kein Farbfluss (fluss.js), darum trägt der Seitengrund hier selbst das Dunkel #022834. */
+.nur-hero.tiefer-grund { background: var(--grund-dunkel); }
 
 /* ---------- Statement mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7, statement/kurz-bild) ----------
    Statt der animierten Grafik das Bild flow-3 2_bgr. Der Rahmen reicht wie beim Flow bis unter die folgenden Abschnitte
@@ -401,6 +404,21 @@ section:has(+ .laufband.auf-flow) { position: relative; z-index: 1; }
 .farbwechsel main > section.stimmen--bild :is(.stimmen__flow, .container) { opacity: 1; }
 @media (min-width: 768px) {
   .stimmen--bild .stimmen__flow img { object-position: 50% 50%; }
+}
+/* Blockseite (16.12.2026): Dort steht das Karussell ohne das Laufband davor. Damit es aussieht wie im
+   Beispiel-Seitenaufbau 7, sitzt das Bild trotzdem so, als läge das Laufband darüber (--flow-vor: dessen Höhe, am Desktop
+   und mobil 280 px), mit derselben Maske; der Abschnitt schneidet es oben ab. */
+main > .stimmen--bild:first-child .stimmen__flow {
+  --flow-vor: 280px;
+  --flow-ueber: 280px;
+  --ende: calc(100% - var(--flow-rand));
+  top: calc(-1 * (var(--flow-vor) + var(--flow-ueber)));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08) 54px, rgb(0 0 0 / 0.32) 144px,
+    rgb(0 0 0 / 0.72) 270px, #000 396px, #000 calc(var(--ende) - 396px), rgb(0 0 0 / 0.72) calc(var(--ende) - 270px),
+    rgb(0 0 0 / 0.32) calc(var(--ende) - 144px), rgb(0 0 0 / 0.08) calc(var(--ende) - 54px), transparent var(--ende));
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08) 54px, rgb(0 0 0 / 0.32) 144px,
+    rgb(0 0 0 / 0.72) 270px, #000 396px, #000 calc(var(--ende) - 396px), rgb(0 0 0 / 0.72) calc(var(--ende) - 270px),
+    rgb(0 0 0 / 0.32) calc(var(--ende) - 144px), rgb(0 0 0 / 0.08) calc(var(--ende) - 54px), transparent var(--ende));
 }
 
 /* ---------- Globus mit Textblock auf einer Fläche (Korrektur 16.12.2026, globe/netz-tafel, Beispiel-Seitenaufbau 7) ----------

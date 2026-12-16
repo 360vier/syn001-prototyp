@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Gruppe mit Bild und Liste · Block · Prototyp SYN001</title>
+  <title>Gruppe mit Hintergrundbild · Block · Prototyp SYN001</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=350463a3">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=c7ac6f8d">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=adf34275">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=88a879de">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=c23873be">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
@@ -48,53 +48,47 @@
 <span id="miniatur" hidden></span>
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Block</p>
-  <h1>Gruppe mit Bild und Liste</h1>
-  <p>Ein Abschnitt auf Weiß, dahinter der Flow invers in Hellgrau als Hintergrundbild, das beim Scrollen langsamer läuft als der Inhalt. Links ein Bild als Rechteck mit runden Ecken, rechts Überschrift, zwei Absätze, Zwischenüberschrift und eine Liste mit grünen Strichen; Zwischenüberschrift und Liste stehen auf einer weißen Fläche.</p>
+  <h1>Gruppe mit Hintergrundbild</h1>
+  <p>Das Background Element: ein Abschnitt, hinter dem ein Bild aus dem Flow liegt und beim Scrollen langsamer läuft als der Inhalt. Auf Weiß der Flow invers in Hellgrau, auf der tiefen Fläche ein Flow-Bild in voller Leuchtkraft; Text steht nur auf dem dunklen Teil. Oben und unten läuft das Bild aus, damit beim Farbwechsel keine Kante entsteht. Jede Fläche bekommt ein anderes Flow-Bild.</p>
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd><code>core/group</code> mit Block-Stil</dd></div>
-    <div><dt>Aufbau</dt><dd><code>core/group</code> mit Hintergrundbild, darin Bild, Text und Liste</dd></div>
-    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · Group mit Bild und Liste, Flow invers mit Parallaxe</li></ul></dd></div>
+    <div><dt>Aufbau</dt><dd><code>core/group</code> mit Hintergrundbild, Block-Stile „Flow invers“ und „Flow-Bild“</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · hinter der Gruppe mit Bild und Liste</li><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · so hinter Hero und Kundenstimmen, dort mit anderen Flow-Bildern</li></ul></dd></div>
     <div><dt>Bausteine</dt><dd><a href="../../elemente/heading/">Überschrift</a></dd></div>
-    <div><dt>Ältere Fassungen</dt><dd><a href="archiv/">6 im Archiv</a></dd></div>
+    <div><dt>Ältere Fassungen</dt><dd><a href="archiv/">7 im Archiv</a></dd></div>
     <div><dt>Stand</dt><dd>16.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
   </dl>
 </div></header>
 <main>
-<!-- Group mit Bild und Liste, Fassung Flow invers (16.12.2026), nach Figma „Bild Text + Hintergrund Group Element
-     flow-invers“ (373:7214): Abschnitt auf Weiß, dahinter das gelieferte Bild flow-2_invers (Hellgrau auf Weiß) als
-     Hintergrundbild mit Parallaxe (parallax.js). Bild und Text wie bild-liste-rechteck; Zwischenüberschrift und Strichliste
-     liegen auf einer weißen Fläche, damit sie vor dem Grau des Flows ruhig stehen. Stile: gruppe.css (Paket
-     gemeinsam/modulansicht/).
-     Bildregel: keine analogen Röntgenfilme, keine Stethoskope, keine Geräte außerhalb der Radiologie. -->
-<section class="gruppe gruppe--bild gruppe--flow abschnitt" data-ton="#ffffff" aria-labelledby="gruppe-bild-titel">
+<p class="pt-instanz">Flow invers mit Parallaxe, auf Weiß</p>
+<!-- Background Element, Fassung Flow invers (16.12.2026): Abschnitt auf Weiß, dahinter das gelieferte Bild flow-2_invers
+     (Hellgrau auf Weiß) als Hintergrundbild mit Parallaxe (parallax.js, .gruppe__flow img). So steht es im
+     Beispiel-Seitenaufbau 7 hinter der Gruppe mit Bild und Liste. Hier nur mit Überschrift und Lead, damit der
+     Hintergrund als Element zu sehen ist. Stile: gruppe.css (Paket gemeinsam/modulansicht/). -->
+<section class="gruppe gruppe--flow gruppe--element abschnitt" data-ton="#ffffff" aria-labelledby="gruppe-invers-titel">
   <div class="gruppe__flow" aria-hidden="true"><img src="../../gemeinsam/modulansicht/bilder/flow-2-invers.jpg" alt="" width="1440" height="1311" loading="lazy" decoding="async"></div>
-  <div class="container gruppe__raster">
-    <figure class="gruppe__bild gruppe__bild--rechteck">
-      <span class="rahmenbild">
-        <img src="../../gemeinsam/modulansicht/bilder/gruppe-beratung.jpg" alt="Radiologin bespricht mit einer Patientin die Untersuchung am Gerät" width="1400" height="933" loading="lazy">
-      </span>
-    </figure>
-    <div class="gruppe__text">
-      <h2 class="h2" id="gruppe-bild-titel">Eos exercitation eum quo distinctio-corrupti</h2>
-      <p>Tempora expedita illo dicta tempor voluptate. Eos reprehenderit iure veritatis hic reprehenderit sed molestias qui occaecati – nostrud reprehenderit, reprehenderit vel necessitatibus duis expedita in alias laudantium. Qui delectus: iste consectetur molestias vel deserunt provident.</p>
-      <p>Hic facilis consectetur non tempor: exercitationem rem dicta quas fuga eligendi exercitationem elit magnam. Commodo, distinctio qui illum dolores reiciendis. Eos consequat eum quo voluptatibus inventore, praesentium non molestiae est magnam cupiditate-occaecati.</p>
-      <div class="gruppe__kasten">
-        <h3 class="gruppe__zwischen">Quam sapiente quo nulla culpa</h3>
-        <ul class="gruppe__liste" role="list">
-          <li>Sed reprehenderit deserunt ab rem architecto</li>
-          <li>Laborum aperiam dolores quo quidem sit soluta</li>
-          <li>Aliquam quaerat, aliquid necessitatibus, illum repudiandae vel</li>
-          <li>Animi accusantium hic iure laboriosam</li>
-          <li>Blanditiis perferendis est distinctio exercitationem</li>
-        </ul>
-      </div>
-    </div>
+  <div class="container">
+    <h2 class="h2" id="gruppe-invers-titel">Background-Element mit Flow invers</h2>
+    <p class="lead">Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+  </div>
+</section>
+<p class="pt-instanz">Flow-Bild mit Parallaxe, auf der tiefen Fläche</p>
+<!-- Background Element, Fassung Flow-Bild (16.12.2026): Abschnitt auf der tiefen Fläche, dahinter ein gelieferter Flow
+     (flow-4 aus der Figma-Lieferung, Section „Flows“ 70:411, Farben unverändert) als Hintergrundbild mit Parallaxe
+     (parallax.js, .gruppe__flow img). So liegen im Beispiel-Seitenaufbau 7 die Bilder hinter Hero und Kundenstimmen,
+     dort mit anderen Flows (je Fläche ein anderes Bild). Der Ausschnitt zeigt oben links den dunklen Teil, dort steht
+     der Text (Styleguide S. 29–32). Hier nur mit Überschrift und Lead. Stile: gruppe.css (Paket gemeinsam/modulansicht/). -->
+<section class="gruppe gruppe--flow gruppe--flow-bild gruppe--element abschnitt tief" data-ton="#022834" aria-labelledby="gruppe-flow-titel">
+  <div class="gruppe__flow" aria-hidden="true"><img src="../../gemeinsam/modulansicht/bilder/flow-4.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async"></div>
+  <div class="container">
+    <h2 class="h2" id="gruppe-flow-titel">Background-Element mit Flow-Bild</h2>
+    <p class="lead">Sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
   </div>
 </section>
 </main>
 <nav class="pt-leiste" aria-label="Prototyp">
   <a href="../../">← Übersicht</a>
-  <span class="pt-leiste__titel">Block: Gruppe mit Bild und Liste</span>
+  <span class="pt-leiste__titel">Block: Gruppe mit Hintergrundbild</span>
   <span class="pt-status pt-status--entwurf">In Arbeit</span>
   <a class="pt-nur-breit" href="../../mobil/#bloecke/group-background/">Mobil</a>
   <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>

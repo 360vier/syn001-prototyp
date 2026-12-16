@@ -145,3 +145,22 @@
 @media (min-width: 768px) {
   .gruppe__kasten { padding: 24px; }
 }
+
+/* Background Element (16.12.2026): der Hintergrund der Gruppe als eigenes Element, nur mit Überschrift und Lead.
+   Flow invers wie oben. Flow-Bild auf der tiefen Fläche: Das Bild liegt in voller Leuchtkraft auf dem Grund, ohne
+   Multiplizieren; der Ausschnitt zeigt oben links den dunklen Teil, dort steht der Text. Oben und unten läuft es aus,
+   damit im Farbfluss keine Kante entsteht. */
+.gruppe--element .container { position: relative; }
+.gruppe--element .lead { max-width: 640px; margin-top: 16px; }
+.gruppe--flow-bild .gruppe__flow { background: none; }
+/* Mobil zeigt der Ausschnitt die rechte Seite, größer gezogen: Oben ist das Bild dort dunkel, das Band läuft unter dem
+   Text durch (weiße Schrift an der hellsten Stelle 7,8 : 1). Ab Tablet steht der Text links oben auf dem dunklen Teil,
+   das Bild etwas größer gezogen, damit das grüne Band erst unter dem Lead beginnt (7 : 1). */
+.gruppe--flow-bild .gruppe__flow img { mix-blend-mode: normal; object-position: 100% 0; height: calc(100% + 560px); }
+@media (min-width: 768px) {
+  .gruppe--flow-bild .gruppe__flow img { object-position: 0 0; height: calc(100% + 400px); }
+}
+.gruppe--flow-bild .gruppe__flow {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
+}

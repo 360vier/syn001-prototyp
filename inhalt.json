@@ -150,15 +150,15 @@
       "titel": "Hero-Stage",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Nur der Einstieg der Modulansicht: Hero-Stage mit H1, Fragefeld mit KI und Kachelring darunter. Die Navigation lässt sich bedienen, die Seite scrollt nicht. So kannst du den Hero für sich zeigen und ausprobieren.",
+      "beschreibung": "Nur der Einstieg aus Beispiel-Seitenaufbau 7: Hero-Stage mit H1, Fragefeld mit KI und Kachelring, dahinter das Bild aus dem Flow. Die Navigation lässt sich bedienen, die Seite scrollt nicht. So kannst du den Hero für sich zeigen und ausprobieren.",
       "ruhig": true,
       "paket": "modulansicht",
-      "klasse": "nur-hero",
+      "klasse": "nur-hero tiefer-grund",
       "template-teile": [
         "header-4"
       ],
       "bloecke": [
-        "hero-ring/modulansicht"
+        "hero-ring/bild"
       ]
     },
     {
@@ -643,7 +643,8 @@
         }
       ],
       "archiv-beschreibung": "Verlinkte Kacheln in der Reiterform der Karte, mit Überschrift und Einleitung. Drei Spalten auf Desktop.",
-      "archiv-basis": "Gruppe mit Raster, je Kachel die Komponente Karte"
+      "archiv-basis": "Gruppe mit Raster, je Kachel die Komponente Karte",
+      "archiv": true
     },
     {
       "id": "stats",
@@ -729,7 +730,7 @@
       "basis": "core/details je Frage, ausgezeichnet als schema.org-FAQPage",
       "status": "entwurf",
       "stand": "2026-12-02",
-      "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind, ausgezeichnet als FAQ für Suchmaschinen. Daneben Überschrift und eine Unterlage zum Anfordern. Steht als einziger Abschnitt im unteren Teil auf Weiß.",
+      "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind, ausgezeichnet als FAQ für Suchmaschinen. Links Überschrift und Einleitung, rechts die Fragen. Steht als einziger Abschnitt im unteren Teil auf Weiß.",
       "instanzen": [
         {
           "id": "wechsel",
@@ -841,7 +842,7 @@
       "basis": "eigener Block: H1, Lead, Fragefeld und ein Ring aus Kacheln in einer 3D-Bühne",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Einstieg der Seite: H1, Lead und statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Darunter stehen die Aufgaben, die das medavis RIS abdeckt, als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält ihn an. Die vordere Kachel ist ohne Kontur hervorgehoben, nur über Kontrast. Im Beispiel-Seitenaufbau 7 liegt ein Bild aus dem Flow dahinter, das beim Scrollen langsamer läuft als der Inhalt und unten ins Durchsichtige ausläuft. Die Hero-Stage zeigt den Einstieg für sich, mit dem animierten Flow dahinter.",
+      "beschreibung": "Einstieg der Seite: H1, Lead und statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Darunter stehen die Aufgaben, die das medavis RIS abdeckt, als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält ihn an. Die vordere Kachel ist ohne Kontur hervorgehoben, nur über Kontrast. Im Beispiel-Seitenaufbau 7 liegt ein Bild aus dem Flow dahinter, das beim Scrollen langsamer läuft als der Inhalt und unten ins Durchsichtige ausläuft. Die Hero-Stage zeigt denselben Einstieg für sich.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -855,7 +856,8 @@
           "titel": "Hero-Stage-Modul mit Hintergrundbild",
           "seite": "Beispiel-Seitenaufbau 7"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Frühere Fassung des Heros mit Kachelring: dahinter der animierte Flow statt eines Bildes, eine Taste hält Ring und Flow an. So stand er bis zum 16.12. auf der Hero-Stage und in der Seitenaufbau Modulansicht."
     },
     {
       "id": "teaser-fan",
@@ -946,12 +948,12 @@
     },
     {
       "id": "group-background",
-      "titel": "Gruppe mit Bild und Liste",
+      "titel": "Gruppe mit Hintergrundbild",
       "block": "core/group mit Block-Stil",
-      "basis": "core/group mit Hintergrundbild, darin Bild, Text und Liste",
+      "basis": "core/group mit Hintergrundbild, Block-Stile „Flow invers“ und „Flow-Bild“",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Ein Abschnitt auf Weiß, dahinter der Flow invers in Hellgrau als Hintergrundbild, das beim Scrollen langsamer läuft als der Inhalt. Links ein Bild als Rechteck mit runden Ecken, rechts Überschrift, zwei Absätze, Zwischenüberschrift und eine Liste mit grünen Strichen; Zwischenüberschrift und Liste stehen auf einer weißen Fläche.",
+      "beschreibung": "Das Background Element: ein Abschnitt, hinter dem ein Bild aus dem Flow liegt und beim Scrollen langsamer läuft als der Inhalt. Auf Weiß der Flow invers in Hellgrau, auf der tiefen Fläche ein Flow-Bild in voller Leuchtkraft; Text steht nur auf dem dunklen Teil. Oben und unten läuft das Bild aus, damit beim Farbwechsel keine Kante entsteht. Jede Fläche bekommt ein anderes Flow-Bild.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -989,11 +991,27 @@
           "id": "bild-liste-flow",
           "titel": "Group mit Bild und Liste, Flow invers mit Parallaxe",
           "seite": "Beispiel-Seitenaufbau 7"
+        },
+        {
+          "id": "flow-invers",
+          "titel": "Flow invers mit Parallaxe, auf Weiß",
+          "seite": "Beispiel-Seitenaufbau 7",
+          "verwendung": "hinter der Gruppe mit Bild und Liste"
+        },
+        {
+          "id": "flow-bild",
+          "titel": "Flow-Bild mit Parallaxe, auf der tiefen Fläche",
+          "seite": "Beispiel-Seitenaufbau 7",
+          "verwendung": "so hinter Hero und Kundenstimmen, dort mit anderen Flow-Bildern"
         }
       ],
-      "archiv-beschreibung": "Ein Abschnitt mit Überschrift und Text, hinter dem eine Form im Anschnitt liegt, reduziert und nach oben und unten auslaufend. Vier Fassungen mit Fläche oder Linie an verschiedenen Ecken.",
-      "archiv-titel": "Gruppe mit Hintergrundform",
-      "archiv-basis": "core/group mit einer Form im Anschnitt, die oben und unten ausläuft"
+      "archiv-beschreibung": "Frühere Fassungen der Gruppe: mit Bild, Text und Liste (Beispiel-Seitenaufbau 3, 4 und 7) und mit einer Form im Anschnitt, reduziert und nach oben und unten auslaufend (vier Fassungen aus der Seitenaufbau Modulansicht). Die Formen werden nicht weiterverfolgt.",
+      "archiv-titel": "Gruppe mit Bild und Liste und mit Hintergrundform",
+      "archiv-basis": "core/group mit Bild, Text und Liste, dahinter eine Form im Anschnitt oder der Flow invers",
+      "instanzen-aktuell": [
+        "flow-invers",
+        "flow-bild"
+      ]
     }
   ],
   "template-teile": [
