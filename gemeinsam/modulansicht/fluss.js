@@ -17,17 +17,35 @@
 // Stärken zweier Lagen (Licht von links oben bzw. rechts oben), je dunkle Fläche abwechselnd, auf Weiß, auf dem Flow
 // und im Hero 0.
 // Karten (16.12.2026, nur mit .karten-seite am <body>, Beispiel-Seitenaufbau 5): kein Farbfluss. Der Flow steht fest
-// hinter der Seite, jeder Abschnitt mit eigener Farbe liegt als Karte darüber (karten.css). Hier bekommen nur die
-// einfarbig dunklen Karten abwechselnd die Lichtlage a oder b (.karte--licht-a, .karte--licht-b).
+// hinter der Seite, die Abschnitte mit eigener Farbe liegen als Karten darüber (karten.css), Abschnitte derselben
+// Farbe hintereinander auf einer Karte. Hier entstehen nur die Karten und je dunkle Karte die Lichtlage a oder b.
 (() => {
   const abschnitte = [...document.querySelectorAll("main > section")];
   if (abschnitte.length < 2) return;
 
   if (document.body.classList.contains("karten-seite")) {
-    if (!document.body.classList.contains("mit-licht")) return;
-    abschnitte
-      .filter((el) => el.matches(".tief:not(.hero, .mit-flow, .auf-flow, .statement--flow)"))
-      .forEach((el, i) => el.classList.add(i % 2 ? "karte--licht-b" : "karte--licht-a"));
+    // Abschnitte derselben Farbe direkt hintereinander bilden eine Karte: .karte--bleibt am oberen, .karte--weiter am
+    // unteren Abschnitt einer Naht (karten.css)
+    const karte = (el) => el.matches(":not(.hero, .mit-flow, .statement--flow)");
+    const ton = (el) => (el.dataset.ton || "").toLowerCase();
+    const karten = [];
+    abschnitte.forEach((el, i) => {
+      if (!karte(el)) return;
+      const davor = abschnitte[i - 1];
+      if (davor && karte(davor) && davor === el.previousElementSibling && ton(davor) === ton(el)) {
+        davor.classList.add("karte--bleibt");
+        el.classList.add("karte--weiter");
+        karten.at(-1).push(el);
+      } else {
+        karten.push([el]);
+      }
+    });
+    // Licht je dunkle Karte, abwechselnd Lage a und b
+    if (document.body.classList.contains("mit-licht")) {
+      karten
+        .filter((k) => k[0].matches(".tief"))
+        .forEach((k, i) => k.forEach((el) => el.classList.add(i % 2 ? "karte--licht-b" : "karte--licht-a")));
+    }
     return;
   }
 

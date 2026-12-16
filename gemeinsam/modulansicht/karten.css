@@ -3,13 +3,12 @@
 /* ==========================================================================
    Karten über dem Flow (16.12.2026, Beispiel-Seitenaufbau 5)
    Kein Farbwechsel beim Scrollen (fluss.js steigt mit .karten-seite aus). Der Flow des Heros steht fest hinter der
-   ganzen Seite, nicht abgeschwächt: ohne Schleier, ohne Parallaxe. Jeder Abschnitt mit eigener Farbe liegt als
-   große Karte darüber, mit runden Ecken und Platz links, rechts und zwischen den Karten, damit der Flow immer
-   durchscheint. Hero, Kundenstimmen und Statement haben keine eigene Farbe und stehen direkt auf dem Flow; ihre
+   ganzen Seite, nicht abgeschwächt: ohne Schleier, ohne Parallaxe. Die Abschnitte mit eigener Farbe liegen als
+   große Karten darüber, Abschnitte derselben Farbe hintereinander zusammen auf einer Karte; mit runden Ecken und
+   Platz links, rechts und zwischen den Karten, damit der Flow immer durchscheint. Hero, Kundenstimmen und Statement haben keine eigene Farbe und stehen direkt auf dem Flow; ihre
    eigenen Flow-Bilder und Schleier fallen weg. Auch der Footer ist eine Karte, die Navigation eine schwebende Bar,
    eingerückt wie die Karten. Den Flow hält die Taste unten rechts im Hero an (ring.js tauscht das Bild).
-   Die Lichtreflexe der dunklen Flächen (Version 4) liegen hier in den dunklen Karten selbst: fluss.js gibt ihnen
-   abwechselnd .karte--licht-a oder .karte--licht-b.
+   Die Lichtreflexe der dunklen Flächen (Version 4) liegen hier in den dunklen Karten selbst (unten, „Licht“).
    ========================================================================== */
 
 .karten-seite {
@@ -79,51 +78,80 @@
 .karten-seite .statement--flow .statement__halt { display: none; }
 
 /* ---------- Karten ----------
-   Alle Abschnitte außer Hero, Kundenstimmen und Statement. Eigener Stapel (isolation), damit Teile mit negativem
+   Alle Abschnitte außer Hero, Kundenstimmen und Statement. Abschnitte derselben Farbe direkt hintereinander bilden
+   eine Karte (Korrektur 16.12.2026): fluss.js gibt dem oberen .karte--bleibt und dem unteren .karte--weiter. An
+   dieser Naht entfallen Ecken, Abstand, Kante und Schatten, der Innenabstand halbiert sich auf beiden Seiten; die
+   Module stehen so mit einem Takt Abstand auf einer Fläche. Eigener Stapel (isolation), damit Teile mit negativem
    z-index über der Fläche der Karte bleiben. overflow: clip statt hidden, sonst kleben die Köpfe von Prozess und
    Fragen und die Bühne des Scrollytellings nicht mehr (sticky). */
 .karten-seite main > section:not(.hero, .mit-flow, .statement--flow),
 .karten-seite .fuss {
+  --kante: transparent;
+  --schatten: 0 32px 64px -32px rgb(1 22 28 / 0.6);
   position: relative;
   isolation: isolate;
   overflow: clip;
   margin: var(--karte-luft) var(--karte-rand) 0;
   border-radius: var(--karte-radius);
-  box-shadow: 0 32px 64px -32px rgb(1 22 28 / 0.6);
+  /* Kante je Seite einzeln, damit sie an der Naht zweier Abschnitte einer Karte wegfallen kann */
+  box-shadow:
+    inset 1px 0 0 var(--kante), inset -1px 0 0 var(--kante),
+    inset 0 1px 0 var(--kante-oben, var(--kante)), inset 0 -1px 0 var(--kante-unten, var(--kante)),
+    var(--schatten);
 }
 
 .karten-seite main > section:not(.hero, .mit-flow, .statement--flow, .tief) { background-color: var(--brand-white); }
 
 /* Dunkle Karten: feine helle Kante, damit sie sich auch vor den dunklen Stellen des Flows lösen */
 .karten-seite main > section.tief:not(.hero, .mit-flow, .statement--flow),
-.karten-seite .fuss {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 32px 64px -32px rgb(1 22 28 / 0.6);
-}
+.karten-seite .fuss { --kante: rgb(255 255 255 / 0.08); }
 
 .karten-seite .fuss { margin-bottom: var(--karte-luft); }
 
-/* Gleicher Innenabstand in allen Karten; das laufende Scrollytelling behält seine eigenen Maße */
+/* Naht innerhalb einer Karte */
+.karten-seite main > section.karte--weiter {
+  --kante-oben: transparent;
+  margin-top: -1px; /* 1 px Überlappung: Beim Skalieren (Zoom, hohe Pixeldichte) schien an der Naht sonst der Flow durch */
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.karten-seite main > section.karte--bleibt {
+  --kante-unten: transparent;
+  --schatten: 0 0 transparent; /* der Schatten kommt vom letzten Abschnitt der Karte */
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Gleicher Innenabstand in allen Karten, an der Naht der halbe; das laufende Scrollytelling behält seine Maße */
 .ruhig .karten-seite.seitenaufbau main > section:not(.hero, .mit-flow, .statement--flow, .aufbau--an) {
   padding-block: var(--abschnitt);
 }
+.ruhig .karten-seite.seitenaufbau main > section.karte--weiter:not(.aufbau--an) { padding-top: calc(var(--abschnitt) / 2); }
+.ruhig .karten-seite.seitenaufbau main > section.karte--bleibt:not(.aufbau--an) { padding-bottom: calc(var(--abschnitt) / 2); }
 
 /* Wie in Version 3 und 4 ohne Quellenangabe unter den Zahlen */
 .karten-seite .zahlen__quelle { display: none; }
 
 /* ---------- Licht in den dunklen Karten ----------
    Wie in Version 4 nur aus der Palette: Sekundär 2 als helles Licht von einer Ecke, Sekundär 1 als tieferer Schein
-   von der gegenüberliegenden. Feste Größen, damit es auch in sehr hohen Karten (Scrollytelling) an den Ecken bleibt.
-   Weiße Schrift behält auch an der hellsten Stelle über 7 : 1. */
-.karten-seite main > section.karte--licht-a {
-  background-image:
-    radial-gradient(900px 640px at 0 0, rgb(66 191 224 / 0.24), rgb(66 191 224 / 0.08) 45%, transparent 72%),
-    radial-gradient(1100px 760px at 100% 100%, rgb(13 120 147 / 0.5), rgb(13 120 147 / 0.16) 50%, transparent 78%);
+   von der gegenüberliegenden. Je Karte, nicht je Abschnitt: Das obere Licht liegt im ersten Abschnitt der Karte, das
+   untere im letzten (fluss.js: .karte--licht-a oder -b für alle Abschnitte einer Karte, abwechselnd je dunkle Karte).
+   Feste Größen, damit es auch in sehr hohen Abschnitten (Scrollytelling) an den Ecken bleibt. Weiße Schrift behält
+   auch an der hellsten Stelle über 7 : 1. */
+.karten-seite main > section:is(.karte--licht-a, .karte--licht-b) {
+  background-image: var(--licht-oben, none), var(--licht-unten, none);
 }
-
-.karten-seite main > section.karte--licht-b {
-  background-image:
-    radial-gradient(1000px 700px at 100% 0, rgb(13 120 147 / 0.55), rgb(13 120 147 / 0.18) 50%, transparent 78%),
-    radial-gradient(900px 640px at 0 100%, rgb(66 191 224 / 0.22), rgb(66 191 224 / 0.07) 45%, transparent 72%);
+.karten-seite main > section.karte--licht-a:not(.karte--weiter) {
+  --licht-oben: radial-gradient(900px 640px at 0 0, rgb(66 191 224 / 0.24), rgb(66 191 224 / 0.08) 45%, transparent 72%);
+}
+.karten-seite main > section.karte--licht-a:not(.karte--bleibt) {
+  --licht-unten: radial-gradient(1100px 760px at 100% 100%, rgb(13 120 147 / 0.5), rgb(13 120 147 / 0.16) 50%, transparent 78%);
+}
+.karten-seite main > section.karte--licht-b:not(.karte--weiter) {
+  --licht-oben: radial-gradient(1000px 700px at 100% 0, rgb(13 120 147 / 0.55), rgb(13 120 147 / 0.18) 50%, transparent 78%);
+}
+.karten-seite main > section.karte--licht-b:not(.karte--bleibt) {
+  --licht-unten: radial-gradient(900px 640px at 0 100%, rgb(66 191 224 / 0.22), rgb(66 191 224 / 0.07) 45%, transparent 72%);
 }
 
 /* ---------- Navigation als schwebende Bar ----------
