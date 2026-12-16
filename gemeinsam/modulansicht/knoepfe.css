@@ -65,3 +65,14 @@
   transform: scale(0.96);
   transition: --belichtung var(--dauer) var(--kurve), transform 0.08s ease-out;
 }
+
+/* ---------- Konturierter weißer Button (Korrektur 16.12.2026, Kundenstimmen auf Beispiel-Seitenaufbau 7) ----------
+   Für dunkle Flächen und Bilder, wo ein weiß gefüllter Button zu laut wäre: durchsichtig mit weißer Kontur (2 px wie
+   der Demo-Button im festen Kopf), Schrift weiß, der Chip weiß mit Pfeil in Primär 1. Beim Überfahren legt der Scan
+   das Negativ der dunklen Fläche frei (Grundwerte .scan-knopf in stil.css): Primär 1, Kontur im Strahlblau, Chip grün. */
+.knopf--kontur {
+  --flaeche: transparent;
+  box-shadow: inset 0 0 0 2px var(--brand-white);
+  color: var(--brand-white);
+}
+.chip--weiss { background: var(--brand-white); color: var(--brand-primary-1); }
