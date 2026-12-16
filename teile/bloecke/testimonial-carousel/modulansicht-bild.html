@@ -1,12 +1,12 @@
 <!-- Wie die Instanz „modulansicht“, aber mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): Hinter den
-     Kundenstimmen und dem Laufband davor liegt ein Flow-Bild (geliefert am 16.12.2026, unverändert): links dunkel, dort
-     stehen Kopf und Zitat, rechts das Band in Blau und Grün. Es läuft mit leichter Parallaxe (parallax.js), bewegt sich
-     nicht von selbst, darum ohne Anhalten-Taste. „Alle Customer Stories“ ist ein konturierter weißer Button
-     (knopf--kontur, knoepfe.css), damit er sich neben dem Karussell zurücknimmt.
-     Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
+     Kundenstimmen und dem Laufband davor liegt flow-6 aus der Figma-Lieferung (Section „Flows“, 70:411), auf 2000 px
+     verkleinert, Farben unverändert; gespiegelt (Styleguide S. 29–32), damit links der dunkle Teil hinter Kopf und Zitat
+     steht. Es läuft mit leichter Parallaxe (parallax.js), bewegt sich nicht von selbst, darum ohne Anhalten-Taste.
+     „Alle Customer Stories“ ist ein konturierter weißer Button (knopf--kontur, knoepfe.css), damit er sich neben dem
+     Karussell zurücknimmt. Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
 <section class="stimmen stimmen--bild abschnitt mit-flow tief tief--4" data-ton="#02313c" aria-labelledby="betrieb-titel">
   <div class="stimmen__flow" aria-hidden="true">
-    <img src="{{gemeinsam}}modulansicht/bilder/flow-kundenstimmen-7.webp" alt="" width="2000" height="1251" loading="lazy" decoding="async">
+    <img src="{{gemeinsam}}modulansicht/bilder/flow-6-bgr.jpg" alt="" width="2000" height="1334" loading="lazy" decoding="async">
   </div>
   <div class="container">
     <h2 class="h2" id="betrieb-titel">Testimonial-Element</h2>
