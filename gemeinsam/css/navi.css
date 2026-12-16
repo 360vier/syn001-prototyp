@@ -66,7 +66,7 @@
     white-space: normal;
   }
 
-  /* Lösungen: über die ganze Breite, links das Einstiegsfeld, Spalte 1 Hauptprodukte, Spalte 2 weitere Lösungen */
+  /* Lösungen: über die ganze Breite, links das Einstiegsfeld, Spalte 1 Hauptprodukte, Spalte 2 (und 3) weitere Lösungen */
   .kopf__tafel--breit {
     top: calc(100% + 4px);
     left: 0;
@@ -76,6 +76,10 @@
     gap: 12px 24px;
     padding: 16px;
   }
+  /* Mit drei Listen vierspaltig (header-4, Korrektur 16.12.2026): Einstiegsfeld, Hauptprodukte, weitere Lösungen, in
+     der letzten Spalte Zuweiserportal, Telematikinfrastruktur und CD-Import. Das Einstiegsfeld wird etwas schmaler,
+     damit die Listen auch bei 1280 px genug Breite haben. */
+  .kopf__tafel--breit:has(> .kopf__liste:nth-of-type(3)) { grid-template-columns: 280px repeat(3, minmax(0, 1fr)); }
 
   .kopf__tafel--land { top: calc(100% + 10px); left: auto; right: 24px; min-width: 380px; padding: 16px 20px; }
 }

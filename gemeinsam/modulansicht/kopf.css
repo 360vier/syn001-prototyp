@@ -183,6 +183,7 @@
   .kopf__laender { --verz: 90ms; }
   .kopf__liste > li { --verz: calc(70ms + var(--n, 0) * 30ms + var(--spalte, 0ms)); }
   .kopf__liste + .kopf__liste { --spalte: 60ms; }
+  .kopf__liste + .kopf__liste + .kopf__liste { --spalte: 120ms; }
   .kopf__liste > li:nth-child(2) { --n: 1; }
   .kopf__liste > li:nth-child(3) { --n: 2; }
   .kopf__liste > li:nth-child(4) { --n: 3; }

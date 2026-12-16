@@ -404,16 +404,18 @@ section:has(+ .laufband.auf-flow) { position: relative; z-index: 1; }
 }
 
 /* ---------- Globus mit Textblock auf einer Fläche (Korrektur 16.12.2026, globe/netz-tafel, Beispiel-Seitenaufbau 7) ----------
-   Kopf und Angaben links vom Globus stehen zusammen auf einer Fläche wie die Terminkarten darunter (.auf-flow .teaser):
-   Primär 1 mit 75 %, 8 px Unschärfe, Ecken der Karten. Sie ersetzt den Schleier hinter der Textspalte (Regeln oben).
+   Kopf und Angaben links vom Globus stehen zusammen auf derselben Fläche wie der Rahmen der Kundenstimmen: Primär 1 mit
+   75 %, 8 px Unschärfe, 16 px Ecken, feine Kontur in Laser-Blau mit 12 %. Sie ersetzt den Schleier hinter der
+   Textspalte (Regeln oben).
    Mobil steht der Block über dem Globus, ab 1280 px links daneben, mittig zur Höhe des Globus. Über dem hellsten Grün
    des Bilds hat die Lead auf der Fläche rechnerisch 4,5 : 1, Weiß 6 : 1 (ohne die Unschärfe, die das Grün weiter dämpft). */
 .globus--tafel .globus__raster { grid-template-areas: "tafel" "buehne"; }
 .globus__tafel {
   grid-area: tafel;
   padding: 24px;
-  border-radius: var(--radius-karte, 12px);
+  border-radius: 16px;
   background: rgb(4 68 84 / 0.75);
+  box-shadow: inset 0 0 0 1px rgb(66 191 224 / 0.12);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -427,4 +429,47 @@ section:has(+ .laufband.auf-flow) { position: relative; z-index: 1; }
     align-items: center;
   }
   .globus__tafel { padding: 40px; }
+}
+
+/* Statement mit Bild direkt vor dem Globus (Korrektur 16.12.2026): Die beiden Abschnitte stehen auf demselben Bild und
+   folgen unmittelbar aufeinander. Das Statement ist darum keine Bühne von Fensterhöhe mehr (sonst kam unter dem Text
+   je nach Fensterhöhe noch Luft dazu) und schließt unten mit einem Viertel des Takts; der Globus behält oben den
+   halben Takt. Bei 1440 × 900 halbiert das den Abstand vom Text zur Fläche am Globus (vorher 387 px). */
+.statement--bild:has(+ .globus.auf-flow) { min-height: 0; padding-bottom: calc(var(--abschnitt) / 4); }
+
+/* ---------- Terminkarten auf dem Bild mit Kontur (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7) ----------
+   Fläche wie der Rahmen der Kundenstimmen: Primär 1 mit 75 % und 8 px Unschärfe (Regel „Teaser-Karten auf dem Flow“
+   oben), dazu dieselbe feine Kontur in Laser-Blau mit 12 %. Die Ecken bleiben die des Kartensystems wie bei den
+   übrigen Teaser-Karten. Die Kontur folgt der Aussparung am Button: Sie ist eine eigene Ebene, außen von der Form der
+   Karte begrenzt (clip-path der Fläche, teaser.css) und innen von derselben Form 1 px weiter innen (evenodd). Ohne
+   shape() hat die Karte keine Aussparung, dann reicht ein Rahmen nach innen. */
+.tiefer-grund .auf-flow .teaser__flaeche::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(66 191 224 / 0.12);
+  pointer-events: none;
+}
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .tiefer-grund .auf-flow .teaser__flaeche::after {
+    --d: 1px;
+    --ri: calc(var(--r) - var(--d));
+    box-shadow: none;
+    background: rgb(66 191 224 / 0.12);
+    clip-path: shape(evenodd from 0 0, hline to 100%, vline to 100%, hline to 0, close,
+      move to var(--d) var(--r),
+      arc to var(--r) var(--d) of var(--ri) cw,
+      hline to calc(100% - var(--r)),
+      arc to calc(100% - var(--d)) var(--r) of var(--ri) cw,
+      vline to calc(100% - var(--r)),
+      arc to calc(100% - var(--r)) calc(100% - var(--d)) of var(--ri) cw,
+      hline to calc(var(--n) + var(--r)),
+      arc to calc(var(--n) + var(--d)) calc(100% - var(--r)) of var(--ri) cw,
+      vline to calc(100% - var(--k) + var(--q)),
+      arc to calc(var(--n) - var(--q)) calc(100% - var(--k) - var(--d)) of calc(var(--q) + var(--d)) ccw,
+      hline to var(--r),
+      arc to var(--d) calc(100% - var(--k) - var(--r)) of var(--ri) cw,
+      close);
+  }
 }
