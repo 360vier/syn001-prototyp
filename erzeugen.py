@@ -198,16 +198,17 @@ def flaechenwahl():
     return f'  <label class="pt-leiste__flaeche">Fläche <select data-pt-flaeche>{optionen}</select></label>\n'
 
 
-def leiste(art, eintrag, basis):
-    pfad = f"{art}/{eintrag['id']}/"
-    # Flächenwahl nur bei "flaechen": true (Blockseiten); an Seiten ist "flaechen" die feste Zuordnung je Block
-    wahl = flaechenwahl() if eintrag.get("flaechen") is True else ""
+def leiste(art, eintrag, basis, pfad=None, titel=None, mit_wahl=True):
+    pfad = pfad or f"{art}/{eintrag['id']}/"
+    # Flächenwahl nur bei "flaechen": true (Blockseiten); an Seiten ist "flaechen" die feste Zuordnung je Block. Auf der
+    # Detailseite eines aktuellen Blocks steht er auf der Fläche der Präsentationsseite, dort ohne Wahl.
+    wahl = flaechenwahl() if mit_wahl and eintrag.get("flaechen") is True else ""
     fb = feedback_url(art, eintrag)
     fb_link = f'  <a href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>\n' if fb else ""
     return (
         '<nav class="pt-leiste" aria-label="Prototyp">\n'
         f'  <a href="{basis}">← Übersicht</a>\n'
-        f'  <span class="pt-leiste__titel">{e(ARTEN[art][2])}: {e(eintrag["titel"])}</span>\n'
+        f'  <span class="pt-leiste__titel">{e(titel or ARTEN[art][2] + ": " + eintrag["titel"])}</span>\n'
         f"  {status_chip(eintrag['status'])}\n"
         f'  <a class="pt-nur-breit" href="{basis}mobil/#{pfad}">Mobil</a>\n'
         f"{fb_link}"
@@ -246,6 +247,84 @@ def eintrag_von(art, eid):
         if x["id"] == eid:
             return x
     raise SystemExit(f"Unbekannter Eintrag „{art}/{eid}“")
+
+
+# ---------- Präsentation und Archiv (16.12.2026) ----------
+# "praesentation" in inhalt.json: die Seiten, die für die Präsentation beim Kunden gelten. In der Übersicht steht nur,
+# was sie nutzen: die Seiten selbst, ihre Blöcke, ihre Template-Teile und die Bausteine, die darin stecken. Die
+# Detailseite eines solchen Blocks zeigt nur die eingebauten Instanzen, so wie auf der Seite (Paket, ruhiges Design,
+# Klassen am <body>, Flächen und Töne der Seite). Alles andere liegt im Archiv: in der Übersicht oben aufklappbar,
+# jede Detailseite bleibt unter ihrer Adresse. Ältere Instanzen eines aktuellen Blocks stehen auf einer eigenen
+# Archivseite (bloecke/<id>/archiv/) mit den Angaben "archiv-titel", "archiv-beschreibung", "archiv-basis".
+# "archiv": true an einem Eintrag legt ihn ins Archiv, auch wenn er genutzt wird. Ohne "praesentation" kein Archiv.
+PRAESENTATION = [eintrag_von("seiten", sid) for sid in I.get("praesentation", [])]
+GENUTZT = {}            # (Ebene, Kennung) -> Präsentationsseiten, die den Eintrag nutzen
+INSTANZEN_AKTUELL = {}  # Block -> [(Instanz, Seite)], in der Reihenfolge der Präsentationsseiten
+for _s in PRAESENTATION:
+    GENUTZT.setdefault(("seiten", _s["id"]), []).append(_s)
+    for _tid in _s.get("template-teile", []):
+        GENUTZT.setdefault(("template-teile", _tid), []).append(_s)
+    for _ref in _s["bloecke"]:
+        _bid, _, _iid = _ref.partition("/")
+        if _s not in GENUTZT.setdefault(("bloecke", _bid), []):
+            GENUTZT[("bloecke", _bid)].append(_s)
+        _liste = INSTANZEN_AKTUELL.setdefault(_bid, [])
+        if _iid not in [i for i, _ in _liste]:
+            _liste.append((_iid, _s))
+# Stand eines genutzten Eintrags: Er steht so da wie auf der Präsentationsseite, also mindestens mit deren Stand.
+# Der eigene Stand gilt für seine Archivseite.
+for (_art, _id), _seiten in GENUTZT.items():
+    _x = eintrag_von(_art, _id)
+    _x.setdefault("stand-archiv", _x["stand"])
+    _x["stand"] = max([_x["stand"]] + [_y["stand"] for _y in _seiten])
+
+_aktueller_text = None
+
+
+def aktueller_quelltext():
+    """HTML aller eingebauten Instanzen und Template-Teile der Präsentationsseiten, für die Bausteine."""
+    global _aktueller_text
+    if _aktueller_text is None:
+        _aktueller_text = "".join(teil(f"bloecke/{b}/{i}", "") for b, liste in INSTANZEN_AKTUELL.items() for i, _ in liste)
+        _aktueller_text += "".join(teil(f"template-teile/{t}", "") for a, t in GENUTZT if a == "template-teile")
+    return _aktueller_text
+
+
+def aktuell(art, x):
+    """Gilt für die Präsentation (Übersicht) oder liegt im Archiv. Bausteine gelten, wenn sie in einem genutzten Block
+    oder Template-Teil stecken; Bausteine ohne Merkmale (Design-Tokens) gelten immer."""
+    if not PRAESENTATION:
+        return True
+    if x.get("archiv"):
+        return False
+    if art in BAUSTEINE:
+        merkmale = x.get("merkmale")
+        return not merkmale or any(hat_merkmal(aktueller_quelltext(), m) for m in merkmale)
+    return (art, x["id"]) in GENUTZT
+
+
+def aeltere_instanzen(x):
+    eingebaut = {i for i, _ in INSTANZEN_AKTUELL.get(x["id"], [])}
+    return [i for i in x.get("instanzen", []) if i["id"] not in eingebaut]
+
+
+def mit_archivseite(art, x):
+    """Aktueller Block mit Instanzen, die auf keiner Präsentationsseite stehen: Die bekommen eine Archivseite."""
+    return bool(PRAESENTATION) and art == "bloecke" and aktuell(art, x) and bool(aeltere_instanzen(x))
+
+
+def kontext(art, x):
+    """Präsentationsseite, in deren Umgebung ein aktueller Block oder Template-Teil auf seiner Detailseite steht."""
+    if not PRAESENTATION or not aktuell(art, x):
+        return None
+    if art in BAUSTEINE:
+        return PRAESENTATION[0]
+    return GENUTZT[(art, x["id"])][0]
+
+
+def kontext_klasse(s):
+    """Klassen der Seite am <body>, ohne die, die nur für die ganze Seite taugen (nur-hero: scrollt nicht)."""
+    return " ".join(k for k in s.get("klasse", "").split() if k != "nur-hero")
 
 
 # ---------- Blindtext ----------
@@ -339,6 +418,46 @@ def blindtext(text_html):
     return "".join(stuecke)
 
 
+def instanz_auf_seite(eintrag, ref, basis):
+    """Eine Instanz so, wie sie auf der Seite steht: mit Fläche, Ton und Überschriftenebene der Seite. Auch die
+    Detailseite eines aktuellen Blocks zeigt sie so."""
+    bid, _, iid = ref.partition("/")
+    block = eintrag_von("bloecke", bid)
+    if iid not in {x["id"] for x in block.get("instanzen", [])}:
+        raise SystemExit(f"Seite „{eintrag['id']}“ nennt unbekannte Instanz „{ref}“")
+    stueck = teil(f"bloecke/{ref}", basis)
+    # flaeche: Klassen der Fläche (z. B. "tief tief--3") für Blöcke mit Flächenwahl. Sie gelten nur im
+    # Seitenablauf; auf der Blockseite wählt man die Fläche weiter in der Leiste.
+    flaeche = next(x for x in block["instanzen"] if x["id"] == iid).get("flaeche")
+    if flaeche:
+        stueck = re.sub(r'(<section class="[^"]*)"', lambda m: f'{m.group(1)} {flaeche}"', stueck, count=1)
+    # flaechen an der Seite: dieselbe Instanz auf einer anderen Fläche, ohne sie zu kopieren (so setzt
+    # Beispiel-Seitenaufbau 3 die Abschnitte von Version 2 in den Wechsel aus Weiß, Hellgrau und Dunkel).
+    # Ersetzt die Flächenklassen (tief, tief--N, hellgrau) am ersten <section>; "" heißt Weiß.
+    ueber = eintrag.get("flaechen", {}).get(ref)
+    if ueber is not None:
+        def umfaerben(m, ueber=ueber):
+            klassen = [k for k in m.group(2).split() if not re.fullmatch(r"tief(--\d)?|hellgrau", k)]
+            return f'{m.group(1)}{" ".join(klassen + ueber.split())}"'
+        stueck = re.sub(r'(<section class=")([^"]*)"', umfaerben, stueck, count=1)
+    # toene an der Seite: Ton des Abschnitts im Farbfluss (data-ton, fluss.js) nur auf dieser Seite, passend zur
+    # Fläche aus "flaechen". Ersetzt data-ton am ersten <section> oder setzt es, wenn es fehlt.
+    ton = eintrag.get("toene", {}).get(ref)
+    if ton:
+        m = re.search(r"<section\b[^>]*>", stueck)
+        alt_tag = m.group()
+        neu_tag = (re.sub(r'data-ton="[^"]*"', f'data-ton="{ton}"', alt_tag) if "data-ton=" in alt_tag
+                   else alt_tag[:-1] + f' data-ton="{ton}">')
+        stueck = stueck[:m.start()] + neu_tag + stueck[m.end():]
+    # h3 an der Seite: Die Überschrift des Abschnitts steht nur auf dieser Seite eine Ebene tiefer (erste .h2 wird
+    # <h3 class="h3">, stil.css), etwa die Termine unter dem Globus im Beispiel-Seitenaufbau 3.
+    if ref in eintrag.get("h3", []):
+        stueck, n = re.subn(r'<h2 class="h2"([^>]*)>(.*?)</h2>', r'<h3 class="h3"\1>\2</h3>', stueck, count=1, flags=re.S)
+        if not n:
+            raise SystemExit(f"Seite „{eintrag['id']}“: h3 für „{ref}“, der Block hat keine Überschrift .h2")
+    return stueck
+
+
 def seite(eintrag):
     basis = "../../"
     # Template-Teile stehen vor <main>, mit "ort": "unten" danach (Footer)
@@ -357,38 +476,7 @@ def seite(eintrag):
     for ref in eintrag["bloecke"]:
         bid, _, iid = ref.partition("/")
         block = eintrag_von("bloecke", bid)
-        if iid not in {x["id"] for x in block.get("instanzen", [])}:
-            raise SystemExit(f"Seite „{eintrag['id']}“ nennt unbekannte Instanz „{ref}“")
-        stueck = teil(f"bloecke/{ref}", basis)
-        # flaeche: Klassen der Fläche (z. B. "tief tief--3") für Blöcke mit Flächenwahl. Sie gelten nur im
-        # Seitenablauf; auf der Blockseite wählt man die Fläche weiter in der Leiste.
-        flaeche = next(x for x in block["instanzen"] if x["id"] == iid).get("flaeche")
-        if flaeche:
-            stueck = re.sub(r'(<section class="[^"]*)"', lambda m: f'{m.group(1)} {flaeche}"', stueck, count=1)
-        # flaechen an der Seite: dieselbe Instanz auf einer anderen Fläche, ohne sie zu kopieren (so setzt
-        # Beispiel-Seitenaufbau 3 die Abschnitte von Version 2 in den Wechsel aus Weiß, Hellgrau und Dunkel).
-        # Ersetzt die Flächenklassen (tief, tief--N, hellgrau) am ersten <section>; "" heißt Weiß.
-        ueber = eintrag.get("flaechen", {}).get(ref)
-        if ueber is not None:
-            def umfaerben(m, ueber=ueber):
-                klassen = [k for k in m.group(2).split() if not re.fullmatch(r"tief(--\d)?|hellgrau", k)]
-                return f'{m.group(1)}{" ".join(klassen + ueber.split())}"'
-            stueck = re.sub(r'(<section class=")([^"]*)"', umfaerben, stueck, count=1)
-        # toene an der Seite: Ton des Abschnitts im Farbfluss (data-ton, fluss.js) nur auf dieser Seite, passend zur
-        # Fläche aus "flaechen". Ersetzt data-ton am ersten <section> oder setzt es, wenn es fehlt.
-        ton = eintrag.get("toene", {}).get(ref)
-        if ton:
-            m = re.search(r"<section\b[^>]*>", stueck)
-            alt_tag = m.group()
-            neu_tag = (re.sub(r'data-ton="[^"]*"', f'data-ton="{ton}"', alt_tag) if "data-ton=" in alt_tag
-                       else alt_tag[:-1] + f' data-ton="{ton}">')
-            stueck = stueck[:m.start()] + neu_tag + stueck[m.end():]
-        # h3 an der Seite: Die Überschrift des Abschnitts steht nur auf dieser Seite eine Ebene tiefer (erste .h2 wird
-        # <h3 class="h3">, stil.css), etwa die Termine unter dem Globus im Beispiel-Seitenaufbau 3.
-        if ref in eintrag.get("h3", []):
-            stueck, n = re.subn(r'<h2 class="h2"([^>]*)>(.*?)</h2>', r'<h3 class="h3"\1>\2</h3>', stueck, count=1, flags=re.S)
-            if not n:
-                raise SystemExit(f"Seite „{eintrag['id']}“: h3 für „{ref}“, der Block hat keine Überschrift .h2")
+        stueck = instanz_auf_seite(eintrag, ref, basis)
         haupt +=f"\n<!-- Block: {block['titel']} ({block['block']}) · {iid} -->\n" + stueck
     rumpf = vorne + f"<main>{haupt}</main>\n" + hinten
     if eintrag.get("blindtext"):
@@ -399,17 +487,28 @@ def seite(eintrag):
             + leiste("seiten", eintrag, basis) + "</body>\n</html>\n")
 
 
-def blockseite(art, eintrag):
+def blockseite(art, eintrag, archiv=False):
     """Blöcke und Template-Teile: Kopf mit den Angaben wie auf den Musterseiten, darunter der Baustein.
-    Ein Block zeigt alle seine Instanzen."""
-    basis = "../../"
+    Ein aktueller Block zeigt seine eingebauten Instanzen so wie auf der Präsentationsseite, sonst zeigt ein Block alle
+    seine Instanzen. archiv: Archivseite eines aktuellen Blocks mit den älteren Instanzen."""
+    basis = "../../../" if archiv else "../../"
+    ctx = None if archiv else kontext(art, eintrag)
     dunkel = " pt-buehne--dunkel" if eintrag.get("buehne") == "dunkel" else ""
     if art == "template-teile":
         # Eigene Bühne: Der Header steht absolut oben in ihr, also unter dem Kopf der Detailseite
         stueck = f'<div class="pt-buehne{dunkel}">\n' + teil(f"template-teile/{eintrag['id']}", basis) + "</div>\n"
         rumpf = "<main></main>\n" + stueck if eintrag.get("ort") == "unten" else stueck + "<main></main>\n"
+    elif ctx:
+        liste = INSTANZEN_AKTUELL[eintrag["id"]]
+        inhalt = ""
+        for iid, s_ in liste:
+            if len(liste) > 1:
+                x = next(y for y in eintrag["instanzen"] if y["id"] == iid)
+                inhalt += f'<p class="pt-instanz">{e(s_["titel"])}: {e(x["titel"])}</p>\n'
+            inhalt += instanz_auf_seite(s_, f"{eintrag['id']}/{iid}", basis)
+        rumpf = f"<main>\n{inhalt}</main>\n"
     else:
-        instanzen = eintrag.get("instanzen") or []
+        instanzen = aeltere_instanzen(eintrag) if archiv else (eintrag.get("instanzen") or [])
         if not instanzen:
             raise SystemExit(f"Block „{eintrag['id']}“ hat keine Instanz")
         inhalt = ""
@@ -431,10 +530,23 @@ def blockseite(art, eintrag):
         rumpf = f"<main{buehne}>\n{inhalt}</main>\n"
     # "ruhig": true an einem Template-Teil: Die Detailseite lädt ruhig.css wie die Seiten, auf denen er steht
     navi = art == "template-teile" and eintrag["id"] in NAVI_TEILE
-    return (kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False), navi=navi,
-                 paket=paket_von(eintrag))
-            + detailkopf(art, eintrag) + rumpf
-            + leiste(art, eintrag, basis) + "</body>\n</html>\n")
+    if ctx:
+        kopf_ = kopf(seitentitel(art, eintrag), basis, kontext_klasse(ctx), ruhig=ctx.get("ruhig", False), navi=navi,
+                     paket=paket_von(ctx))
+    elif archiv:
+        titel = f"{eintrag.get('archiv-titel', eintrag['titel'])} · Archiv · {ARTEN[art][2]} · Prototyp {I['projekt'].split(' ')[0]}"
+        kopf_ = kopf(titel, basis, ruhig=eintrag.get("ruhig", False), navi=navi, paket=paket_von(eintrag))
+    else:
+        kopf_ = kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False), navi=navi,
+                     paket=paket_von(eintrag))
+    if archiv:
+        titel = eintrag.get("archiv-titel", eintrag["titel"])
+        return (kopf_ + detailkopf(art, eintrag, archiv=True) + rumpf
+                + leiste(art, eintrag, basis, pfad=f"{art}/{eintrag['id']}/archiv/",
+                         titel=f"{ARTEN[art][2]} im Archiv: {titel}")
+                + "</body>\n</html>\n")
+    return (kopf_ + detailkopf(art, eintrag) + rumpf
+            + leiste(art, eintrag, basis, mit_wahl=not ctx) + "</body>\n</html>\n")
 
 
 _html = {}
@@ -473,8 +585,8 @@ def bausteine(art, eintrag):
     return [(a, x) for a in BAUSTEINE for x in I.get(a, []) if any(hat_merkmal(text, m) for m in x.get("merkmale", []))]
 
 
-def verweise(paare):
-    links = [f'<a href="../../{a}/{x["id"]}/">{e(x["titel"])}</a>' for a, x in paare]
+def verweise(paare, basis="../../"):
+    links = [f'<a href="{basis}{a}/{x["id"]}/">{e(x["titel"])}</a>' for a, x in paare]
     # Steckt ein Baustein in allen Blöcken, reicht das statt der langen Liste
     bloecke = [x for a, x in paare if a == "bloecke"]
     if len(I.get("bloecke", [])) > 3 and len(bloecke) == len(I["bloecke"]):
@@ -487,41 +599,63 @@ def technisch(text):
     return re.sub(r"\b(?:medavis|core)/[a-z0-9-]+|\btheme\.json\b", lambda m: f"<code>{m.group()}</code>", e(text))
 
 
-def detailkopf(art, eintrag):
+def detailkopf(art, eintrag, archiv=False):
     """Kopf jeder Detailseite außer den Seiten: Ebene, Titel, Beschreibung und die Angaben zum Baustein,
-    die in der Übersicht nicht auf der Karte stehen (Technik, Verwendung, Modulzugehörigkeit, Stand)."""
+    die in der Übersicht nicht auf der Karte stehen (Technik, Verwendung, Modulzugehörigkeit, Stand).
+    archiv: Archivseite eines aktuellen Blocks, mit den Angaben "archiv-…" und nur den älteren Instanzen."""
+    basis = "../../../" if archiv else "../../"
+    feld = lambda name: eintrag.get(f"archiv-{name}", eintrag.get(name)) if archiv else eintrag.get(name)
     angaben = []
     if eintrag.get("block"):
         angaben.append(("WordPress", technisch(eintrag["block"])))
     elif art == "komponenten":
         angaben.append(("WordPress", "Teil eines Blocks, nicht einzeln einfügbar"))
-    if eintrag.get("basis"):
-        angaben.append(("Aufbau", technisch(eintrag["basis"])))
+    if feld("basis"):
+        angaben.append(("Aufbau", technisch(feld("basis"))))
     if art == "bloecke":
         seiten = {x["titel"]: x["id"] for x in I.get("seiten", [])}
+        if archiv:
+            paare = [(x["seite"], x["titel"]) for x in aeltere_instanzen(eintrag)]
+        elif kontext(art, eintrag):
+            titel_ = {x["id"]: x["titel"] for x in eintrag["instanzen"]}
+            paare = [(s_["titel"], titel_[i]) for i, s_ in INSTANZEN_AKTUELL[eintrag["id"]]]
+        else:
+            paare = [(x["seite"], x["titel"]) for x in eintrag.get("instanzen", [])]
         orte = []
-        for x in eintrag.get("instanzen", []):
-            ort = e(x["seite"])
-            if x["seite"] in seiten:
-                ort = f'<a href="../../seiten/{seiten[x["seite"]]}/">{ort}</a>'
-            orte.append(f"<li>{ort} · {e(x['titel'])}</li>")
+        for ort_, titel_x in paare:
+            ort = e(ort_)
+            if ort_ in seiten:
+                ort = f'<a href="{basis}seiten/{seiten[ort_]}/">{ort}</a>'
+            orte.append(f"<li>{ort} · {e(titel_x)}</li>")
         angaben.append(("Verwendung", f'<ul>{"".join(orte)}</ul>'))
+    elif art == "template-teile" and kontext(art, eintrag):
+        orte = "".join(f'<li><a href="{basis}seiten/{s_["id"]}/">{e(s_["titel"])}</a></li>' for s_ in GENUTZT[(art, eintrag["id"])])
+        angaben.append(("Verwendung", f"<ul>{orte}</ul>"))
     elif eintrag.get("verwendung"):
         angaben.append(("Verwendung", e(eintrag["verwendung"])))
     if art in TRAEGER:
         teile_ = bausteine(art, eintrag)
         if teile_:
-            angaben.append(("Bausteine", verweise(teile_)))
+            angaben.append(("Bausteine", verweise(teile_, basis)))
     else:
-        module = gehoert_zu(eintrag)
+        module = [(a, x) for a, x in gehoert_zu(eintrag) if not PRAESENTATION or not aktuell(art, eintrag) or aktuell(a, x)]
         if module:
-            angaben.append(("Gehört zu", verweise(module)))
-    angaben.append(("Stand", f'{datum(eintrag["stand"])} {status_chip(eintrag["status"])}'))
+            angaben.append(("Gehört zu", verweise(module, basis)))
+    if mit_archivseite(art, eintrag):
+        if archiv:
+            angaben.append(("Aktuelle Fassung", f'<a href="../">{e(eintrag["titel"])}</a>'))
+        else:
+            angaben.append(("Ältere Fassungen", f'<a href="archiv/">{len(aeltere_instanzen(eintrag))} im Archiv</a>'))
+    elif PRAESENTATION and not aktuell(art, eintrag) and art != "seiten":
+        angaben.append(("Archiv", "gilt nicht mehr für die Präsentation"))
+    stand = eintrag.get("stand-archiv", eintrag["stand"]) if archiv else eintrag["stand"]
+    angaben.append(("Stand", f'{datum(stand)} {status_chip(eintrag["status"])}'))
     zeilen = "".join(f"\n    <div><dt>{titel}</dt><dd>{wert}</dd></div>" for titel, wert in angaben)
-    einleitung = eintrag.get("einleitung", eintrag["beschreibung"])
+    einleitung = feld("beschreibung") if archiv else eintrag.get("einleitung", eintrag["beschreibung"])
+    kennung = f"{ARTEN[art][2]} · Archiv" if archiv or (PRAESENTATION and not aktuell(art, eintrag)) else ARTEN[art][2]
     return (
         '<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">\n'
-        f'  <p class="pt-kennung">{e(ARTEN[art][2])}</p>\n  <h1>{e(eintrag["titel"])}</h1>\n  <p>{e(einleitung)}</p>\n'
+        f'  <p class="pt-kennung">{e(kennung)}</p>\n  <h1>{e(feld("titel"))}</h1>\n  <p>{e(einleitung)}</p>\n'
         f'  <dl class="pt-angaben">{zeilen}\n  </dl>\n'
         "</div></header>\n"
     )
@@ -533,8 +667,11 @@ def muster(art, eintrag):
     inhalt = teil(f"{art}/{eintrag['id']}", basis)
     if "<!-- tokens -->" in inhalt:
         inhalt = inhalt.replace("<!-- tokens -->", tokens_html())
+    # Aktuelle Bausteine im Design der Präsentationsseite (ruhiges Design und Paket), ohne deren Klassen am <body>
+    ctx = kontext(art, eintrag)
     return (
-        kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False))
+        (kopf(seitentitel(art, eintrag), basis, ruhig=ctx.get("ruhig", False), paket=paket_von(ctx)) if ctx else
+         kopf(seitentitel(art, eintrag), basis, ruhig=eintrag.get("ruhig", False)))
         + '<main class="pt-muster">\n'
         + detailkopf(art, eintrag)
         + inhalt
@@ -672,24 +809,64 @@ def in_uebersicht(art):
     return [x for x in I.get(art, []) if not x.get("ausgeblendet")]
 
 
+def aktuelle(art):
+    """Einträge im Hauptteil der Übersicht; die Seiten in der Reihenfolge von "praesentation"."""
+    liste = [x for x in in_uebersicht(art) if aktuell(art, x)]
+    # Seiten, Blöcke und Template-Teile in der Reihenfolge, in der sie auf den Präsentationsseiten stehen
+    reihe = [i for (a, i) in GENUTZT if a == art]
+    if reihe:
+        liste.sort(key=lambda x: reihe.index(x["id"]))
+    return liste
+
+
+def archiv():
+    """Archiv oben in der Übersicht: ein Chip, aufgeklappt die älteren Einträge je Ebene als schlichte Zeilen, ohne
+    Miniatur und ohne Status (der galt für die Abstimmung damals). Ältere Instanzen aktueller Blöcke stehen bei den
+    Blöcken als „ältere Fassungen“."""
+    def zeile(pfad, titel, stand):
+        return (f'<li><a class="pt-archiv__titel" href="{pfad}">{e(titel)}</a>'
+                f'<span class="pt-archiv__stand">Stand {datum(stand)}</span>'
+                f'<a class="pt-archiv__mobil pt-nur-breit" href="mobil/#{pfad}">Mobil<span class="pt-unsichtbar">: {e(titel)}</span></a></li>')
+    gruppen, anzahl = "", 0
+    aeltere = [zeile(f"bloecke/{x['id']}/archiv/", x.get("archiv-titel", x["titel"]), x["stand-archiv"])
+               for x in aktuelle("bloecke") if mit_archivseite("bloecke", x)]
+    for art, (titel, _, _) in ARTEN.items():
+        zeilen = [zeile(f"{art}/{x['id']}/", x["titel"], x["stand"]) for x in in_uebersicht(art) if not aktuell(art, x)]
+        if zeilen:
+            gruppen += f'<div class="pt-archiv__gruppe"><h2>{titel}</h2><ul>{"".join(zeilen)}</ul></div>'
+            anzahl += len(zeilen)
+        if art == "bloecke" and aeltere:
+            gruppen += f'<div class="pt-archiv__gruppe"><h2>Ältere Fassungen aktueller Blöcke</h2><ul>{"".join(aeltere)}</ul></div>'
+            anzahl += len(aeltere)
+    if not anzahl:
+        return ""
+    namen = " und ".join(x["titel"] for x in PRAESENTATION)
+    return (
+        f'<details class="pt-archiv"><summary>Archiv <span class="pt-archiv__zahl">{anzahl}</span></summary>'
+        f'<div class="pt-archiv__inhalt"><p class="pt-archiv__text">Frühere Seitenaufbauten, Blöcke und Fassungen. Für die '
+        f'Präsentation gilt {e(namen)}; das hier bleibt zum Nachsehen erreichbar.</p>'
+        f'<div class="pt-archiv__gruppen">{gruppen}</div></div></details>'
+    )
+
+
 def uebersicht():
     stand = max(x["stand"] for art in ARTEN for x in I.get(art, []))
     bereiche = ""
     for art, (titel, _, _) in ARTEN.items():
-        if not in_uebersicht(art):
+        if not aktuelle(art):
             continue
         bereiche += (
             f'<section class="pt-bereich" aria-labelledby="pt-{art}">'
             f'<h2 id="pt-{art}">{titel}</h2>'
             f'<ul class="pt-karten{"" if art == "seiten" else " pt-karten--raster"}">'
-            f'{"".join(karte(art, x) for x in in_uebersicht(art))}</ul></section>\n'
+            f'{"".join(karte(art, x) for x in aktuelle(art))}</ul></section>\n'
         )
     hinweis = f'<p class="pt-hinweis">{e(I["hinweis"])}</p>' if I.get("hinweis") else ""
     # Sprungmarken zu den Ebenen, beim Scrollen fest oben (prototyp.css); Seiten stehen als Zeilen, alle anderen Ebenen
     # als Kartenraster (pt-karten--raster, zwei oder drei Spalten), am Handy alles als kompakte Zeilen
     sprung = "".join(
-        f'<a href="#pt-{art}">{titel} <span class="pt-sprung__zahl">{len(in_uebersicht(art))}</span></a>'
-        for art, (titel, _, _) in ARTEN.items() if in_uebersicht(art)
+        f'<a href="#pt-{art}">{titel} <span class="pt-sprung__zahl">{len(aktuelle(art))}</span></a>'
+        for art, (titel, _, _) in ARTEN.items() if aktuelle(art)
     )
     sprung = f'<nav class="pt-sprung" aria-label="Ebenen">{sprung}</nav>\n'
     # Rechts oben: QR-Code mit der Adresse der Übersicht ("adresse"), damit man den Prototyp am Handy öffnet und dort
@@ -703,7 +880,7 @@ def uebersicht():
         kopf(f"{I['titel']} · {I['projekt']}", "", "pt-uebersicht", mit_skript=False)
         + '<header class="pt-kopf"><div class="pt-breite">'
         f'<p class="pt-kennung">{e(I["projekt"])}</p><h1>{e(I["titel"])}</h1>'
-        f'<p class="pt-einleitung">{e(I["einleitung"])}</p>{hinweis}{qr}'
+        f'<p class="pt-einleitung">{e(I["einleitung"])}</p>{hinweis}{archiv()}{qr}'
         "</div></header>\n"
         + sprung
         + f'<main class="pt-breite">\n{bereiche}</main>\n'
@@ -723,6 +900,8 @@ def uebersicht():
 
 def mobilansicht():
     ziele = {f"{art}/{x['id']}/": f"{ARTEN[art][2]}: {x['titel']}" for art in ARTEN for x in I.get(art, [])}
+    ziele.update({f"{art}/{x['id']}/archiv/": f"{ARTEN[art][2]} im Archiv: {x.get('archiv-titel', x['titel'])}"
+                  for art in ARTEN for x in I.get(art, []) if mit_archivseite(art, x)})
     alias = {f"{alt}/": f"{neu}/" for alt, neu in WEITER.items()}
     return (
         kopf(f"Mobilansicht · Prototyp {I['projekt'].split(' ')[0]}", "../", "pt-mobil", mit_skript=False)
@@ -759,6 +938,8 @@ for art in ARTEN:
     for x in I.get(art, []):
         bauen = seite if art == "seiten" else (lambda y, a=art: blockseite(a, y)) if art in ("bloecke", "template-teile") else (lambda y, a=art: muster(a, y))
         ausgaben[f"{art}/{x['id']}/index.html"] = bauen(x)
+        if mit_archivseite(art, x):
+            ausgaben[f"{art}/{x['id']}/archiv/index.html"] = blockseite(art, x, archiv=True)
 for alt, neu in WEITER.items():
     if f"{alt}/index.html" in ausgaben:
         raise SystemExit(f"Weiterleitung „{alt}“ überdeckt einen Eintrag")

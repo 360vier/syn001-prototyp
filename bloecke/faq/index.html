@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="ruhig">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,45 +10,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=2f0a441d">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=08e07ae6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=dede049f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=e30bf496">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=6f8d3be0">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=350463a3">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=c7ac6f8d">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=c23873be">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=fd7cac91" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0e37b14d" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=d1dd1bc5" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=649c570d" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
-<body>
+<body class="flaechen-takt mit-licht tiefer-grund takt seitenaufbau">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
 <span id="miniatur" hidden></span>
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Block</p>
   <h1>Häufige Fragen</h1>
-  <p>Aufklappbare Fragen mit der Rolle, für die sie gedacht sind. Daneben Überschrift und eine Unterlage zum Anfordern.</p>
+  <p>Aufklappbare Fragen mit der Rolle, für die sie gedacht sind, ausgezeichnet als FAQ für Suchmaschinen. Daneben Überschrift und eine Unterlage zum Anfordern. Steht als einziger Abschnitt im unteren Teil auf Weiß.</p>
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd><code>medavis/faq</code></dd></div>
     <div><dt>Aufbau</dt><dd><code>core/details</code> je Frage, ausgezeichnet als schema.org-FAQPage</dd></div>
-    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Was Kliniken und Praxen vor dem Wechsel zu medavis fragen</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · FAQ-Element</li></ul></dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · FAQ-Element</li></ul></dd></div>
     <div><dt>Bausteine</dt><dd><a href="../../komponenten/card/">Karte</a> · <a href="../../elemente/heading/">Überschrift</a></dd></div>
-    <div><dt>Stand</dt><dd>02.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+    <div><dt>Ältere Fassungen</dt><dd><a href="archiv/">1 im Archiv</a></dd></div>
+    <div><dt>Stand</dt><dd>16.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
   </dl>
 </div></header>
 <main>
-<p class="pt-instanz">Beispiel-Seitenaufbau 2: Was Kliniken und Praxen vor dem Wechsel zu medavis fragen</p>
-<!-- Häufige Fragen als schema.org-FAQPage in Microdata: Frage = name, Antwort = acceptedAnswer.
-     Die Rolle über jeder Frage zeigt, für wen sie gedacht ist (Geschäftsführung, IT, Radiologie, Anwender). -->
-<section class="fragen tief tief--2" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
+<!-- Wie der Block faq (Instanz mit #fragen-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
+<section class="fragen abschnitt" data-ton="#ffffff" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
   <div class="container fragen__raster">
     <div class="fragen__kopf">
-      <h2 class="h2" id="fragen-titel">Was Kliniken und Praxen vor dem Wechsel zu medavis fragen</h2>
-      <p class="lead fragen__lead">Antworten für Geschäftsführung, IT und Radiologie. Was hier offen bleibt, klären wir im Vorab-Gespräch.</p>
-
-      <!-- Zweiter Weg für alle, die noch nicht bei der Demo sind: Unterlage gegen Kontaktdaten -->
-      <a class="karte fragen__unterlage" href="#">
-        <p class="karte__art">Checkliste · PDF</p>
-        <h3 class="karte__titel">Was Sie jeden RIS-Anbieter fragen sollten</h3>
-        <p class="karte__text">Für Ihre Ausschreibung, von der Datenübernahme bis zum Support. [Unterlage mit medavis klären]</p>
-        <span class="karte__aktion">Checkliste anfordern</span>
-        <span class="karte__chip" aria-hidden="true"><img src="../../gemeinsam/assets/icon-pfeil-rechts.svg" alt="" width="18" height="18"></span>
-      </a>
+      <h2 class="h2" id="fragen-titel">FAQ-Element</h2>
+      <p class="lead fragen__lead">In reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.</p>
     </div>
 
     <div class="fragen__liste">
@@ -56,7 +73,7 @@
         <summary class="frage__kopf">
           <span class="frage__rolle">IT-Leitung</span>
           <h3 class="frage__titel" itemprop="name">Wie wird medavis an unser KIS angebunden?</h3>
-          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">Das medavis RIS tauscht Aufträge, Leistungen und Befunde über HL7 mit dem KIS aus. Bilder laufen über DICOM. [Angebundene KIS-Systeme mit medavis klären]</p>
@@ -66,7 +83,7 @@
         <summary class="frage__kopf">
           <span class="frage__rolle">Geschäftsführung</span>
           <h3 class="frage__titel" itemprop="name">Lässt sich das System bei laufendem Betrieb wechseln?</h3>
-          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">Ja. Die Umstellung wird in Etappen geplant, im Verbund zum Beispiel Standort für Standort. Team Radiologie Plus hat so zehn Standorte in der Nordostschweiz umgestellt, in drei Go-lives zwischen Juli und November.</p>
@@ -76,7 +93,7 @@
         <summary class="frage__kopf">
           <span class="frage__rolle">IT-Leitung</span>
           <h3 class="frage__titel" itemprop="name">Was passiert mit den Daten aus unserem bisherigen System?</h3>
-          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">medavis übernimmt sie in das neue System. Welche Daten in welchem Umfang, legen wir vorab gemeinsam fest. [Umfang der Datenübernahme mit medavis klären]</p>
@@ -86,7 +103,7 @@
         <summary class="frage__kopf">
           <span class="frage__rolle">Radiologie</span>
           <h3 class="frage__titel" itemprop="name">Müssen wir RIS und PACS gleichzeitig tauschen?</h3>
-          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">Nein. Jedes Produkt läuft auch einzeln, zum Beispiel image4med neben Ihrem vorhandenen RIS. Kommt später ein weiteres medavis-Produkt dazu, braucht es zwischen beiden keine fremde Schnittstelle.</p>
@@ -96,7 +113,7 @@
         <summary class="frage__kopf">
           <span class="frage__rolle">Geschäftsführung und IT</span>
           <h3 class="frage__titel" itemprop="name">Läuft medavis bei uns im Haus oder in der Cloud?</h3>
-          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">Das hängt vom Produkt und von Ihren Vorgaben ab. Der Viewer von image4med läuft im Browser, ohne zusätzliche Software auf den Arbeitsplätzen. [Betriebsmodelle je Produkt und Hosting-Standort mit medavis klären]</p>
@@ -106,7 +123,7 @@
         <summary class="frage__kopf">
           <span class="frage__rolle">Anwender</span>
           <h3 class="frage__titel" itemprop="name">Wie lernt unser Team das neue System?</h3>
-          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3.75v10.5M3.75 9h10.5"/></svg></span>
+          <span class="frage__zeichen" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="frage__senkrecht" d="M9 3.75v10.5"/><path d="M3.75 9h10.5"/></svg></span>
         </summary>
         <div class="frage__antwort" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
           <p itemprop="text">Vor dem Start schult medavis Ihr Team. Danach helfen die Lernvideos der medavis Academy und ein Support, der Ihre Installation kennt. [Form und Umfang der Schulung mit medavis klären]</p>
@@ -115,7 +132,6 @@
     </div>
   </div>
 </section>
-<p class="pt-instanz">Seitenaufbau Modulansicht: FAQ-Element · <a href="../../seiten/seitenaufbau-modulansicht/">nur im Seitenaufbau Modulansicht zu sehen</a></p>
 </main>
 <nav class="pt-leiste" aria-label="Prototyp">
   <a href="../../">← Übersicht</a>

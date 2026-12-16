@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zitat-Karussell · Archiv · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../../gemeinsam/css/stil.css?v=2f0a441d">
+  <link rel="stylesheet" href="../../../gemeinsam/css/prototyp.css?v=16c30849">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
+  <script src="../../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body>
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block · Archiv</p>
+  <h1>Zitat-Karussell</h1>
+  <p>Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten. In der Modulansicht und im Beispiel-Seitenaufbau 3 ist der Rahmen Glas auf dem Flow: ein Rechteck mit Aussparung unten rechts, in der Pause, Zurück und Weiter stehen; das Foto ragt über die Kante.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/testimonial-carousel</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block, Einträge als Zitat mit schema.org-Review</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../../seiten/startseite/">Beispiel-Seitenaufbau 1</a> · Kundenstimmen</li><li><a href="../../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Was Radiologien nach dem Umstieg berichten</li><li><a href="../../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Testimonial-Element</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../../komponenten/icon-button/">Icon-Button</a> · <a href="../../../elemente/button/">Button</a> · <a href="../../../elemente/heading/">Überschrift</a></dd></div>
+    <div><dt>Aktuelle Fassung</dt><dd><a href="../">Zitat-Karussell</a></dd></div>
+    <div><dt>Stand</dt><dd>11.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
+  </dl>
+</div></header>
+<main>
+<p class="pt-instanz">Beispiel-Seitenaufbau 1: Kundenstimmen</p>
+<section class="stimmen" aria-labelledby="stimmen-titel">
+  <div class="container">
+    <h2 class="h2" id="stimmen-titel">Kundenstimmen</h2>
+
+    <!-- Jede Stimme ist ein schema.org-Review in Microdata: Faktenzeile = description, Suchbegriff = keywords,
+         Produkt = itemReviewed, Person und Einrichtung = author. Beides ist nicht sichtbar, aber im HTML maschinenlesbar.
+         data-kategorie: Einrichtung · Rolle · Produkt, für spätere Filter. -->
+    <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen">
+      <div class="stimmen__folien" aria-live="polite">
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Klinik · Radiologie · medavis RIS" itemscope itemtype="https://schema.org/Review">
+          <meta itemprop="description" content="Das Evangelische Krankenhaus Mülheim an der Ruhr befundet mit dem medavis RIS direkt aus der Patientenliste per Spracherkennung. Das RIS ist eng an das KIS des Hauses gekoppelt.">
+          <meta itemprop="keywords" content="RIS Krankenhaus Befundung Spracherkennung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-nolte-ernsting.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir arbeiten mit der Patientenliste, haben gleichzeitig das Bild aufgerufen, dazu poppt sofort die Befundmaske auf und wir diktieren direkt via Spracherkennung. Das <mark class="zitat__pille">erspart Zwischenschritte via Maus.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Claus Nolte-Ernsting</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Chefarzt der Klinik für Diagnostische und Interventionelle Radiologie</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Evangelisches Krankenhaus Mülheim an der Ruhr</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · Geschäftsführung · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Team Radiologie Plus hat das medavis RIS an 10 Standorten mit 14 Sites in der Nordostschweiz eingeführt. Die Einführung lief bei laufendem Betrieb in drei Go-lives zwischen Juli und November.">
+          <meta itemprop="keywords" content="RIS Einführung radiologischer Verbund mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-andreisek.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Es war ja eine Operation am offenen Herzen, und wäre dort etwas schiefgegangen, hätten wir tagelang keine Patienten behandeln können. Auch die medavis Experten in der Projektgruppe <mark class="zitat__pille">wussten genau, was zu tun ist.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Gustav Andreisek</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Institutsdirektor der Radiologie</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Spital Thurgau AG</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Team Radiologie Plus</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · IT · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Klinik Dr. Hancken vergibt Termine für Stade, Bremervörde und Buxtehude zentral über ein gemeinsames medavis RIS. Statistiken für alle Standorte kommen aus einer Datenbank.">
+          <meta itemprop="keywords" content="zentrale Terminvergabe Radiologie mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../../gemeinsam/assets/logo-klinik-dr-hancken.jpg" alt="" width="316" height="254" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir hatten im gesamten Projektverlauf <mark class="zitat__pille">nicht einen Tag Verzug,</mark> wir konnten jeden Termin, der geplant war, genau so einhalten.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Herr Brenk</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Projektleiter IT</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Klinik Dr. Hancken</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Stade</span></span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · Radiologie (Inhaber) · image4med PACS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Radiologische Praxis Senftenberg ist auf das PACS image4med umgestiegen und arbeitet mit dem Viewer im Browser. RIS und PACS kommen von medavis, mit einem Ansprechpartner für beide Systeme.">
+          <meta itemprop="keywords" content="PACS Browser Viewer Radiologie Praxis">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-deparade.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>image4med ist ein PACS, das man einfach intuitiv bedienen kann, ganz ohne zusätzliche Software. Der Viewer <mark class="zitat__pille">läuft direkt im Browser</mark> und passt damit perfekt in meinen Alltag als Praxisinhaber.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. André Deparade</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Facharzt für Radiologie und Inhaber</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Radiologische Praxis Senftenberg">Radiologischen Praxis Senftenberg</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · IT · RIS, PACS und Überweiserportal" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Über das Überweiserportal portal4med ist die Radiologie Mühleninsel mit etwa 60 zuweisenden Ärzten vernetzt. Aufnahmen und Befunde aus RIS und PACS gehen automatisch ins Portal.">
+          <meta itemprop="keywords" content="Überweiserportal Radiologie Befundübermittlung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="portal4med"><meta itemprop="applicationCategory" content="Überweiserportal"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../../gemeinsam/assets/logo-radiologie-muehleninsel.png" alt="" width="483" height="370" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>IT-seitig überzeugt mich insbesondere die voll automatisierte Übertragung der Aufnahmen und Befunde von RIS und PACS in das Portal – das funktioniert <mark class="zitat__pille">ganz ohne unser Zutun.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Manuel Hanke</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">IT-Leiter</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">Gemeinschaftspraxis Radiologie Mühleninsel</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Landshut</span></span></span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stimmen__steuerung">
+        <!-- Punkte je Stimme setzt js/seite.js davor (.stimmen__anzeige). Die Pause-Taste erscheint nur mit Bewegung
+             (automatischer Wechsel); Zurück und Weiter bilden eine geteilte Pille. -->
+        <div class="stimmen__knoepfe">
+          <button class="scan-knopf pfeil-knopf stimmen__halt" type="button" aria-label="Kundenstimmen anhalten" hidden>
+            <svg class="icon icon--anhalten" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+            <svg class="icon icon--abspielen" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <div class="stimmen__blaettern">
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Vorherige Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+            </button>
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="pt-instanz">Beispiel-Seitenaufbau 2: Was Radiologien nach dem Umstieg berichten</p>
+<section class="stimmen tief tief--5" aria-labelledby="betrieb-titel">
+  <div class="container">
+    <h2 class="h2" id="betrieb-titel">Was Radiologien nach dem Umstieg berichten</h2>
+    <p class="lead stimmen__lead">Stimmen aus Kliniken und Praxen: wie die Einführung lief und was sich im Alltag verändert hat.</p>
+
+    <!-- Jede Stimme ist ein schema.org-Review in Microdata: Faktenzeile = description, Suchbegriff = keywords,
+         Produkt = itemReviewed, Person und Einrichtung = author. Beides ist nicht sichtbar, aber im HTML maschinenlesbar.
+         data-kategorie: Einrichtung · Rolle · Produkt, für spätere Filter. -->
+    <div class="stimmen__slider" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen">
+      <div class="stimmen__folien" aria-live="polite">
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Teleradiologie · Radiologie · radiance365" itemscope itemtype="https://schema.org/Review">
+          <meta itemprop="description" content="Dr. Axel Kayembe ist Radiologe in Frankreich und arbeitet mit radiance365, dem Teleradiologie-Netzwerk von medavis.">
+          <meta itemprop="keywords" content="Teleradiologie Netzwerk Radiologie Frankreich">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="radiance365"><meta itemprop="applicationCategory" content="Teleradiologie-Netzwerk"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-kayembe.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Von Anfang an waren die Interaktionen <mark class="zitat__pille">direkt, persönlich und reaktionsschnell.</mark> Das medavis Team hat sich wirklich die Zeit genommen, die Anforderungen und Einschränkungen unserer spezifischen Umgebung zu verstehen.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. Axel Kayembe</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Radiologe</span> in <span itemprop="workLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Frankreich</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Klinik · Radiologie · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Das Evangelische Krankenhaus Mülheim an der Ruhr befundet mit dem medavis RIS direkt aus der Patientenliste per Spracherkennung. Das RIS ist eng an das KIS des Hauses gekoppelt.">
+          <meta itemprop="keywords" content="RIS Krankenhaus Befundung Spracherkennung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-nolte-ernsting.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir arbeiten mit der Patientenliste, haben gleichzeitig das Bild aufgerufen, dazu poppt sofort die Befundmaske auf und wir diktieren direkt via Spracherkennung. Das <mark class="zitat__pille">erspart Zwischenschritte via Maus.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Claus Nolte-Ernsting</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Chefarzt der Klinik für Diagnostische und Interventionelle Radiologie</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Evangelisches Krankenhaus Mülheim an der Ruhr</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · Geschäftsführung · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Team Radiologie Plus hat das medavis RIS an 10 Standorten mit 14 Sites in der Nordostschweiz eingeführt. Die Einführung lief bei laufendem Betrieb in drei Go-lives zwischen Juli und November.">
+          <meta itemprop="keywords" content="RIS Einführung radiologischer Verbund mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-andreisek.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Es war ja eine Operation am offenen Herzen, und wäre dort etwas schiefgegangen, hätten wir tagelang keine Patienten behandeln können. Auch die medavis Experten in der Projektgruppe <mark class="zitat__pille">wussten genau, was zu tun ist.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Prof. Dr. med. Gustav Andreisek</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Institutsdirektor der Radiologie</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/Hospital"><span itemprop="name">Spital Thurgau AG</span></span>, <span itemprop="memberOf" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Team Radiologie Plus</span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Verbund · IT · medavis RIS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Klinik Dr. Hancken vergibt Termine für Stade, Bremervörde und Buxtehude zentral über ein gemeinsames medavis RIS. Statistiken für alle Standorte kommen aus einer Datenbank.">
+          <meta itemprop="keywords" content="zentrale Terminvergabe Radiologie mehrere Standorte">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../../gemeinsam/assets/logo-klinik-dr-hancken.jpg" alt="" width="316" height="254" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>Wir hatten im gesamten Projektverlauf <mark class="zitat__pille">nicht einen Tag Verzug,</mark> wir konnten jeden Termin, der geplant war, genau so einhalten.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Herr Brenk</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Projektleiter IT</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalOrganization"><span itemprop="name">Klinik Dr. Hancken</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Stade</span></span></span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · Radiologie (Inhaber) · image4med PACS" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Die Radiologische Praxis Senftenberg ist auf das PACS image4med umgestiegen und arbeitet mit dem Viewer im Browser. RIS und PACS kommen von medavis, mit einem Ansprechpartner für beide Systeme.">
+          <meta itemprop="keywords" content="PACS Browser Viewer Radiologie Praxis">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto"><img src="../../../gemeinsam/assets/kunde-deparade.jpg" alt="" width="639" height="800" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>image4med ist ein PACS, das man einfach intuitiv bedienen kann, ganz ohne zusätzliche Software. Der Viewer <mark class="zitat__pille">läuft direkt im Browser</mark> und passt damit perfekt in meinen Alltag als Praxisinhaber.</p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Dr. André Deparade</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">Facharzt für Radiologie und Inhaber</span> der <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><meta itemprop="name" content="Radiologische Praxis Senftenberg">Radiologischen Praxis Senftenberg</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="zitat" aria-roledescription="Folie" data-kategorie="Praxis · IT · RIS, PACS und Überweiserportal" itemscope itemtype="https://schema.org/Review" hidden>
+          <meta itemprop="description" content="Über das Überweiserportal portal4med ist die Radiologie Mühleninsel mit etwa 60 zuweisenden Ärzten vernetzt. Aufnahmen und Befunde aus RIS und PACS gehen automatisch ins Portal.">
+          <meta itemprop="keywords" content="Überweiserportal Radiologie Befundübermittlung">
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="portal4med"><meta itemprop="applicationCategory" content="Überweiserportal"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="medavis RIS"><meta itemprop="applicationCategory" content="Radiologie-Informationssystem"></span>
+          <span itemprop="itemReviewed" itemscope itemtype="https://schema.org/SoftwareApplication"><meta itemprop="name" content="image4med PACS"><meta itemprop="applicationCategory" content="Picture Archiving and Communication System"></span>
+          <span class="rahmenbild zitat__foto zitat__foto--logo"><img src="../../../gemeinsam/assets/logo-radiologie-muehleninsel.png" alt="" width="483" height="370" loading="lazy"></span>
+          <span class="zitat__marke" aria-hidden="true">“</span>
+          <blockquote class="zitat__text" itemprop="reviewBody">
+            <p>IT-seitig überzeugt mich insbesondere die voll automatisierte Übertragung der Aufnahmen und Befunde von RIS und PACS in das Portal – das funktioniert <mark class="zitat__pille">ganz ohne unser Zutun.</mark></p>
+          </blockquote>
+          <figcaption class="zitat__quelle" itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <span class="zitat__name" itemprop="name">Manuel Hanke</span>
+            <span class="zitat__funktion"><span itemprop="jobTitle">IT-Leiter</span>, <span itemprop="worksFor" itemscope itemtype="https://schema.org/MedicalClinic"><span itemprop="name">Gemeinschaftspraxis Radiologie Mühleninsel</span>, <span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="addressLocality">Landshut</span></span></span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stimmen__steuerung">
+        <!-- Punkte je Stimme setzt js/seite.js davor (.stimmen__anzeige). Die Pause-Taste erscheint nur mit Bewegung
+             (automatischer Wechsel); Zurück und Weiter bilden eine geteilte Pille. -->
+        <div class="stimmen__knoepfe">
+          <button class="scan-knopf pfeil-knopf stimmen__halt" type="button" aria-label="Kundenstimmen anhalten" hidden>
+            <svg class="icon icon--anhalten" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+            <svg class="icon icon--abspielen" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          </button>
+          <div class="stimmen__blaettern">
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="-1" aria-label="Vorherige Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg>
+            </button>
+            <button class="scan-knopf pfeil-knopf" type="button" data-richtung="1" aria-label="Nächste Kundenstimme">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="scan-knopf knopf knopf--hell stimmen__mehr" href="#">
+      <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+      Alle Customer Stories
+    </a>
+  </div>
+</section>
+<p class="pt-instanz">Seitenaufbau Modulansicht: Testimonial-Element · <a href="../../../seiten/seitenaufbau-modulansicht/">nur im Seitenaufbau Modulansicht zu sehen</a></p>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block im Archiv: Zitat-Karussell</span>
+  <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
+  <a class="pt-nur-breit" href="../../../mobil/#bloecke/testimonial-carousel/archiv/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>

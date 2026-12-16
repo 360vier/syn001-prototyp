@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="ruhig">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,13 +10,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=2f0a441d">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=08e07ae6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=dede049f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=e30bf496">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=6f8d3be0">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=350463a3">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=c7ac6f8d">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=c23873be">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=fd7cac91" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0e37b14d" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=d1dd1bc5" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=649c570d" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
-<body>
+<body class="takt seitenaufbau">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
 <span id="miniatur" hidden></span>
 <main class="pt-muster">
@@ -27,7 +54,7 @@
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd>SVG im Theme</dd></div>
     <div><dt>Aufbau</dt><dd>Konstruktion und Farben nach dem Styleguide von medavis</dd></div>
-    <div><dt>Gehört zu</dt><dd><a href="../../bloecke/feature-list/">Feature-Liste mit Nummer oder Icon</a> · <a href="../../bloecke/tile-grid/">Kachelraster</a> · <a href="../../bloecke/process-steps/">Prozess in Schritten</a> · <a href="../../bloecke/teaser-fan/">Teaser-Fächer</a> · <a href="../../bloecke/bento-grid/">Bento-Raster</a></dd></div>
+    <div><dt>Gehört zu</dt><dd><a href="../../bloecke/tile-grid/">Kachelraster</a> · <a href="../../bloecke/process-steps/">Prozess in Schritten</a> · <a href="../../bloecke/teaser-fan/">Teaser-Fächer</a> · <a href="../../bloecke/bento-grid/">Bento-Raster</a></dd></div>
     <div><dt>Stand</dt><dd>03.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
   </dl>
 </div></header>
@@ -89,8 +116,8 @@
 
     <div class="pt-zeile">
       <h2>Im Einsatz</h2>
-      <p>Wechselanlässe im Beispiel-Seitenaufbau 2: weiß auf Sekundär 1, neben dem Titel. Prozess in Schritten, Variante Icons: Das Icon ist die Marke an der Linie; vor dem Strahl steht nur der Rahmen grau da, belichtet bekommt das Icon seine Farben und das Motiv baut sich auf.</p>
-      <p><a class="pt-knopf" href="../../seiten/startseite-v2/#anlaesse-titel">Wechselanlässe ansehen</a> <a class="pt-knopf" href="../../bloecke/process-steps/#untersuchungstag-titel">Prozess mit Icons ansehen</a></p>
+      <p>Im Beispiel-Seitenaufbau 7 in den Karten des Bento-Rasters neben dem Titel und in den Kacheln des Kachelrasters. In älteren Fassungen auch bei den Wechselanlässen und im Prozess in Schritten, Variante Icons: Dort ist das Icon die Marke an der Linie; vor dem Strahl steht nur der Rahmen grau da, belichtet bekommt das Icon seine Farben und das Motiv baut sich auf.</p>
+      <p><a class="pt-knopf" href="../../bloecke/bento-grid/">Bento-Raster ansehen</a> <a class="pt-knopf" href="../../bloecke/tile-grid/">Kachelraster ansehen</a> <a class="pt-knopf" href="../../bloecke/process-steps/archiv/#untersuchungstag-titel">Prozess mit Icons im Archiv</a></p>
     </div>
   </div>
 </div>

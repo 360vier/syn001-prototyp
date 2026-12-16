@@ -4,6 +4,10 @@
   "adresse": "https://360vier.github.io/syn001-prototyp/",
   "einleitung": "UI-Design hinterlegt als klickbare Prototypen, strukturiert wie im WordPress-Editor: Seiten → Blöcke → Komponenten & Elemente. Desktop- und Mobilansicht wählbar.",
   "hinweis": "Texte in eckigen Klammern sowie Bilder und Videos mit Wasserzeichen sind Platzhalter.",
+  "praesentation": [
+    "seitenaufbau-7",
+    "hero-stage"
+  ],
   "feedback": {
     "formular": "",
     "feld": ""
@@ -549,7 +553,7 @@
       "basis": "eigener Block, Einträge als Zitat mit schema.org-Review",
       "status": "abstimmung",
       "stand": "2026-12-11",
-      "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten. In der Modulansicht und im Beispiel-Seitenaufbau 3 ist der Rahmen Glas auf dem Flow: ein Rechteck mit Aussparung unten rechts, in der Pause, Zurück und Weiter stehen; das Foto ragt über die Kante.",
+      "beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten. Der Rahmen ist Glas: ein Rechteck mit Aussparung unten rechts, in der Pause, Zurück und Weiter stehen; das Foto ragt über die Kante. Dahinter liegt ein Bild aus dem Flow, gespiegelt, mit leichter Parallaxe. „Alle Customer Stories“ ist ein weißer Button mit Kontur.",
       "instanzen": [
         {
           "id": "kundenstimmen",
@@ -573,7 +577,8 @@
           "seite": "Beispiel-Seitenaufbau 7",
           "nur-auf-seite": "seitenaufbau-7"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Kundenstimmen mit Foto, Hervorhebung und Pfeilen zum Blättern; Faktenzeile und Suchbegriff als strukturierte Daten. In der Modulansicht und im Beispiel-Seitenaufbau 3 ist der Rahmen Glas auf dem Flow: ein Rechteck mit Aussparung unten rechts, in der Pause, Zurück und Weiter stehen; das Foto ragt über die Kante."
     },
     {
       "id": "marquee",
@@ -582,7 +587,7 @@
       "basis": "eigener Block, zwei Listen mit Begriffen in der Größe des Buttons ohne Icon",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Knopf hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um. Auf Weiß (Beispiel-Seitenaufbau 3) liegen die Schlagworte hellgrau, verlinkte Begriffe weiß mit feiner Kontur. In Beispiel-Seitenaufbau 4 steht es ohne Kopf auf Primär 1 hinter dem Scrollytelling.",
+      "beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen, ohne Kopf direkt nach dem Scrollytelling. Sie stehen schon auf dem Bild aus dem Flow, das hinter den Kundenstimmen liegt. Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Button hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um.",
       "instanzen": [
         {
           "id": "module",
@@ -603,20 +608,21 @@
         },
         {
           "id": "nach-scrollytelling",
-          "titel": "Ohne Kopf, auf Primär 1 hinter dem Scrollytelling",
+          "titel": "Ohne Kopf, nach dem Scrollytelling",
           "seite": "Beispiel-Seitenaufbau 4",
           "nur-auf-seite": "seitenaufbau-4"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Button hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um. Auf Weiß (Beispiel-Seitenaufbau 3) liegen die Schlagworte hellgrau, verlinkte Begriffe weiß mit feiner Kontur. In Beispiel-Seitenaufbau 4 steht es ohne Kopf auf Primär 1 hinter dem Scrollytelling."
     },
     {
       "id": "tile-grid",
       "titel": "Kachelraster",
       "block": "medavis/tile-grid",
-      "basis": "Gruppe mit Raster, je Kachel die Komponente Karte",
+      "basis": "Raster aus Kacheln des Teaser-Systems",
       "status": "entwurf",
       "stand": "2026-12-02",
-      "beschreibung": "Verlinkte Kacheln in der Reiterform der Karte, mit Überschrift und Einleitung. Drei Spalten auf Desktop.",
+      "beschreibung": "Verlinkte Kacheln nach dem Teaser-System in Primär 1: Icon und Titel, der Text erscheint beim Überfahren, der Pfeil steht in der Aussparung. Darüber die Überschrift. Drei Spalten auf Desktop.",
       "instanzen": [
         {
           "id": "loesungen",
@@ -635,7 +641,9 @@
           "seite": "Beispiel-Seitenaufbau 4",
           "nur-auf-seite": "seitenaufbau-4"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Verlinkte Kacheln in der Reiterform der Karte, mit Überschrift und Einleitung. Drei Spalten auf Desktop.",
+      "archiv-basis": "Gruppe mit Raster, je Kachel die Komponente Karte"
     },
     {
       "id": "stats",
@@ -644,7 +652,7 @@
       "basis": "eigener Block, je Zahl Wert und Bezeichnung, darunter Quelle und Stand",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe. Die Zahlen zählen beim Eintritt in den sichtbaren Bereich hoch, ein Scan wie bei den Headlines belichtet sie dabei.",
+      "beschreibung": "Bis zu vier Kennzahlen mit Überschrift, Einleitung und Quellenangabe, auf der tiefen Fläche direkt nach den Einrichtungen. Die Zahlen zählen beim Eintritt in den sichtbaren Bereich hoch, ein Scan wie bei den Headlines belichtet sie dabei.",
       "instanzen": [
         {
           "id": "referenzen",
@@ -660,7 +668,7 @@
       "basis": "eigener Block: WebGL-Globus mit cobe (MIT), Daten aus den Referenzlisten von medavis im Block",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Knopf hält ihn an. Die Länderknöpfe zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup. In Beispiel-Seitenaufbau 4 als Netz ohne Kundenbezug: Blindtext, frei verteilte Punkte ohne Namen, Linien zwischen den Punkten, die sich nacheinander aufbauen, kein Zoom zum Land.",
+      "beschreibung": "Ein drehender 3D-Globus als Netz: frei verteilte Punkte ohne Namen und Linien zwischen den Punkten, die sich nacheinander aufbauen. Ziehen dreht den Globus, ein Button hält ihn an. Überschrift, Lead und Legende stehen links auf einer Fläche wie die Terminkarten, mobil über dem Globus. Die Texte sind Blindtext.",
       "instanzen": [
         {
           "id": "referenzen",
@@ -679,7 +687,8 @@
           "seite": "Beispiel-Seitenaufbau 7",
           "nur-auf-seite": "seitenaufbau-7"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Button hält ihn an. Die Länder-Buttons zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup. In Beispiel-Seitenaufbau 4 als Netz ohne Kundenbezug: Blindtext, frei verteilte Punkte ohne Namen, Linien zwischen den Punkten, die sich nacheinander aufbauen, kein Zoom zum Land."
     },
     {
       "id": "assemble",
@@ -720,7 +729,7 @@
       "basis": "core/details je Frage, ausgezeichnet als schema.org-FAQPage",
       "status": "entwurf",
       "stand": "2026-12-02",
-      "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind. Daneben Überschrift und eine Unterlage zum Anfordern.",
+      "beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind, ausgezeichnet als FAQ für Suchmaschinen. Daneben Überschrift und eine Unterlage zum Anfordern. Steht als einziger Abschnitt im unteren Teil auf Weiß.",
       "instanzen": [
         {
           "id": "wechsel",
@@ -733,7 +742,8 @@
           "seite": "Seitenaufbau Modulansicht",
           "nur-auf-seite": "seitenaufbau-modulansicht"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Aufklappbare Fragen mit der Rolle, für die sie gedacht sind. Daneben Überschrift und eine Unterlage zum Anfordern."
     },
     {
       "id": "cta",
@@ -764,7 +774,7 @@
       "basis": "eigener Block: Überschrift und Absätze als reiner Text, ein Skript bildet die Zeilen für den Scan",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.",
+      "beschreibung": "Eine kurze Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Dahinter liegt ein Bild aus dem Flow, das stehen bleibt, während Statement, Globus und Termine darüberziehen; ohne Hof hinter dem Text.",
       "flaechen": true,
       "instanzen": [
         {
@@ -787,7 +797,8 @@
           "nur-auf-seite": "seitenaufbau-7",
           "flaeche": "tief"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln."
     },
     {
       "id": "process-steps",
@@ -796,7 +807,7 @@
       "basis": "eigener Block, je Schritt Marke, Titel und Satz; Block-Stile „Ziffern“ und „Icons“",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder einem Icon von medavis. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Im Beispiel-Seitenaufbau 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen.",
+      "beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button.",
       "instanzen": [
         {
           "id": "umstieg",
@@ -820,7 +831,8 @@
           "seite": "Seitenaufbau Modulansicht",
           "nur-auf-seite": "seitenaufbau-modulansicht"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Ein Ablauf in drei bis sieben Schritten an einer senkrechten Linie, je Schritt mit Ziffer oder einem Icon von medavis. Beim Scrollen gleitet jede Zeile von rechts an ihre Marke, dann fährt der Scan der Headlines die Linie entlang und belichtet Schritt für Schritt. Links stehen Überschrift, Einleitung und auf Wunsch ein Button. Funktioniert auf Weiß und auf den tiefen Flächen. Im Beispiel-Seitenaufbau 2 steht der Ablauf des Wechsels direkt nach den Wechselanlässen."
     },
     {
       "id": "hero-ring",
@@ -829,7 +841,7 @@
       "basis": "eigener Block: H1, Lead, Fragefeld und ein Ring aus Kacheln in einer 3D-Bühne",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Die Aufgaben, die das medavis RIS abdeckt, stehen als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält Ring und Flow an. Über dem Ring statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Unter der H1 liegt eine Fläche in der Form des Bildzeichens.",
+      "beschreibung": "Einstieg der Seite: H1, Lead und statt eines Buttons ein Fragefeld wie ein Chat, das die wichtigsten Fragen vorschlägt. Darunter stehen die Aufgaben, die das medavis RIS abdeckt, als Kacheln auf einem Ring, der sich langsam dreht. Zeiger, Ziehen, Klick und Pfeiltasten drehen ihn, eine Taste hält ihn an. Die vordere Kachel ist ohne Kontur hervorgehoben, nur über Kontrast. Im Beispiel-Seitenaufbau 7 liegt ein Bild aus dem Flow dahinter, das beim Scrollen langsamer läuft als der Inhalt und unten ins Durchsichtige ausläuft. Die Hero-Stage zeigt den Einstieg für sich, mit dem animierten Flow dahinter.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -852,7 +864,7 @@
       "basis": "eigener Block, Karten nebeneinander wie ein Fächer, je Karte Bild oder Farbfläche mit Icon",
       "status": "entwurf",
       "stand": "2026-12-10",
-      "beschreibung": "In Ruhe zeigt jede Karte einen Glasbalken mit Titel und dem Pfeil in der Aussparung unten links. Beim Überfahren wird eine Karte breit, klappt einen Satz auf, und der Pfeil wird zum Button „Mehr erfahren“. Mit Bild für die Einrichtungen, einfarbig mit Icon für die Rollen.",
+      "beschreibung": "Karten nebeneinander wie ein Fächer, je Karte das Bild einer Einrichtung. In Ruhe zeigt jede Karte einen Glasbalken mit Titel und dem Pfeil in der Aussparung unten links. Beim Überfahren wird eine Karte breit, klappt einen Satz auf, und der Pfeil wird zum Button „Mehr erfahren“.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -866,7 +878,8 @@
           "titel": "Teaser-Fächer-Element einfarbig",
           "seite": "Seitenaufbau Modulansicht"
         }
-      ]
+      ],
+      "archiv-beschreibung": "In Ruhe zeigt jede Karte einen Glasbalken mit Titel und dem Pfeil in der Aussparung unten links. Beim Überfahren wird eine Karte breit, klappt einen Satz auf, und der Pfeil wird zum Button „Mehr erfahren“. Mit Bild für die Einrichtungen, einfarbig mit Icon für die Rollen."
     },
     {
       "id": "teaser-cards",
@@ -875,7 +888,7 @@
       "basis": "Raster aus Karten des Teaser-Systems: mit Bild, mit Datum oder nur mit Text",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Referenzen und News, mit Datum statt Bild für Events und Webinare, ohne Bild für Wissensartikel und Downloads. Auf dem Flow (Beispiel-Seitenaufbau 3, Fläche „auf-flow“) sind die Karten aus Glas wie der Rahmen der Kundenstimmen.",
+      "beschreibung": "Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Customer Stories und News, mit Datum statt Bild für Events und Webinare. Die Terminkarten stehen unten auf dem Bild aus dem Flow, aus Glas wie der Rahmen der Kundenstimmen und mit einer feinen Kontur, die der Aussparung folgt; ihre Überschrift steht eine Ebene tiefer in Semi-Bold.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -894,7 +907,8 @@
           "titel": "Teaser-Karten-Element ohne Bild",
           "seite": "Seitenaufbau Modulansicht"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Eine Form für alle Teaser: die Aussparung unten links, darin der Pfeil, beim Überfahren ein Button mit Text. Mit Bild für Fachartikel, Referenzen und News, mit Datum statt Bild für Events und Webinare, ohne Bild für Wissensartikel und Downloads. Auf dem Flow (Beispiel-Seitenaufbau 3, Fläche „auf-flow“) sind die Karten aus Glas wie der Rahmen der Kundenstimmen."
     },
     {
       "id": "bento-grid",
@@ -903,7 +917,7 @@
       "basis": "eigener Block, Karten mit Icon oder Bild in verschiedenen Größen",
       "status": "entwurf",
       "stand": "2026-12-10",
-      "beschreibung": "Karten unterschiedlicher Größe in einem Raster aus zwölf Spalten: mit Icon, Titel und Text, oder mit Bild und „Mehr erfahren“, dann ganz klickbar. Jede Karte belegt 4, 6, 8 oder 12 Spalten und eine oder zwei Reihen; das Raster schließt Lücken von selbst, die Reihenfolge legt die Konstellation fest. Die Karte mit Bild steht hoch (Bild oben, zwei Reihen) oder breit (Bild links). Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt, auf Weiß und auf den tiefen Flächen. Unten vier Konstellationen auf vier Flächen; beim Scrollen gehen die Flächen ineinander über wie in der Seitenaufbau Modulansicht.",
+      "beschreibung": "Karten unterschiedlicher Größe in einem Raster aus zwölf Spalten: mit Icon, Titel und Text, oder mit Bild und „Mehr erfahren“, dann ganz klickbar. Jede Karte belegt 4, 6, 8 oder 12 Spalten und eine oder zwei Reihen; das Raster schließt Lücken von selbst, die Reihenfolge legt die Konstellation fest. Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -927,16 +941,17 @@
           "titel": "6 + 6, darunter 4 + 4 + 4",
           "seite": "Variante auf Weiß"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Karten unterschiedlicher Größe in einem Raster aus zwölf Spalten: mit Icon, Titel und Text, oder mit Bild und „Mehr erfahren“, dann ganz klickbar. Jede Karte belegt 4, 6, 8 oder 12 Spalten und eine oder zwei Reihen; das Raster schließt Lücken von selbst, die Reihenfolge legt die Konstellation fest. Die Karte mit Bild steht hoch (Bild oben, zwei Reihen) oder breit (Bild links). Die Karten liegen als zarte Fläche in Sekundär 1 auf dem Abschnitt, auf Weiß und auf den tiefen Flächen. Unten vier Konstellationen auf vier Flächen; beim Scrollen gehen die Flächen ineinander über wie in der Seitenaufbau Modulansicht."
     },
     {
       "id": "group-background",
-      "titel": "Gruppe mit Hintergrundform",
+      "titel": "Gruppe mit Bild und Liste",
       "block": "core/group mit Block-Stil",
-      "basis": "core/group mit einer Form im Anschnitt, die oben und unten ausläuft",
+      "basis": "core/group mit Hintergrundbild, darin Bild, Text und Liste",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Ein Abschnitt mit Überschrift und Text, hinter dem eine Form im Anschnitt liegt, reduziert und nach oben und unten auslaufend. Vier Fassungen mit Fläche oder Linie an verschiedenen Ecken.",
+      "beschreibung": "Ein Abschnitt auf Weiß, dahinter der Flow invers in Hellgrau als Hintergrundbild, das beim Scrollen langsamer läuft als der Inhalt. Links ein Bild als Rechteck mit runden Ecken, rechts Überschrift, zwei Absätze, Zwischenüberschrift und eine Liste mit grünen Strichen; Zwischenüberschrift und Liste stehen auf einer weißen Fläche.",
       "ruhig": true,
       "paket": "modulansicht",
       "instanzen": [
@@ -975,7 +990,10 @@
           "titel": "Group mit Bild und Liste, Flow invers mit Parallaxe",
           "seite": "Beispiel-Seitenaufbau 7"
         }
-      ]
+      ],
+      "archiv-beschreibung": "Ein Abschnitt mit Überschrift und Text, hinter dem eine Form im Anschnitt liegt, reduziert und nach oben und unten auslaufend. Vier Fassungen mit Fläche oder Linie an verschiedenen Ecken.",
+      "archiv-titel": "Gruppe mit Hintergrundform",
+      "archiv-basis": "core/group mit einer Form im Anschnitt, die oben und unten ausläuft"
     }
   ],
   "template-teile": [
@@ -997,8 +1015,7 @@
       "basis": "Navigation Variante A aus der Sitemap wie im Header mit Navigation aus der Sitemap, dazu Umschalter hell/dunkel und Mobilmenü mit Ebenen",
       "status": "entwurf",
       "stand": "2026-12-10",
-      "beschreibung": "Die Navigation aus der Sitemap, etwas feiner gesetzt. Auf der Hero-Stage steht sie dunkel auf dem Flow, beim Scrollen wird sie zur festen Leiste, hell oder dunkel: ◐ in der Utility Bar schaltet um. Untermenüs gehen als Tafeln vom Menüpunkt aus auf. Mobil öffnet sich ein Menü über den ganzen Bildschirm, Untermenüs als eigene Ebene nach rechts, Land und Demo-Button stehen im festen Fuß.",
-      "verwendung": "Seitenaufbau Modulansicht",
+      "beschreibung": "Die Navigation aus der Sitemap, etwas feiner gesetzt. Über dem Hero steht sie dunkel, beim Scrollen wird sie zur festen Leiste, hell oder dunkel: ◐ in der Utility Bar schaltet um. Untermenüs gehen als Tafeln vom Menüpunkt aus auf, Lösungen in vier Spalten. Mobil öffnet sich ein Menü über den ganzen Bildschirm, Untermenüs als eigene Ebene nach rechts, Land und Demo-Button stehen im festen Fuß.",
       "buehne": "dunkel",
       "ruhig": true,
       "paket": "modulansicht"
@@ -1021,8 +1038,7 @@
       "basis": "Kurzbeschreibung mit Organization-Schema, Newsletter, Seitenübersicht zum Aufklappen, Rechtliches, Länderwahl",
       "status": "entwurf",
       "stand": "2026-12-11",
-      "beschreibung": "Steht auf jeder Seite unter dem letzten Block. Die Seitenübersicht ist seit 11.12. zugeklappt und lässt sich aufklappen, damit der Footer schlank bleibt.",
-      "verwendung": "alle Seiten, im Prototyp bisher im Beispiel-Seitenaufbau 2 und 3",
+      "beschreibung": "Steht auf jeder Seite unter dem letzten Block. Die Seitenübersicht ist zugeklappt und lässt sich aufklappen, damit der Footer schlank bleibt.",
       "ort": "unten"
     }
   ],

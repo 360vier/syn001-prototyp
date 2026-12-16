@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="ruhig">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,62 +10,78 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=2f0a441d">
-  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
+  <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=08e07ae6">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=dede049f">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/menue-ebenen.css?v=03286fad">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/fluss.css?v=e30bf496">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/knoepfe.css?v=6f8d3be0">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=350463a3">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=c7ac6f8d">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=c23873be">
+  <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
-  <script src="../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
+  <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=fd7cac91" defer></script>
+  <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0e37b14d" defer></script>
+  <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
+  <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
+  <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
+  <script src="../../gemeinsam/modulansicht/frage.js?v=74bc24fb" defer></script>
+  <script src="../../gemeinsam/modulansicht/fluss.js?v=d1dd1bc5" defer></script>
+  <script src="../../gemeinsam/modulansicht/faecher.js?v=3e1197a0" defer></script>
+  <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
+  <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
+  <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=649c570d" defer></script>
   <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
 </head>
-<body>
+<body class="flaechen-takt mit-licht tiefer-grund takt seitenaufbau">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
 <span id="miniatur" hidden></span>
 <header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
   <p class="pt-kennung">Block</p>
   <h1>Statement mit Zeilen-Scan</h1>
-  <p>Eine Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Als Variante läuft dahinter der animierte Flow, mit Pause-Taste. Ohne Flow funktioniert der Block auf jeder Fläche; in der Leiste lässt sich die Fläche wechseln.</p>
+  <p>Eine kurze Aussage in großer Schrift, mittig gesetzt. Der Text steht von Anfang an abgedunkelt da und wird beim Scrollen Zeile für Zeile vom Scan der Headlines belichtet. Dahinter liegt ein Bild aus dem Flow, das stehen bleibt, während Statement, Globus und Termine darüberziehen; ohne Hof hinter dem Text.</p>
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd><code>medavis/statement</code></dd></div>
     <div><dt>Aufbau</dt><dd>eigener Block: Überschrift und Absätze als reiner Text, ein Skript bildet die Zeilen für den Scan</dd></div>
-    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Fortschritt neu denken</li><li><a href="../../seiten/seitenaufbau-3/">Beispiel-Seitenaufbau 3</a> · Fortschritt neu denken, gekürzt</li><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · Fortschritt neu denken, gekürzt, mit Bild statt Flow</li></ul></dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · Fortschritt neu denken, gekürzt, mit Bild statt Flow</li></ul></dd></div>
     <div><dt>Bausteine</dt><dd><a href="../../komponenten/icon-button/">Icon-Button</a> · <a href="../../elemente/heading/">Überschrift</a></dd></div>
-    <div><dt>Stand</dt><dd>11.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+    <div><dt>Ältere Fassungen</dt><dd><a href="archiv/">2 im Archiv</a></dd></div>
+    <div><dt>Stand</dt><dd>16.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
   </dl>
 </div></header>
-<main class="pt-probe" data-pt-flaechen>
-<p class="pt-instanz">Beispiel-Seitenaufbau 2: Fortschritt neu denken</p>
-<!-- Statement: eine Aussage in großer Schrift, ohne Bild und ohne Button. Der ganze Text steht von Anfang an als schwaches
-     latentes Bild da; beim Scrollen belichtet der Scan der Headlines ihn Zeile für Zeile (js/seite.js teilt den Text in Zeilen).
-     Ohne Skript und bei „Bewegung reduzieren“ steht er gleich voll da. Der Textblock steht mittig, der Text linksbündig.
-     Absätze nur als reiner Text, ohne Links oder Hervorhebung.
-     Variante Flow (statement--flow): Dahinter läuft die animierte Grafik „synava Flow 07 Faltung“, rein dekorativ, Schrift weiß.
-     Bei „Bewegung reduzieren“ nimmt der Browser das ruhige Standbild; sonst hält die Taste unten rechts die Bewegung an
-     (WCAG 2.2.2), wie im Hero. Ohne Flow nimmt die Schrift die Textfarbe der Fläche (z. B. tief tief--3). -->
-<section class="statement statement--flow" aria-labelledby="statement-fortschritt">
-  <picture class="statement__hintergrund">
-    <source srcset="../../gemeinsam/assets/statement-hintergrund-ruhig.svg" media="(prefers-reduced-motion: reduce)">
-    <img src="../../gemeinsam/assets/statement-hintergrund.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
-  </picture>
+<main>
+<!-- Statement, gekürzt, mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): Text wie „kurz“. Statt der
+     animierten Grafik liegt das gelieferte Bild flow-3 2_bgr dahinter (2000 × 1334, unverändert übernommen). Wie beim
+     Flow reicht es bis unter die folgenden Abschnitte .auf-flow; es ist so hoch wie das Fenster und bleibt stehen,
+     während die Abschnitte darüber ziehen. Es bewegt sich nicht von selbst, darum ohne Anhalten-Taste. Ohne Schleier und
+     ohne Hof hinter dem Text. Stile: seite.css (Paket modulansicht), Messung der Strecke: seite.js. -->
+<section class="statement statement--flow statement--bild tief" aria-labelledby="statement-kurz" data-ton="#022834">
+  <div class="statement__hintergrund" aria-hidden="true">
+    <img class="statement__bild" src="../../gemeinsam/modulansicht/bilder/flow-3-2-bgr.webp" alt="" width="2000" height="1334" loading="lazy" decoding="async">
+  </div>
   <div class="container">
     <div class="statement__text" data-statement>
-      <h2 id="statement-fortschritt">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
+      <h2 id="statement-kurz">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
       <p>Wir entwickeln Software, die sich nahtlos in Ihre Systemlandschaft einfügt. Damit schützen Sie Ihre bisherigen Investitionen und sichern sich gleichzeitig die technologische Spitzenposition von morgen.</p>
-      <p>Für wirtschaftlich starke Praxen und Kliniken. Für Teams, die entlastet werden. Für Ihren wirtschaftlichen Vorsprung. Und für das, was am Ende wirklich zählt: das Wohl Ihrer Patientinnen und Patienten.</p>
     </div>
   </div>
-  <button class="scan-knopf video-knopf statement__halt" type="button" aria-label="Hintergrund anhalten" hidden>
-    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
-    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-  </button>
 </section>
-<p class="pt-instanz">Beispiel-Seitenaufbau 3: Fortschritt neu denken, gekürzt · <a href="../../seiten/seitenaufbau-3/">nur im Beispiel-Seitenaufbau 3 zu sehen</a></p>
-<p class="pt-instanz">Beispiel-Seitenaufbau 7: Fortschritt neu denken, gekürzt, mit Bild statt Flow · <a href="../../seiten/seitenaufbau-7/">nur im Beispiel-Seitenaufbau 7 zu sehen</a></p>
 </main>
 <nav class="pt-leiste" aria-label="Prototyp">
   <a href="../../">← Übersicht</a>
   <span class="pt-leiste__titel">Block: Statement mit Zeilen-Scan</span>
   <span class="pt-status pt-status--entwurf">In Arbeit</span>
   <a class="pt-nur-breit" href="../../mobil/#bloecke/statement/">Mobil</a>
-  <label class="pt-leiste__flaeche">Fläche <select data-pt-flaeche><option value="">Weiß</option><option value="tief tief--1">Tief 1</option><option value="tief tief--2">Tief 2</option><option value="tief tief--3">Tief 3</option><option value="tief tief--4">Tief 4</option><option value="tief tief--5">Tief 5</option><option value="tief">Primär 1, Dunkel</option><option value="pt-probe--petrol">Sekundär 1, Petrol</option><option value="pt-probe--hellgruen">Sekundär 3, Hellgrün</option><option value="pt-probe--gruen">Primär 2, Grün</option></select></label>
   <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
   <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
 </nav>

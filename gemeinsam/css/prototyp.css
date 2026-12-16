@@ -606,3 +606,58 @@ body:has(.pt-leiste) .fuss { padding-bottom: 92px; }
 
 /* Nur für Screenreader (z. B. „Ansehen: Startseite“) */
 .pt-unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Archiv in der Übersicht (16.12.2026) ----------
+   Für die Präsentation gelten nur die Seiten aus "praesentation" (inhalt.json) und was sie nutzen. Alles Ältere liegt
+   hinter dem Chip „Archiv“ im Kopf, zugeklappt. Aufgeklappt stehen die Einträge je Ebene als schlichte Zeilen. */
+.pt-archiv { margin-top: 24px; max-width: 1200px; }
+.pt-archiv > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px 0 16px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.pt-archiv > summary::-webkit-details-marker { display: none; }
+.pt-archiv > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.pt-archiv[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.pt-archiv > summary:hover { border-color: var(--brand-white); }
+.pt-archiv > summary:focus-visible { outline: 2px solid var(--brand-white); outline-offset: 3px; }
+.pt-archiv__zahl { color: #cfe7ee; font-weight: 400; }
+.pt-archiv__inhalt { margin-top: 16px; padding: 20px; border-radius: 14px; background: rgb(255 255 255 / 0.08); }
+.pt-archiv__text { max-width: 680px; font-size: 14px; line-height: 22px; color: #cfe7ee; }
+.pt-archiv__gruppen { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px 32px; margin-top: 16px; }
+.pt-archiv__gruppe h2 { font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-secondary-3); }
+.pt-archiv__gruppe ul { margin-top: 6px; }
+.pt-archiv__gruppe li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 2px 14px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  font-size: 15px;
+  line-height: 22px;
+}
+.pt-archiv__titel:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pt-archiv__stand { color: #cfe7ee; font-size: 13px; }
+.pt-archiv__mobil { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(255 255 255 / 0.4); }
+.pt-archiv__mobil:hover { text-decoration-color: currentColor; }
+@media (max-width: 700px) {
+  .pt-archiv__inhalt { padding: 16px; }
+  .pt-archiv__gruppen { grid-template-columns: minmax(0, 1fr); }
+}

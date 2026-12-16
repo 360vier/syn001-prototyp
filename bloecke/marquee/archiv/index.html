@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Laufband · Archiv · Block · Prototyp SYN001</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../../gemeinsam/css/stil.css?v=2f0a441d">
+  <link rel="stylesheet" href="../../../gemeinsam/css/prototyp.css?v=16c30849">
+  <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
+  <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
+  <script src="../../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
+  <script src="../../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+</head>
+<body>
+<svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
+<span id="miniatur" hidden></span>
+<header class="pt-muster__kopf pt-flaeche--grund"><div class="pt-breite">
+  <p class="pt-kennung">Block · Archiv</p>
+  <h1>Laufband</h1>
+  <p>Zwei Zeilen mit Schlagworten, die langsam gegeneinander laufen. In der Modulansicht seit 11.12. als Korrektur: Kopf mit einordnendem Satz, 15 statt 29 Fachbegriffe (die längsten gekürzt). Verlinkte Begriffe haben den Scan der Buttons. Eine Zeile hält an, sobald Zeiger oder Fokus darin sind; ein Button hält beide an. Bei „Bewegung reduzieren“ stehen die Begriffe still und brechen um. Auf Weiß (Beispiel-Seitenaufbau 3) liegen die Schlagworte hellgrau, verlinkte Begriffe weiß mit feiner Kontur. In Beispiel-Seitenaufbau 4 steht es ohne Kopf auf Primär 1 hinter dem Scrollytelling.</p>
+  <dl class="pt-angaben">
+    <div><dt>WordPress</dt><dd><code>medavis/marquee</code></dd></div>
+    <div><dt>Aufbau</dt><dd>eigener Block, zwei Listen mit Begriffen in der Größe des Buttons ohne Icon</dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../../seiten/startseite-v2/">Beispiel-Seitenaufbau 2</a> · Module und Funktionen vom Termin bis zur Auswertung</li><li><a href="../../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Laufband-Element</li><li><a href="../../../seiten/seitenaufbau-3/">Beispiel-Seitenaufbau 3</a> · Ohne Kopf, auf Weiß</li></ul></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../../komponenten/icon-button/">Icon-Button</a> · <a href="../../../elemente/button/">Button</a> · <a href="../../../elemente/heading/">Überschrift</a></dd></div>
+    <div><dt>Aktuelle Fassung</dt><dd><a href="../">Laufband</a></dd></div>
+    <div><dt>Stand</dt><dd>11.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
+  </dl>
+</div></header>
+<main>
+<p class="pt-instanz">Beispiel-Seitenaufbau 2: Module und Funktionen vom Termin bis zur Auswertung</p>
+<section class="laufband tief tief--2" aria-labelledby="laufband-titel">
+  <h2 class="unsichtbar" id="laufband-titel">Module und Funktionen vom Termin bis zur Auswertung</h2>
+  <!-- Begriffe in der Größe der Knöpfe, ohne Icon. Verlinkt sind nur Begriffe mit eigenem Ziel (Lösungsseite, Fachartikel, Unterlage); die übrigen sind reine Schlagworte.
+       Reihenfolge nach Arbeitsschritt. Zeile 1 läuft nach links, Zeile 2 nach rechts (data-richtung). -->
+  <div class="laufband__zeile" data-richtung="1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Termin, Anmeldung und Befundung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Online-Terminbuchung</a></li>
+        <li><span class="knopf laufband__begriff">116117 Terminservice</span></li>
+        <li><span class="knopf laufband__begriff">Anrufererkennung</span></li>
+        <li><span class="knopf laufband__begriff">Patientenbenachrichtigung</span></li>
+        <li><span class="knopf laufband__begriff">Digitale Aufklärung</span></li>
+        <li><span class="knopf laufband__begriff">Elektronische Ersatzbescheinigung</span></li>
+        <li><span class="knopf laufband__begriff">CD- und QR-Code-Import</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">ePA 3.0</a></li>
+        <li><span class="knopf laufband__begriff">Spracherkennung</span></li>
+        <li><span class="knopf laufband__begriff">Strukturierte Befundung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">KI im Befund-Workflow</a></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Lungenkrebs-Screening</a></li>
+        <li><span class="knopf laufband__begriff">Dosismanagement</span></li>
+        <li><span class="knopf laufband__begriff">Laboranbindung</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Teleradiologie</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="laufband__zeile" data-richtung="-1">
+    <div class="laufband__spur">
+      <ul class="laufband__liste" aria-label="Befundübermittlung, Abrechnung und Auswertung">
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Patientenportal</a></li>
+        <li><span class="knopf laufband__begriff">Überweiserportal</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">eArztbrief</a></li>
+        <li><span class="knopf laufband__begriff">KIM</span></li>
+        <li><span class="knopf laufband__begriff">Qualifizierte Signatur</span></li>
+        <li><span class="knopf laufband__begriff">1-Click-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">KV-Abrechnung</span></li>
+        <li><span class="knopf laufband__begriff">Privatliquidation</span></li>
+        <li><span class="knopf laufband__begriff">Billing Export Schweiz</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">Echtzeit-Dashboard</a></li>
+        <li><span class="knopf laufband__begriff">Eigene Auswertungen</span></li>
+        <li><span class="knopf laufband__begriff">Nuklidverwaltung</span></li>
+        <li><span class="knopf laufband__begriff">Patient Data Access</span></li>
+        <li><a class="scan-knopf knopf laufband__begriff laufband__begriff--link" href="#">HL7- und DICOM-Schnittstellen</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container laufband__steuerung">
+    <button class="scan-knopf video-knopf laufband__halt" type="button" aria-label="Laufband anhalten" hidden>
+      <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+      <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
+  </div>
+</section>
+<p class="pt-instanz">Seitenaufbau Modulansicht: Laufband-Element · <a href="../../../seiten/seitenaufbau-modulansicht/">nur im Seitenaufbau Modulansicht zu sehen</a></p>
+<p class="pt-instanz">Beispiel-Seitenaufbau 3: Ohne Kopf, auf Weiß · <a href="../../../seiten/seitenaufbau-3/">nur im Beispiel-Seitenaufbau 3 zu sehen</a></p>
+</main>
+<nav class="pt-leiste" aria-label="Prototyp">
+  <a href="../../../">← Übersicht</a>
+  <span class="pt-leiste__titel">Block im Archiv: Laufband</span>
+  <span class="pt-status pt-status--entwurf">In Arbeit</span>
+  <a class="pt-nur-breit" href="../../../mobil/#bloecke/marquee/archiv/">Mobil</a>
+  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+</nav>
+</body>
+</html>
