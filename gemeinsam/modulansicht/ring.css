@@ -115,7 +115,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   /* nach hinten blasser: der Flow scheint durch, die vordere Kachel steht klar; ab etwa 80° ist die Kachel weg */
-  opacity: calc(clamp(0, var(--naehe) * 1.3 - 0.25, 1) * var(--auftakt, 1)); /* --auftakt: Aufbau beim Laden */
+  opacity: calc(clamp(0, var(--naehe) * 1.3 - 0.25, 1) * var(--auftakt, 1) * var(--zurueck, 1)); /* --auftakt: Aufbau beim Laden, --zurueck: Gespräch (unten) */
   box-shadow: 0 1.2em 2.4em rgb(0 0 0 / 0.28);
   /* --dx: offener Ring (unten); zu ist er 0, die beiden Drehungen um --phi heben sich dann auf */
   transform:
@@ -346,14 +346,18 @@
    --spalt: Weg, um den jede Hälfte zur Seite gleitet. --dx setzt ring.js je Kachel (links negativ, rechts positiv);
    damit die Verschiebung quer zum Bild läuft, wird die Drehung des Rads (--phi) davor auf- und danach wieder
    zugedreht. Schmal gleiten die Kacheln ganz aus dem Bild. Die Kachel zum Thema der ersten Frage steht links neben
-   dem Gespräch, ist aktiv (grüner Akzent) und hat eine grüne Kontur. */
+   dem Gespräch und ist aktiv (Akzent wie an der vorderen Kachel). Keine Kontur (Korrektur 16.12.2026): Die übrigen
+   Kacheln treten zurück, dunkler, weniger bunt und etwas durchscheinend, so setzt sich die Kachel zum Thema über die
+   Helligkeit ab. Ohne Thema bleiben alle Kacheln, wie sie sind. */
 .ring { --spalt: 320px; }
 @media (min-width: 1280px) { .ring { --spalt: 400px; } }
 
 
-.ring__kachel--bezug {
-  box-shadow: 0 0 0 2px var(--gruen), 0 1.2em 2.4em rgb(0 0 0 / 0.28);
+.hero--gespraech .ring:has(.ring__kachel--bezug) .ring__kachel:not(.ring__kachel--bezug) {
+  --zurueck: 0.7;
+  filter: brightness(0.5) saturate(0.5);
 }
+.bewegung .ring__kachel { transition: filter 0.6s ease; }
 
 /* Titel und Lead schieben sich im Gespräch zusammen (Grid 1fr → 0fr), das Feld rückt nach oben */
 .hero__einleitung { display: grid; grid-template-rows: 1fr; }
