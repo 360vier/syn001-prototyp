@@ -208,6 +208,59 @@
       "h3": [
         "teaser-cards/termine"
       ]
+    },
+    {
+      "id": "seitenaufbau-4",
+      "titel": "Beispiel-Seitenaufbau 4",
+      "status": "entwurf",
+      "stand": "2026-12-16",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit einer Änderung an den Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß mit hellgrauen Formen im Hintergrund eine Gruppe mit Bild und Liste, direkt daran das Laufband in zwei Zeilen, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "klasse": "flaechen-takt",
+      "template-teile": [
+        "header-4",
+        "footer"
+      ],
+      "bloecke": [
+        "hero-ring/modulansicht",
+        "teaser-fan/einrichtungen",
+        "stats/referenzen",
+        "tile-grid/primaer",
+        "group-background/bild-liste",
+        "marquee/nach-liste",
+        "bento-grid/modulansicht",
+        "process-steps/modulansicht-ziffern",
+        "assemble/ris-start",
+        "testimonial-carousel/modulansicht",
+        "teaser-cards/artikel",
+        "faq/modulansicht",
+        "statement/kurz",
+        "globe/referenzen",
+        "teaser-cards/termine"
+      ],
+      "flaechen": {
+        "stats/referenzen": "tief tief--4",
+        "process-steps/modulansicht-ziffern": "tief",
+        "assemble/ris-start": "tief",
+        "faq/modulansicht": "",
+        "globe/referenzen": "tief tief--4 auf-flow",
+        "teaser-cards/termine": "tief auf-flow"
+      },
+      "toene": {
+        "teaser-fan/einrichtungen": "#03313c",
+        "stats/referenzen": "#03313c",
+        "tile-grid/primaer": "#03313c",
+        "process-steps/modulansicht-ziffern": "#044454",
+        "assemble/ris-start": "#044454",
+        "faq/modulansicht": "#ffffff",
+        "statement/kurz": "#02313c",
+        "globe/referenzen": "#02313c",
+        "teaser-cards/termine": "#02313c"
+      },
+      "h3": [
+        "teaser-cards/termine"
+      ]
     }
   ],
   "bloecke": [
@@ -396,6 +449,12 @@
           "titel": "Teaser-Kachel-Element",
           "seite": "Seitenaufbau Modulansicht",
           "nur-auf-seite": "seitenaufbau-modulansicht"
+        },
+        {
+          "id": "primaer",
+          "titel": "Teaser-Kachel-Element, Kacheln ohne Flow in Primär 1",
+          "seite": "Beispiel-Seitenaufbau 4",
+          "nur-auf-seite": "seitenaufbau-4"
         }
       ]
     },
