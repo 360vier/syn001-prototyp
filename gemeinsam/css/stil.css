@@ -1325,6 +1325,7 @@ mark { background: none; color: inherit; }
 .globus--ohne .globus__hinweis { display: none; }
 .globus--ohne .globus__laender { margin-top: 32px; }
 
+.globus__text { margin-top: 24px; } /* Netz (Beispiel-Seitenaufbau 4): Absatz unter der Legende */
 .globus__quelle { margin-top: 24px; color: var(--text-leise); font-size: var(--type-small-size); line-height: var(--type-small-lh); }
 
 /* Bühne: quadratisch, dahinter ein weiches Leuchten in Sekundär 2. Der Globus blendet ein, sobald cobe zeichnet. */

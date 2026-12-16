@@ -214,10 +214,10 @@
       "titel": "Beispiel-Seitenaufbau 4",
       "status": "entwurf",
       "stand": "2026-12-16",
-      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit drei Änderungen. Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Gruppe mit Bild und Liste steht ohne die hellgrauen Formen im Hintergrund, das Bild als Rechteck mit runden Ecken statt in der Form des Bildzeichens: Alle Elemente und Boxen sind Rechtecke mit abgerundeten Ecken. Das Laufband mit den Begriffen steht nicht mehr auf Weiß nach der Gruppe, sondern auf Primary 1 hinter dem Scrollytelling. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß eine Gruppe mit Bild und Liste, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, danach das Laufband in zwei Zeilen, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus mit den Referenzen und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 3, mit diesen Änderungen. Teaser-Kacheln: Die drei Kacheln mit Ausschnitten des Flows bleiben, die drei Kacheln ohne Flow stehen einheitlich in Primary 1 statt in Sekundär 1, 2 und 3. Das Hellgrün fällt damit weg, es passte nicht zum Grün im Flow. Die Gruppe mit Bild und Liste steht ohne die hellgrauen Formen im Hintergrund, das Bild als Rechteck mit runden Ecken statt in der Form des Bildzeichens: Alle Elemente und Boxen sind Rechtecke mit abgerundeten Ecken. Das Laufband mit den Begriffen steht nicht mehr auf Weiß nach der Gruppe, sondern auf Primary 1 hinter dem Scrollytelling. Der Globus steht ohne Kundenbezug als Netz: Blindtext, keine Namen auf der Karte, frei verteilte Punkte mit Linien untereinander, kein Zoom zum Land. Auf einfarbig dunklen Flächen und im Footer liegen leichte Lichtreflexe in Sekundär 1 und 2. Die Module der Modulansicht in einer Folge von Flächen: Hero-Stage, danach auf Dunkel (#03313C) Einrichtungen, Zahlenreihe und Teaser-Kacheln. Auf Weiß eine Gruppe mit Bild und Liste, dann das Bento-Raster. Auf Primary 1 der Prozess mit Ziffern und das Scrollytelling mit Produktansicht, danach das Laufband in zwei Zeilen, auf dem Flow die Kundenstimmen. Wieder auf Weiß Teaser-Karten mit Bild und häufige Fragen, zum Schluss auf dem Flow ein gekürztes Statement, der Globus als Netz und die Teaser-Karten mit Datum. Auf derselben Fläche liegt zwischen den Abschnitten nur der halbe Abstand, der volle nur beim Wechsel der Hintergrundfarbe.",
       "ruhig": true,
       "paket": "modulansicht",
-      "klasse": "flaechen-takt",
+      "klasse": "flaechen-takt mit-licht",
       "template-teile": [
         "header-4",
         "footer"
@@ -236,7 +236,7 @@
         "teaser-cards/artikel",
         "faq/modulansicht",
         "statement/kurz",
-        "globe/referenzen",
+        "globe/netz",
         "teaser-cards/termine"
       ],
       "flaechen": {
@@ -244,7 +244,7 @@
         "process-steps/modulansicht-ziffern": "tief",
         "assemble/ris-start": "tief",
         "faq/modulansicht": "",
-        "globe/referenzen": "tief tief--4 auf-flow",
+        "globe/netz": "tief tief--4 auf-flow",
         "teaser-cards/termine": "tief auf-flow"
       },
       "toene": {
@@ -256,7 +256,7 @@
         "marquee/nach-scrollytelling": "#044454",
         "faq/modulansicht": "#ffffff",
         "statement/kurz": "#02313c",
-        "globe/referenzen": "#02313c",
+        "globe/netz": "#02313c",
         "teaser-cards/termine": "#02313c"
       },
       "h3": [
@@ -488,12 +488,18 @@
       "basis": "eigener Block: WebGL-Globus mit cobe (MIT), Daten aus den Referenzlisten von medavis im Block",
       "status": "entwurf",
       "stand": "2026-12-03",
-      "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Knopf hält ihn an. Die Länderknöpfe zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup.",
+      "beschreibung": "Ein drehender 3D-Globus mit den Kliniken und radiologischen Praxen, die medavis öffentlich als Referenz nennt, farbig nach Art, mit Linien vom Firmensitz zu den Referenzen im Ausland. Die Punkte erscheinen beim ersten Eintritt vom Firmensitz aus. Ziehen dreht den Globus, ein Knopf hält ihn an. Die Länderknöpfe zoomen zum Land; dort zeigen Städtemarken die Zahl der Referenzen, ein Klick die Einrichtungen. Daneben die Zahlen je Art und Land; die vollständige Liste steht nur für Screenreader im Markup. In Beispiel-Seitenaufbau 4 als Netz ohne Kundenbezug: Blindtext, frei verteilte Punkte ohne Namen, Linien zwischen den Punkten, die sich nacheinander aufbauen, kein Zoom zum Land.",
       "instanzen": [
         {
           "id": "referenzen",
           "titel": "Von Cambridge bis Bandung",
           "seite": "Beispiel-Seitenaufbau 2"
+        },
+        {
+          "id": "netz",
+          "titel": "Globus als Netz, ohne Kundenbezug",
+          "seite": "Beispiel-Seitenaufbau 4",
+          "nur-auf-seite": "seitenaufbau-4"
         }
       ]
     },

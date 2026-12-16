@@ -24,3 +24,42 @@
 /* Beim Wechsel dunkel/hell blenden nur die Köpfe um (fluss.js), die Karten bleiben stehen */
 .farbwechsel main > section:not(.hero) > * { opacity: 1; }
 .farbwechsel main > section :is(.faecher__kopf, .bento__kopf) { opacity: calc(var(--einblenden, 1) * var(--ausblenden, 1)); }
+
+/* ---------- Licht auf einfarbig dunklen Flächen (16.12.2026, Beispiel-Seitenaufbau 4, .mit-licht am <body>) ----------
+   Abgeleitet aus dem Feedback „leichte Farbverläufe und Lichtreflexe auf einfarbigen Flächen“ (Referenz radiance365):
+   mehrere sehr große, weiche Lichtflecken ohne Kontur, aus der Kante hereinfallend. Hier nur aus der Palette:
+   Sekundär 2 als helles Licht, Sekundär 1 als tieferer Schein, keine neuen Farbtöne und keine Formen.
+   Nur auf einfarbig dunklen Flächen (Tief, Primär 1, Footer), nicht auf Weiß, nicht auf dem Flow (der ist selbst
+   Licht), nicht im Hero. Das Licht liegt fest im Fenster auf dem Seitengrund, die Inhalte ziehen darüber; zwei Lagen
+   wechseln je dunkle Fläche (fluss.js setzt --licht-a, --licht-b) und gehen mit dem Farbfluss über. Weiße Schrift
+   behält auch an der hellsten Stelle über 7 : 1. Der <body> wird eigener Stapelkontext, damit die Lagen über dem
+   Seitengrund und unter allen Inhalten liegen. */
+.mit-licht.farbwechsel { isolation: isolate; }
+.mit-licht.farbwechsel::before,
+.mit-licht.farbwechsel::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.mit-licht.farbwechsel::before {
+  opacity: var(--licht-a, 0);
+  background:
+    radial-gradient(70vw 60vh at 0% 8%, rgb(66 191 224 / 0.26), rgb(66 191 224 / 0.08) 45%, transparent 72%),
+    radial-gradient(90vw 80vh at 100% 100%, rgb(13 120 147 / 0.5), rgb(13 120 147 / 0.16) 50%, transparent 78%);
+}
+.mit-licht.farbwechsel::after {
+  opacity: var(--licht-b, 0);
+  background:
+    radial-gradient(85vw 75vh at 100% 0%, rgb(13 120 147 / 0.55), rgb(13 120 147 / 0.18) 50%, transparent 78%),
+    radial-gradient(70vw 60vh at 0% 96%, rgb(66 191 224 / 0.24), rgb(66 191 224 / 0.07) 45%, transparent 72%);
+}
+
+/* Footer: eigenes Licht von links wie im Referenzbild, dazu ein tieferer Schein rechts unten */
+.mit-licht .fuss {
+  background:
+    radial-gradient(900px 560px at 0% 55%, rgb(66 191 224 / 0.2), rgb(66 191 224 / 0.06) 45%, transparent 72%),
+    radial-gradient(1100px 620px at 100% 100%, rgb(13 120 147 / 0.42), rgb(13 120 147 / 0.12) 50%, transparent 78%),
+    var(--surface-tief-4);
+}

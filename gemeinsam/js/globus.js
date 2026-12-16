@@ -4,6 +4,9 @@
 // Länderzahlen stehen, der Globus fällt weg.
 // Länderknöpfe zoomen zum Land. Dort stehen Städtemarken (HTML-Knöpfe an unsichtbaren Markierungen von cobe);
 // ein Klick zeigt die Einrichtungen der Stadt in einer Karte (Popover).
+// Netz (16.12.2026, Beispiel-Seitenaufbau 4): Sind die Daten ein Objekt { punkte, linien, start }, zeigt der Globus
+// frei verteilte Punkte ohne Namen und ohne Firmensitz; die Linien verbinden Punkte untereinander und entstehen beim
+// Einstieg nacheinander. Ohne Länderknöpfe gibt es keinen Zoom.
 
 const COBE = "https://cdn.jsdelivr.net/npm/cobe@2.0.1/dist/index.esm.js";
 const bewegung = document.documentElement.classList.contains("bewegung");
@@ -69,7 +72,8 @@ function aufbauen(block, nummer) {
   try {
     daten = JSON.parse(block.querySelector(".globus__daten")?.textContent || "null");
   } catch {}
-  if (!buehne || !leinwand || !Array.isArray(daten) || !webgl()) {
+  const netz = daten && !Array.isArray(daten) && Array.isArray(daten.punkte) ? daten : null;
+  if (!buehne || !leinwand || !(Array.isArray(daten) || netz) || !webgl()) {
     block.classList.add("globus--ohne");
     return;
   }
@@ -77,9 +81,19 @@ function aufbauen(block, nummer) {
   const popover = Object.hasOwn(HTMLElement.prototype, "popover");
 
   // Einstieg: Die Punkte erscheinen vom Firmensitz aus nach Entfernung, danach die Linien
-  const referenzen = daten.map(([name, ort, land, breite, laenge, art]) => ({
-    name, ort, land, art, lage: [breite, laenge], verzoegerung: abstand(SITZ, [breite, laenge]) / Math.PI,
+  const start = netz?.start || SITZ;
+  const orte = netz ? [] : ORTE;
+  const referenzen = (netz ? netz.punkte.map(([breite, laenge, art]) => ["", "", "", breite, laenge, art]) : daten).map(
+    ([name, ort, land, breite, laenge, art]) => ({
+      name, ort, land, art, lage: [breite, laenge], verzoegerung: abstand(start, [breite, laenge]) / Math.PI,
+    }),
+  );
+  // Netz: Linie k erscheint nach der k-ten Pause, wenn beide Punkte schon stehen
+  const netzLinien = (netz?.linien || []).map(([a, b], k) => ({
+    from: referenzen[a].lage, to: referenzen[b].lage,
+    ab: 1.2 + k * 0.32 + Math.max(referenzen[a].verzoegerung, referenzen[b].verzoegerung) * 1.6,
   }));
+  const einstiegBis = netz ? Math.max(3.6, ...netzLinien.map((l) => l.ab + 0.5)) : 3.6;
 
   // Städte je Land: alle Einrichtungen eines Orts an einer Stelle
   const staedte = {};
@@ -98,7 +112,7 @@ function aufbauen(block, nummer) {
 
   // Namen an den unsichtbaren Markierungen von cobe (CSS Anchor Positioning, siehe stil.css)
   if (anker) {
-    for (const o of ORTE.filter((x) => x.name)) {
+    for (const o of orte.filter((x) => x.name)) {
       const name = document.createElement("span");
       name.className = ["globus__ort", ...o.lage.split(" "), ...(o.breit ? ["breit"] : [])]
         .map((x, i) => (i ? `globus__ort--${x}` : x))
@@ -158,8 +172,8 @@ function aufbauen(block, nummer) {
       size: GROESSE.punkt * klein * wachsen(t, r.verzoegerung) * (r.land === gewaehlt ? GROESSE.gewaehlt : 1),
       color: FARBE[r.art],
     }));
-    liste.push({ location: SITZ, size: GROESSE.sitz * klein * wachsen(t, 0), color: FARBE.sitz });
-    for (const o of ORTE) if (o.name) liste.push({ id: `globus-${o.id}`, location: o.ort, size: 0 });
+    if (!netz) liste.push({ location: SITZ, size: GROESSE.sitz * klein * wachsen(t, 0), color: FARBE.sitz });
+    for (const o of orte) if (o.name) liste.push({ id: `globus-${o.id}`, location: o.ort, size: 0 });
     marken.forEach((m, i) => liste.push({ id: `globus-${nummer}-m${i}`, location: m.lage, size: 0 }));
     return liste;
   }
@@ -167,7 +181,9 @@ function aufbauen(block, nummer) {
   const linien = (t) =>
     zoom > 1.3
       ? []
-      : ORTE.filter((o) => o.linie && t > 0.9 + (abstand(SITZ, o.ort) / Math.PI) * 1.6).map((o) => ({ from: SITZ, to: o.ort, color: FARBE.linie }));
+      : netz
+        ? netzLinien.filter((l) => t > l.ab).map((l) => ({ from: l.from, to: l.to, color: FARBE.linie }))
+        : orte.filter((o) => o.linie && t > 0.9 + (abstand(SITZ, o.ort) / Math.PI) * 1.6).map((o) => ({ from: SITZ, to: o.ort, color: FARBE.linie }));
 
   function zeichnen(jetzt) {
     bild = 0;
@@ -205,7 +221,7 @@ function aufbauen(block, nummer) {
       neu.arcs = linien(zeit);
       markenNeu = false;
       if (t > 2.6) block.classList.add("globus--namen");
-      if (t > 3.6) einstieg = false;
+      if (t > einstiegBis) einstieg = false;
     }
     globus.update(neu);
     // Städtemarken erst zeigen, wenn Zoom und Drehung angekommen sind

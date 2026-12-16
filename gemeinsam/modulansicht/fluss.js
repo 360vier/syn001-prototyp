@@ -12,6 +12,10 @@
 //   zweiten Hälfte ein (--einblenden, ab gut einem Drittel), der des alten im ersten Drittel aus (--ausblenden). Die Karten stehen auf
 //   eigenen Flächen und bleiben sichtbar.
 // Das folgt dem Scrollen und bewegt sich nicht von selbst; es läuft auch bei „Bewegung reduzieren“.
+// Licht (16.12.2026, nur mit .mit-licht am <body>, Beispiel-Seitenaufbau 4): Auf einfarbig dunklen Flächen liegen
+// weiche Lichtreflexe auf dem Seitengrund (fluss.css). Sie gehen mit dem Ton über: --licht-a und --licht-b sind die
+// Stärken zweier Lagen (Licht von links oben bzw. rechts oben), je dunkle Fläche abwechselnd, auf Weiß, auf dem Flow
+// und im Hero 0.
 (() => {
   const abschnitte = [...document.querySelectorAll("main > section")];
   if (abschnitte.length < 2) return;
@@ -49,11 +53,23 @@
   const hell = (lab) => lab[0] > 0.62;
   const wechsel = toene.map((ton, i) => i > 0 && hell(ton) !== hell(toene[i - 1]));
 
+  const mitLicht = document.body.classList.contains("mit-licht");
+  let dunkleFlaechen = 0;
+  const einfarbigDunkel = (el) => el?.matches(".tief:not(.hero, .mit-flow, .auf-flow, .statement--flow)");
+  // Eine Fläche: aufeinanderfolgende Abschnitte mit demselben Ton (.flaeche-weiter setzt seite.js erst später)
+  const lichter = abschnitte.map((el, i) => {
+    if (!mitLicht || !einfarbigDunkel(el)) return [0, 0];
+    const davor = abschnitte[i - 1];
+    if (!einfarbigDunkel(davor) || davor.dataset.ton !== el.dataset.ton) dunkleFlaechen++;
+    return dunkleFlaechen % 2 ? [1, 0] : [0, 1];
+  });
+
   let geplant = false;
   const mischen = () => {
     geplant = false;
     const vh = window.innerHeight;
     let ton = toene[0];
+    let licht = lichter[0];
     for (let i = 1; i < abschnitte.length; i++) {
       const strecke = wechsel[i] ? 0.85 : 0.55;
       // 0, wenn die Oberkante unten ins Bild kommt; 1, wenn sie die Strecke gewandert ist. Ist die Seite davor zu
@@ -62,6 +78,7 @@
       const moeglich = gewandert + Math.max(0, document.documentElement.scrollHeight - vh - scrollY);
       const t = moeglich <= 0 ? 0 : weich(klemmen(gewandert / Math.min(vh * strecke, moeglich)));
       if (t > 0) {
+        licht = licht.map((w, k) => w + (lichter[i][k] - w) * t);
         const vorher = ton;
         ton = vorher.map((w, k) => w + (toene[i][k] - w) * t);
         if (wechsel[i]) {
@@ -78,6 +95,10 @@
       }
     }
     document.body.style.setProperty("--fluss", `rgb(${zuRgb(ton).join(" ")})`);
+    if (mitLicht) {
+      document.body.style.setProperty("--licht-a", licht[0].toFixed(3));
+      document.body.style.setProperty("--licht-b", licht[1].toFixed(3));
+    }
   };
 
   const anstossen = () => {
