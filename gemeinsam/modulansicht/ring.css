@@ -127,14 +127,21 @@
    (heute, neu, läuft, erledigt). Nur an der aktiven Kachel (vorn, im Gespräch die zum Thema; ring.js setzt
    ring__kachel--aktiv) ist --akzent gesetzt und das Element grün; sonst steht es in der Kachelfarbe. Kommt eine
    Kachel nach vorn, wechselt der Akzent weich ins Grün und bewegt sich einmal kurz (nur mit Bewegung, keine
-   Schleife). Die Bildchen sind Dekor (aria-hidden), Grün trägt keine Information allein. */
-.ring__kachel { --gruen: var(--brand-primary-2); }
+   Schleife). Die Bildchen sind Dekor (aria-hidden), Grün trägt keine Information allein.
+   Farben wie in Figma (medavis/teil/ring-kachel, Stand 16.12.2026): Verläufe Grün, Blau, Dunkel und Grau, Akzent in
+   Ruhe Secondary 2 (--ruhe). Barrierefreiheit, in Ruhe und aktiv geprüft: Text überall mindestens 4,5 : 1. Der
+   aktive Akzent hebt sich mit mindestens 3 : 1 vom Grund ab. Auf Dunkel reicht Grün. Auf Blau und Grau käme Grün nur
+   auf etwa 1,4 bis 1,8 : 1, dort bekommt es eine Kontur in Tief 4 (--kontur; Primary 1 käme auf Blau nur auf 2,8).
+   Auf den grünen Kacheln steht der aktive Akzent in Primary 1, weil Grün auf Grün nicht zu sehen ist. */
+.ring__kachel { --gruen: var(--brand-primary-2); --ruhe: var(--brand-secondary-2); }
 .ring__kachel--aktiv { --akzent: var(--gruen); }
+.ring__kachel--gruen.ring__kachel--aktiv { --akzent: var(--brand-primary-1); }
 
-.ring__kachel--weiss { background: var(--brand-white); color: var(--brand-primary-1); --ton: var(--brand-secondary-1); --spur: rgb(4 68 84 / 0.1); }
-.ring__kachel--akzent { background: var(--brand-secondary-1); color: var(--brand-white); --ton: var(--brand-white); --spur: rgb(255 255 255 / 0.2); }
-.ring__kachel--dunkel { background: var(--surface-tief-4); color: var(--brand-white); --ton: var(--brand-secondary-2); --spur: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 1.2em 2.4em rgb(0 0 0 / 0.28); }
-.ring__kachel--hell { background: color-mix(in srgb, var(--brand-secondary-2) 26%, var(--brand-white)); color: var(--brand-primary-1); --ton: var(--brand-secondary-1); --spur: rgb(4 68 84 / 0.12); }
+/* Verläufe aus Figma umgerechnet auf 196 × 232 (Winkel und Stopps so, dass die Farben an den Ecken gleich sind) */
+.ring__kachel--gruen { background: linear-gradient(154deg, var(--brand-primary-2) 36%, var(--brand-secondary-2) 110%); color: var(--brand-primary-1); --ton: var(--brand-secondary-1); --spur: rgb(4 68 84 / 0.3); --marke: color-mix(in srgb, var(--brand-primary-2) 55%, var(--brand-white)); }
+.ring__kachel--blau { background: linear-gradient(147deg, var(--brand-secondary-1) 42%, var(--brand-secondary-2) 109%); color: var(--brand-white); --ton: var(--brand-white); --spur: rgb(255 255 255 / 0.2); --kontur: var(--surface-tief-4); }
+.ring__kachel--dunkel { background: linear-gradient(153deg, #002f38 46%, #005674 110%); color: var(--brand-white); --ton: var(--brand-secondary-2); --spur: rgb(255 255 255 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 1.2em 2.4em rgb(0 0 0 / 0.28); }
+.ring__kachel--grau { background: linear-gradient(154deg, #dadada 36%, var(--brand-white) 110%); color: var(--brand-primary-1); --ton: var(--brand-secondary-1); --spur: rgb(4 68 84 / 0.12); --kontur: var(--surface-tief-4); }
 
 /* Ohne Icon-Feld: Die Kachel beginnt mit dem Titel, das Bildchen steht unten */
 .ring__titel { font-weight: 600; font-size: 1.05em; hyphens: manual; }
@@ -150,21 +157,22 @@
   width: 0.55em;
   height: 0.55em;
   border-radius: 50%;
-  background: var(--akzent, var(--ton));
-  box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--akzent, transparent) 25%, transparent);
+  background: var(--akzent, var(--ruhe));
+  box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--akzent, var(--ruhe)) 25%, transparent);
 }
 
 .ring__kalender { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.3em; }
 .ring__kalender i { height: 0.9em; border-radius: 0.2em; background: var(--spur); }
 .ring__kalender i.voll { background: currentColor; opacity: 0.85; }
-.ring__kalender i:nth-child(8) { background: var(--akzent, currentColor); opacity: 1; } /* heute */
+.ring__kalender i:nth-child(8) { background: var(--akzent, var(--ruhe)); opacity: 1; } /* heute */
+.ring__kachel--aktiv .ring__kalender i:nth-child(8) { box-shadow: 0 0 0 0.12em var(--kontur, transparent); }
 
 .ring__liste { display: grid; gap: 0.45em; font-size: 0.8em; }
 .ring__liste span { display: grid; grid-template-columns: 2em 1fr 1.6em; align-items: center; gap: 0.5em; }
 .ring__liste i { font-style: normal; font-weight: 600; }
 .ring__liste s { position: relative; overflow: hidden; height: 0.5em; border-radius: 1em; background: var(--spur); }
 .ring__liste s::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--l) * 100%); border-radius: inherit; background: var(--ton); transform-origin: left center; }
-.ring__liste span:first-child s::before { background: var(--akzent, var(--ton)); } /* läuft gerade */
+.ring__liste span:first-child s::before { background: var(--akzent, var(--brand-white)); } /* läuft gerade */
 .ring__liste b { font-weight: 500; text-align: right; }
 
 .ring__welle { display: flex; align-items: center; gap: 0.25em; height: 3.2em; }
@@ -173,15 +181,21 @@
 
 .ring__bild { overflow: hidden; height: 4.6em; border-radius: 0.5em; }
 .ring__bild svg { display: block; width: 100%; height: 100%; }
-.ring__mess { stroke: var(--akzent, var(--brand-secondary-2)); stroke-width: 1.5; stroke-dasharray: 64; }
+/* Schnittbilder in Ruhe kühl, aktiv grün wie in Figma (zweiter Verlauf im SVG) */
+.ring__kachel--aktiv .ring__bild .schnitt { fill: url(#ring-schnitt-aktiv); }
+.ring__kachel--aktiv .ring__bild .kontur { stroke: var(--akzent); }
+.ring__mess { stroke: var(--akzent, var(--ruhe)); stroke-width: 1.5; stroke-dasharray: 64; }
 
-.ring__netz svg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
-.ring__netz .mitte { fill: var(--akzent, var(--brand-secondary-2)); transform-box: fill-box; transform-origin: center; }
+.ring__netz svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ring__netz circle { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-opacity: 0.55; }
+.ring__netz .mitte { fill: var(--akzent, var(--brand-primary-1)); stroke: var(--kontur, transparent); stroke-opacity: 1; transform-box: fill-box; transform-origin: center; }
+.ring__kachel--aktiv .ring__netz circle:not(.mitte) { stroke-opacity: 1; }
+.ring__kachel--aktiv .ring__netz path { stroke: color-mix(in srgb, var(--brand-primary-2) 55%, var(--brand-white)); stroke-opacity: 1; }
 
 .ring__dokument,
 .ring__felder { display: grid; gap: 0.5em; }
 .ring__dokument i { height: 0.42em; width: calc(var(--l) * 100%); border-radius: 1em; background: var(--spur); }
-.ring__dokument i.summe { justify-self: end; height: 0.6em; background: var(--akzent, var(--ton)); transform-origin: right center; } /* bezahlt */
+.ring__dokument i.summe { justify-self: end; height: 0.6em; background: var(--akzent, var(--ruhe)); transform-origin: right center; } /* bezahlt */
 .ring__felder i { position: relative; height: 1.3em; border-radius: 0.35em; box-shadow: inset 0 0 0 1px var(--spur); }
 .ring__felder i::after { content: ""; position: absolute; top: 0.45em; left: 0.5em; width: calc(var(--l) * 70%); height: 0.4em; border-radius: 1em; background: var(--spur); }
 
@@ -191,25 +205,33 @@
 
 .ring__portal { display: grid; gap: 0.45em; }
 .ring__portal span { display: flex; align-items: center; gap: 0.5em; }
-.ring__portal b { flex: none; width: 0.9em; height: 0.9em; border-radius: 50%; box-shadow: inset 0 0 0 0.18em var(--ton); }
-.ring__portal .neu b { background: var(--akzent, var(--ton)); box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--akzent, transparent) 25%, transparent); } /* neuer Befund */
+.ring__portal b { flex: none; width: 0.9em; height: 0.9em; border-radius: 50%; box-shadow: inset 0 0 0 0.18em var(--marke, var(--ton)); }
+.ring__portal .neu b { background: var(--akzent, rgb(4 68 84 / 0.46)); box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--akzent, var(--ruhe)) 25%, transparent); } /* neuer Befund */
+.ring__kachel--aktiv .ring__portal .neu s { background: var(--akzent); }
 .ring__portal s { height: 0.45em; width: calc(var(--l) * 100%); border-radius: 1em; background: var(--spur); }
 
 .ring__kis { display: flex; align-items: center; justify-content: space-between; gap: 0.4em; font-size: 0.85em; }
-.ring__kis b { padding: 0.5em 0.7em; border-radius: 0.4em; background: var(--brand-white); font-weight: 600; box-shadow: 0 0 0 1px var(--spur); }
-.ring__kis svg { flex: 1; height: 1em; color: var(--akzent, var(--ton)); }
+.ring__kis b { padding: 0.5em 0.7em; border-radius: 0.4em; background: var(--brand-white); color: var(--brand-secondary-1); font-weight: 600; box-shadow: 0 0 0 1px var(--spur); }
+.ring__kachel--aktiv .ring__kis b { color: var(--brand-primary-1); }
+.ring__kis svg { flex: 1; height: 1em; color: var(--akzent, var(--ruhe)); }
+/* Kontur um die Pfeile: vier harte Schatten, je einer pro Richtung */
+.ring__kachel--aktiv .ring__kis svg {
+  filter: drop-shadow(0.07em 0 0 var(--kontur)) drop-shadow(-0.07em 0 0 var(--kontur)) drop-shadow(0 0.07em 0 var(--kontur)) drop-shadow(0 -0.07em 0 var(--kontur));
+}
 .ring__kis path { stroke-dasharray: 1; }
 
 .ring__balken { display: flex; align-items: flex-end; gap: 0.35em; height: 3.6em; }
 .ring__balken i { flex: 1; height: calc(var(--h) * 100%); border-radius: 0.2em 0.2em 0 0; background: var(--ton); opacity: 0.85; }
-.ring__balken i:nth-child(4) { background: var(--akzent, var(--brand-secondary-2)); opacity: 1; transform-origin: bottom center; }
+.ring__balken i:nth-child(4) { background: var(--akzent, var(--ruhe)); opacity: 1; transform-origin: bottom center; }
+.ring__kachel--aktiv .ring__balken i:nth-child(4) { box-shadow: 0 0 0 0.12em var(--kontur, transparent); }
 
 /* Wechsel ins Grün und einmalige Bewegung, wenn die Kachel aktiv wird */
-.bewegung :is(.ring__kalender i, .ring__dokument i, .ring__portal b, .ring__balken i, .ring__welle i) { transition: background-color 0.5s ease, box-shadow 0.5s ease; }
+.bewegung :is(.ring__kalender i, .ring__dokument i, .ring__portal b, .ring__portal s, .ring__balken i, .ring__welle i) { transition: background-color 0.5s ease, box-shadow 0.5s ease; }
 .bewegung .ring__liste s::before,
 .bewegung .ring__status::before { transition: background-color 0.5s ease, box-shadow 0.5s ease; }
-.bewegung :is(.ring__mess, .ring__netz .mitte) { transition: stroke 0.5s ease, fill 0.5s ease; }
+.bewegung :is(.ring__mess, .ring__netz circle, .ring__netz path, .ring__bild .kontur) { transition: stroke 0.5s ease, stroke-opacity 0.5s ease, fill 0.5s ease; }
 .bewegung .ring__kis svg { transition: color 0.5s ease; }
+.bewegung .ring__kis b { transition: color 0.5s ease; }
 /* Sprachwelle: das Grün läuft von links nach rechts durch den erkannten Teil */
 .bewegung .ring__welle i:nth-child(2) { transition-delay: 60ms; }
 .bewegung .ring__welle i:nth-child(3) { transition-delay: 120ms; }
@@ -228,9 +250,9 @@
 .bewegung .ring__kachel--aktiv .ring__kis path { animation: akzent-zeichnen-1 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
 @keyframes akzent-puls {
-  0% { box-shadow: 0 0 0 0 rgb(149 194 61 / 0.6); }
-  70% { box-shadow: 0 0 0 0.8em rgb(149 194 61 / 0); }
-  100% { box-shadow: 0 0 0 0.2em rgb(149 194 61 / 0.25); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--akzent) 60%, transparent); }
+  70% { box-shadow: 0 0 0 0.8em color-mix(in srgb, var(--akzent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--akzent) 25%, transparent); }
 }
 @keyframes akzent-auf { 0% { transform: scale(0.4); } }
 @keyframes akzent-wachsen-x { 0% { transform: scaleX(0.3); } }
