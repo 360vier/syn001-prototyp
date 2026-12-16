@@ -43,6 +43,16 @@
   translate: none !important; /* parallax.js verschiebt sonst das Bild mit dem Scrollen */
 }
 
+/* Fassung Hintergrundbild (Beispiel-Seitenaufbau 6): Das Bild steht wie der Flow fest hinter der ganzen Seite, oben
+   bündig und mindestens anderthalb Fenster hoch. parallax.js schiebt es in den ersten anderthalb Fensterhöhen Scroll um
+   bis zu 45 % der Fensterhöhe nach oben (Faktor −0,3, langsamer als der Inhalt), danach steht es. So bleibt unten immer
+   Bild, und hinter den Karten liegt der Teil, in dem sich die Bänder kreuzen. */
+.karten-seite .hero__grundbild {
+  position: fixed;
+  inset: 0 0 auto;
+  height: max(150lvh, 100vw * 1815 / 1626);
+}
+
 /* Der Hero ist hier kein eigener Stapel: Sonst läge das feste Bild mit ihm über den Karten, sobald er beim Scrollen
    z-index 5 bekommt (frage.css, für die Bubble des Fragefelds). So liegt das Bild ganz unten auf der Seite, die Bubble
    (z-index 20) bleibt über den Karten. */

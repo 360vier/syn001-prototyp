@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=2f0a441d">
   <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=ee332cb0">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=555277ac">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/kopf.css?v=643a33c6">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/navi-ton.css?v=53f497cb">
@@ -21,16 +21,16 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/faecher.css?v=4b45470c">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=bb2901c2">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=6788da8e">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=5a96d828">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=5ce89250">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=23bb4f9e">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=62e13dde">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/modulansicht/navi-frueh.js?v=34155eb1"></script>
   <script src="../../gemeinsam/modulansicht/module-bewegt.js?v=fd7cac91" defer></script>
   <script src="../../gemeinsam/modulansicht/knoepfe.js?v=2e60ef87" defer></script>
-  <script src="../../gemeinsam/modulansicht/parallax.js?v=0955c7f4" defer></script>
+  <script src="../../gemeinsam/modulansicht/parallax.js?v=0e37b14d" defer></script>
   <script src="../../gemeinsam/modulansicht/kopf.js?v=778d7e00" defer></script>
   <script src="../../gemeinsam/modulansicht/ring.js?v=1fd6f49c" defer></script>
   <script src="../../gemeinsam/modulansicht/scan.js?v=3f0a8dfb" defer></script>
@@ -53,7 +53,7 @@
   <dl class="pt-angaben">
     <div><dt>WordPress</dt><dd><code>core/group</code> mit Block-Stil</dd></div>
     <div><dt>Aufbau</dt><dd><code>core/group</code> mit einer Form im Anschnitt, die oben und unten ausläuft</dd></div>
-    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 1</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 2</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 3</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 4</li><li><a href="../../seiten/seitenaufbau-3/">Beispiel-Seitenaufbau 3</a> · Group mit Bild und Liste</li><li><a href="../../seiten/seitenaufbau-4/">Beispiel-Seitenaufbau 4</a> · Group mit Bild und Liste, ohne Hintergrundform, Bild als Rechteck</li></ul></dd></div>
+    <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 1</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 2</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 3</li><li><a href="../../seiten/seitenaufbau-modulansicht/">Seitenaufbau Modulansicht</a> · Group Background Element 4</li><li><a href="../../seiten/seitenaufbau-3/">Beispiel-Seitenaufbau 3</a> · Group mit Bild und Liste</li><li><a href="../../seiten/seitenaufbau-4/">Beispiel-Seitenaufbau 4</a> · Group mit Bild und Liste, ohne Hintergrundform, Bild als Rechteck</li><li><a href="../../seiten/seitenaufbau-5/">Beispiel-Seitenaufbau 5</a> · Group mit Bild und Liste, Flow invers mit Parallaxe</li></ul></dd></div>
     <div><dt>Bausteine</dt><dd><a href="../../elemente/heading/">Überschrift</a></dd></div>
     <div><dt>Stand</dt><dd>11.12.2026 <span class="pt-status pt-status--entwurf">In Arbeit</span></dd></div>
   </dl>
@@ -155,6 +155,38 @@
         <li>Animi accusantium hic iure laboriosam</li>
         <li>Blanditiis perferendis est distinctio exercitationem</li>
       </ul>
+    </div>
+  </div>
+</section>
+<p class="pt-instanz">Beispiel-Seitenaufbau 5: Group mit Bild und Liste, Flow invers mit Parallaxe</p>
+<!-- Group mit Bild und Liste, Fassung Flow invers (16.12.2026), nach Figma „Bild Text + Hintergrund Group Element
+     flow-invers“ (373:7214): Abschnitt auf Weiß, dahinter das gelieferte Bild flow-2_invers (Hellgrau auf Weiß) als
+     Hintergrundbild mit Parallaxe (parallax.js). Bild und Text wie bild-liste-rechteck; Zwischenüberschrift und Strichliste
+     liegen auf einer weißen Fläche, damit sie vor dem Grau des Flows ruhig stehen. Stile: gruppe.css (Paket
+     gemeinsam/modulansicht/).
+     Bildregel: keine analogen Röntgenfilme, keine Stethoskope, keine Geräte außerhalb der Radiologie. -->
+<section class="gruppe gruppe--bild gruppe--flow abschnitt" data-ton="#ffffff" aria-labelledby="gruppe-bild-titel">
+  <div class="gruppe__flow" aria-hidden="true"><img src="../../gemeinsam/modulansicht/bilder/flow-2-invers.jpg" alt="" width="1440" height="1311" loading="lazy" decoding="async"></div>
+  <div class="container gruppe__raster">
+    <figure class="gruppe__bild gruppe__bild--rechteck">
+      <span class="rahmenbild">
+        <img src="../../gemeinsam/modulansicht/bilder/gruppe-beratung.jpg" alt="Radiologin bespricht mit einer Patientin die Untersuchung am Gerät" width="1400" height="933" loading="lazy">
+      </span>
+    </figure>
+    <div class="gruppe__text">
+      <h2 class="h2" id="gruppe-bild-titel">Eos exercitation eum quo distinctio-corrupti</h2>
+      <p>Tempora expedita illo dicta tempor voluptate. Eos reprehenderit iure veritatis hic reprehenderit sed molestias qui occaecati – nostrud reprehenderit, reprehenderit vel necessitatibus duis expedita in alias laudantium. Qui delectus: iste consectetur molestias vel deserunt provident.</p>
+      <p>Hic facilis consectetur non tempor: exercitationem rem dicta quas fuga eligendi exercitationem elit magnam. Commodo, distinctio qui illum dolores reiciendis. Eos consequat eum quo voluptatibus inventore, praesentium non molestiae est magnam cupiditate-occaecati.</p>
+      <div class="gruppe__kasten">
+        <h3 class="gruppe__zwischen">Quam sapiente quo nulla culpa</h3>
+        <ul class="gruppe__liste" role="list">
+          <li>Sed reprehenderit deserunt ab rem architecto</li>
+          <li>Laborum aperiam dolores quo quidem sit soluta</li>
+          <li>Aliquam quaerat, aliquid necessitatibus, illum repudiandae vel</li>
+          <li>Animi accusantium hic iure laboriosam</li>
+          <li>Blanditiis perferendis est distinctio exercitationem</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

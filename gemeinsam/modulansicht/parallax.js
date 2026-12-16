@@ -12,6 +12,10 @@ if (bewegung) {
   });
 
   ebene(".hero__hintergrund", 0.4, "seite");
+  // Hero mit Hintergrundbild (hero-ring/bild): im Hero mitlaufend wie der Flow; fest hinter der Seite (karten.css,
+  // Beispiel-Seitenaufbau 6) steigt es dagegen nach oben, langsamer als der Inhalt
+  const grundbilder = document.querySelectorAll(".hero__grundbild");
+  ebene(".hero__grundbild", (i) => (getComputedStyle(grundbilder[i]).position === "fixed" ? -0.3 : 0.4), "seite");
   ebene(".hero__bild", 0.22, "seite");
   ebene(".hero__titelrahmen", 0.1, "seite");
   ebene(".umfeld__bild", 0.08);
@@ -34,6 +38,7 @@ if (bewegung) {
   ebene(".loesungen__karten > li", (i) => -(0.04 + (i % 3) * 0.02));
   ebene(".stimmen__flow", 0.08);
   ebene(".gruppe__form", 0.12);
+  ebene(".gruppe__flow img", 0.08); // Flow invers hinter der Group (bild-liste-flow), reicht 80 px über den Abschnitt
 
   const zielwert = (p, vh) => {
     if (p.modus === "seite") return Math.min(window.scrollY, vh * 1.5) * p.k;

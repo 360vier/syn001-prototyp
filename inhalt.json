@@ -282,7 +282,61 @@
         "teaser-fan/einrichtungen",
         "stats/referenzen",
         "tile-grid/primaer",
-        "group-background/bild-liste-rechteck",
+        "group-background/bild-liste-flow",
+        "bento-grid/modulansicht",
+        "process-steps/modulansicht-ziffern",
+        "assemble/ris-start",
+        "marquee/nach-scrollytelling",
+        "testimonial-carousel/modulansicht",
+        "teaser-cards/artikel",
+        "faq/modulansicht",
+        "statement/kurz",
+        "globe/netz",
+        "teaser-cards/termine"
+      ],
+      "flaechen": {
+        "stats/referenzen": "tief tief--4",
+        "process-steps/modulansicht-ziffern": "tief",
+        "assemble/ris-start": "tief",
+        "faq/modulansicht": "",
+        "globe/netz": "tief tief--4",
+        "teaser-cards/termine": "tief tief--4"
+      },
+      "toene": {
+        "teaser-fan/einrichtungen": "#03313c",
+        "stats/referenzen": "#03313c",
+        "tile-grid/primaer": "#03313c",
+        "process-steps/modulansicht-ziffern": "#044454",
+        "assemble/ris-start": "#044454",
+        "marquee/nach-scrollytelling": "#044454",
+        "faq/modulansicht": "#ffffff",
+        "statement/kurz": "#02313c",
+        "globe/netz": "#02313c",
+        "teaser-cards/termine": "#02313c"
+      },
+      "h3": [
+        "teaser-cards/termine"
+      ]
+    },
+    {
+      "id": "seitenaufbau-6",
+      "titel": "Beispiel-Seitenaufbau 6",
+      "status": "entwurf",
+      "stand": "2026-12-16",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 5, aber mit einer neuen Fassung der Herostage: Hinter Ring, Titel und Fragefeld liegt statt des animierten Flows ein Bild aus dem Flow (hero-bgr-flow-7). Es steht hinter der ganzen Seite und bewegt sich beim Scrollen langsamer als der Inhalt, so bekommt die Seite Tiefe, ohne dass sich hinter dem Ring etwas von selbst bewegt. Die Karten fahren darüber wie in Version 5. Die Taste unten rechts im Hero hält den Ring an.",
+      "ruhig": true,
+      "paket": "modulansicht",
+      "klasse": "karten-seite mit-licht",
+      "template-teile": [
+        "header-4",
+        "footer"
+      ],
+      "bloecke": [
+        "hero-ring/bild",
+        "teaser-fan/einrichtungen",
+        "stats/referenzen",
+        "tile-grid/primaer",
+        "group-background/bild-liste-flow",
         "bento-grid/modulansicht",
         "process-steps/modulansicht-ziffern",
         "assemble/ris-start",
@@ -707,6 +761,11 @@
           "id": "modulansicht",
           "titel": "Hero-Stage-Modul mit H1",
           "seite": "Seitenaufbau Modulansicht"
+        },
+        {
+          "id": "bild",
+          "titel": "Hero-Stage-Modul mit Hintergrundbild",
+          "seite": "Beispiel-Seitenaufbau 6"
         }
       ]
     },
@@ -834,6 +893,11 @@
           "id": "bild-liste-rechteck",
           "titel": "Group mit Bild und Liste, ohne Hintergrundform, Bild als Rechteck",
           "seite": "Beispiel-Seitenaufbau 4"
+        },
+        {
+          "id": "bild-liste-flow",
+          "titel": "Group mit Bild und Liste, Flow invers mit Parallaxe",
+          "seite": "Beispiel-Seitenaufbau 5"
         }
       ]
     }

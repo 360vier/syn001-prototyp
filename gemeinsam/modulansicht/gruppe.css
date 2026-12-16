@@ -96,3 +96,44 @@
   .gruppe__bild { grid-column: 1 / 7; }
   .gruppe__text { grid-column: 7 / -1; }
 }
+
+/* ---------- Fassung Flow invers (16.12.2026) ----------
+   Nach Figma „Bild Text + Hintergrund Group Element flow-invers“ (373:7214). Abschnitt auf Weiß, dahinter das gelieferte
+   Bild flow-2_invers (Hellgrau auf Weiß, gedreht wie in Figma, Farben unverändert) als Hintergrundbild. Es bewegt sich
+   langsamer als der Scroll (parallax.js) und reicht dafür oben und unten 80 px über den Abschnitt hinaus; der Abschnitt
+   schneidet es, unten läuft es aus. Schmale Fenster zeigen einen Ausschnitt aus der Mitte (object-fit: cover).
+   Zwischenüberschrift und Strichliste liegen auf einer Fläche in der Farbe des Abschnitts, nur dieser Teil des Textes:
+   Dort kreuzt das Grau des Flows. */
+.gruppe--flow { overflow: hidden; }
+
+.gruppe__flow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+.gruppe__flow img {
+  position: absolute;
+  top: -80px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 160px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.gruppe__kasten {
+  margin-top: 32px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--brand-white);
+}
+.gruppe__kasten .gruppe__zwischen { margin-top: 0; }
+
+@media (min-width: 768px) {
+  .gruppe__kasten { padding: 24px; }
+}
