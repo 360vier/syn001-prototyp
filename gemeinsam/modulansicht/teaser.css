@@ -303,6 +303,8 @@
   .teaser--kachel:is(:hover, :focus-within) .teaser__text { opacity: 1; }
   .teaser--mit-bild:is(:hover, :focus-within) .teaser__bild { scale: 1.03; }
   .teaser--flow .teaser__mehr { background: var(--brand-secondary-1); } /* Pfeil in Ruhe sichtbar wie im Fächer mit Bild */
+  /* Beispiel-Seitenaufbau 4 (16.12.): Button in Ruhe auf allen Kacheln wie auf denen mit Flow, nicht in der Kachelfarbe */
+  .teaser-raster--knopf-einheitlich .teaser__mehr { background: var(--brand-secondary-1); color: var(--brand-white); }
   .teaser--flow .teaser__flaeche::after {
     background: linear-gradient(160deg, rgb(2 49 60 / 0.72) 0%, rgb(2 49 60 / 0.4) 38%, rgb(2 49 60 / 0) 68%);
   }
