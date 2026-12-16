@@ -391,3 +391,25 @@ body.nur-hero { height: 100%; overflow: hidden; overscroll-behavior: none; }
     transparent calc(100% - var(--flow-rand)));
 }
 .laufband.auf-flow + .mit-flow .stimmen__flow::after { top: var(--flow-vor, 0px); }
+
+/* ---------- Kundenstimmen mit Bild statt Flow (Korrektur 16.12.2026, testimonial-carousel/modulansicht-bild) ----------
+   flow-6 gespiegelt: Die schmale Stelle des Bands steht rechts der Mitte, links bleibt es dunkel hinter Kopf und Zitat;
+   oben reicht das Band bis unter das Laufband. Mobil ein Ausschnitt weiter links im Bild, damit das Band im Fenster
+   bleibt. Masken, Schleier und Parallaxe wie beim Flow (Regeln oben). */
+.stimmen--bild .stimmen__flow img { object-position: 42% 50%; transform: scaleX(-1); }
+/* Hof hinter Überschrift und Lead wie auf Beispiel-Seitenaufbau 5 (karten.css): Mobil steht die Schrift über die ganze
+   Breite und damit auch auf dem hellen Band; ohne Hof lag die Lead dort knapp an 4,5 : 1. Mit Hof über 7 : 1. Er hängt
+   am Lead und reicht nach oben über die Überschrift; seitlich schneidet der Abschnitt ab. */
+.stimmen--bild .stimmen__lead { position: relative; }
+.stimmen--bild .stimmen__lead::before {
+  content: "";
+  position: absolute;
+  inset: -152px -240px -96px;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--grund) 68%, transparent) 58%,
+    color-mix(in srgb, var(--grund) 30%, transparent) 80%, transparent);
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .stimmen--bild .stimmen__flow img { object-position: 50% 50%; }
+}

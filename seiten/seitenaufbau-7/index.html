@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=bb2901c2">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=350463a3">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=0da7a45b">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=3c4bf06f">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=c23873be">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=15499b26">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
@@ -877,15 +877,16 @@
   </div>
 </section>
 
-<!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · modulansicht -->
-<!-- Wie der Block testimonial-carousel (Instanz mit #betrieb-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
-<section class="stimmen abschnitt mit-flow tief tief--4" data-ton="#022834" aria-labelledby="betrieb-titel">
-  <!-- Flow ein zweites Mal, hier langsam (32-s-Schleife); oben und unten läuft er weich aus, über dem Text liegt ein
-       Schleier. Die Taste unten rechts tauscht ihn gegen das Standbild (seite.js). -->
-  <picture class="stimmen__flow" aria-hidden="true">
-    <source media="(prefers-reduced-motion: reduce)" srcset="../../gemeinsam/assets/statement-hintergrund-ruhig.svg">
-    <img src="../../gemeinsam/modulansicht/bilder/stimmen-flow.svg" data-ruhig="../../gemeinsam/assets/statement-hintergrund-ruhig.svg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
-  </picture>
+<!-- Block: Zitat-Karussell (medavis/testimonial-carousel) · modulansicht-bild -->
+<!-- Wie die Instanz „modulansicht“, aber mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): Hinter den
+     Kundenstimmen und dem Laufband davor liegt flow-6 aus der Figma-Lieferung (Section „Flows“, 70:411), auf 2000 px
+     verkleinert, Farben unverändert; gespiegelt (Styleguide S. 29–32), damit links der dunkle Teil hinter Kopf und Zitat
+     steht. Es läuft mit leichter Parallaxe (parallax.js), bewegt sich nicht von selbst, darum ohne Anhalten-Taste.
+     Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
+<section class="stimmen stimmen--bild abschnitt mit-flow tief tief--4" data-ton="#022834" aria-labelledby="betrieb-titel">
+  <div class="stimmen__flow" aria-hidden="true">
+    <img src="../../gemeinsam/modulansicht/bilder/flow-6-bgr.jpg" alt="" width="2000" height="1334" loading="lazy" decoding="async">
+  </div>
   <div class="container">
     <h2 class="h2" id="betrieb-titel">Testimonial-Element</h2>
     <p class="lead stimmen__lead">Minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
@@ -1013,10 +1014,6 @@
       Alle Customer Stories
     </a>
   </div>
-  <button class="scan-knopf video-knopf stimmen__flow-halt" type="button" aria-label="Hintergrund anhalten" hidden>
-    <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
-    <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-  </button>
 </section>
 
 <!-- Block: Teaser-Karten (medavis/teaser-cards) · artikel -->
