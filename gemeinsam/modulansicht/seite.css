@@ -449,11 +449,9 @@ section:has(+ .laufband.auf-flow) { position: relative; z-index: 1; }
 .mit-flow ~ .auf-flow > .container { position: relative; }
 
 /* ---------- Kundenstimmen mit Bild statt Flow (Korrektur 16.12.2026, testimonial-carousel/modulansicht-bild) ----------
-   flow-6 gespiegelt: Die schmale Stelle des Bands steht rechts der Mitte, links bleibt es dunkel hinter Kopf und Zitat;
-   oben reicht das Band bis unter das Laufband. Mobil steht die Schrift über die ganze Breite: Dort zeigt der Ausschnitt
-   das Band oben rechts hinter dem Laufband, Kopf und Lead stehen auf dem dunklen Teil (Lead an der hellsten Stelle
-   8 : 1). Masken und Parallaxe wie beim Flow (Regeln oben). */
-.stimmen--bild .stimmen__flow img { object-position: 60% 50%; transform: scaleX(-1); }
+   Seit 17.12.2026 flow-1_edit, wie geliefert (davor flow-6 gespiegelt). Masken und Parallaxe wie beim Flow (Regeln
+   oben). */
+.stimmen--bild .stimmen__flow img { object-position: 60% 50%; }
 /* Ohne Schleier hinter Kopf und Zitat (Korrektur 16.12.2026): Das Bild steht in voller Leuchtkraft wie im Hero. Beim
    Wechsel zu Weiß blendet der Farbfluss Bild und Inhalt nicht mehr aus (Regel „Umblenden“ oben): Das Bild scrollt
    voll sichtbar hinaus und läuft unten über rund 400 px in den Grund aus, wie der Hero in den ersten Abschnitt. Zuvor
