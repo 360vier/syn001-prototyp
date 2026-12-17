@@ -206,7 +206,7 @@ def leiste(art, eintrag, basis, pfad=None, titel=None, mit_wahl=True):
     fb = feedback_url(art, eintrag)
     fb_link = f'  <a href="{e(fb)}" target="_blank" rel="noopener">Feedback</a>\n' if fb else ""
     return (
-        '<nav class="pt-leiste" aria-label="Prototyp">\n'
+        '<nav class="pt-leiste" aria-label="Prototyp" data-zu>\n'  # eingeklappt, bis man sie öffnet (17.12.2026)
         f'  <a href="{basis}">← Übersicht</a>\n'
         f'  <span class="pt-leiste__titel">{e(titel or ARTEN[art][2] + ": " + eintrag["titel"])}</span>\n'
         f"  {status_chip(eintrag['status'])}\n"
@@ -214,7 +214,7 @@ def leiste(art, eintrag, basis, pfad=None, titel=None, mit_wahl=True):
         f"{fb_link}"
         f"{wahl}"
         '  <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>\n'
-        '  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden">'
+        '  <button class="pt-leiste__klappe" type="button" aria-expanded="false" aria-label="Prototyp-Leiste einblenden">'
         '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" '
         'stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>\n'
         "</nav>\n"

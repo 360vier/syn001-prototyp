@@ -53,6 +53,21 @@
     for (const el of folgende) beobachter.observe(el);
   }
 
+  // ---------- Flow der Kundenstimmen bis unter die folgenden Abschnitte (17.12.2026) ----------
+  // Stehen nach den Kundenstimmen Abschnitte .auf-flow (Beispiel-Seitenaufbau 7: Artikel-Karten), reicht ihr Flow bis
+  // unter das Ende des letzten: --flow-nach ist der Abstand vom Ende der Kundenstimmen bis dorthin. Stile: seite.css.
+  for (const flow of document.querySelectorAll(".mit-flow")) {
+    const folgende = [];
+    for (let el = flow.nextElementSibling; el?.classList.contains("auf-flow"); el = el.nextElementSibling) folgende.push(el);
+    if (!folgende.length) continue;
+    const letzter = folgende.at(-1);
+    const messen = () => flow.style.setProperty("--flow-nach",
+      Math.round(letzter.getBoundingClientRect().bottom - flow.getBoundingClientRect().bottom) + "px");
+    messen();
+    const beobachter = new ResizeObserver(messen);
+    for (const el of [flow, ...folgende]) beobachter.observe(el);
+  }
+
   // ---------- Laufband auf dem Flow der Kundenstimmen (16.12.2026) ----------
   // Steht ein Laufband .auf-flow direkt vor den Kundenstimmen (Beispiel-Seitenaufbau 7), reicht deren Flow bis unter das
   // Laufband: --flow-vor ist dessen Höhe. Stile: seite.css.

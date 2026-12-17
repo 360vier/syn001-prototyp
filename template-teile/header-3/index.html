@@ -15,7 +15,7 @@
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
   <script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("bewegung"); if (window.self !== window.top) document.documentElement.classList.add("im-rahmen");</script>
   <script src="../../gemeinsam/js/seite.js?v=24d07a2d" defer></script>
-  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=f7c523b2" defer></script>
 </head>
 <body>
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
@@ -221,13 +221,13 @@
 </header>
 </div>
 <main></main>
-<nav class="pt-leiste" aria-label="Prototyp">
+<nav class="pt-leiste" aria-label="Prototyp" data-zu>
   <a href="../../">← Übersicht</a>
   <span class="pt-leiste__titel">Template-Teil: Header mit Navigation aus der Sitemap</span>
   <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span>
   <a class="pt-nur-breit" href="../../mobil/#template-teile/header-3/">Mobil</a>
   <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
-  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="false" aria-label="Prototyp-Leiste einblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
 </nav>
 </body>
 </html>

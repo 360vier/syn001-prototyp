@@ -272,14 +272,16 @@
    Primary 1 mit 75 % und 8 px Unschärfe, Schrift weiß. Der Button steht in der Aussparung direkt auf dem Flow, darum
    beim Überfahren und offen (Touch) weiß mit Schrift in Primary 1 wie auf jeder dunklen Fläche (.tief .teaser-raster
    in teaser.css): Er hebt sich so klar vom Flow ab; zuvor war er dort dunkel und kaum zu sehen (Feedback 11.12.2026).
-   Der Flow selbst kommt vom Statement davor, das bis unter diesen Abschnitt reicht. */
-.auf-flow .teaser { --teaser-grund: rgb(4 68 84 / 0.75); --teaser-schrift: var(--brand-white); }
-.auf-flow .teaser__flaeche,
-.auf-flow .teaser__mehr {
+   Der Flow selbst kommt vom Statement oder den Kundenstimmen davor, die bis unter diesen Abschnitt reichen.
+   .karten-glas (17.12.2026, Termine auf Beispiel-Seitenaufbau 7): dieselben Karten auf einfarbig dunkler Fläche ohne
+   Flow, dort liegen die Lichter (fluss.css) hinter dem Glas. */
+:is(.auf-flow, .karten-glas) .teaser { --teaser-grund: rgb(4 68 84 / 0.75); --teaser-schrift: var(--brand-white); }
+:is(.auf-flow, .karten-glas) .teaser__flaeche,
+:is(.auf-flow, .karten-glas) .teaser__mehr {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
-.auf-flow .teaser .ikon { --ikon-farbe: currentColor; }
+:is(.auf-flow, .karten-glas) .teaser .ikon { --ikon-farbe: currentColor; }
 
 /* ---------- Newsletter im Footer wie das Fragefeld im Hero (11.12.2026) ----------
    Ruhend durchsichtig mit heller Kontur und leichter Unschärfe, beim Überfahren Kante und Schein des Laser-Scans,
@@ -420,6 +422,24 @@ section:has(+ .laufband.auf-flow) { position: relative; z-index: 1; }
 }
 .laufband.auf-flow + .mit-flow .stimmen__flow::after { top: calc(var(--flow-vor, 0px) + var(--flow-ueber)); }
 
+/* ---------- Kundenstimmen und Artikel auf einem Flow (Korrektur 17.12.2026, Beispiel-Seitenaufbau 7) ----------
+   Stehen nach den Kundenstimmen Abschnitte .auf-flow (hier die Artikel-Karten), reicht deren Flow bis unter den letzten
+   davon (--flow-nach misst seite.js), so stehen beide als ein Abschnitt auf demselben Bild. Das Bild ist dann so hoch
+   wie das Fenster und bleibt stehen (sticky), während Stimmen und Karten darüberziehen, wie beim Statement: So wird es
+   nicht auf die ganze Strecke gestreckt. Ein- und Auslauf in festen Längen statt in Prozent der Höhe, damit der
+   Übergang vom Scrollytelling bleibt, wie er war. Der Inhalt der Abschnitte danach ist positioniert, sonst läge er
+   unter dem Flow (die Kundenstimmen sind ein eigener Stapel, ruhig.css). */
+.mit-flow:has(+ .auf-flow) { overflow-y: visible; }
+.mit-flow:has(+ .auf-flow) .stimmen__flow {
+  bottom: calc(-1 * var(--flow-nach, 0px));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--flow-rand), #000 calc(var(--flow-rand) + 180px),
+    #000 calc(100% - var(--flow-rand) - 320px), transparent calc(100% - var(--flow-rand)));
+  mask-image: linear-gradient(to bottom, transparent var(--flow-rand), #000 calc(var(--flow-rand) + 180px),
+    #000 calc(100% - var(--flow-rand) - 320px), transparent calc(100% - var(--flow-rand)));
+}
+.mit-flow:has(+ .auf-flow) .stimmen__flow img { position: sticky; top: 0; display: block; height: 100lvh; }
+.mit-flow ~ .auf-flow > .container { position: relative; }
+
 /* ---------- Kundenstimmen mit Bild statt Flow (Korrektur 16.12.2026, testimonial-carousel/modulansicht-bild) ----------
    flow-6 gespiegelt: Die schmale Stelle des Bands steht rechts der Mitte, links bleibt es dunkel hinter Kopf und Zitat;
    oben reicht das Band bis unter das Laufband. Mobil steht die Schrift über die ganze Breite: Dort zeigt der Ausschnitt
@@ -491,7 +511,7 @@ main > .stimmen--bild:first-child .stimmen__flow {
    übrigen Teaser-Karten. Die Kontur folgt der Aussparung am Button: Sie ist eine eigene Ebene, außen von der Form der
    Karte begrenzt (clip-path der Fläche, teaser.css) und innen von derselben Form 1 px weiter innen (evenodd). Ohne
    shape() hat die Karte keine Aussparung, dann reicht ein Rahmen nach innen. */
-.tiefer-grund .auf-flow .teaser__flaeche::after {
+.tiefer-grund :is(.auf-flow, .karten-glas) .teaser__flaeche::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -500,7 +520,7 @@ main > .stimmen--bild:first-child .stimmen__flow {
   pointer-events: none;
 }
 @supports (clip-path: shape(from 0 0, line to 1px 1px)) {
-  .tiefer-grund .auf-flow .teaser__flaeche::after {
+  .tiefer-grund :is(.auf-flow, .karten-glas) .teaser__flaeche::after {
     --d: 1px;
     --ri: calc(var(--r) - var(--d));
     box-shadow: none;

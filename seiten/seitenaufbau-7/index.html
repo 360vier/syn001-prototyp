@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=adf34275">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=81b1aa95">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=701e3633">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=a11939ec">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
@@ -41,8 +41,8 @@
   <script src="../../gemeinsam/modulansicht/teaser.js?v=ca886205" defer></script>
   <script src="../../gemeinsam/modulansicht/navi-ton.js?v=f59fe6cb" defer></script>
   <script src="../../gemeinsam/modulansicht/menue-ebenen.js?v=f2a492b1" defer></script>
-  <script src="../../gemeinsam/modulansicht/seite.js?v=649c570d" defer></script>
-  <script src="../../gemeinsam/js/prototyp.js?v=a6b30548" defer></script>
+  <script src="../../gemeinsam/modulansicht/seite.js?v=0639ed85" defer></script>
+  <script src="../../gemeinsam/js/prototyp.js?v=f7c523b2" defer></script>
 </head>
 <body class="flaechen-takt mit-licht tiefer-grund takt seitenaufbau">
 <svg class="ikon-verlauf" aria-hidden="true" focusable="false"><linearGradient id="ikon-verlauf"><stop offset="0" style="stop-color: var(--brand-primary-1)"/><stop offset="1" style="stop-color: var(--brand-primary-2)"/></linearGradient></svg>
@@ -1021,7 +1021,7 @@
 
 <!-- Block: Teaser-Karten (medavis/teaser-cards) · artikel -->
 <!-- Teaser-Karten-Element mit Bild: Artikel-Grid für Fachartikel, Customer Stories und News (Customer Story statt Referenz seit 11.12.2026, mit Porträt aus den Kundenstimmen). Lesezeit nur beim Fachartikel und erst im Hover, News mit Datum als zweitem Chip (abgestimmt 10.12.). Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
-<section class="teaser-modul abschnitt" data-ton="#ffffff" aria-labelledby="artikel-titel">
+<section class="teaser-modul abschnitt tief auf-flow" data-ton="#022834" aria-labelledby="artikel-titel">
   <div class="container">
     <div class="teaser-modul__kopf">
       <h2 class="h2" id="artikel-titel">Teaser-Karten-Element mit Bild</h2>
@@ -1056,6 +1056,71 @@
       </li>
     </ul>
   </div>
+</section>
+
+<!-- Block: Statement mit Zeilen-Scan (medavis/statement) · kurz-bild -->
+<!-- Statement, gekürzt, mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): Text wie „kurz“. Statt der
+     animierten Grafik liegt ein geliefertes Bild dahinter. Seit 17.12.2026 dunkler Grund wie Prozessschritte und
+     Scrollytelling: das Bild flow-7_einfarbig_dark (2750 × 1833, unverändert übernommen, davor flow-3 2_bgr), darüber
+     die hellen Lichter der dunklen Flächen (seite.css). Wie beim
+     Flow reicht es bis unter die folgenden Abschnitte .auf-flow; es ist so hoch wie das Fenster und bleibt stehen,
+     während die Abschnitte darüber ziehen. Es bewegt sich nicht von selbst, darum ohne Anhalten-Taste. Ohne Schleier und
+     ohne Hof hinter dem Text. Stile: seite.css (Paket modulansicht), Messung der Strecke: seite.js. -->
+<section class="statement statement--flow statement--bild tief" aria-labelledby="statement-kurz" data-ton="#022834">
+  <div class="statement__hintergrund" aria-hidden="true">
+    <img class="statement__bild" src="../../gemeinsam/modulansicht/bilder/flow-7-dunkel.jpg" alt="" width="2750" height="1833" loading="lazy" decoding="async">
+  </div>
+  <div class="container">
+    <div class="statement__text" data-statement>
+      <h2 id="statement-kurz">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
+      <p>Wir entwickeln Software, die sich nahtlos in Ihre Systemlandschaft einfügt. Damit schützen Sie Ihre bisherigen Investitionen und sichern sich gleichzeitig die technologische Spitzenposition von morgen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Block: Globus mit Referenzen (medavis/globe) · netz-tafel -->
+<!-- Globus als Netz mit Textblock auf einer Fläche (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): wie „netz“, aber
+     Kopf und Angaben links vom Globus stehen zusammen in einem Block (.globus__tafel) auf einer Fläche wie die
+     Terminkarten darunter. Mobil steht der Block über dem Globus. Ändert sich Text oder Datenlage, beide Instanzen
+     anpassen. Stile: seite.css (Paket modulansicht). -->
+<section class="globus globus--tafel tief tief--4 auf-flow" aria-labelledby="globus-titel" data-ton="#022834">
+  <div class="container globus__raster">
+    <div class="globus__tafel">
+      <div class="globus__kopf">
+        <h2 class="h2" id="globus-titel">Globus-Element</h2>
+        <p class="lead globus__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      </div>
+
+      <div class="globus__info">
+        <ul class="globus__legende">
+          <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span>Lorem ipsum dolor sit amet</span></li>
+          <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span>Consectetur adipiscing elit</span></li>
+        </ul>
+        <p class="globus__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      </div>
+    </div>
+
+    <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
+         Reihenfolge im Raster: mobil der Textblock, darunter der Globus; auf Desktop der Textblock links, der Globus rechts. -->
+    <div class="globus__buehne">
+      <canvas class="globus__leinwand" role="img" aria-label="Globus mit Netzgruppen auf fünf Erdteilen: In jeder Gruppe befundet ein Standort für mehrere Einrichtungen"></canvas>
+      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Globus anhalten" hidden>
+        <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
+        <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Daten im Netz-Modus (Netzgruppen, 17.12.2026): start (Mitte für das Erscheinen der Punkte), punkte [Breite, Länge,
+       Art] mit Art k (Sekundär 2) oder p (Primär 2), zentren als Nummern der Standorte, die für ihre Gruppe befunden
+       (größer, mit Ring), linien als Paare [von, nach] von Punktnummern: Das Bild läuft von „nach“ zu „von“, der Befund zurück.
+       Sechs Gruppen (Europa, Golf, südliches Afrika, Südostasien, Süd- und Nordamerika), dazu einzelne Punkte
+       ohne Linien. Keine Kundenstandorte. -->
+  <script type="application/json" class="globus__daten">
+{"start": [48.1, 11.6], "zentren": [0, 8, 14, 21, 27, 33], "punkte": [[50.1, 8.7, "k"], [51.5, -0.1, "k"], [40.4, -3.7, "p"], [41.9, 12.5, "p"], [59.3, 18.1, "p"], [52.2, 21.0, "k"], [38.7, -9.1, "p"], [38.0, 23.7, "p"], [25.2, 55.3, "k"], [24.7, 46.7, "k"], [35.7, 51.4, "p"], [24.9, 67.0, "p"], [21.5, 39.2, "p"], [29.4, 48.0, "p"], [-26.2, 28.0, "k"], [-33.9, 18.4, "k"], [-22.6, 17.1, "p"], [-17.8, 31.0, "p"], [-25.97, 32.6, "p"], [-8.8, 13.2, "p"], [-1.3, 36.8, "k"], [1.35, 103.8, "k"], [13.8, 100.5, "p"], [-6.2, 106.8, "k"], [10.8, 106.7, "p"], [14.6, 121.0, "p"], [22.3, 114.2, "k"], [-23.5, -46.6, "k"], [-15.8, -47.9, "p"], [-34.6, -58.4, "k"], [-12.97, -38.5, "p"], [-25.3, -57.6, "p"], [-33.45, -70.67, "p"], [41.9, -87.6, "k"], [43.7, -79.4, "p"], [33.7, -84.4, "p"], [32.8, -96.8, "k"], [39.7, -105.0, "p"], [40.7, -74.0, "k"], [19.1, 72.9, "k"], [35.7, 139.7, "p"], [37.6, 127.0, "k"], [-33.9, 151.2, "k"], [19.4, -99.1, "p"], [30.0, 31.2, "p"], [6.5, 3.4, "k"], [55.8, 37.6, "p"]], "linien": [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [2, 6], [3, 7], [8, 9], [8, 10], [8, 11], [9, 12], [9, 13], [13, 10], [14, 15], [14, 16], [14, 17], [14, 18], [16, 19], [17, 20], [21, 22], [21, 23], [21, 24], [21, 25], [24, 26], [22, 24], [27, 28], [27, 29], [27, 30], [27, 31], [29, 32], [28, 30], [33, 34], [33, 35], [33, 36], [33, 37], [34, 38], [35, 36]]}
+  </script>
+  <script type="module" src="../../gemeinsam/js/globus.js?v=95d8462c"></script>
 </section>
 
 <!-- Block: Häufige Fragen (medavis/faq) · modulansicht -->
@@ -1132,74 +1197,9 @@
   </div>
 </section>
 
-<!-- Block: Statement mit Zeilen-Scan (medavis/statement) · kurz-bild -->
-<!-- Statement, gekürzt, mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): Text wie „kurz“. Statt der
-     animierten Grafik liegt ein geliefertes Bild dahinter. Seit 17.12.2026 dunkler Grund wie Prozessschritte und
-     Scrollytelling: das Bild flow-7_einfarbig_dark (2750 × 1833, unverändert übernommen, davor flow-3 2_bgr), darüber
-     die hellen Lichter der dunklen Flächen (seite.css). Wie beim
-     Flow reicht es bis unter die folgenden Abschnitte .auf-flow; es ist so hoch wie das Fenster und bleibt stehen,
-     während die Abschnitte darüber ziehen. Es bewegt sich nicht von selbst, darum ohne Anhalten-Taste. Ohne Schleier und
-     ohne Hof hinter dem Text. Stile: seite.css (Paket modulansicht), Messung der Strecke: seite.js. -->
-<section class="statement statement--flow statement--bild tief" aria-labelledby="statement-kurz" data-ton="#022834">
-  <div class="statement__hintergrund" aria-hidden="true">
-    <img class="statement__bild" src="../../gemeinsam/modulansicht/bilder/flow-7-dunkel.jpg" alt="" width="2750" height="1833" loading="lazy" decoding="async">
-  </div>
-  <div class="container">
-    <div class="statement__text" data-statement>
-      <h2 id="statement-kurz">Fortschritt neu denken&nbsp;– ohne Bestehendes zu entwerten.</h2>
-      <p>Wir entwickeln Software, die sich nahtlos in Ihre Systemlandschaft einfügt. Damit schützen Sie Ihre bisherigen Investitionen und sichern sich gleichzeitig die technologische Spitzenposition von morgen.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Block: Globus mit Referenzen (medavis/globe) · netz-tafel -->
-<!-- Globus als Netz mit Textblock auf einer Fläche (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7): wie „netz“, aber
-     Kopf und Angaben links vom Globus stehen zusammen in einem Block (.globus__tafel) auf einer Fläche wie die
-     Terminkarten darunter. Mobil steht der Block über dem Globus. Ändert sich Text oder Datenlage, beide Instanzen
-     anpassen. Stile: seite.css (Paket modulansicht). -->
-<section class="globus globus--tafel tief tief--4 auf-flow" aria-labelledby="globus-titel" data-ton="#022834">
-  <div class="container globus__raster">
-    <div class="globus__tafel">
-      <div class="globus__kopf">
-        <h2 class="h2" id="globus-titel">Globus-Element</h2>
-        <p class="lead globus__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
-      </div>
-
-      <div class="globus__info">
-        <ul class="globus__legende">
-          <li class="globus__art globus__art--klinik"><span class="globus__punkt" aria-hidden="true"></span><span>Lorem ipsum dolor sit amet</span></li>
-          <li class="globus__art globus__art--praxis"><span class="globus__punkt" aria-hidden="true"></span><span>Consectetur adipiscing elit</span></li>
-        </ul>
-        <p class="globus__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-      </div>
-    </div>
-
-    <!-- Globus: cobe (MIT, github.com/shuding/cobe) zeichnet per WebGL. js/globus.js lädt cobe erst kurz bevor der Block ins Bild kommt.
-         Reihenfolge im Raster: mobil der Textblock, darunter der Globus; auf Desktop der Textblock links, der Globus rechts. -->
-    <div class="globus__buehne">
-      <canvas class="globus__leinwand" role="img" aria-label="Globus mit Netzgruppen auf fünf Erdteilen: In jeder Gruppe befundet ein Standort für mehrere Einrichtungen"></canvas>
-      <button class="scan-knopf video-knopf globus__halt" type="button" aria-label="Globus anhalten" hidden>
-        <svg class="icon icon--anhalten" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>
-        <svg class="icon icon--abspielen" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-      </button>
-    </div>
-
-  </div>
-
-  <!-- Daten im Netz-Modus (Netzgruppen, 17.12.2026): start (Mitte für das Erscheinen der Punkte), punkte [Breite, Länge,
-       Art] mit Art k (Sekundär 2) oder p (Primär 2), zentren als Nummern der Standorte, die für ihre Gruppe befunden
-       (größer, mit Ring), linien als Paare [von, nach] von Punktnummern: Das Bild läuft von „nach“ zu „von“, der Befund zurück.
-       Sechs Gruppen (Europa, Golf, südliches Afrika, Südostasien, Süd- und Nordamerika), dazu einzelne Punkte
-       ohne Linien. Keine Kundenstandorte. -->
-  <script type="application/json" class="globus__daten">
-{"start": [48.1, 11.6], "zentren": [0, 8, 14, 21, 27, 33], "punkte": [[50.1, 8.7, "k"], [51.5, -0.1, "k"], [40.4, -3.7, "p"], [41.9, 12.5, "p"], [59.3, 18.1, "p"], [52.2, 21.0, "k"], [38.7, -9.1, "p"], [38.0, 23.7, "p"], [25.2, 55.3, "k"], [24.7, 46.7, "k"], [35.7, 51.4, "p"], [24.9, 67.0, "p"], [21.5, 39.2, "p"], [29.4, 48.0, "p"], [-26.2, 28.0, "k"], [-33.9, 18.4, "k"], [-22.6, 17.1, "p"], [-17.8, 31.0, "p"], [-25.97, 32.6, "p"], [-8.8, 13.2, "p"], [-1.3, 36.8, "k"], [1.35, 103.8, "k"], [13.8, 100.5, "p"], [-6.2, 106.8, "k"], [10.8, 106.7, "p"], [14.6, 121.0, "p"], [22.3, 114.2, "k"], [-23.5, -46.6, "k"], [-15.8, -47.9, "p"], [-34.6, -58.4, "k"], [-12.97, -38.5, "p"], [-25.3, -57.6, "p"], [-33.45, -70.67, "p"], [41.9, -87.6, "k"], [43.7, -79.4, "p"], [33.7, -84.4, "p"], [32.8, -96.8, "k"], [39.7, -105.0, "p"], [40.7, -74.0, "k"], [19.1, 72.9, "k"], [35.7, 139.7, "p"], [37.6, 127.0, "k"], [-33.9, 151.2, "k"], [19.4, -99.1, "p"], [30.0, 31.2, "p"], [6.5, 3.4, "k"], [55.8, 37.6, "p"]], "linien": [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [2, 6], [3, 7], [8, 9], [8, 10], [8, 11], [9, 12], [9, 13], [13, 10], [14, 15], [14, 16], [14, 17], [14, 18], [16, 19], [17, 20], [21, 22], [21, 23], [21, 24], [21, 25], [24, 26], [22, 24], [27, 28], [27, 29], [27, 30], [27, 31], [29, 32], [28, 30], [33, 34], [33, 35], [33, 36], [33, 37], [34, 38], [35, 36]]}
-  </script>
-  <script type="module" src="../../gemeinsam/js/globus.js?v=95d8462c"></script>
-</section>
-
 <!-- Block: Teaser-Karten (medavis/teaser-cards) · termine -->
 <!-- Teaser-Karten-Element mit Datum: Events und Webinare in derselben Karte, statt des Reiters oben ein Datum. Ort wird „Online“, der Button „Zur Anmeldung“. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
-<section class="teaser-modul abschnitt tief auf-flow" data-ton="#022834" aria-labelledby="termine-titel">
+<section class="teaser-modul abschnitt tief karten-glas" data-ton="#022834" aria-labelledby="termine-titel">
   <div class="container">
     <div class="teaser-modul__kopf">
       <h3 class="h3" id="termine-titel">Teaser-Karten-Element mit Datum</h3>
@@ -1349,13 +1349,13 @@
 
   </div>
 </footer>
-<nav class="pt-leiste" aria-label="Prototyp">
+<nav class="pt-leiste" aria-label="Prototyp" data-zu>
   <a href="../../">← Übersicht</a>
   <span class="pt-leiste__titel">Seite: Beispiel-Seitenaufbau 7</span>
   <span class="pt-status pt-status--entwurf">In Arbeit</span>
   <a class="pt-nur-breit" href="../../mobil/#seiten/seitenaufbau-7/">Mobil</a>
   <button class="pt-leiste__daten" type="button" aria-pressed="false" aria-controls="pt-daten" hidden>SEO/GEO</button>
-  <button class="pt-leiste__klappe" type="button" aria-expanded="true" aria-label="Prototyp-Leiste ausblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+  <button class="pt-leiste__klappe" type="button" aria-expanded="false" aria-label="Prototyp-Leiste einblenden"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
 </nav>
 </body>
 </html>

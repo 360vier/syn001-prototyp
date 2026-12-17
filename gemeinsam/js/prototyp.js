@@ -10,10 +10,12 @@ if (leiste) {
     leiste.toggleAttribute("data-zu", zu);
     klappe.setAttribute("aria-expanded", String(!zu));
     klappe.setAttribute("aria-label", zu ? "Prototyp-Leiste einblenden" : "Prototyp-Leiste ausblenden");
-    try { sessionStorage.setItem("pt-leiste-zu", zu ? "1" : ""); } catch {}
+    try { sessionStorage.setItem("pt-leiste-offen", zu ? "" : "1"); } catch {}
   };
-  let zu = false;
-  try { zu = sessionStorage.getItem("pt-leiste-zu") === "1"; } catch {}
+  // Standardmäßig eingeklappt (17.12.2026): Die offene Leiste lenkte beim Ankommen ab, vor allem über dem Hero. Wer
+  // sie öffnet, behält sie in diesem Tab offen.
+  let zu = true;
+  try { zu = sessionStorage.getItem("pt-leiste-offen") !== "1"; } catch {}
   setze(zu);
   klappe.addEventListener("click", () => setze(!leiste.hasAttribute("data-zu")));
 }

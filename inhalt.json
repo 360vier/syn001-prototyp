@@ -381,7 +381,7 @@
       "titel": "Beispiel-Seitenaufbau 7",
       "status": "entwurf",
       "stand": "2026-12-17",
-      "beschreibung": "Wie Beispiel-Seitenaufbau 4, mit dem Anlauf und dem Farbwechsel von Fläche zu Fläche beim Scrollen, dazu die Korrekturen vom 16.12.2026. Herostage: Statt des animierten Flows liegt ein Bild aus dem Flow dahinter (seit 17.12.2026 die Fassung hero-bgr_flow-optimized), ohne Schleier und in voller Leuchtkraft; es läuft beim Scrollen langsamer als der Inhalt. Nur hinter Titel, Lead und Fragefeld liegt ein weicher dunkler Hof, damit die Schrift gut lesbar bleibt. Kachelring: Die vordere Kachel ist ohne Kontur hervorgehoben, nur über Kontrast; ihr Akzent nimmt die Farbe mit dem stärksten Kontrast zur Kachel an, die übrigen Teile treten zurück. Gruppe mit Bild und Liste: Hinter dem Abschnitt auf Weiß liegt der Flow invers in Hellgrau mit Parallaxe, Zwischenüberschrift und Liste stehen auf einer weißen Fläche. Nachgezogen am 16.12.2026: Alle dunklen Flächen stehen auf #022834, darauf liegen die Lichter als Verläufe aus Primär 1. Das Bild im Hero läuft unten lang ins Durchsichtige aus, ohne Kante zum ersten Abschnitt. Das Laufband steht seit 17.12.2026 zwischen Prozessschritten und Scrollytelling auf derselben dunklen Fläche. Hinter den Kundenstimmen liegt statt des animierten Flows ein Bild aus dem Flow (flow-6, gespiegelt). Unten stehen Statement, Globus und Termine auf dunklem Grund wie Prozessschritte und Scrollytelling: dahinter ein dunkles Bild aus dem Flow (flow-7 einfarbig dark, seit 17.12.2026), darüber die hellen Lichter der dunklen Flächen; Bild und Lichter bleiben stehen, während die Abschnitte darüberziehen. Statement und Kundenstimmen stehen ohne Hof hinter dem Text. Kopf und Angaben links vom Globus liegen auf einer Fläche wie die Terminkarten; die Überschrift der Termine steht in Semi-Bold.",
+      "beschreibung": "Wie Beispiel-Seitenaufbau 4, mit dem Anlauf und dem Farbwechsel von Fläche zu Fläche beim Scrollen, dazu die Korrekturen vom 16.12.2026. Herostage: Statt des animierten Flows liegt ein Bild aus dem Flow dahinter (seit 17.12.2026 die Fassung hero-bgr_flow-optimized), ohne Schleier und in voller Leuchtkraft; es läuft beim Scrollen langsamer als der Inhalt. Nur hinter Titel, Lead und Fragefeld liegt ein weicher dunkler Hof, damit die Schrift gut lesbar bleibt. Kachelring: Die vordere Kachel ist ohne Kontur hervorgehoben, nur über Kontrast; ihr Akzent nimmt die Farbe mit dem stärksten Kontrast zur Kachel an, die übrigen Teile treten zurück. Gruppe mit Bild und Liste: Hinter dem Abschnitt auf Weiß liegt der Flow invers in Hellgrau mit Parallaxe, Zwischenüberschrift und Liste stehen auf einer weißen Fläche. Nachgezogen am 16.12.2026: Alle dunklen Flächen stehen auf #022834, darauf liegen die Lichter als Verläufe aus Primär 1. Das Bild im Hero läuft unten lang ins Durchsichtige aus, ohne Kante zum ersten Abschnitt. Das Laufband steht seit 17.12.2026 zwischen Prozessschritten und Scrollytelling auf derselben dunklen Fläche. Kundenstimmen und Artikel-Karten stehen seit 17.12.2026 als ein Abschnitt auf demselben Bild (flow-6, gespiegelt), die Karten als Glas. Danach stehen Statement und Globus auf dunklem Grund wie Prozessschritte und Scrollytelling: dahinter ein dunkles Bild aus dem Flow (flow-7 einfarbig dark), darüber die hellen Lichter der dunklen Flächen; Bild und Lichter bleiben stehen, während die Abschnitte darüberziehen. Es folgen das FAQ auf Weiß und die Termine auf Dunkel mit Licht bis in den Footer (seit 17.12.2026). Statement und Kundenstimmen stehen ohne Hof hinter dem Text. Kopf und Angaben links vom Globus liegen auf einer Fläche wie die Terminkarten; die Überschrift der Termine steht in Semi-Bold.",
       "ruhig": true,
       "paket": "modulansicht",
       "klasse": "flaechen-takt mit-licht tiefer-grund",
@@ -401,9 +401,9 @@
         "assemble/ris-start",
         "testimonial-carousel/modulansicht-bild",
         "teaser-cards/artikel",
-        "faq/modulansicht",
         "statement/kurz-bild",
         "globe/netz-tafel",
+        "faq/modulansicht",
         "teaser-cards/termine"
       ],
       "flaechen": {
@@ -411,9 +411,10 @@
         "process-steps/modulansicht-ziffern": "tief",
         "assemble/ris-start": "tief",
         "marquee/nach-scrollytelling": "tief",
+        "teaser-cards/artikel": "tief auf-flow",
         "faq/modulansicht": "",
         "globe/netz-tafel": "tief tief--4 auf-flow",
-        "teaser-cards/termine": "tief auf-flow"
+        "teaser-cards/termine": "tief karten-glas"
       },
       "toene": {
         "hero-ring/bild": "#022834",
@@ -424,6 +425,7 @@
         "assemble/ris-start": "#022834",
         "marquee/nach-scrollytelling": "#022834",
         "testimonial-carousel/modulansicht-bild": "#022834",
+        "teaser-cards/artikel": "#022834",
         "faq/modulansicht": "#ffffff",
         "statement/kurz-bild": "#022834",
         "globe/netz-tafel": "#022834",
