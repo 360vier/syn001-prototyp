@@ -348,11 +348,29 @@ body.nur-hero { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .nur-hero.tiefer-grund { background: var(--grund-dunkel); }
 
 /* ---------- Statement mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7, statement/kurz-bild) ----------
-   Statt der animierten Grafik das Bild flow-3 2_bgr. Der Rahmen reicht wie beim Flow bis unter die folgenden Abschnitte
+   Statt der animierten Grafik ein Bild (seit 17.12.2026 flow-7_einfarbig_dark, davor flow-3 2_bgr). Der Rahmen reicht wie beim Flow bis unter die folgenden Abschnitte
    .auf-flow und läuft oben und unten aus (Regeln oben). Das Bild darin ist so hoch wie das Fenster und bleibt stehen
    (sticky), während Statement, Globus und Termine darüberziehen: So wird es nicht auf die ganze Strecke gestreckt und
    bleibt scharf. Ohne Schleier und ohne Hof hinter dem Text (Korrektur 16.12.2026): Das Bild steht in voller Leuchtkraft. */
-.statement--bild .statement__hintergrund::after { content: none; }
+/* Dunkler Grund mit Licht (Korrektur 17.12.2026): Statement und Globus stehen auf dunklem Grund wie Prozessschritte und
+   Scrollytelling. Statt flow-3 2_bgr liegt das dunkle Bild flow-7_einfarbig_dark dahinter, darüber die hellen Lichter
+   der dunklen Flächen (fluss.css, Lage a: hell von links oben, Primär 1 von rechts unten; die Lage wechselt je dunkle
+   Fläche, davor liegt Lage b auf Prozessschritten und Scrollytelling). Die Lichter stehen wie das Bild fest im Fenster
+   (sticky, mit negativem Abstand über das Bild gelegt) und laufen mit dem Rahmen oben und unten aus. „lighten“ hellt
+   nur auf: Wo das Bild selbst heller ist (das Band), bleibt es sichtbar. Ersetzt den Hof hinter dem Text, der hier
+   ohnehin aus war. Weiße Schrift hat auch an der hellsten Stelle über 7 : 1. */
+.statement--bild .statement__hintergrund::after {
+  position: sticky;
+  inset: auto;
+  top: 0;
+  display: block;
+  height: 100lvh;
+  margin-top: -100lvh;
+  background:
+    radial-gradient(70vw 60vh at 0% 8%, rgb(66 191 224 / 0.22), rgb(66 191 224 / 0.06) 45%, transparent 72%),
+    radial-gradient(95vw 85vh at 100% 100%, rgb(13 120 147 / 0.34), rgb(4 68 84 / 0.85) 38%, rgb(4 68 84 / 0.3) 62%, transparent 82%);
+  mix-blend-mode: lighten;
+}
 /* Nach unten reicht der Rahmen über die Abschnittskante (overflow sichtbar, Regeln oben), seitlich wird beschnitten:
    Der Hof hinter dem Text ragt 160 px über den Text hinaus und machte die Seite mobil breiter als das Fenster. */
 .statement--flow.statement--bild { overflow-x: clip; }
@@ -364,7 +382,7 @@ body.nur-hero { height: 100%; overflow: hidden; overscroll-behavior: none; }
   max-width: none;
   height: 100lvh;
   object-fit: cover;
-  object-position: 40% 50%;
+  object-position: 50% 50%;
 }
 
 /* ---------- Laufband auf dem Flow der Kundenstimmen (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7) ----------
