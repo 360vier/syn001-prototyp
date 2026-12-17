@@ -1340,6 +1340,9 @@ mark { background: none; color: inherit; }
 }
 .globus__leinwand { display: block; width: 100%; height: 100%; opacity: 0; cursor: grab; touch-action: pan-y; transition: opacity 0.8s; }
 .globus--bereit .globus__leinwand { opacity: 1; }
+/* Netz über dem Globus (globus.js, netzEbene): gleiche Fläche, lässt Ziehen und Klicks zur Globus-Leinwand durch */
+.globus__netz { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 0.8s; }
+.globus--bereit .globus__netz { opacity: 1; }
 .globus--ziehen .globus__leinwand { cursor: grabbing; }
 .globus--ohne .globus__buehne { display: none; }
 /* Doppelte Klasse, weil .scan-knopf weiter unten position: relative setzt */

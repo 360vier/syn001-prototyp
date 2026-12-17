@@ -7,6 +7,10 @@
 // Netz (16.12.2026, Beispiel-Seitenaufbau 4): Sind die Daten ein Objekt { punkte, linien, start }, zeigt der Globus
 // frei verteilte Punkte ohne Namen und ohne Firmensitz; die Linien verbinden Punkte untereinander und entstehen beim
 // Einstieg nacheinander. Ohne Länderknöpfe gibt es keinen Zoom.
+// Netzgruppen (17.12.2026): Die Linien zeichnet nicht mehr cobe, sondern eine zweite Leinwand über dem Globus
+// (netzEbene unten). Je Gruppe befundet ein Standort (zentren) für mehrere Einrichtungen; einzelne Einrichtungen geben
+// weiter. Kurze, flache Bögen statt langer Fäden, dünn und leuchtend, zum Rand der Kugel hin ausgeblendet. Datenpulse
+// laufen vom Standort zu den Einrichtungen und kommen dort kurz als Lichtpunkt an, um den Standort pulsiert ein Ring.
 
 const COBE = "https://cdn.jsdelivr.net/npm/cobe@2.0.1/dist/index.esm.js";
 const bewegung = document.documentElement.classList.contains("bewegung");
@@ -14,7 +18,7 @@ const GRAD = Math.PI / 180;
 
 // Farben 0–1 aus den Tokens: Sekundär 2 (#42bfe0) Kliniken, Primär 2 (#95c23d) Praxen, Strahl (#aae2f1) Linien
 const FARBE = { k: [0.26, 0.75, 0.88], p: [0.58, 0.76, 0.24], sitz: [1, 1, 1], linie: [0.67, 0.89, 0.95] };
-const GROESSE = { punkt: 0.028, sitz: 0.05, gewaehlt: 1.4 };
+const GROESSE = { punkt: 0.028, sitz: 0.05, gewaehlt: 1.4, zentrum: 1.6 };
 const SITZ = [49.007, 8.404]; // Firmensitz Karlsruhe
 
 // Zoom zum Land: Das Land füllt etwa zwei Drittel der Bühne. Die Grenze setzt die Weltkarte von cobe (256 × 128
@@ -50,6 +54,183 @@ const mittel = (lagen, gewichte = lagen.map(() => 1)) => {
   return [0, 1].map((i) => lagen.reduce((s, lage, j) => s + lage[i] * gewichte[j], 0) / summe);
 };
 
+// ---------- Netz über dem Globus ----------
+// Projektion wie cobe 2.0.1: Kugelradius 0,8, Punkte um markerElevation darüber, Drehung mit phi und theta.
+const RADIUS = 0.8;
+const UEBER = 0.02; // markerElevation
+const STRAHL = "170 226 241"; // #aae2f1
+const LASER = "66 191 224"; // Sekundär 2, #42bfe0
+const KOPF = "236 250 255"; // fast Weiß: der Kopf eines Datenpulses
+
+const kugel = ([breite, laenge]) => {
+  const b = breite * GRAD;
+  const l = laenge * GRAD - Math.PI;
+  const c = Math.cos(b);
+  return [-c * Math.cos(l), Math.sin(b), c * Math.sin(l)];
+};
+
+// Flacher Bogen über der Kugel: je länger die Strecke, desto höher, aber nie als Schlaufe über den Umriss hinaus
+function bogen(von, nach) {
+  const a = kugel(von);
+  const b = kugel(nach);
+  const w = Math.acos(begrenzt(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1));
+  const n = Math.max(6, Math.ceil(w / (1.5 * GRAD)));
+  const hoehe = RADIUS * w * 0.22;
+  const punkte = [];
+  for (let i = 0; i <= n; i++) {
+    const s = i / n;
+    const fa = Math.sin((1 - s) * w) / Math.sin(w);
+    const fb = Math.sin(s * w) / Math.sin(w);
+    const r = RADIUS + UEBER + hoehe * Math.sin(Math.PI * s);
+    punkte.push([(fa * a[0] + fb * b[0]) * r, (fa * a[1] + fb * b[1]) * r, (fa * a[2] + fb * b[2]) * r]);
+  }
+  return punkte;
+}
+
+function netzEbene(buehne, referenzen, netzLinien) {
+  const leinwand = document.createElement("canvas");
+  leinwand.className = "globus__netz";
+  leinwand.setAttribute("aria-hidden", "true");
+  buehne.querySelector(".globus__leinwand").after(leinwand);
+  const ctx = leinwand.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let breite = 1;
+  const zentren = referenzen.filter((r) => r.zentrum).map((r) => ({ v: kugel(r.lage).map((x) => x * (RADIUS + UEBER)), bild: [0, 0, 0] }));
+  for (const l of netzLinien) l.bild = l.pfad.map(() => [0, 0, 0]);
+
+  // Bildschirmlage und Sichtbarkeit (0–1): vorn voll, zum Rand der Kugel hin aus, dahinter nur, was über den Umriss ragt
+  let dreh = null;
+  const projizieren = (v, aus) => {
+    const { cp, sp, ct, st, skala } = dreh;
+    const x = cp * v[0] + sp * v[2];
+    const y = sp * st * v[0] + ct * v[1] - cp * st * v[2];
+    const z = -sp * ct * v[0] + st * v[1] + cp * ct * v[2];
+    aus[0] = ((x * skala + 1) / 2) * breite;
+    aus[1] = ((-y * skala + 1) / 2) * breite;
+    aus[2] = Math.max(begrenzt(z / 0.16, 0, 1), begrenzt((Math.hypot(x, y) - RADIUS) / 0.05, 0, 1) * 0.6);
+  };
+
+  // Strecke von Index von bis bis (auch Bruchteile); Teile gleicher Sichtbarkeit in einem Zug
+  function strecke(bild, von, bis, farbe, alpha) {
+    let offen = false;
+    let stufe = -1;
+    for (let i = Math.floor(von); i < Math.ceil(bis); i++) {
+      const s0 = Math.max(von, i) - i;
+      const s1 = Math.min(bis, i + 1) - i;
+      const p = bild[i];
+      const q = bild[Math.min(i + 1, bild.length - 1)];
+      const a = (Math.round(Math.min(p[2], q[2]) * 10) / 10) * alpha;
+      const x0 = p[0] + (q[0] - p[0]) * s0;
+      const y0 = p[1] + (q[1] - p[1]) * s0;
+      if (a !== stufe) {
+        if (offen) ctx.stroke();
+        stufe = a;
+        offen = a > 0.002;
+        if (offen) {
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.strokeStyle = `rgb(${farbe} / ${a})`;
+        }
+      }
+      if (offen) ctx.lineTo(p[0] + (q[0] - p[0]) * s1, p[1] + (q[1] - p[1]) * s1);
+    }
+    if (offen) ctx.stroke();
+  }
+
+  function licht(x, y, radius, alpha) {
+    if (alpha <= 0.002) return;
+    const verlauf = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    verlauf.addColorStop(0, `rgb(${KOPF} / ${alpha})`);
+    verlauf.addColorStop(0.35, `rgb(${LASER} / ${alpha * 0.45})`);
+    verlauf.addColorStop(1, `rgb(${LASER} / 0)`);
+    ctx.fillStyle = verlauf;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+
+  return {
+    groesse(neu) {
+      breite = neu;
+      leinwand.width = Math.round(neu * dpr);
+      leinwand.height = Math.round(neu * dpr);
+    },
+    // t: Sekunden seit dem Einstieg (Infinity danach), fluss: Zeit der Datenpulse (steht bei Pause), mitFluss: Pulse zeigen
+    zeichnen(phi, theta, skala, t, fluss, mitFluss) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, breite, breite);
+      if (skala > 1.3) return;
+      dreh = { cp: Math.cos(phi), sp: Math.sin(phi), ct: Math.cos(theta), st: Math.sin(theta), skala };
+      const masz = begrenzt(breite / 680, 0.6, 1.2);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (const l of netzLinien) {
+        const roh = begrenzt((t - l.ab) / 0.9, 0, 1);
+        if (roh <= 0) continue;
+        let sichtbar = false;
+        for (let i = 0; i < l.pfad.length; i++) {
+          projizieren(l.pfad[i], l.bild[i]);
+          if (l.bild[i][2] > 0) sichtbar = true;
+        }
+        if (!sichtbar) continue;
+        const n = l.pfad.length - 1;
+        const ende = (1 - (1 - roh) ** 3) * n; // die Linie wächst vom Standort zur Einrichtung
+        // Leuchten: breit und schwach, darüber die dünne Linie
+        ctx.lineWidth = 5 * masz;
+        strecke(l.bild, 0, ende, LASER, l.stern ? 0.11 : 0.07);
+        ctx.lineWidth = 1.2 * masz;
+        strecke(l.bild, 0, ende, STRAHL, l.stern ? 0.38 : 0.26);
+
+        // Datenpuls: läuft in gut zwei Dritteln der Periode hin, dann kurze Pause mit Ankunft
+        if (!mitFluss || t < l.ab + 1) continue;
+        const u = (((fluss + l.versatz) % l.periode) / l.periode) * 1.4;
+        const kopf = Math.min(u, 1) * n;
+        const schwanz = begrenzt(u - 0.3, 0, 1) * n;
+        if (kopf > schwanz) {
+          const stufen = 5;
+          for (let k = 0; k < stufen; k++) {
+            const a = schwanz + ((kopf - schwanz) * k) / stufen;
+            const b = schwanz + ((kopf - schwanz) * (k + 1)) / stufen;
+            const staerke = ((k + 1) / stufen) ** 1.6 * l.puls;
+            ctx.lineWidth = 5 * masz;
+            strecke(l.bild, a, b, LASER, 0.22 * staerke);
+            ctx.lineWidth = 1.6 * masz;
+            strecke(l.bild, a, b, KOPF, 0.9 * staerke);
+          }
+          if (u < 1) {
+            const i = Math.floor(kopf);
+            const p = l.bild[i];
+            const q = l.bild[Math.min(i + 1, n)];
+            const s = kopf - i;
+            licht(p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s, 5 * masz, 0.7 * l.puls * Math.min(p[2], q[2]));
+          }
+        }
+        if (u >= 1 && u < 1.3) {
+          const ziel = l.bild[n];
+          licht(ziel[0], ziel[1], 9 * masz, 0.75 * l.puls * (1 - (u - 1) / 0.3) * ziel[2]);
+        }
+      }
+
+      // Ring um jeden Standort: wächst langsam und blendet aus
+      if (mitFluss) {
+        ctx.lineWidth = 1 * masz;
+        zentren.forEach((z, i) => {
+          projizieren(z.v, z.bild);
+          if (z.bild[2] <= 0 || t < 1.2) return;
+          const phase = ((fluss + i * 0.9) % 3.6) / 3.6;
+          ctx.strokeStyle = `rgb(${LASER} / ${0.45 * (1 - phase) ** 1.5 * z.bild[2]})`;
+          ctx.beginPath();
+          ctx.arc(z.bild[0], z.bild[1], (4 + 15 * (1 - (1 - phase) ** 3)) * masz, 0, 2 * Math.PI);
+          ctx.stroke();
+        });
+      }
+      ctx.globalCompositeOperation = "source-over";
+    },
+  };
+}
+
 function webgl() {
   try {
     const probe = document.createElement("canvas");
@@ -83,17 +264,27 @@ function aufbauen(block, nummer) {
   // Einstieg: Die Punkte erscheinen vom Firmensitz aus nach Entfernung, danach die Linien
   const start = netz?.start || SITZ;
   const orte = netz ? [] : ORTE;
+  const zentren = new Set(netz?.zentren || []);
   const referenzen = (netz ? netz.punkte.map(([breite, laenge, art]) => ["", "", "", breite, laenge, art]) : daten).map(
-    ([name, ort, land, breite, laenge, art]) => ({
+    ([name, ort, land, breite, laenge, art], i) => ({
       name, ort, land, art, lage: [breite, laenge], verzoegerung: abstand(start, [breite, laenge]) / Math.PI,
+      zentrum: zentren.has(i),
     }),
   );
-  // Netz: Linie k erscheint nach der k-ten Pause, wenn beide Punkte schon stehen
-  const netzLinien = (netz?.linien || []).map(([a, b], k) => ({
-    from: referenzen[a].lage, to: referenzen[b].lage,
-    ab: 1.2 + k * 0.32 + Math.max(referenzen[a].verzoegerung, referenzen[b].verzoegerung) * 1.6,
-  }));
-  const einstiegBis = netz ? Math.max(3.6, ...netzLinien.map((l) => l.ab + 0.5)) : 3.6;
+  // Netz: Eine Linie [von, nach] erscheint, wenn beide Punkte stehen; vom Standort aus kurz nacheinander, die
+  // Weitergaben danach. Pulse laufen von „von“ nach „nach“, je Linie mit eigenem Takt.
+  const jePunkt = {};
+  const netzLinien = (netz?.linien || []).map(([a, b], k) => {
+    const stern = zentren.has(a);
+    const reihe = (jePunkt[a] = (jePunkt[a] ?? -1) + 1);
+    const periode = stern ? 2.8 + ((k * 0.37) % 0.9) : 3.8 + ((k * 0.29) % 0.8);
+    return {
+      stern, pfad: bogen(referenzen[a].lage, referenzen[b].lage),
+      ab: 0.9 + Math.max(referenzen[a].verzoegerung, referenzen[b].verzoegerung) * 1.6 + (stern ? 0 : 0.6) + reihe * 0.15,
+      periode, versatz: (k * 1.13) % periode, puls: stern ? 1 : 0.6,
+    };
+  });
+  const einstiegBis = netz ? Math.max(3.6, ...netzLinien.map((l) => l.ab + 1)) : 3.6;
 
   // Städte je Land: alle Einrichtungen eines Orts an einer Stelle
   const staedte = {};
@@ -138,6 +329,8 @@ function aufbauen(block, nummer) {
   }
 
   let globus = null;
+  let ebene = null; // Netz über dem Globus
+  let fluss = 0; // Zeit der Datenpulse, läuft nur ohne Pause
   let bild = 0;
   let letzte = 0;
   let beginn = null;
@@ -169,7 +362,7 @@ function aufbauen(block, nummer) {
     const klein = zoom ** -0.8;
     const liste = referenzen.map((r) => ({
       location: r.lage,
-      size: GROESSE.punkt * klein * wachsen(t, r.verzoegerung) * (r.land === gewaehlt ? GROESSE.gewaehlt : 1),
+      size: GROESSE.punkt * klein * wachsen(t, r.verzoegerung) * (r.land === gewaehlt ? GROESSE.gewaehlt : 1) * (r.zentrum ? GROESSE.zentrum : 1),
       color: FARBE[r.art],
     }));
     if (!netz) liste.push({ location: SITZ, size: GROESSE.sitz * klein * wachsen(t, 0), color: FARBE.sitz });
@@ -178,12 +371,11 @@ function aufbauen(block, nummer) {
     return liste;
   }
 
+  // Im Netz zeichnet netzEbene die Linien, cobe nur Globus und Punkte
   const linien = (t) =>
-    zoom > 1.3
+    zoom > 1.3 || netz
       ? []
-      : netz
-        ? netzLinien.filter((l) => t > l.ab).map((l) => ({ from: l.from, to: l.to, color: FARBE.linie }))
-        : orte.filter((o) => o.linie && t > 0.9 + (abstand(SITZ, o.ort) / Math.PI) * 1.6).map((o) => ({ from: SITZ, to: o.ort, color: FARBE.linie }));
+      : orte.filter((o) => o.linie && t > 0.9 + (abstand(SITZ, o.ort) / Math.PI) * 1.6).map((o) => ({ from: SITZ, to: o.ort, color: FARBE.linie }));
 
   function zeichnen(jetzt) {
     bild = 0;
@@ -224,6 +416,10 @@ function aufbauen(block, nummer) {
       if (t > einstiegBis) einstieg = false;
     }
     globus.update(neu);
+    if (ebene) {
+      if (bewegung && !angehalten) fluss += dt;
+      ebene.zeichnen(phi, theta, zoom, einstieg ? t : Infinity, fluss, bewegung);
+    }
     // Städtemarken erst zeigen, wenn Zoom und Drehung angekommen sind
     if (unterwegs && zoom === zielZoom && Math.abs(zielPhi - phi) < 0.01 && Math.abs(zielTheta - theta) < 0.01) unterwegs = false;
     block.classList.toggle("globus--nah", Boolean(gewaehlt) && !unterwegs);
@@ -438,12 +634,17 @@ function aufbauen(block, nummer) {
         markers: markierungen(bewegung ? 0 : Infinity),
         arcs: linien(bewegung ? 0 : Infinity),
       });
+      if (netz) {
+        ebene = netzEbene(buehne, referenzen, netzLinien);
+        ebene.groesse(breite);
+      }
       let breiteVorher = breite;
       new ResizeObserver(() => {
         const neu = groesse();
         if (neu === breiteVorher) return;
         breiteVorher = neu;
         globus.update({ width: neu, height: neu });
+        ebene?.groesse(neu);
         if (gewaehlt) waehle(gewaehlt); // Zoom und Städtemarken hängen an der Breite der Bühne
         markenNeu = true;
         anstossen();
