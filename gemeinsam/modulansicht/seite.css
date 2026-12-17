@@ -255,6 +255,18 @@
    Liste an, darum oben kein eigener Abstand; die Luft für den Schein in der ersten Zeile bleibt. */
 .ruhig .flaechen-takt.seitenaufbau main > section.flaeche-weiter.laufband--anschluss { padding-top: 0; }
 
+/* Laufband zwischen Prozessschritten und Scrollytelling (Korrektur 17.12.2026, Beispiel-Seitenaufbau 7): Abstand davor
+   wie danach. Danach steht die Bühne des Scrollytellings mittig im Fenster (stil.css, .aufbau--an), der Abstand von den
+   Begriffen bis zu ihrer Überschrift wächst darum mit der Fensterhöhe: rund 136 px bis zur Kante plus die halbe freie
+   Höhe der Bühne (Inhalt rund 688 px hoch). Davor stehen der halbe Takt des Abschnitts darüber und 28 px Luft der
+   ersten Zeile. So ergibt sich oben 50vh − 316 px, mindestens der halbe Takt; bei 1440 × 900 vorher 188, jetzt 242 px
+   wie unten. Ohne laufendes Scrollytelling (mobil, „Bewegung reduzieren“) bleibt es beim halben Takt. */
+@media (min-width: 1280px) {
+  .ruhig .flaechen-takt.seitenaufbau main > section.laufband.flaeche-weiter:has(+ .aufbau--an) {
+    padding-top: max(calc(var(--abschnitt) / 2), calc(50vh - 316px));
+  }
+}
+
 /* ---------- Teaser-Karten auf dem Flow (11.12.2026) ----------
    .auf-flow (Fläche an der Seite, inhalt.json) stellt Karten auf den Flow, als Glas wie der Rahmen der Kundenstimmen:
    Primary 1 mit 75 % und 8 px Unschärfe, Schrift weiß. Der Button steht in der Aussparung direkt auf dem Flow, darum
