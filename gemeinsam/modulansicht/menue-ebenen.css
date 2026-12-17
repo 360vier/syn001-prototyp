@@ -185,9 +185,14 @@ html:has(.menue--ebenen:not([hidden])) { overflow: hidden; }
   text-underline-offset: 4px;
 }
 
+/* Farbwechsel mit Kurve und Dauer wie alle Hover-Zustände im Kopf (kopf.css, Korrektur 17.12.2026) */
+.menue--ebenen :is(.menue__haupt > li > a, .menue__weiter, .menue__liste a:not(.menue__zur), .menue__service a, .menue__zurueck) {
+  transition: color var(--navi-raus, 0.2s) var(--navi-weich, ease);
+}
+
 @media (hover: hover) {
-  .menue--ebenen :is(.menue__haupt > li > a, .menue__weiter, .menue__liste a:not(.menue__zur), .menue__service a):hover { color: var(--menue-link); }
-  .menue__zurueck:hover { color: var(--menue-text); }
+  .menue--ebenen :is(.menue__haupt > li > a, .menue__weiter, .menue__liste a:not(.menue__zur), .menue__service a):hover { color: var(--menue-link); transition-duration: var(--navi-rein, 0.2s); }
+  .menue__zurueck:hover { color: var(--menue-text); transition-duration: var(--navi-rein, 0.2s); }
 }
 
 /* Land und Sprache: Länder untereinander, Sprachen daneben in einer Zeile */

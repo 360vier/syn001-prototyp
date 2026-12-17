@@ -19,7 +19,8 @@
   height: 28px;
   border-radius: 50%;
   color: rgb(255 255 255 / 0.78);
-  transition: color 0.2s, background-color 0.2s;
+  /* Kurve und Dauer wie alle Hover-Zustände im Kopf (kopf.css, Korrektur 17.12.2026) */
+  transition: color var(--navi-rein, 0.2s) var(--navi-weich, ease), background-color var(--navi-rein, 0.2s) var(--navi-weich, ease);
 }
 
 .kopf__ton:hover { color: var(--brand-white); background: rgb(255 255 255 / 0.12); }
@@ -47,7 +48,7 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s;
+  transition: opacity var(--navi-raus, 0.2s) var(--navi-weich, ease);
 }
 
 .kopf__ton:is(:hover, :focus-visible)::after { opacity: 1; }

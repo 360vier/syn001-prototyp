@@ -206,3 +206,98 @@
   :is(.kopf__punkt > a, .kopf__auf)::after,
   .kopf__service a::after { transition: none; }
 }
+
+/* ---------- Hover weich und mit Mikroanimation (Korrektur 17.12.2026) ----------
+   Alle Hover-Zustände im Kopf laufen mit einer Kurve und zwei Dauern, damit sie zur übrigen Seite passen:
+   --navi-weich ist die Kurve von Fläche und Leiste des Kopfs (Ease-in-out: weich anlaufen, weich auslaufen), hinein
+   0,4 s, heraus 0,28 s. Was sich hervorhebt, nimmt wie auf der übrigen Seite das Laser-Blau auf (seite.css):
+   - Einträge der Tafeln: Fläche in hellem Laser-Blau statt Grau, links wächst aus der Mitte eine dünne Linie (wie
+     die Linie unter den Hauptpunkten), Name und Produkt rücken 4 px nach rechts, das Produkt einen Augenblick später.
+   - Einstiegsfeld „Alles aus einer Hand“: Kante und Schein wie die Karten der Seite; die Unterstreichung von
+     „Zur Lösungsübersicht“ wird kräftiger wie bei den Textlinks.
+   - Hauptpunkte, Leiste, Länder und Suche mit derselben Kurve; Umschalter in navi-ton.css, Mobilmenü in
+     menue-ebenen.css.
+   Ohne Bewegung (prefers-reduced-motion) bleibt der weiche Farbwechsel, ohne Verschieben und Wachsen.
+   Die Namen in den Tafeln stehen dafür in .kopf__name (header-4). */
+:root {
+  --navi-weich: cubic-bezier(0.65, 0, 0.35, 1);
+  --navi-rein: 0.4s;
+  --navi-raus: 0.28s;
+  --navi-toenung: color-mix(in srgb, var(--brand-secondary-2) 10%, var(--brand-white));
+}
+
+@media (min-width: 1280px) {
+  /* Hauptpunkte und Leiste: Linie, Farbe, Pfeil und Globus mit der gemeinsamen Kurve */
+  :is(.kopf__punkt > a, .kopf__auf)::after,
+  .kopf__service a::after { transition: transform var(--navi-raus) var(--navi-weich); }
+  :is(.kopf__punkt > a, .kopf__auf):hover::after,
+  .kopf__auf[aria-expanded="true"]::after,
+  .kopf__service a:hover::after { transition-duration: var(--navi-rein); }
+
+  :is(.kopf__service a, .kopf__land-knopf) { transition: color var(--navi-raus) var(--navi-weich); }
+  :is(.kopf__service a, .kopf__land-knopf):hover { transition-duration: var(--navi-rein); }
+
+  .bewegung :is(.kopf__auf, .kopf__land-knopf):hover .kopf__pfeil { animation: pfeil-nicken 0.5s var(--navi-weich); }
+  .bewegung .kopf__land-knopf .icon { transition: transform 0.5s var(--navi-weich); }
+  .bewegung .kopf__suche .icon { transition: transform var(--navi-raus) var(--navi-weich); }
+  .bewegung .kopf__suche:hover .icon { transition-duration: var(--navi-rein); }
+
+  /* Einträge der Tafeln */
+  .kopf .kopf__liste a { position: relative; transition: background-color var(--navi-raus) var(--navi-weich); }
+  .kopf__name { display: block; }
+  .kopf .kopf__liste a::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 4px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--laser-rand);
+    opacity: 0;
+    transition: opacity var(--navi-raus) var(--navi-weich);
+    pointer-events: none;
+  }
+  .bewegung .kopf .kopf__liste a::before {
+    scale: 1 0;
+    transition: opacity var(--navi-raus) var(--navi-weich), scale var(--navi-raus) var(--navi-weich);
+  }
+  .bewegung .kopf__liste a :is(.kopf__name, .kopf__produkt) { transition: translate var(--navi-raus) var(--navi-weich); }
+
+  /* Einstiegsfeld: Fläche und Schein; mit Bewegung zusätzlich das Einblenden beim Öffnen (oben in dieser Datei) */
+  .kopf .kopf__einstieg { transition: background-color var(--navi-raus) var(--navi-weich), box-shadow var(--navi-raus) var(--navi-weich); }
+  /* .kopf vorne, damit die Regel die gestaffelten Einträge oben (vier Klassen) überstimmt */
+  .bewegung .kopf .kopf__tafel .kopf__einstieg {
+    transition:
+      opacity 0.26s ease-out var(--verz, 0s),
+      translate 0.34s var(--tafel-auf) var(--verz, 0s),
+      background-color var(--navi-raus) var(--navi-weich),
+      box-shadow var(--navi-raus) var(--navi-weich);
+  }
+  .kopf .kopf__zur { transition: text-decoration-thickness var(--navi-raus) var(--navi-weich), color var(--navi-raus) var(--navi-weich); }
+  .bewegung .kopf .kopf__tafel > .kopf__zur {
+    transition:
+      opacity 0.26s ease-out var(--verz, 0s),
+      translate 0.34s var(--tafel-auf) var(--verz, 0s),
+      text-decoration-thickness var(--navi-raus) var(--navi-weich),
+      color var(--navi-raus) var(--navi-weich);
+  }
+  .kopf .kopf__laender a { transition: text-decoration-color var(--navi-raus) var(--navi-weich), color var(--navi-raus) var(--navi-weich); }
+
+  @media (hover: hover) {
+    .kopf .kopf__liste a:hover { background: var(--navi-toenung); transition-duration: var(--navi-rein); }
+    .kopf .kopf__liste a:hover::before { opacity: 1; scale: 1 1; transition-duration: var(--navi-rein); }
+    .bewegung .kopf__liste a:hover :is(.kopf__name, .kopf__produkt) { translate: 4px 0; transition-duration: var(--navi-rein); }
+    .bewegung .kopf__liste a:hover .kopf__produkt { transition-delay: 0.04s; }
+
+    .kopf .kopf__einstieg:hover { background: var(--navi-toenung); box-shadow: var(--laser-glanz); }
+    .kopf :is(.kopf__einstieg:hover .kopf__zur, .kopf__zur:hover) { text-decoration-thickness: 2px; }
+    .bewegung .kopf .kopf__tafel :is(.kopf__einstieg:hover, .kopf__einstieg:hover .kopf__zur, .kopf__zur:hover) { transition-duration: var(--navi-rein); }
+    .kopf .kopf__laender a:hover { transition-duration: var(--navi-rein); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.kopf__punkt > a, .kopf__auf)::after,
+  .kopf__service a::after { transition: none; }
+}

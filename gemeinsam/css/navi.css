@@ -76,8 +76,8 @@
     gap: 12px 24px;
     padding: 16px;
   }
-  /* Mit drei Listen vierspaltig (header-4, Korrektur 16.12.2026): Einstiegsfeld, Hauptprodukte, weitere Lösungen, in
-     der letzten Spalte Zuweiserportal, Telematikinfrastruktur und CD-Import. Das Einstiegsfeld wird etwas schmaler,
+  /* Mit drei Listen vierspaltig (header-4, Korrektur 16.12.2026): Einstiegsfeld, Hauptprodukte, weitere Lösungen mit
+     CD-Import, in der letzten Spalte Zuweiserportal, Telematikinfrastruktur und Patientenportal (getauscht 17.12.2026). Das Einstiegsfeld wird etwas schmaler,
      damit die Listen auch bei 1280 px genug Breite haben. */
   .kopf__tafel--breit:has(> .kopf__liste:nth-of-type(3)) { grid-template-columns: 280px repeat(3, minmax(0, 1fr)); }
 
