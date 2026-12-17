@@ -1,13 +1,13 @@
 <!-- Hero mit Kachelring, Fassung Hintergrundbild (16.12.2026), nach Figma „01 · Hero · optimiert“ (376:8631): wie
-     modulansicht, aber statt des animierten Flows liegt das gelieferte Bild hero-bgr-flow-7 dahinter (Fassung vom
-     16.12.2026, 2000 × 1619, unverändert übernommen). Es bewegt sich beim Scrollen langsamer als der Inhalt (parallax.js), damit die Bühne Dynamik behält, ohne dass
+     modulansicht, aber statt des animierten Flows liegt das gelieferte Bild dahinter. Seit 17.12.2026 die Fassung
+     hero-bgr_flow-optimized (2570 × 1919, unverändert übernommen); davor hero-bgr-flow-7. Es bewegt sich beim Scrollen langsamer als der Inhalt (parallax.js), damit die Bühne Dynamik behält, ohne dass
      sich hinter dem Ring etwas von selbst bewegt. Die Taste unten rechts hält den Ring an. Stile: ring.css, auf
      Beispiel-Seitenaufbau 6 karten.css (dort steht das Bild fest hinter der ganzen Seite). -->
 <section class="hero hero--ring hero--bild" aria-labelledby="hero-ring-titel" data-ton="#02313c">
   <!-- Rahmen für das Bild: läuft unten lang ins Durchsichtige aus, darunter liegt derselbe Seitengrund wie im nächsten
        Abschnitt (Korrektur 16.12.2026, ring.css). Das Bild selbst bewegt sich darin (parallax.js). -->
   <div class="hero__grund" aria-hidden="true">
-    <img class="hero__grundbild" src="{{gemeinsam}}modulansicht/bilder/hero-flow-7.webp" alt="" width="2000" height="1619" fetchpriority="high" decoding="async">
+    <img class="hero__grundbild" src="{{gemeinsam}}modulansicht/bilder/hero-flow-optimiert.webp" alt="" width="2570" height="1919" fetchpriority="high" decoding="async">
   </div>
 
   <div class="container hero-ring">

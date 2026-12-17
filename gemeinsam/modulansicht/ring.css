@@ -428,9 +428,9 @@
 .bewegung .hero--ring :is(.ring__halt, .ew-hinweis) { animation: auftakt-ein 0.6s ease-out 1.8s backwards; }
 
 /* ---------- Fassung Hintergrundbild (hero-ring/bild, 16.12.2026) ----------
-   Nach Figma „01 · Hero · optimiert“ (376:8631): statt des animierten Flows das Bild hero-bgr-flow-7 (gelieferte Fassung
-   vom 16.12.2026), oben bündig und so breit wie der Hero; schmale Fenster zeigen einen Ausschnitt um die Stelle, an der
-   sich die Bänder kreuzen (rechts der Mitte, daher 60 %). parallax.js lässt es langsamer laufen
+   Nach Figma „01 · Hero · optimiert“ (376:8631): statt des animierten Flows das gelieferte Bild, seit 17.12.2026 die
+   Fassung hero-bgr_flow-optimized (davor hero-bgr-flow-7), oben bündig und so breit wie der Hero; schmale Fenster zeigen
+   einen Ausschnitt um die Stelle, an der sich die Bänder kreuzen (knapp rechts der Mitte, daher 56 %). parallax.js lässt es langsamer laufen
    als den Inhalt. Auf Beispiel-Seitenaufbau 6 steht es fest hinter der ganzen Seite (karten.css). */
 /* Übergang in den ersten Abschnitt (Korrektur 16.12.2026): Der Rahmen um das Bild läuft unten über gut ein Drittel der
    Höhe ins Durchsichtige aus, darunter liegt der Seitengrund mit dem Licht (fluss.js, fluss.css) wie im Abschnitt danach.
@@ -455,7 +455,7 @@
   max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 0;
+  object-position: 56% 0;
   pointer-events: none;
 }
 
