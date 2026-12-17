@@ -12,6 +12,9 @@
 // weiter. Kurze, flache Bögen statt langer Fäden, dünn und leuchtend, zum Rand der Kugel hin ausgeblendet. Datenpulse
 // in beide Richtungen: das Bild blau zum Standort, nach einer Pause der Befund hell zurück, mit Lichtpunkt bei der
 // Ankunft. Um den Standort pulsiert ein Ring.
+// Iteration 17.12.2026: Die Linien waren kaum noch zu sehen, sie stehen jetzt kräftiger (breiteres Leuchten, hellere
+// Linie), bleiben aber kurze Bögen. Jeder Knotenpunkt atmet mit einem eigenen Takt (Lichtpunkt wird größer und heller),
+// lose Punkte ohne Linie schwächer.
 
 const COBE = "https://cdn.jsdelivr.net/npm/cobe@2.0.1/dist/index.esm.js";
 const bewegung = document.documentElement.classList.contains("bewegung");
@@ -97,6 +100,12 @@ function netzEbene(buehne, referenzen, netzLinien) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let breite = 1;
   const zentren = referenzen.filter((r) => r.zentrum).map((r) => ({ v: kugel(r.lage).map((x) => x * (RADIUS + UEBER)), bild: [0, 0, 0] }));
+  // Alle Punkte atmen: je Punkt eigener Takt (2,6–3,5 s) und Versatz, damit nie alle zugleich hell werden
+  const knoten = referenzen.map((r, i) => ({
+    v: kugel(r.lage).map((x) => x * (RADIUS + UEBER)), bild: [0, 0, 0], zentrum: r.zentrum,
+    staerke: r.zentrum ? 1 : r.verbunden ? 0.75 : 0.45, ab: 0.8 + r.verzoegerung * 1.6,
+    periode: 2.6 + ((i * 0.53) % 0.9), versatz: (i * 0.71) % 3.5,
+  }));
   for (const l of netzLinien) l.bild = l.pfad.map(() => [0, 0, 0]);
 
   // Bildschirmlage und Sichtbarkeit (0–1): vorn voll, zum Rand der Kugel hin aus, dahinter nur, was über den Umriss ragt
@@ -210,11 +219,11 @@ function netzEbene(buehne, referenzen, netzLinien) {
         if (!sichtbar) continue;
         const n = l.pfad.length - 1;
         const ende = (1 - (1 - roh) ** 3) * n; // die Linie wächst vom Standort zur Einrichtung
-        // Leuchten: breit und schwach, darüber die dünne Linie
-        ctx.lineWidth = 5 * masz;
-        strecke(l.bild, 0, ende, LASER, l.stern ? 0.11 : 0.07);
-        ctx.lineWidth = 1.2 * masz;
-        strecke(l.bild, 0, ende, STRAHL, l.stern ? 0.38 : 0.26);
+        // Leuchten: breit und schwach, darüber die dünne Linie (17.12.2026 kräftiger: vorher kaum zu sehen)
+        ctx.lineWidth = 7 * masz;
+        strecke(l.bild, 0, ende, LASER, l.stern ? 0.16 : 0.11);
+        ctx.lineWidth = Math.max(1.1, 1.5 * masz);
+        strecke(l.bild, 0, ende, STRAHL, l.stern ? 0.6 : 0.44);
 
         // Datenpulse hin und zurück: erst das Bild von der Einrichtung zum Standort (blau, schwächer), kurze Pause
         // zum Befunden, dann der Befund zurück (hell, mit Lichtpunkt bei der Ankunft); danach Ruhe bis zum nächsten Takt
@@ -222,6 +231,18 @@ function netzEbene(buehne, referenzen, netzLinien) {
         const u = ((fluss + l.versatz) % l.periode) / l.periode;
         komet(l, n, 0, u / 0.3, LASER, 0.65 * l.puls, masz);
         komet(l, 0, n, (u - 0.48) / 0.3, KOPF, l.puls, masz);
+      }
+
+      // Knotenpunkte atmen: Lichtpunkt über der Marke von cobe, wird im eigenen Takt größer und heller. Ohne Bewegung
+      // steht er still auf halber Stärke.
+      for (const k of knoten) {
+        if (t < k.ab) continue;
+        projizieren(k.v, k.bild);
+        if (k.bild[2] <= 0) continue;
+        const atem = mitFluss ? 0.5 - 0.5 * Math.cos((2 * Math.PI * (fluss + k.versatz)) / k.periode) : 0.5;
+        const ein = begrenzt((t - k.ab) / 0.8, 0, 1);
+        const gross = k.zentrum ? 1.5 : 1;
+        licht(k.bild[0], k.bild[1], (5 + 11 * atem) * gross * masz, (0.12 + 0.68 * atem) * k.staerke * ein * k.bild[2], k.zentrum ? KOPF : STRAHL);
       }
 
       // Ring um jeden Standort: wächst langsam und blendet aus
@@ -296,6 +317,8 @@ function aufbauen(block, nummer) {
     };
   });
   const einstiegBis = netz ? Math.max(3.6, ...netzLinien.map((l) => l.ab + 1)) : 3.6;
+  const verbunden = new Set((netz?.linien || []).flat());
+  referenzen.forEach((r, i) => (r.verbunden = verbunden.has(i)));
 
   // Städte je Land: alle Einrichtungen eines Orts an einer Stelle
   const staedte = {};
