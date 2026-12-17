@@ -10,7 +10,8 @@
 // Netzgruppen (17.12.2026): Die Linien zeichnet nicht mehr cobe, sondern eine zweite Leinwand über dem Globus
 // (netzEbene unten). Je Gruppe befundet ein Standort (zentren) für mehrere Einrichtungen; einzelne Einrichtungen geben
 // weiter. Kurze, flache Bögen statt langer Fäden, dünn und leuchtend, zum Rand der Kugel hin ausgeblendet. Datenpulse
-// laufen vom Standort zu den Einrichtungen und kommen dort kurz als Lichtpunkt an, um den Standort pulsiert ein Ring.
+// in beide Richtungen: das Bild blau zum Standort, nach einer Pause der Befund hell zurück, mit Lichtpunkt bei der
+// Ankunft. Um den Standort pulsiert ein Ring.
 
 const COBE = "https://cdn.jsdelivr.net/npm/cobe@2.0.1/dist/index.esm.js";
 const bewegung = document.documentElement.classList.contains("bewegung");
@@ -112,6 +113,8 @@ function netzEbene(buehne, referenzen, netzLinien) {
 
   // Strecke von Index von bis bis (auch Bruchteile); Teile gleicher Sichtbarkeit in einem Zug
   function strecke(bild, von, bis, farbe, alpha) {
+    von = Math.max(0, von); // Rechenungenauigkeit beim Rückweg: nie vor den ersten oder hinter den letzten Punkt
+    bis = Math.min(bild.length - 1, bis);
     let offen = false;
     let stufe = -1;
     for (let i = Math.floor(von); i < Math.ceil(bis); i++) {
@@ -137,16 +140,46 @@ function netzEbene(buehne, referenzen, netzLinien) {
     if (offen) ctx.stroke();
   }
 
-  function licht(x, y, radius, alpha) {
+  function licht(x, y, radius, alpha, kern = KOPF) {
     if (alpha <= 0.002) return;
     const verlauf = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    verlauf.addColorStop(0, `rgb(${KOPF} / ${alpha})`);
+    verlauf.addColorStop(0, `rgb(${kern} / ${alpha})`);
     verlauf.addColorStop(0.35, `rgb(${LASER} / ${alpha * 0.45})`);
     verlauf.addColorStop(1, `rgb(${LASER} / 0)`);
     ctx.fillStyle = verlauf;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, 2 * Math.PI);
     ctx.fill();
+  }
+
+  // Ein Puls auf Linie l von Index start nach ziel: f 0–1 fährt der Kopf, der Schwanz (0,3 der Strecke) folgt;
+  // bis 1,3 schrumpft er ins Ziel, dort leuchtet ein Lichtpunkt auf und blendet aus
+  function komet(l, start, ziel, f, farbe, staerke, masz) {
+    if (f <= 0 || f >= 1.3) return;
+    const n = l.pfad.length - 1;
+    const lage = (x) => start + (ziel - start) * begrenzt(x, 0, 1);
+    const kopf = lage(f);
+    const schwanz = lage(f - 0.3);
+    const stufen = 5;
+    for (let k = 0; k < stufen; k++) {
+      const a = schwanz + ((kopf - schwanz) * k) / stufen;
+      const b = schwanz + ((kopf - schwanz) * (k + 1)) / stufen;
+      const s = ((k + 1) / stufen) ** 1.6 * staerke;
+      ctx.lineWidth = 5 * masz;
+      strecke(l.bild, Math.min(a, b), Math.max(a, b), LASER, 0.22 * s);
+      ctx.lineWidth = 1.6 * masz;
+      strecke(l.bild, Math.min(a, b), Math.max(a, b), farbe, 0.9 * s);
+    }
+    if (f < 1) {
+      const i = Math.min(Math.floor(kopf), n - 1);
+      const p = l.bild[i];
+      const q = l.bild[i + 1];
+      const s = kopf - i;
+      licht(p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s, 5 * masz, 0.7 * staerke * Math.min(p[2], q[2]), farbe);
+    } else {
+      const punkt = l.bild[ziel];
+      licht(punkt[0], punkt[1], 9 * masz, 0.75 * staerke * (1 - (f - 1) / 0.3) * punkt[2], farbe);
+    }
   }
 
   return {
@@ -183,34 +216,12 @@ function netzEbene(buehne, referenzen, netzLinien) {
         ctx.lineWidth = 1.2 * masz;
         strecke(l.bild, 0, ende, STRAHL, l.stern ? 0.38 : 0.26);
 
-        // Datenpuls: läuft in gut zwei Dritteln der Periode hin, dann kurze Pause mit Ankunft
+        // Datenpulse hin und zurück: erst das Bild von der Einrichtung zum Standort (blau, schwächer), kurze Pause
+        // zum Befunden, dann der Befund zurück (hell, mit Lichtpunkt bei der Ankunft); danach Ruhe bis zum nächsten Takt
         if (!mitFluss || t < l.ab + 1) continue;
-        const u = (((fluss + l.versatz) % l.periode) / l.periode) * 1.4;
-        const kopf = Math.min(u, 1) * n;
-        const schwanz = begrenzt(u - 0.3, 0, 1) * n;
-        if (kopf > schwanz) {
-          const stufen = 5;
-          for (let k = 0; k < stufen; k++) {
-            const a = schwanz + ((kopf - schwanz) * k) / stufen;
-            const b = schwanz + ((kopf - schwanz) * (k + 1)) / stufen;
-            const staerke = ((k + 1) / stufen) ** 1.6 * l.puls;
-            ctx.lineWidth = 5 * masz;
-            strecke(l.bild, a, b, LASER, 0.22 * staerke);
-            ctx.lineWidth = 1.6 * masz;
-            strecke(l.bild, a, b, KOPF, 0.9 * staerke);
-          }
-          if (u < 1) {
-            const i = Math.floor(kopf);
-            const p = l.bild[i];
-            const q = l.bild[Math.min(i + 1, n)];
-            const s = kopf - i;
-            licht(p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s, 5 * masz, 0.7 * l.puls * Math.min(p[2], q[2]));
-          }
-        }
-        if (u >= 1 && u < 1.3) {
-          const ziel = l.bild[n];
-          licht(ziel[0], ziel[1], 9 * masz, 0.75 * l.puls * (1 - (u - 1) / 0.3) * ziel[2]);
-        }
+        const u = ((fluss + l.versatz) % l.periode) / l.periode;
+        komet(l, n, 0, u / 0.3, LASER, 0.65 * l.puls, masz);
+        komet(l, 0, n, (u - 0.48) / 0.3, KOPF, l.puls, masz);
       }
 
       // Ring um jeden Standort: wächst langsam und blendet aus
@@ -272,12 +283,12 @@ function aufbauen(block, nummer) {
     }),
   );
   // Netz: Eine Linie [von, nach] erscheint, wenn beide Punkte stehen; vom Standort aus kurz nacheinander, die
-  // Weitergaben danach. Pulse laufen von „von“ nach „nach“, je Linie mit eigenem Takt.
+  // Weitergaben danach. Bilder laufen von „nach“ zu „von“, Befunde zurück, je Linie mit eigenem Takt.
   const jePunkt = {};
   const netzLinien = (netz?.linien || []).map(([a, b], k) => {
     const stern = zentren.has(a);
     const reihe = (jePunkt[a] = (jePunkt[a] ?? -1) + 1);
-    const periode = stern ? 2.8 + ((k * 0.37) % 0.9) : 3.8 + ((k * 0.29) % 0.8);
+    const periode = stern ? 4.4 + ((k * 0.37) % 0.9) : 5.4 + ((k * 0.29) % 0.8); // hin, befunden, zurück, Ruhe
     return {
       stern, pfad: bogen(referenzen[a].lage, referenzen[b].lage),
       ab: 0.9 + Math.max(referenzen[a].verzoegerung, referenzen[b].verzoegerung) * 1.6 + (stern ? 0 : 0.6) + reihe * 0.15,
