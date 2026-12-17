@@ -434,6 +434,7 @@ function aufbauen(block, nummer) {
     const neu = { phi, theta };
     if (zoomt) {
       neu.scale = zoom;
+      buehne.style.setProperty("--kugel-zoom", zoom.toFixed(4)); // Grund der Kugel wächst mit (stil.css, .globus__buehne::after)
       neu.mapBrightness = Math.max(1.3, 5 / (1 + 0.8 * (zoom - 1))); // dunkler, aber die Küsten bleiben lesbar
       neu.markerElevation = 0.02 / zoom;
       if (zoom > 1.6 !== dichteKarte) {
