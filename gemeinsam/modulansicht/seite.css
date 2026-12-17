@@ -255,15 +255,25 @@
    Liste an, darum oben kein eigener Abstand; die Luft für den Schein in der ersten Zeile bleibt. */
 .ruhig .flaechen-takt.seitenaufbau main > section.flaeche-weiter.laufband--anschluss { padding-top: 0; }
 
+/* Bühne des Scrollytellings unter der festen Kopfleiste (Korrektur 17.12.2026): Mit dem Button „Jetzt Demo anfragen“
+   unter den Stationen ist der Inhalt rund 776 px hoch. Mittig im ganzen Fenster lag die Überschrift bei 1440 × 900 unter
+   der Kopfleiste (74 px). Die Bühne zentriert darum im Fenster unterhalb der Leiste: oben 96 px, unten 32 px. Ist das
+   Fenster niedriger als rund 900 px, wird die Bühne höher als das Fenster; die Überschrift bleibt sichtbar, der Button
+   kommt zum Ende des Abschnitts ins Bild. */
+@media (min-width: 1280px) {
+  .seitenaufbau .aufbau--an .aufbau__buehne { padding-block: 96px 32px; }
+}
+
 /* Laufband zwischen Prozessschritten und Scrollytelling (Korrektur 17.12.2026, Beispiel-Seitenaufbau 7): Abstand davor
-   wie danach. Danach steht die Bühne des Scrollytellings mittig im Fenster (stil.css, .aufbau--an), der Abstand von den
-   Begriffen bis zu ihrer Überschrift wächst darum mit der Fensterhöhe: rund 136 px bis zur Kante plus die halbe freie
-   Höhe der Bühne (Inhalt rund 688 px hoch). Davor stehen der halbe Takt des Abschnitts darüber und 28 px Luft der
-   ersten Zeile. So ergibt sich oben 50vh − 316 px, mindestens der halbe Takt; bei 1440 × 900 vorher 188, jetzt 242 px
-   wie unten. Ohne laufendes Scrollytelling (mobil, „Bewegung reduzieren“) bleibt es beim halben Takt. */
+   wie danach. Danach steht die Bühne des Scrollytellings mittig im Fenster (stil.css, .aufbau--an, Regel oben), der
+   Abstand von den Begriffen bis zu ihrer Überschrift wächst darum mit der Fensterhöhe: rund 136 px bis zur Kante plus
+   der Abstand der Überschrift in der Bühne, mindestens 96 px, sonst 50vh − 356 px (Inhalt rund 776 px hoch). Davor
+   stehen der halbe Takt des Abschnitts darüber und 28 px Luft der ersten Zeile. So ergibt sich oben
+   max(124 px, 50vh − 328 px); bei 1440 × 900 je 232 px. Ohne laufendes Scrollytelling (mobil, „Bewegung reduzieren“)
+   bleibt es beim halben Takt. */
 @media (min-width: 1280px) {
   .ruhig .flaechen-takt.seitenaufbau main > section.laufband.flaeche-weiter:has(+ .aufbau--an) {
-    padding-top: max(calc(var(--abschnitt) / 2), calc(50vh - 316px));
+    padding-top: max(124px, calc(50vh - 328px));
   }
 }
 
@@ -272,16 +282,14 @@
    Primary 1 mit 75 % und 8 px Unschärfe, Schrift weiß. Der Button steht in der Aussparung direkt auf dem Flow, darum
    beim Überfahren und offen (Touch) weiß mit Schrift in Primary 1 wie auf jeder dunklen Fläche (.tief .teaser-raster
    in teaser.css): Er hebt sich so klar vom Flow ab; zuvor war er dort dunkel und kaum zu sehen (Feedback 11.12.2026).
-   Der Flow selbst kommt vom Statement oder den Kundenstimmen davor, die bis unter diesen Abschnitt reichen.
-   .karten-glas (17.12.2026, Termine auf Beispiel-Seitenaufbau 7): dieselben Karten auf einfarbig dunkler Fläche ohne
-   Flow, dort liegen die Lichter (fluss.css) hinter dem Glas. */
-:is(.auf-flow, .karten-glas) .teaser { --teaser-grund: rgb(4 68 84 / 0.75); --teaser-schrift: var(--brand-white); }
-:is(.auf-flow, .karten-glas) .teaser__flaeche,
-:is(.auf-flow, .karten-glas) .teaser__mehr {
+   Der Flow selbst kommt vom Statement oder den Kundenstimmen davor, die bis unter diesen Abschnitt reichen. */
+.auf-flow .teaser { --teaser-grund: rgb(4 68 84 / 0.75); --teaser-schrift: var(--brand-white); }
+.auf-flow .teaser__flaeche,
+.auf-flow .teaser__mehr {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
-:is(.auf-flow, .karten-glas) .teaser .ikon { --ikon-farbe: currentColor; }
+.auf-flow .teaser .ikon { --ikon-farbe: currentColor; }
 
 /* ---------- Newsletter im Footer wie das Fragefeld im Hero (11.12.2026) ----------
    Ruhend durchsichtig mit heller Kontur und leichter Unschärfe, beim Überfahren Kante und Schein des Laser-Scans,
@@ -364,7 +372,7 @@ body.nur-hero { height: 100%; overflow: hidden; overscroll-behavior: none; }
 /* ---------- Statement mit Bild statt Flow (Korrektur 16.12.2026, Beispiel-Seitenaufbau 7, statement/kurz-bild) ----------
    Statt der animierten Grafik ein Bild (seit 17.12.2026 flow-7_einfarbig_dark, davor flow-3 2_bgr). Der Rahmen reicht wie beim Flow bis unter die folgenden Abschnitte
    .auf-flow und läuft oben und unten aus (Regeln oben). Das Bild darin ist so hoch wie das Fenster und bleibt stehen
-   (sticky), während Statement, Globus und Termine darüberziehen: So wird es nicht auf die ganze Strecke gestreckt und
+   (sticky), während Statement, Globus, FAQ und Termine darüberziehen: So wird es nicht auf die ganze Strecke gestreckt und
    bleibt scharf. Ohne Schleier und ohne Hof hinter dem Text (Korrektur 16.12.2026): Das Bild steht in voller Leuchtkraft. */
 /* Dunkler Grund mit Licht (Korrektur 17.12.2026): Statement und Globus stehen auf dunklem Grund wie Prozessschritte und
    Scrollytelling. Statt flow-3 2_bgr liegt das dunkle Bild flow-7_einfarbig_dark dahinter, darüber die hellen Lichter
@@ -478,8 +486,9 @@ main > .stimmen--bild:first-child .stimmen__flow {
    Mobil steht der Block über dem Globus, ab 1280 px links daneben, mittig zur Höhe des Globus. Über dem hellsten Grün
    des Bilds hat die Lead auf der Fläche rechnerisch 4,5 : 1, Weiß 6 : 1 (ohne die Unschärfe, die das Grün weiter dämpft). */
 .globus--tafel .globus__raster { grid-template-areas: "tafel" "buehne"; }
+/* Fläche auskommentiert (Korrektur 17.12.2026): Der Text links vom Globus steht wieder ohne Fläche auf dem dunklen Bild,
+   bündig am Raster. Zum Zurückholen diesen Block und das Padding ab 1280 px wieder einschalten.
 .globus__tafel {
-  grid-area: tafel;
   padding: 24px;
   border-radius: 16px;
   background: rgb(4 68 84 / 0.75);
@@ -487,6 +496,8 @@ main > .stimmen--bild:first-child .stimmen__flow {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+*/
+.globus__tafel { grid-area: tafel; }
 .globus__tafel .globus__info { margin-top: 32px; }
 .statement--flow ~ .globus--tafel.auf-flow > .container::before { content: none; }
 
@@ -496,7 +507,7 @@ main > .stimmen--bild:first-child .stimmen__flow {
     grid-template-areas: "tafel buehne";
     align-items: center;
   }
-  .globus__tafel { padding: 40px; }
+  /* .globus__tafel { padding: 40px; } (Fläche auskommentiert, 17.12.2026) */
 }
 
 /* Statement mit Bild direkt vor dem Globus (Korrektur 16.12.2026): Die beiden Abschnitte stehen auf demselben Bild und
@@ -511,7 +522,7 @@ main > .stimmen--bild:first-child .stimmen__flow {
    übrigen Teaser-Karten. Die Kontur folgt der Aussparung am Button: Sie ist eine eigene Ebene, außen von der Form der
    Karte begrenzt (clip-path der Fläche, teaser.css) und innen von derselben Form 1 px weiter innen (evenodd). Ohne
    shape() hat die Karte keine Aussparung, dann reicht ein Rahmen nach innen. */
-.tiefer-grund :is(.auf-flow, .karten-glas) .teaser__flaeche::after {
+.tiefer-grund .auf-flow .teaser__flaeche::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -520,7 +531,7 @@ main > .stimmen--bild:first-child .stimmen__flow {
   pointer-events: none;
 }
 @supports (clip-path: shape(from 0 0, line to 1px 1px)) {
-  .tiefer-grund :is(.auf-flow, .karten-glas) .teaser__flaeche::after {
+  .tiefer-grund .auf-flow .teaser__flaeche::after {
     --d: 1px;
     --ri: calc(var(--r) - var(--d));
     box-shadow: none;

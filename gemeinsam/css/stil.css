@@ -1508,7 +1508,9 @@ mark { background: none; color: inherit; }
   padding: 56px 0;
   overflow: clip;
 }
-.aufbau__raster { display: grid; grid-template-areas: "kopf" "bild" "liste"; row-gap: 32px; }
+/* Unter den Stationen der Aufruf zur Demo (.aufbau__demo, 17.12.2026) */
+.aufbau__raster { display: grid; grid-template-areas: "kopf" "bild" "liste" "demo"; row-gap: 32px; }
+.aufbau__demo { grid-area: demo; justify-self: start; }
 .aufbau__kopf { grid-area: kopf; }
 .aufbau__kopf .h2 { text-wrap: balance; }
 .aufbau__lead { margin-top: 16px; text-wrap: pretty; } /* kein einzelnes Wort in der letzten Zeile */
@@ -1715,11 +1717,12 @@ mark { background: none; color: inherit; }
   .aufbau { padding: 96px 0; }
   .aufbau__raster {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "kopf bild" "liste bild";
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "kopf bild" "liste bild" "demo bild";
     column-gap: 72px;
     row-gap: 40px;
   }
+  .aufbau__demo { align-self: start; }
   .aufbau__bahn { align-self: center; }
   .aufbau__bild { width: calc(100% + var(--bleed)); }
   .aufbau__stationen { align-self: start; }

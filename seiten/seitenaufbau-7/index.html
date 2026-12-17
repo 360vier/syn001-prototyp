@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=da45ddae">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=de563f19">
   <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
   <link rel="stylesheet" href="../../gemeinsam/css/navi.css?v=cd84feca">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=deef7f01">
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=adf34275">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=701e3633">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=e9364713">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=a11939ec">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
@@ -740,6 +740,12 @@
         </li>
       </ol>
 
+      <!-- Aufruf nach der letzten Station (Korrektur 17.12.2026): grün, weil er wirkt; Ziel wie alle Links „Demo anfragen“ -->
+      <a class="scan-knopf knopf knopf--gruen aufbau__demo" href="#demo">
+        <span class="chip chip--dunkel" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
+        Jetzt Demo anfragen
+      </a>
+
       <!-- Bahn: mobil die Strecke, auf der das Bild klebt, während es sich aufbaut. Bildfläche: container-type, damit alle
            Maße der Ansicht in cqw mit der Breite wachsen. Die Ansicht ist räumlich gekippt; im Aufbau fallen die Teile
            aus der Höhe (translate z) auf ihren Platz. -->
@@ -884,8 +890,8 @@
      Kundenstimmen und dem Laufband davor liegt flow-6 aus der Figma-Lieferung (Section „Flows“, 70:411), auf 2000 px
      verkleinert, Farben unverändert; gespiegelt (Styleguide S. 29–32), damit links der dunkle Teil hinter Kopf und Zitat
      steht. Es läuft mit leichter Parallaxe (parallax.js), bewegt sich nicht von selbst, darum ohne Anhalten-Taste.
-     „Alle Customer Stories“ ist ein konturierter weißer Button (knopf--kontur, knoepfe.css), damit er sich neben dem
-     Karussell zurücknimmt. Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
+     Ohne den Button „Alle Customer Stories“ (entfernt 17.12.2026, die Artikel-Karten danach stehen auf demselben Flow).
+     Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
 <section class="stimmen stimmen--bild abschnitt mit-flow tief tief--4" data-ton="#022834" aria-labelledby="betrieb-titel">
   <div class="stimmen__flow" aria-hidden="true">
     <img src="../../gemeinsam/modulansicht/bilder/flow-6-bgr.jpg" alt="" width="2000" height="1334" loading="lazy" decoding="async">
@@ -1011,11 +1017,6 @@
         </div>
       </div>
     </div>
-
-    <a class="scan-knopf knopf knopf--kontur stimmen__mehr" href="#">
-      <span class="chip chip--weiss" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-      Alle Customer Stories
-    </a>
   </div>
 </section>
 
@@ -1125,7 +1126,7 @@
 
 <!-- Block: Häufige Fragen (medavis/faq) · modulansicht -->
 <!-- Wie der Block faq (Instanz mit #fragen-titel), hier mit dem Modulnamen als H2 und Blindtext. -->
-<section class="fragen abschnitt" data-ton="#ffffff" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
+<section class="fragen abschnitt tief auf-flow" data-ton="#022834" aria-labelledby="fragen-titel" itemscope itemtype="https://schema.org/FAQPage">
   <div class="container fragen__raster">
     <div class="fragen__kopf">
       <h2 class="h2" id="fragen-titel">FAQ-Element</h2>
@@ -1199,7 +1200,7 @@
 
 <!-- Block: Teaser-Karten (medavis/teaser-cards) · termine -->
 <!-- Teaser-Karten-Element mit Datum: Events und Webinare in derselben Karte, statt des Reiters oben ein Datum. Ort wird „Online“, der Button „Zur Anmeldung“. Teaser-System nach Figma (10.12.2026), Stile in teaser.css. -->
-<section class="teaser-modul abschnitt tief karten-glas" data-ton="#022834" aria-labelledby="termine-titel">
+<section class="teaser-modul abschnitt tief auf-flow" data-ton="#022834" aria-labelledby="termine-titel">
   <div class="container">
     <div class="teaser-modul__kopf">
       <h3 class="h3" id="termine-titel">Teaser-Karten-Element mit Datum</h3>

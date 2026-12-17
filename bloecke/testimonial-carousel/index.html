@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=da45ddae">
+  <link rel="stylesheet" href="../../gemeinsam/css/stil.css?v=de563f19">
   <link rel="stylesheet" href="../../gemeinsam/css/ruhig.css?v=111b56ec">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/ring.css?v=deef7f01">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/frage.css?v=7c87f1f5">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/teaser.css?v=f54ceebe">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/bento.css?v=342c0423">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/gruppe.css?v=adf34275">
-  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=701e3633">
+  <link rel="stylesheet" href="../../gemeinsam/modulansicht/seite.css?v=e9364713">
   <link rel="stylesheet" href="../../gemeinsam/modulansicht/karten.css?v=a11939ec">
   <link rel="stylesheet" href="../../gemeinsam/css/prototyp.css?v=16c30849">
   <!-- vor dem ersten Zeichnen: Animationen nur ohne „Bewegung reduzieren“; in der Mobilansicht ohne Prototyp-Leiste -->
@@ -54,7 +54,7 @@
     <div><dt>WordPress</dt><dd><code>medavis/testimonial-carousel</code></dd></div>
     <div><dt>Aufbau</dt><dd>eigener Block, Einträge als Zitat mit schema.org-Review</dd></div>
     <div><dt>Verwendung</dt><dd><ul><li><a href="../../seiten/seitenaufbau-7/">Beispiel-Seitenaufbau 7</a> · Testimonial-Element mit Bild statt Flow</li></ul></dd></div>
-    <div><dt>Bausteine</dt><dd><a href="../../komponenten/icon-button/">Icon-Button</a> · <a href="../../elemente/button/">Button</a> · <a href="../../elemente/heading/">Überschrift</a></dd></div>
+    <div><dt>Bausteine</dt><dd><a href="../../komponenten/icon-button/">Icon-Button</a> · <a href="../../elemente/heading/">Überschrift</a></dd></div>
     <div><dt>Ältere Fassungen</dt><dd><a href="archiv/">3 im Archiv</a></dd></div>
     <div><dt>Stand</dt><dd>17.12.2026 <span class="pt-status pt-status--abstimmung">Zur Abstimmung</span></dd></div>
   </dl>
@@ -64,8 +64,8 @@
      Kundenstimmen und dem Laufband davor liegt flow-6 aus der Figma-Lieferung (Section „Flows“, 70:411), auf 2000 px
      verkleinert, Farben unverändert; gespiegelt (Styleguide S. 29–32), damit links der dunkle Teil hinter Kopf und Zitat
      steht. Es läuft mit leichter Parallaxe (parallax.js), bewegt sich nicht von selbst, darum ohne Anhalten-Taste.
-     „Alle Customer Stories“ ist ein konturierter weißer Button (knopf--kontur, knoepfe.css), damit er sich neben dem
-     Karussell zurücknimmt. Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
+     Ohne den Button „Alle Customer Stories“ (entfernt 17.12.2026, die Artikel-Karten danach stehen auf demselben Flow).
+     Ändert sich Text oder Reihenfolge der Kundenstimmen, beide Instanzen anpassen. Stile: seite.css. -->
 <section class="stimmen stimmen--bild abschnitt mit-flow tief tief--4" data-ton="#022834" aria-labelledby="betrieb-titel">
   <div class="stimmen__flow" aria-hidden="true">
     <img src="../../gemeinsam/modulansicht/bilder/flow-6-bgr.jpg" alt="" width="2000" height="1334" loading="lazy" decoding="async">
@@ -191,11 +191,6 @@
         </div>
       </div>
     </div>
-
-    <a class="scan-knopf knopf knopf--kontur stimmen__mehr" href="#">
-      <span class="chip chip--weiss" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 9h10.5M9 3.75 14.25 9 9 14.25"/></svg></span>
-      Alle Customer Stories
-    </a>
   </div>
 </section>
 </main>
